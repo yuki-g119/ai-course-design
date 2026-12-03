@@ -1,0 +1,19 @@
+{
+  "seed": 2026,
+  "train": 232,
+  "validation": 58,
+  "test": 360,
+  "selection": "validation_macro_f1",
+  "selected": "convnext_improved",
+  "extension_status": "exploratory_after_initial_test_review",
+  "initial_metrics_regression": "passed",
+  "benchmark_files": 14,
+  "split_sha256": "6b1c7048709b31312b804442706a429439ae12fb5b503cb9e62cc67c8154c27c",
+  "completed": [
+    "2x2 ablation",
+    "Swin-T fine-tuning",
+    "padding comparison",
+    "FP32 GPU benchmark",
+    "plot revisions"
+  ]
+}

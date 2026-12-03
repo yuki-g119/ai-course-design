@@ -1,26 +1,30 @@
-# 14类工件分类结果
+# 任务1：完整实验结果
 
-已完成三组18轮训练，种子2026，分层划分232张训练/58张验证，测试360张。
+固定232/58训练验证划分，测试360张，种子2026。新增实验为探索性补充。
 
-| 方案 | 验证Macro-F1 | 测试Accuracy | 测试Macro-F1 |
-|---|---:|---:|---:|
-| ResNet基础版 | 0.7432 | 0.8111 | 0.7992 |
-| ResNet增强加权 | 0.8162 | 0.7778 | 0.7685 |
-| ConvNeXt增强加权 | 0.8749 | 0.8750 | 0.8690 |
+| 方案 | 轮数 | 验证F1 | 测试Acc | 测试F1 |
+|---|---:|---:|---:|---:|
+| resnet_basic | 18 | 0.7432 | 0.8111 | 0.7992 |
+| resnet_improved | 18 | 0.8162 | 0.7778 | 0.7685 |
+| convnext_improved | 18 | 0.8749 | 0.8750 | 0.8690 |
+| resnet_aug_only | 18 | 0.8189 | 0.7861 | 0.7748 |
+| resnet_weight_only | 18 | 0.7679 | 0.8194 | 0.8087 |
+| swin_t_pilot | 30 | 0.8726 | 0.8667 | 0.8605 |
+| resnet_padding | 18 | 0.8298 | 0.7944 | 0.7833 |
 
-验证集选定ConvNeXt，不能依据测试指标再次调参。增强加权未带来ResNet测试提升，报告保留失败分析。
-完整数值、每类报告和预测见 metrics/，CAM、错误案例、曲线和PCA见 figures/。
-配置见 configs/task01_classification/experiment.yaml，本地权重与逐轮历史见 runs/task01/。
+验证集选择ConvNeXt，测试Acc为0.8750、Macro-F1为0.8690。
+已完成2×2消融、Swin-T、padding、14组FP32计时与图表重绘。
+原始三组指标保存在metrics/initial_comparison.json。
 
-从仓库根目录使用GPU环境运行：
+运行新增训练：
 
-```powershell
-& F:\pytorch_gpu\venv\Scripts\python.exe -m src.task01_classification.train
-& F:\pytorch_gpu\venv\Scripts\python.exe -m src.task01_classification.evaluate
-& F:\pytorch_gpu\venv\Scripts\python.exe -m src.task01_classification.report
-& F:\pytorch_gpu\venv\Scripts\python.exe -m unittest discover -s tests -p test_task01.py
-```
+    python -m src.task01_classification.train --config configs/task01_classification/ablation.yaml
+    python -m src.task01_classification.train --config configs/task01_classification/transformer.yaml
 
-训练入口跳过已有summary的实验；需要重新训练时应使用新的运行目录或先备份已有结果。
-学习曲线的训练损失使用了不同的类别加权设置，不应把损失绝对值作公平排名。
-当前为单种子实验，结果不是统计显著性结论。
+汇总、padding训练、评价、计时、报告源码生成：
+
+    python scripts/finalize_task01.py
+
+脚本会跳过已完成的同配置训练；正式模型权重位于本地runs/task01。
+完整数值见metrics/，可视化见figures/，报告见report/task01_classification/main.tex。
+标准ViT-B/16仅接口验证；Swin-T已经实际微调，满足Transformer比较需求。

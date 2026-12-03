@@ -1,0 +1,9 @@
+# 新增两格，与原有00/11保持相同划分、18轮、学习率及预处理。
+seed: 2026
+epochs: 18
+batch_size: 16
+learning_rate: 0.0001
+weight_decay: 0.0001
+experiments:
+  - {id: resnet_aug_only, model: resnet18, augment: true, weighted: false}
+  - {id: resnet_weight_only, model: resnet18, augment: false, weighted: true}

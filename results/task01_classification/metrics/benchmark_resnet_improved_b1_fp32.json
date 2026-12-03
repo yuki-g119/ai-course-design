@@ -1,0 +1,18 @@
+{
+  "experiment": "resnet_improved",
+  "protocol": "GPU forward only; resident synthetic input; eager; batch latency",
+  "batch_size": 1,
+  "resolution": [
+    224,
+    224
+  ],
+  "precision": "fp32",
+  "warmup": 30,
+  "repeats": 100,
+  "median_batch_ms": 4.839423894882202,
+  "p95_batch_ms": 9.021695756912232,
+  "images_per_second": 188.3837463000048,
+  "peak_allocated_mib": 61.11328125,
+  "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
+  "torch": "2.12.0+cu126"
+}

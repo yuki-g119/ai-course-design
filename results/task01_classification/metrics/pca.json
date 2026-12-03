@@ -1,0 +1,8 @@
+{
+  "model": "convnext_improved",
+  "explained_variance_ratio": [
+    0.11446420103311539,
+    0.08888304233551025
+  ],
+  "projection_fit": "test features, visualization only"
+}

@@ -1,0 +1,7 @@
+{
+  "metric": "test_macro_f1",
+  "augmentation_main_effect": -0.03229482108252563,
+  "weighting_main_effect": 0.0016005580234000338,
+  "interaction": -0.015753302689182846,
+  "interpretation": "single-seed descriptive effects, not statistical significance"
+}

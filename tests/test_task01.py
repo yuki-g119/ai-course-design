@@ -2,10 +2,29 @@
 import unittest
 from pathlib import Path
 import yaml
+import tempfile,csv
+from src.task01_classification.submission import validate
+from src.task01_classification.data import Letterbox
+from PIL import Image
 from src.task01_classification.data import collect,split
 from src.task01_classification.train import ROOT
 
 class DataProtocolTest(unittest.TestCase):
+    def test_letterbox_preserves_geometry(self):
+        # 2:1红色矩形应居中变为224x112，不能被拉伸为正方形。
+        result=Letterbox()(Image.new('RGB',(400,200),'red'))
+        self.assertEqual(result.size,(224,224))
+        self.assertEqual(result.getpixel((112,112)),(255,0,0))
+        self.assertEqual(result.getpixel((112,0)),(124,116,104))
+        self.assertEqual(result.getpixel((0,56)),(255,0,0))
+    def test_submission_rejects_invalid_labels_and_order(self):
+        with tempfile.TemporaryDirectory() as directory:
+            p=Path(directory)/'test.csv'
+            p.write_text('number,label\n0,13\n1,0\n',encoding='utf-8')
+            self.assertTrue(validate(p,range(2))['valid'])
+            for text in ['number,label\n1,0\n0,13\n','number,label\n0,14\n1,0\n','number,label,true_label\n0,1,1\n']:
+                p.write_text(text,encoding='utf-8')
+                with self.assertRaises(ValueError): validate(p,range(2))
     def test_partition(self):
         p=yaml.safe_load((ROOT/'configs/paths.local.yaml').read_text(encoding='utf-8'))
         samples,test=collect(Path(p['legacy_parts_root']))

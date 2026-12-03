@@ -32,13 +32,21 @@ def split(samples,seed):
     # 每类保留20%验证样本；所有模型共用同一划分。
     return train_test_split(np.arange(len(samples)),test_size=.2,random_state=seed,stratify=[y for _,y in samples])
 
-def transform(augment=False):
-    ops=[T.Resize((224,224))]
+class Letterbox:
+    """等比例缩放并居中补边，保留完整工件轮廓。"""
+    def __call__(self,image):
+        resized=ImageOps.contain(image,(224,224))
+        canvas=Image.new('RGB',(224,224),(124,116,104))
+        canvas.paste(resized,((224-resized.width)//2,(224-resized.height)//2))
+        return canvas
+
+def transform(augment=False,padding=False):
+    ops=[Letterbox() if padding else T.Resize((224,224))]
     if augment: ops += [T.RandomHorizontalFlip(),T.RandomRotation(10),T.ColorJitter(.15,.15,.1)]
     return T.Compose(ops+[T.ToTensor(),T.Normalize([.485,.456,.406],[.229,.224,.225])])
 
 class PartsDataset(Dataset):
-    def __init__(self,samples,augment=False): self.samples,self.tf=samples,transform(augment)
+    def __init__(self,samples,augment=False,padding=False): self.samples,self.tf=samples,transform(augment,padding)
     def __len__(self): return len(self.samples)
     def __getitem__(self,i):
         path,label=self.samples[i]
