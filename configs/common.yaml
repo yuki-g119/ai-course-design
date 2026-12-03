@@ -1,0 +1,5 @@
+seed: 2026
+device: auto
+output_root: runs
+num_workers: 0
+experiment_status: planned

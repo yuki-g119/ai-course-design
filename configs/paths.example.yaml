@@ -1,0 +1,6 @@
+# 复制为 paths.local.yaml，再填写本机路径。相对路径以仓库根目录为基准。
+data_root: 数据
+weights_root: weights
+runs_root: runs
+legacy_parts_root: null
+legacy_mnist_root: null
