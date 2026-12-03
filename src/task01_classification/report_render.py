@@ -36,6 +36,18 @@ def main():
     for key,value in substitutions.items(): text=text.replace('@'+key+'@',value)
     import re
     if re.search(r'@[A-Z_]+@',text): raise ValueError('报告包含未替换占位符')
+    # 模板中每个独立正文行是一段；显式结束并保护，避免单换行被TeX合并。
+    protected=[]; in_code=False; in_math=False
+    for line in text.splitlines():
+        if line.startswith(r'\begin{Verbatim}'): in_code=True
+        if line.strip()==r'\[': in_math=True
+        prose=bool(line) and not line.startswith(('\\','%','@')) and '&' not in line and not in_code and not in_math
+        protected.append(r'\begin{samepage}'+line+r'\par\end{samepage}' if prose else line)
+        if line.startswith(r'\end{Verbatim}'): in_code=False
+        if line.strip()==r'\]': in_math=False
+    text='\n'.join(protected)+'\n'
+    text=text.replace(r'\begin{table}[H]',r'\begin{table}[!htbp]')
+    text=text.replace(r'\end{table}',r'\end{table}\FloatBarrier')
     (report/'main.tex').write_text(text,encoding='utf-8')
     shutil.copy2(ROOT/'src/task01_classification/appendix_core.py',report/'appendix_core.py')
     for p in (result/'figures').glob('*.png'): shutil.copy2(p,report/'figures'/p.name)

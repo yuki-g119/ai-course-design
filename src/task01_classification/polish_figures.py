@@ -25,13 +25,14 @@ def main():
         fig,ax=plt.subplots(figsize=(8,7),layout='constrained'); image=ax.imshow(cm,cmap='Blues',vmin=0,vmax=max(np.bincount(truth)))
         ax.set(xticks=range(14),yticks=range(14),xlabel='Predicted class',ylabel='True class',title=f'{IDS[key]}: test confusion matrix')
         ax.tick_params(labelsize=16); ax.xaxis.label.set_size(17); ax.yaxis.label.set_size(17); ax.title.set_size(18)
+        ax.tick_params(top=False,right=False,labeltop=False,labelright=False)
         for i in range(14):
             for j in range(14):
                 if cm[i,j]: ax.text(j,i,str(cm[i,j]),ha='center',va='center',fontsize=16,color='white' if cm[i,j]>17 else 'black')
         fig.colorbar(image,ax=ax,label='Images'); fig.savefig(figs/f'{key}_confusion.png',dpi=240); plt.close(fig)
-    fig,ax=plt.subplots(figsize=(10,4.4),layout='constrained'); x=np.arange(7)
-    for offset,key,color,label in [(-.19,'test_accuracy','#2878B5','Accuracy'),(.19,'test_macro_f1','#E88636','Macro-F1')]:
-        bars=ax.bar(x+offset,[rows[k][key] for k in ORDER],.36,color=color,label=label)
+    fig,ax=plt.subplots(figsize=(10,4.4),layout='constrained'); x=np.arange(7)*1.25
+    for offset,key,color,label in [(-.22,'test_accuracy','#2878B5','Accuracy'),(.22,'test_macro_f1','#E88636','Macro-F1')]:
+        bars=ax.bar(x+offset,[rows[k][key] for k in ORDER],.32,color=color,label=label)
         ax.bar_label(bars,fmt='%.3f',padding=4,fontsize=12)
     ax.set(xticks=x,xticklabels=[IDS[k] for k in ORDER],ylim=(0,1.02),ylabel='Test score',xlabel='Experiment ID (see Table 1)')
     ax.legend(loc='upper center',bbox_to_anchor=(.5,1.17),ncol=2,frameon=False); ax.spines[['top','right']].set_visible(False)
@@ -65,7 +66,7 @@ def main():
     fig,axs=plt.subplots(3,4,figsize=(12,9))
     for ax,i in zip(axs.flat,errors):
         with Image.open(test[i]) as im: ax.imshow(ImageOps.exif_transpose(im).convert('RGB'))
-        ax.set_title(f'ID {test[i].stem}\nTrue {labels[i]} / Pred {preds[i]}',fontsize=18,pad=9)
+        ax.set_title(f'ID {test[i].stem}\nT{labels[i]} / P{preds[i]}',fontsize=18,pad=9,fontfamily='DejaVu Sans Mono')
     for ax in axs.flat: ax.axis('off')
     fig.subplots_adjust(hspace=.35,wspace=.15,top=.94,bottom=.02); fig.savefig(figs/'errors.png',dpi=220); plt.close(fig)
     torch.set_num_threads(4); config=json.loads((ROOT/'runs/task01'/selected/'config.json').read_text(encoding='utf-8'))
@@ -88,7 +89,7 @@ def main():
         acts.clear(); model.zero_grad(set_to_none=True); logits=model(transform()(im).unsqueeze(0).cuda()); logits[0,preds[index]].backward()
         a=acts[-1]; cam=(a.grad.mean((2,3),keepdim=True)*a).sum(1).relu(); cam=torch.nn.functional.interpolate(cam[:,None],(224,224),mode='bilinear',align_corners=False)[0,0].detach().cpu().numpy(); cam=(cam-cam.min())/(cam.max()-cam.min()+1e-8)
         left,right=axs[i//2,2*(i%2)],axs[i//2,2*(i%2)+1]
-        left.imshow(im); left.set_title(f'ID {test[index].stem}: T{labels[index]} / P{preds[index]}',fontsize=17)
+        left.imshow(im); left.set_title(f'ID {test[index].stem}: T{labels[index]} / P{preds[index]}',fontsize=17,fontfamily='DejaVu Sans Mono')
         right.imshow(im); right.imshow(cam,cmap='jet',alpha=.45,vmin=0,vmax=1); right.set_title('CAM: '+('correct' if labels[index]==preds[index] else 'error'),fontsize=17)
     for ax in axs.flat: ax.axis('off')
     h.remove(); fig.subplots_adjust(wspace=.08,hspace=.24,top=.94,bottom=.04); fig.text(.5,.01,'Predicted-class Grad-CAM; each heatmap independently normalized to [0, 1]',ha='center',fontsize=15); fig.savefig(figs/'gradcam.png',dpi=220); plt.close(fig)

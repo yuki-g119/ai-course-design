@@ -8,5 +8,8 @@
 图表显示名称统一由 `src/task01_classification/presentation.py` 管理。
 精修图表：`python -m src.task01_classification.polish_figures`。
 附录直接引用 `appendix_core.py`，其源文件与正文附录副本由生成器同步。
+
+模板包含防孤行/寡行、正文段落保护、浮动屏障、目录长标题保护及浅灰底代码样式。
+编译PDF后运行 `python scripts/check_task01_pagination.py`，检查段落锚点、图与标题同页及附录运算符。
 运行前须完成全部扩展实验、评价与推理计时，避免将计划写成已验证结论。
 新增消融、Swin-T与padding为探索性补充，保留原始划分与初版结果，不声称新的独立盲测。

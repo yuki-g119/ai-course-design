@@ -1,27 +1,41 @@
 % 本模板由 report_render.py 填入已有实验记录；不要手改生成的数值。
 \documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
 \usepackage[margin=2.3cm]{geometry}
-\usepackage{graphicx,booktabs,amsmath,float,caption,fvextra,needspace}
+\usepackage{graphicx,booktabs,amsmath,float,caption,fvextra,needspace,listings,xcolor}
+\usepackage[section]{placeins}
 \usepackage[hidelinks]{hyperref}
 \pagestyle{plain}
 \raggedbottom
+\widowpenalty=10000
+\clubpenalty=10000
+\displaywidowpenalty=10000
+\linespread{1.22}
+\renewcommand{\arraystretch}{1.18}
+\renewcommand{\topfraction}{0.92}
+\renewcommand{\bottomfraction}{0.80}
+\renewcommand{\textfraction}{0.06}
+\renewcommand{\floatpagefraction}{0.75}
+\setcounter{topnumber}{2}
+\setcounter{bottomnumber}{2}
+\setcounter{totalnumber}{4}
 \setlength{\emergencystretch}{2em}
 \setlength{\parindent}{2em}
 \setlength{\parskip}{3pt}
 \setlength{\intextsep}{9pt}
 \setlength{\textfloatsep}{9pt}
 \captionsetup{font=small,labelsep=quad,skip=5pt}
-\newcommand{\macroF}{\mbox{Macro-F1}}
+\newcommand{\macroF}{\mbox{\textsf{Macro-F1}}}
+\lstdefinestyle{corepython}{language=Python,basicstyle=\ttfamily\fontsize{9}{10.2}\selectfont,keywordstyle=\bfseries\color{black},commentstyle=\color{black},stringstyle=\color{black},backgroundcolor=\color{gray!6},frame=single,rulecolor=\color{gray!45},framerule=0.3pt,framesep=4pt,numbers=left,numberstyle=\tiny\color{black},numbersep=7pt,columns=fullflexible,keepspaces=true,showstringspaces=false,breaklines=true,breakatwhitespace=false,mathescape=false,texcl=false,upquote=true,tabsize=4}
 \let\originalsubsection\subsection
-\renewcommand{\subsection}{\Needspace{9\baselineskip}\originalsubsection}
-\newcommand{\fig}[4]{\begin{figure}[H]\centering\includegraphics[width=#2\textwidth,height=#3\textheight,keepaspectratio]{figures/#1}\caption{#4}\end{figure}}
+\renewcommand{\subsection}{\FloatBarrier\Needspace{7\baselineskip}\originalsubsection}
+\newcommand{\fig}[4]{\begin{figure}[!htbp]\centering\includegraphics[width=#2\textwidth,height=#3\textheight,keepaspectratio]{figures/#1}\caption{#4}\end{figure}\FloatBarrier}
 \title{人工智能课程设计：14类工件图像分类\\ResNet、ConvNeXt与Swin Transformer对比}
 \author{2452983 谷俐}
 \date{}
 \begin{document}
 \maketitle
 \begin{abstract}
-针对14类工件的小样本与类别不均衡问题，在固定的232张训练图、58张验证图和360张测试图上开展迁移学习对比。以验证集\macroF{}选择检查点及代表方案，选定的ConvNeXt-Tiny增强加权模型取得测试Accuracy @SELECT_ACC@、\macroF{} @SELECT_F1@。在初版基础上补充$2\times2$增强/加权消融、Swin-T适配及等比例填充实验，并结合混淆矩阵、错误样例、PCA和Grad-CAM分析性能差异。结果显示，当前增强策略未带来稳定的测试收益，等比例填充对不同类别存在正负效应。新增实验在查看初版测试结果后提出，属于探索性补充；单次划分、单随机种子的结果不构成统计显著性或独立盲测结论。
+针对14类工件的小样本与类别不均衡问题，在固定的232张训练图、58张验证图和360张测试图上开展迁移学习对比。以验证集\macroF{}选择检查点及代表方案，选定的ConvNeXt-Tiny增强加权模型测试Accuracy为~@SELECT_ACC@，\macroF{}为~@SELECT_F1@。在初版基础上补充$2\times2$增强/加权消融、Swin-T适配及等比例填充实验，并结合混淆矩阵、错误样例、PCA和Grad-CAM分析性能差异。结果显示，当前增强策略未带来稳定的测试收益，等比例填充对不同类别存在正负效应。新增实验在查看初版测试结果后提出，属于探索性补充；单次划分、单随机种子的结果不构成统计显著性或独立盲测结论。
 \end{abstract}
 \begingroup\small\setlength{\parskip}{0pt}\tableofcontents\endgroup
 \clearpage
@@ -49,12 +63,13 @@ ResNet-18作为残差卷积基线；ConvNeXt-Tiny作为现代卷积方案；Swin
 \subsection{训练设置与模型选择}
 ResNet和ConvNeXt实验均训练18轮，批大小为16，使用AdamW、初始学习率$1\times10^{-4}$、权重衰减$1\times10^{-4}$及余弦退火。增强为随机水平翻转、$\pm10^{\circ}$旋转与轻度颜色扰动。类别权重为
 \[
-w_c=\frac{N_{\mathrm{train}}}{C n_c},\qquad C=14,\quad N_{\mathrm{train}}=232,
+w_c=\frac{N_{\mathrm{train}}}{C n_c},\qquad C=14,\quad N_{\mathrm{train}}=232\text{，}
 \]
 其中$n_c$仅由训练子集统计，不使用验证或测试样本数量。加权交叉熵用于调整各类在训练目标中的贡献，不预设其一定提高分类质量。
 所有训练使用CUDA混合精度。每轮以FP32前向计算验证\macroF{}，严格改善时保存检查点；在所有候选方案中按最高验证\macroF{}选定代表模型。测试集不用于学习率选择、检查点选择或再次调参。种子固定并关闭cuDNN benchmark，但不声称跨设备逐位一致。运行GPU为RTX 4060 Laptop，标称显存8 GB；内存测量统一使用MiB。
 ST的30轮适配设置在第\ref{sec:transformer}节单独说明，不能与18轮结果视为同预算结构消融。
-\subsection{评价指标}
+\noindent\begin{minipage}{\linewidth}\setlength{\parindent}{2em}
+\originalsubsection{评价指标}
 报告Accuracy和\macroF{}，并保存逐类Precision、Recall和F1。对类别$c$，
 \[
 P_c=\frac{TP_c}{TP_c+FP_c},\quad R_c=\frac{TP_c}{TP_c+FN_c},\quad
@@ -62,6 +77,7 @@ F_{1,c}=\frac{2P_cR_c}{P_c+R_c},\quad
 F_{1,\mathrm{macro}}=\frac1{14}\sum_{c=0}^{13}F_{1,c}.
 \]
 分母为0时按代码约定记为0。\macroF{}等权平均各类F1，避免只以多数类别的正确数评价模型。
+\end{minipage}\par
 \section{完整结果与训练过程}
 表\ref{tab:comparison}统一列出七组实际结果，表中时间为记录的训练阶段秒数除以60后的分钟值，保留一位小数，不包括权重下载和后续制图。
 \begin{table}[H]\centering\small\setlength{\tabcolsep}{4pt}
@@ -78,14 +94,14 @@ R11的验证指标高于R00，但测试\macroF{}降低0.0307。该观察说明�
 \section{代表模型的可视化与误差分析}\label{sec:errors}
 本节所有预测、混淆矩阵、错误图、PCA与Grad-CAM均对应\textbf{C11：ConvNeXt-Tiny增强加权、最佳第6轮、360张测试图、无测试时增强}。逐类指标见表\ref{tab:perclass}。RP与R11的干预对照在第\ref{sec:padding}节另行说明，避免模型口径混用。
 \fig{convnext_improved_confusion.png}{0.83}{0.34}{C11测试混淆矩阵。行是真实类别，列是预测类别，数值为图像数量；各模型矩阵采用一致色阶。}
-C11中类别11召回率为0.520，F1为0.605；类别6召回率0.720，F1为0.643；类别3召回率0.640，F1为0.780。类别11有12张误判为6，是需要重点检查的定向混淆。类别6的训练图数量为30，不能将其较低F1简单归因为样本最少。
-\fig{errors.png}{0.99}{0.46}{C11按编号排列的前12个错误测试样本。T/True为真值，P/Pred为预测；采用固定顺序，避免只展示有利或极端案例。}
+C11中，\allowbreak\mbox{类别11召回率}为0.520，F1为0.605；\allowbreak\mbox{类别6召回率}为0.720，F1为0.643；\allowbreak\mbox{类别3召回率}为0.640，F1为0.780。类别11有12张误判为6，是需要重点检查的定向混淆。类别6的训练图数量为30，不能将其较低F1简单归因为样本最少。
+\fig{errors.png}{0.99}{0.46}{C11按编号排列的前12个错误测试样本。T为真值，P为预测；采用固定顺序，避免只展示有利或极端案例。}
 错误图用于核查视角、主体大小、背景和局部纹理等可观察线索，不能仅凭图像相似性断言具体错误机制。训练数据包含不同来源、尺寸与图像样式，后续改进应首先在训练/验证数据内检验。
 \fig{features_pca.png}{0.97}{0.37}{C11分类头输入特征的二维PCA。坐标轴显示解释方差比例；固定颜色与形状对应真实类别。}
 该投影拟合于测试特征，仅作描述性可视化，不进入训练或选择流程。前两主成分合计只解释约@PCA_TOTAL@\%方差，因此二维重叠不等于高维不可分，二维分离也不代表不存在误分类。
-\fig{gradcam.png}{0.99}{0.46}{C11的Grad-CAM。每个样本按原图/热图成对展示，含前三个正确与前三个错误样本；标出编号、真值、预测及正误状态。}
+\fig{gradcam.png}{0.99}{0.46}{C11的Grad-CAM。每个样本按原图/热图成对展示，含前三个正确与前三个错误样本。T表示真值、P表示预测，与图6一致；另标出编号及正误状态。}
 热图由预测类别梯度加权最后空间特征得到，每张独立归一化至$[0,1]$，颜色强度不可跨图作绝对比较。热区可帮助检查主体或背景响应，但既不是因果解释，也不能证明模型已经理解零件功能。
-\section{探索性补充实验与性能评估}
+\section[\mbox{探索性补充实验与性能评估}]{探索性补充实验与性能评估}
 新增实验保持同一分层划分与验证选择规则，但在初版测试结果和错误图被查看后提出，因此属于探索性补充，不构成新的盲测确认。模型参数固定后统一评价，未根据新测试分数继续调参。
 \subsection{增强与加权的$2\times2$消融}
 R00、R10、R01和R11仅改变增强和加权开关，使用相同种子、18轮及学习率。表\ref{tab:ablation}保留正面与负面结果。
@@ -94,7 +110,15 @@ R00、R10、R01和R11仅改变增强和加权开关，使用相同种子、18轮
 \begin{tabular}{lrrrr}\toprule 编号 & 增强 & 加权 & 测试Acc & 测试\macroF\\\midrule
 @ABLATION_ROWS@
 \bottomrule\end{tabular}\end{table}
-以$F_{aw}$表示两开关对应的测试\macroF{}，增强平均主效应为$[(F_{10}-F_{00})+(F_{11}-F_{01})]/2$，加权平均主效应为$[(F_{01}-F_{00})+(F_{11}-F_{10})]/2$，交互效应为$F_{11}-F_{10}-F_{01}+F_{00}$。实际值分别为@A_EFFECT@、@W_EFFECT@、@INTERACTION@，均为F1绝对差，不是百分比相对变化。
+以$F_{aw}$表示两开关对应的测试\macroF{}。增强平均主效应$\Delta_A$、加权平均主效应$\Delta_W$与交互效应$I_{AW}$分别为
+\[
+\begin{aligned}
+\Delta_A &= \frac{(F_{10}-F_{00})+(F_{11}-F_{01})}{2},\\
+\Delta_W &= \frac{(F_{01}-F_{00})+(F_{11}-F_{10})}{2},\\
+I_{AW} &= F_{11}-F_{10}-F_{01}+F_{00}\text{。}
+\end{aligned}
+\]
+实际值分别为@A_EFFECT@、@W_EFFECT@、@INTERACTION@，均为F1绝对差，不是百分比相对变化。
 在本次设置下，仅加权的R01略高于R00，但当前增强策略总体未带来测试收益。增强可能改变方向、颜色等判别线索；加权可能提高稀少类别的贡献，也可能放大少量噪声。这些是需要进一步验证的机制假设，单种子描述性效应不等于统计显著性或普遍规律。
 \subsection{Swin-T适配与结构比较}\label{sec:transformer}
 ST使用$224\times224$像素输入、30轮训练和3轮线性warmup。骨干学习率为$1\times10^{-5}$、分类头为$1\times10^{-4}$，AdamW权重衰减0.01、标签平滑0.05、梯度裁剪阈值1.0。较小骨干学习率用于控制预训练表征破坏，warmup和正则化为预定起点，不是经测试集搜索出的最优值。
@@ -116,7 +140,7 @@ RP测试Accuracy为@PAD_ACC@、\macroF{}为@PAD_F1@，比R11高@PAD_DELTA@。对
 表\ref{tab:perclass}明确对应C11，测试样本量合计360，不是RP、R11或各模型逐类最优值拼接。该表与第\ref{sec:errors}节采用同一预测文件。
 \begin{table}[H]\centering\small
 \caption{C11：ConvNeXt-Tiny增强加权，第6轮检查点，360张测试图，无测试时增强。}\label{tab:perclass}
-\begin{tabular}{rrrrr}\toprule 类别 & Precision & Recall & F1 & 样本数/张\\\midrule
+\begin{tabular}{rrrrr}\toprule 类别 & Precision & Recall & \mbox{F1} & \mbox{样本数/张}\\\midrule
 @PERCLASS_ROWS@
 \bottomrule\end{tabular}\end{table}
 \section{复现与交付}
@@ -128,7 +152,7 @@ RP测试Accuracy为@PAD_ACC@、\macroF{}为@PAD_F1@，比R11高@PAD_DELTA@。对
 本地权重与日志 & \path{runs/task01}\\
 指标、预测与图表 & \path{results/task01_classification}\\
 \end{tabular}\end{center}
-\begin{Verbatim}[fontsize=\small,breaklines=true,breakanywhere=true]
+\begin{Verbatim}[fontsize=\small,breaklines=true,breakanywhere=true,samepage=true]
 python -m src.task01_classification.train
 python -m src.task01_classification.train --config configs/task01_classification/ablation.yaml
 python -m src.task01_classification.train --config configs/task01_classification/transformer.yaml
@@ -151,5 +175,7 @@ python -m src.task01_classification.report
 \clearpage\appendix
 \section{核心代码与中文说明}
 以下代码直接取自\path{src/task01_classification/appendix_core.py}，以18轮ResNet对照展示固定划分、训练计数加权、混合精度和验证检查点选择。调用时传入已构造的数据加载器与训练计数；Swin-T的分组学习率、warmup和正则化以正式\path{train.py}及配置为准。
-\VerbatimInput[fontsize=\fontsize{9}{10.5}\selectfont,baselinestretch=0.9,breaklines=true,breakanywhere=false,numbers=left,numbersep=5pt]{appendix_core.py}
+\begingroup\linespread{1}\selectfont
+\lstinputlisting[style=corepython]{appendix_core.py}
+\endgroup
 \end{document}

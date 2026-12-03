@@ -1,0 +1,64 @@
+{
+  "pages": 12,
+  "checked_paragraphs": 41,
+  "split_paragraphs": [],
+  "unresolved_anchor_paragraphs": [],
+  "replacement_characters": 0,
+  "overfull_warnings": 0,
+  "undefined_reference_warnings": 0,
+  "appendix_source_identical": true,
+  "appendix_ast_valid": true,
+  "source_equals": 39,
+  "rendered_appendix_equals": 39,
+  "source_multiply": 1,
+  "rendered_appendix_multiply": 1,
+  "image_count": 9,
+  "image_caption_pairs": [
+    {
+      "figure": "图1",
+      "page": 2,
+      "gap_points": 7.16
+    },
+    {
+      "figure": "图2",
+      "page": 3,
+      "gap_points": 7.16
+    },
+    {
+      "figure": "图3",
+      "page": 4,
+      "gap_points": 7.16
+    },
+    {
+      "figure": "图4",
+      "page": 5,
+      "gap_points": 7.16
+    },
+    {
+      "figure": "图5",
+      "page": 5,
+      "gap_points": 7.16
+    },
+    {
+      "figure": "图6",
+      "page": 6,
+      "gap_points": 7.16
+    },
+    {
+      "figure": "图7",
+      "page": 7,
+      "gap_points": 7.16
+    },
+    {
+      "figure": "图8",
+      "page": 7,
+      "gap_points": 7.16
+    },
+    {
+      "figure": "图9",
+      "page": 9,
+      "gap_points": 7.16
+    }
+  ],
+  "pdf_sha256": "46d3b4f002f48c401281e38ba72431e2ed6f71f26145e86e20cd4cd24ec46ee3"
+}

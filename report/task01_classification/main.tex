@@ -1,35 +1,49 @@
 % 本模板由 report_render.py 填入已有实验记录；不要手改生成的数值。
 \documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
 \usepackage[margin=2.3cm]{geometry}
-\usepackage{graphicx,booktabs,amsmath,float,caption,fvextra,needspace}
+\usepackage{graphicx,booktabs,amsmath,float,caption,fvextra,needspace,listings,xcolor}
+\usepackage[section]{placeins}
 \usepackage[hidelinks]{hyperref}
 \pagestyle{plain}
 \raggedbottom
+\widowpenalty=10000
+\clubpenalty=10000
+\displaywidowpenalty=10000
+\linespread{1.22}
+\renewcommand{\arraystretch}{1.18}
+\renewcommand{\topfraction}{0.92}
+\renewcommand{\bottomfraction}{0.80}
+\renewcommand{\textfraction}{0.06}
+\renewcommand{\floatpagefraction}{0.75}
+\setcounter{topnumber}{2}
+\setcounter{bottomnumber}{2}
+\setcounter{totalnumber}{4}
 \setlength{\emergencystretch}{2em}
 \setlength{\parindent}{2em}
 \setlength{\parskip}{3pt}
 \setlength{\intextsep}{9pt}
 \setlength{\textfloatsep}{9pt}
 \captionsetup{font=small,labelsep=quad,skip=5pt}
-\newcommand{\macroF}{\mbox{Macro-F1}}
+\newcommand{\macroF}{\mbox{\textsf{Macro-F1}}}
+\lstdefinestyle{corepython}{language=Python,basicstyle=\ttfamily\fontsize{9}{10.2}\selectfont,keywordstyle=\bfseries\color{black},commentstyle=\color{black},stringstyle=\color{black},backgroundcolor=\color{gray!6},frame=single,rulecolor=\color{gray!45},framerule=0.3pt,framesep=4pt,numbers=left,numberstyle=\tiny\color{black},numbersep=7pt,columns=fullflexible,keepspaces=true,showstringspaces=false,breaklines=true,breakatwhitespace=false,mathescape=false,texcl=false,upquote=true,tabsize=4}
 \let\originalsubsection\subsection
-\renewcommand{\subsection}{\Needspace{9\baselineskip}\originalsubsection}
-\newcommand{\fig}[4]{\begin{figure}[H]\centering\includegraphics[width=#2\textwidth,height=#3\textheight,keepaspectratio]{figures/#1}\caption{#4}\end{figure}}
+\renewcommand{\subsection}{\FloatBarrier\Needspace{7\baselineskip}\originalsubsection}
+\newcommand{\fig}[4]{\begin{figure}[!htbp]\centering\includegraphics[width=#2\textwidth,height=#3\textheight,keepaspectratio]{figures/#1}\caption{#4}\end{figure}\FloatBarrier}
 \title{人工智能课程设计：14类工件图像分类\\ResNet、ConvNeXt与Swin Transformer对比}
 \author{2452983 谷俐}
 \date{}
 \begin{document}
 \maketitle
 \begin{abstract}
-针对14类工件的小样本与类别不均衡问题，在固定的232张训练图、58张验证图和360张测试图上开展迁移学习对比。以验证集\macroF{}选择检查点及代表方案，选定的ConvNeXt-Tiny增强加权模型取得测试Accuracy 0.8750、\macroF{} 0.8690。在初版基础上补充$2\times2$增强/加权消融、Swin-T适配及等比例填充实验，并结合混淆矩阵、错误样例、PCA和Grad-CAM分析性能差异。结果显示，当前增强策略未带来稳定的测试收益，等比例填充对不同类别存在正负效应。新增实验在查看初版测试结果后提出，属于探索性补充；单次划分、单随机种子的结果不构成统计显著性或独立盲测结论。
+\begin{samepage}针对14类工件的小样本与类别不均衡问题，在固定的232张训练图、58张验证图和360张测试图上开展迁移学习对比。以验证集\macroF{}选择检查点及代表方案，选定的ConvNeXt-Tiny增强加权模型测试Accuracy为~0.8750，\macroF{}为~0.8690。在初版基础上补充$2\times2$增强/加权消融、Swin-T适配及等比例填充实验，并结合混淆矩阵、错误样例、PCA和Grad-CAM分析性能差异。结果显示，当前增强策略未带来稳定的测试收益，等比例填充对不同类别存在正负效应。新增实验在查看初版测试结果后提出，属于探索性补充；单次划分、单随机种子的结果不构成统计显著性或独立盲测结论。\par\end{samepage}
 \end{abstract}
 \begingroup\small\setlength{\parskip}{0pt}\tableofcontents\endgroup
 \clearpage
 \section{任务背景与研究目标}
-本任务依据课程设计要求，对类别编号0--13的工件图像进行分类，并比较ResNet基线与新卷积或视觉Transformer架构。目标是建立可信的评价流程，区分结构选择与训练策略的影响，并解释相似轮廓、视角、尺度和背景干扰下的失败案例。
-上学期ResNet-18/34集成的历史Accuracy为0.8444、\macroF{}为0.8383，采用全训练集重训和测试时增强，与本次保留验证集的单模型协议不同，仅作历史参考。测试集历史结果已被查看，本文不将其描述为从未接触的独立外部测试。
+\begin{samepage}本任务依据课程设计要求，对类别编号0--13的工件图像进行分类，并比较ResNet基线与新卷积或视觉Transformer架构。目标是建立可信的评价流程，区分结构选择与训练策略的影响，并解释相似轮廓、视角、尺度和背景干扰下的失败案例。\par\end{samepage}
+\begin{samepage}上学期ResNet-18/34集成的历史Accuracy为0.8444、\macroF{}为0.8383，采用全训练集重训和测试时增强，与本次保留验证集的单模型协议不同，仅作历史参考。测试集历史结果已被查看，本文不将其描述为从未接触的独立外部测试。\par\end{samepage}
 \section{数据核对、划分与预处理}
-已知训练数据共290张，另有360张测试图。表列数量按原始类别目录逐项重新统计，与图\ref{fig:counts}及实验划分文件一致，14项之和为290；没有训练样本数为0的类别。
+\begin{samepage}已知训练数据共290张，另有360张测试图。表列数量按原始类别目录逐项重新统计，与图\ref{fig:counts}及实验划分文件一致，14项之和为290；没有训练样本数为0的类别。\par\end{samepage}
 \begin{center}\small
 \begin{tabular}{lrrrrrrr}\toprule
 类别编号 & 0 & 1 & 2 & 3 & 4 & 5 & 6\\
@@ -38,33 +52,35 @@
 图像数/张 & 10 & 30 & 20 & 30 & 20 & 10 & 20\\\bottomrule
 \end{tabular}
 \end{center}
-随机种子固定为2026，按类别分层划分232张训练图（80\%）与58张验证图（20\%）。训练、验证与测试编号分别保存，所有方案沿用同一划分。已逐张检查图片解码，并检查文件SHA-256完全重复及训练/测试文件内容重叠，未发现异常；尚未进行感知近重复检查，不能据此排除不同编码或裁剪形式的近重复样本。
-默认输入为$224\times224$像素，使用ImageNet均值和标准差归一化。基础预处理直接缩放；RP额外使用保纵横比缩放与居中填充。两种预处理只在对应实验内用于训练和评价，具体对照见第\ref{sec:padding}节。
+\begin{samepage}随机种子固定为2026，按类别分层划分232张训练图（80\%）与58张验证图（20\%）。训练、验证与测试编号分别保存，所有方案沿用同一划分。已逐张检查图片解码，并检查文件SHA-256完全重复及训练/测试文件内容重叠，未发现异常；尚未进行感知近重复检查，不能据此排除不同编码或裁剪形式的近重复样本。\par\end{samepage}
+\begin{samepage}默认输入为$224\times224$像素，使用ImageNet均值和标准差归一化。基础预处理直接缩放；RP额外使用保纵横比缩放与居中填充。两种预处理只在对应实验内用于训练和评价，具体对照见第\ref{sec:padding}节。\par\end{samepage}
 \fig{class_distribution.png}{0.80}{0.18}{14类已知训练数据的分布，最大与最小类别样本量之比为$3:1$。\label{fig:counts}}
 \fig{samples.png}{0.98}{0.20}{各类训练图示例。类别编号与老师提供的标注一致，不臆造零件中文名称。}
 \section{方法、实验命名与评价协议}
 \subsection{模型与固定命名}
-ResNet-18作为残差卷积基线；ConvNeXt-Tiny作为现代卷积方案；Swin-T作为层次化视觉Transformer方案。均使用Torchvision公开ImageNet预训练权重，替换14类分类头并微调整个网络。各模型预训练配方、参数量和适配预算不同，因此比较对象是实际迁移学习方案，不能将差异全部归因为网络结构。
-全文图表使用表\ref{tab:comparison}中的固定方案编号：R00为ResNet基础版，R10仅增强，R01仅加权，R11增强加权；C11为ConvNeXt增强加权，ST为Swin-T适配，RP为R11加等比例填充。编号用于显示，原始实验目录名与配置一一对应。
+\begin{samepage}ResNet-18作为残差卷积基线；ConvNeXt-Tiny作为现代卷积方案；Swin-T作为层次化视觉Transformer方案。均使用Torchvision公开ImageNet预训练权重，替换14类分类头并微调整个网络。各模型预训练配方、参数量和适配预算不同，因此比较对象是实际迁移学习方案，不能将差异全部归因为网络结构。\par\end{samepage}
+\begin{samepage}全文图表使用表\ref{tab:comparison}中的固定方案编号：R00为ResNet基础版，R10仅增强，R01仅加权，R11增强加权；C11为ConvNeXt增强加权，ST为Swin-T适配，RP为R11加等比例填充。编号用于显示，原始实验目录名与配置一一对应。\par\end{samepage}
 \subsection{训练设置与模型选择}
-ResNet和ConvNeXt实验均训练18轮，批大小为16，使用AdamW、初始学习率$1\times10^{-4}$、权重衰减$1\times10^{-4}$及余弦退火。增强为随机水平翻转、$\pm10^{\circ}$旋转与轻度颜色扰动。类别权重为
+\begin{samepage}ResNet和ConvNeXt实验均训练18轮，批大小为16，使用AdamW、初始学习率$1\times10^{-4}$、权重衰减$1\times10^{-4}$及余弦退火。增强为随机水平翻转、$\pm10^{\circ}$旋转与轻度颜色扰动。类别权重为\par\end{samepage}
 \[
-w_c=\frac{N_{\mathrm{train}}}{C n_c},\qquad C=14,\quad N_{\mathrm{train}}=232,
+w_c=\frac{N_{\mathrm{train}}}{C n_c},\qquad C=14,\quad N_{\mathrm{train}}=232\text{，}
 \]
-其中$n_c$仅由训练子集统计，不使用验证或测试样本数量。加权交叉熵用于调整各类在训练目标中的贡献，不预设其一定提高分类质量。
-所有训练使用CUDA混合精度。每轮以FP32前向计算验证\macroF{}，严格改善时保存检查点；在所有候选方案中按最高验证\macroF{}选定代表模型。测试集不用于学习率选择、检查点选择或再次调参。种子固定并关闭cuDNN benchmark，但不声称跨设备逐位一致。运行GPU为RTX 4060 Laptop，标称显存8 GB；内存测量统一使用MiB。
-ST的30轮适配设置在第\ref{sec:transformer}节单独说明，不能与18轮结果视为同预算结构消融。
-\subsection{评价指标}
-报告Accuracy和\macroF{}，并保存逐类Precision、Recall和F1。对类别$c$，
+\begin{samepage}其中$n_c$仅由训练子集统计，不使用验证或测试样本数量。加权交叉熵用于调整各类在训练目标中的贡献，不预设其一定提高分类质量。\par\end{samepage}
+\begin{samepage}所有训练使用CUDA混合精度。每轮以FP32前向计算验证\macroF{}，严格改善时保存检查点；在所有候选方案中按最高验证\macroF{}选定代表模型。测试集不用于学习率选择、检查点选择或再次调参。种子固定并关闭cuDNN benchmark，但不声称跨设备逐位一致。运行GPU为RTX 4060 Laptop，标称显存8 GB；内存测量统一使用MiB。\par\end{samepage}
+\begin{samepage}ST的30轮适配设置在第\ref{sec:transformer}节单独说明，不能与18轮结果视为同预算结构消融。\par\end{samepage}
+\noindent\begin{minipage}{\linewidth}\setlength{\parindent}{2em}
+\originalsubsection{评价指标}
+\begin{samepage}报告Accuracy和\macroF{}，并保存逐类Precision、Recall和F1。对类别$c$，\par\end{samepage}
 \[
 P_c=\frac{TP_c}{TP_c+FP_c},\quad R_c=\frac{TP_c}{TP_c+FN_c},\quad
 F_{1,c}=\frac{2P_cR_c}{P_c+R_c},\quad
 F_{1,\mathrm{macro}}=\frac1{14}\sum_{c=0}^{13}F_{1,c}.
 \]
-分母为0时按代码约定记为0。\macroF{}等权平均各类F1，避免只以多数类别的正确数评价模型。
+\begin{samepage}分母为0时按代码约定记为0。\macroF{}等权平均各类F1，避免只以多数类别的正确数评价模型。\par\end{samepage}
+\end{minipage}\par
 \section{完整结果与训练过程}
-表\ref{tab:comparison}统一列出七组实际结果，表中时间为记录的训练阶段秒数除以60后的分钟值，保留一位小数，不包括权重下载和后续制图。
-\begin{table}[H]\centering\small\setlength{\tabcolsep}{4pt}
+\begin{samepage}表\ref{tab:comparison}统一列出七组实际结果，表中时间为记录的训练阶段秒数除以60后的分钟值，保留一位小数，不包括权重下载和后续制图。\par\end{samepage}
+\begin{table}[!htbp]\centering\small\setlength{\tabcolsep}{4pt}
 \caption{固定划分下的实际结果。ST训练30轮，其余18轮。}\label{tab:comparison}
 \begin{tabular}{llrrrr}\toprule
 编号 & 方案 & 验证\macroF & 测试Acc & 测试\macroF & 时间/min\\\midrule
@@ -76,46 +92,54 @@ C11 & \mbox{ConvNeXt-Tiny 增强加权} & 0.8749 & 0.8750 & 0.8690 & 3.6 \\
 ST & \mbox{Swin-T 适配} & 0.8726 & 0.8667 & 0.8605 & 3.2 \\
 RP & \mbox{ResNet-18 等比例填充} & 0.8298 & 0.7944 & 0.7833 & 2.7 \\
 \bottomrule\end{tabular}
-\end{table}
-按验证\macroF{}选择的C11取得315/360张正确预测，测试Accuracy为0.8750、\macroF{}为0.8690。该代表方案由验证指标决定，不是查看测试表后重新选择。
+\end{table}\FloatBarrier
+\begin{samepage}按验证\macroF{}选择的C11取得315/360张正确预测，测试Accuracy为0.8750、\macroF{}为0.8690。该代表方案由验证指标决定，不是查看测试表后重新选择。\par\end{samepage}
 \fig{comparison.png}{0.98}{0.29}{七组测试指标。蓝色表示Accuracy，橙色表示\macroF{}；编号见表\ref{tab:comparison}。柱顶保留三位小数，四位小数结果见表；差异不代表显著性。}
 \fig{learning_curves.png}{0.99}{0.30}{左：训练目标；右：验证\macroF{}，圆点标记保存的检查点。加权与标签平滑改变训练目标，左图损失绝对值不用于跨方案排名。}
-R11的验证指标高于R00，但测试\macroF{}降低0.0307。该观察说明验证改善未必迁移至测试分布，不能直接推出增强或类别加权单独有害；两者作用通过独立消融进一步拆解。58张验证图使检查点选择容易波动，后续解释均保留这一限制。
+\begin{samepage}R11的验证指标高于R00，但测试\macroF{}降低0.0307。该观察说明验证改善未必迁移至测试分布，不能直接推出增强或类别加权单独有害；两者作用通过独立消融进一步拆解。58张验证图使检查点选择容易波动，后续解释均保留这一限制。\par\end{samepage}
 \section{代表模型的可视化与误差分析}\label{sec:errors}
-本节所有预测、混淆矩阵、错误图、PCA与Grad-CAM均对应\textbf{C11：ConvNeXt-Tiny增强加权、最佳第6轮、360张测试图、无测试时增强}。逐类指标见表\ref{tab:perclass}。RP与R11的干预对照在第\ref{sec:padding}节另行说明，避免模型口径混用。
+\begin{samepage}本节所有预测、混淆矩阵、错误图、PCA与Grad-CAM均对应\textbf{C11：ConvNeXt-Tiny增强加权、最佳第6轮、360张测试图、无测试时增强}。逐类指标见表\ref{tab:perclass}。RP与R11的干预对照在第\ref{sec:padding}节另行说明，避免模型口径混用。\par\end{samepage}
 \fig{convnext_improved_confusion.png}{0.83}{0.34}{C11测试混淆矩阵。行是真实类别，列是预测类别，数值为图像数量；各模型矩阵采用一致色阶。}
-C11中类别11召回率为0.520，F1为0.605；类别6召回率0.720，F1为0.643；类别3召回率0.640，F1为0.780。类别11有12张误判为6，是需要重点检查的定向混淆。类别6的训练图数量为30，不能将其较低F1简单归因为样本最少。
-\fig{errors.png}{0.99}{0.46}{C11按编号排列的前12个错误测试样本。T/True为真值，P/Pred为预测；采用固定顺序，避免只展示有利或极端案例。}
-错误图用于核查视角、主体大小、背景和局部纹理等可观察线索，不能仅凭图像相似性断言具体错误机制。训练数据包含不同来源、尺寸与图像样式，后续改进应首先在训练/验证数据内检验。
+\begin{samepage}C11中，\allowbreak\mbox{类别11召回率}为0.520，F1为0.605；\allowbreak\mbox{类别6召回率}为0.720，F1为0.643；\allowbreak\mbox{类别3召回率}为0.640，F1为0.780。类别11有12张误判为6，是需要重点检查的定向混淆。类别6的训练图数量为30，不能将其较低F1简单归因为样本最少。\par\end{samepage}
+\fig{errors.png}{0.99}{0.46}{C11按编号排列的前12个错误测试样本。T为真值，P为预测；采用固定顺序，避免只展示有利或极端案例。}
+\begin{samepage}错误图用于核查视角、主体大小、背景和局部纹理等可观察线索，不能仅凭图像相似性断言具体错误机制。训练数据包含不同来源、尺寸与图像样式，后续改进应首先在训练/验证数据内检验。\par\end{samepage}
 \fig{features_pca.png}{0.97}{0.37}{C11分类头输入特征的二维PCA。坐标轴显示解释方差比例；固定颜色与形状对应真实类别。}
-该投影拟合于测试特征，仅作描述性可视化，不进入训练或选择流程。前两主成分合计只解释约20.3\%方差，因此二维重叠不等于高维不可分，二维分离也不代表不存在误分类。
-\fig{gradcam.png}{0.99}{0.46}{C11的Grad-CAM。每个样本按原图/热图成对展示，含前三个正确与前三个错误样本；标出编号、真值、预测及正误状态。}
-热图由预测类别梯度加权最后空间特征得到，每张独立归一化至$[0,1]$，颜色强度不可跨图作绝对比较。热区可帮助检查主体或背景响应，但既不是因果解释，也不能证明模型已经理解零件功能。
-\section{探索性补充实验与性能评估}
-新增实验保持同一分层划分与验证选择规则，但在初版测试结果和错误图被查看后提出，因此属于探索性补充，不构成新的盲测确认。模型参数固定后统一评价，未根据新测试分数继续调参。
+\begin{samepage}该投影拟合于测试特征，仅作描述性可视化，不进入训练或选择流程。前两主成分合计只解释约20.3\%方差，因此二维重叠不等于高维不可分，二维分离也不代表不存在误分类。\par\end{samepage}
+\fig{gradcam.png}{0.99}{0.46}{C11的Grad-CAM。每个样本按原图/热图成对展示，含前三个正确与前三个错误样本。T表示真值、P表示预测，与图6一致；另标出编号及正误状态。}
+\begin{samepage}热图由预测类别梯度加权最后空间特征得到，每张独立归一化至$[0,1]$，颜色强度不可跨图作绝对比较。热区可帮助检查主体或背景响应，但既不是因果解释，也不能证明模型已经理解零件功能。\par\end{samepage}
+\section[\mbox{探索性补充实验与性能评估}]{探索性补充实验与性能评估}
+\begin{samepage}新增实验保持同一分层划分与验证选择规则，但在初版测试结果和错误图被查看后提出，因此属于探索性补充，不构成新的盲测确认。模型参数固定后统一评价，未根据新测试分数继续调参。\par\end{samepage}
 \subsection{增强与加权的$2\times2$消融}
-R00、R10、R01和R11仅改变增强和加权开关，使用相同种子、18轮及学习率。表\ref{tab:ablation}保留正面与负面结果。
-\begin{table}[H]\centering\small
+\begin{samepage}R00、R10、R01和R11仅改变增强和加权开关，使用相同种子、18轮及学习率。表\ref{tab:ablation}保留正面与负面结果。\par\end{samepage}
+\begin{table}[!htbp]\centering\small
 \caption{ResNet-18独立消融。1表示启用，0表示关闭。}\label{tab:ablation}
 \begin{tabular}{lrrrr}\toprule 编号 & 增强 & 加权 & 测试Acc & 测试\macroF\\\midrule
 R00 & 0 & 0 & 0.8111 & 0.7992 \\
 R10 & 1 & 0 & 0.7861 & 0.7748 \\
 R01 & 0 & 1 & 0.8194 & 0.8087 \\
 R11 & 1 & 1 & 0.7778 & 0.7685 \\
-\bottomrule\end{tabular}\end{table}
-以$F_{aw}$表示两开关对应的测试\macroF{}，增强平均主效应为$[(F_{10}-F_{00})+(F_{11}-F_{01})]/2$，加权平均主效应为$[(F_{01}-F_{00})+(F_{11}-F_{10})]/2$，交互效应为$F_{11}-F_{10}-F_{01}+F_{00}$。实际值分别为-0.0323、+0.0016、-0.0158，均为F1绝对差，不是百分比相对变化。
-在本次设置下，仅加权的R01略高于R00，但当前增强策略总体未带来测试收益。增强可能改变方向、颜色等判别线索；加权可能提高稀少类别的贡献，也可能放大少量噪声。这些是需要进一步验证的机制假设，单种子描述性效应不等于统计显著性或普遍规律。
+\bottomrule\end{tabular}\end{table}\FloatBarrier
+\begin{samepage}以$F_{aw}$表示两开关对应的测试\macroF{}。增强平均主效应$\Delta_A$、加权平均主效应$\Delta_W$与交互效应$I_{AW}$分别为\par\end{samepage}
+\[
+\begin{aligned}
+\Delta_A &= \frac{(F_{10}-F_{00})+(F_{11}-F_{01})}{2},\\
+\Delta_W &= \frac{(F_{01}-F_{00})+(F_{11}-F_{10})}{2},\\
+I_{AW} &= F_{11}-F_{10}-F_{01}+F_{00}\text{。}
+\end{aligned}
+\]
+\begin{samepage}实际值分别为-0.0323、+0.0016、-0.0158，均为F1绝对差，不是百分比相对变化。\par\end{samepage}
+\begin{samepage}在本次设置下，仅加权的R01略高于R00，但当前增强策略总体未带来测试收益。增强可能改变方向、颜色等判别线索；加权可能提高稀少类别的贡献，也可能放大少量噪声。这些是需要进一步验证的机制假设，单种子描述性效应不等于统计显著性或普遍规律。\par\end{samepage}
 \subsection{Swin-T适配与结构比较}\label{sec:transformer}
-ST使用$224\times224$像素输入、30轮训练和3轮线性warmup。骨干学习率为$1\times10^{-5}$、分类头为$1\times10^{-4}$，AdamW权重衰减0.01、标签平滑0.05、梯度裁剪阈值1.0。较小骨干学习率用于控制预训练表征破坏，warmup和正则化为预定起点，不是经测试集搜索出的最优值。
-实际验证\macroF{}为0.8726，测试Accuracy为0.8667、\macroF{}为0.8605。其预算、正则化和预训练配方与C11不同，因此既不能把差异全部归于注意力结构，也不能得出Transformer在工件分类中普遍不如卷积的结论。标准ViT-B/16仅完成14类接口与随机权重前向检查，未训练，不列入结果表。
+\begin{samepage}ST使用$224\times224$像素输入、30轮训练和3轮线性warmup。骨干学习率为$1\times10^{-5}$、分类头为$1\times10^{-4}$，AdamW权重衰减0.01、标签平滑0.05、梯度裁剪阈值1.0。较小骨干学习率用于控制预训练表征破坏，warmup和正则化为预定起点，不是经测试集搜索出的最优值。\par\end{samepage}
+\begin{samepage}实际验证\macroF{}为0.8726，测试Accuracy为0.8667、\macroF{}为0.8605。其预算、正则化和预训练配方与C11不同，因此既不能把差异全部归于注意力结构，也不能得出Transformer在工件分类中普遍不如卷积的结论。标准ViT-B/16仅完成14类接口与随机权重前向检查，未训练，不列入结果表。\par\end{samepage}
 \subsection{等比例填充与薄弱类别}\label{sec:padding}
-RP在R11设置上将直接缩放替换为等比例缩放加居中填充，填充值为接近ImageNet均值的RGB $(124,116,104)$。除此之外保持相同训练协议；该操作同时改变主体占画布比例与边框，不能只归因为几何保真。
-RP测试Accuracy为0.7944、\macroF{}为0.7833，比R11高+0.0148。对应召回率变化为：类别3，0.52至0.56；类别11，0.52至0.60；类别6，0.60至0.48。这里比较的是\textbf{R11与RP}，不是第\ref{sec:errors}节C11的逐类指标。总体改善伴随类别间得失，不能声称所有薄弱类均获益。
+\begin{samepage}RP在R11设置上将直接缩放替换为等比例缩放加居中填充，填充值为接近ImageNet均值的RGB $(124,116,104)$。除此之外保持相同训练协议；该操作同时改变主体占画布比例与边框，不能只归因为几何保真。\par\end{samepage}
+\begin{samepage}RP测试Accuracy为0.7944、\macroF{}为0.7833，比R11高+0.0148。对应召回率变化为：类别3，0.52至0.56；类别11，0.52至0.60；类别6，0.60至0.48。这里比较的是\textbf{R11与RP}，不是第\ref{sec:errors}节C11的逐类指标。总体改善伴随类别间得失，不能声称所有薄弱类均获益。\par\end{samepage}
 \fig{weak_classes.png}{0.98}{0.29}{七组方案在类别3、6、11上的测试召回率。配色与图4保持一致，方案编号见表\ref{tab:comparison}。}
-多尺度与局部纹理增强尚未实施，不作效果声明。后续可围绕完整轮廓、局部齿形、背景及水印干扰设计验证集内的单因素对照。
+\begin{samepage}多尺度与局部纹理增强尚未实施，不作效果声明。后续可围绕完整轮廓、局部齿形、背景及水印干扰设计验证集内的单因素对照。\par\end{samepage}
 \subsection{GPU推理性能与计时边界}
-输入预先驻留GPU，分辨率固定为$224\times224$，FP32、eager推理模式，无梯度、无编译加速。每组先预热30次，再用CUDA Event同步计时100次。表\ref{tab:benchmark}的延迟是批大小1的GPU前向批次延迟，吞吐是批大小16的平均批次时间换算值，二者不是互为倒数的同一测量。
-\begin{table}[H]\centering\small\setlength{\tabcolsep}{5pt}
+\begin{samepage}输入预先驻留GPU，分辨率固定为$224\times224$，FP32、eager推理模式，无梯度、无编译加速。每组先预热30次，再用CUDA Event同步计时100次。表\ref{tab:benchmark}的延迟是批大小1的GPU前向批次延迟，吞吐是批大小16的平均批次时间换算值，二者不是互为倒数的同一测量。\par\end{samepage}
+\begin{table}[!htbp]\centering\small\setlength{\tabcolsep}{5pt}
 \caption{FP32纯GPU前向性能。GPU为RTX 4060 Laptop。}\label{tab:benchmark}
 \begin{tabular}{llrrr}\toprule 编号 & 方案 & 中位数/ms & P95/ms & 吞吐/(images/s)\\\midrule
 R00 & \mbox{ResNet-18 基础} & 4.91 & 7.72 & 1691.5 \\
@@ -125,13 +149,13 @@ R11 & \mbox{ResNet-18 增强加权} & 4.84 & 9.02 & 1658.1 \\
 C11 & \mbox{ConvNeXt-Tiny 增强加权} & 10.35 & 14.62 & 362.1 \\
 ST & \mbox{Swin-T 适配} & 23.12 & 34.98 & 269.4 \\
 RP & \mbox{ResNet-18 等比例填充} & 4.79 & 7.92 & 1523.5 \\
-\bottomrule\end{tabular}\end{table}
-本表不含磁盘读取、解码、预处理及主机至GPU传输；旧记录中的端到端时间与本表不可混排。所有计时在训练结束后顺序执行，仍受笔记本温度、功耗及系统负载影响。同结构ResNet不同权重之间的速度差异优先视为测量波动，不能解释为增强或加权加速了网络。内存记录使用$1\,\mathrm{MiB}=2^{20}$字节。
+\bottomrule\end{tabular}\end{table}\FloatBarrier
+\begin{samepage}本表不含磁盘读取、解码、预处理及主机至GPU传输；旧记录中的端到端时间与本表不可混排。所有计时在训练结束后顺序执行，仍受笔记本温度、功耗及系统负载影响。同结构ResNet不同权重之间的速度差异优先视为测量波动，不能解释为增强或加权加速了网络。内存记录使用$1\,\mathrm{MiB}=2^{20}$字节。\par\end{samepage}
 \subsection{代表模型的逐类指标}
-表\ref{tab:perclass}明确对应C11，测试样本量合计360，不是RP、R11或各模型逐类最优值拼接。该表与第\ref{sec:errors}节采用同一预测文件。
-\begin{table}[H]\centering\small
+\begin{samepage}表\ref{tab:perclass}明确对应C11，测试样本量合计360，不是RP、R11或各模型逐类最优值拼接。该表与第\ref{sec:errors}节采用同一预测文件。\par\end{samepage}
+\begin{table}[!htbp]\centering\small
 \caption{C11：ConvNeXt-Tiny增强加权，第6轮检查点，360张测试图，无测试时增强。}\label{tab:perclass}
-\begin{tabular}{rrrrr}\toprule 类别 & Precision & Recall & F1 & 样本数/张\\\midrule
+\begin{tabular}{rrrrr}\toprule 类别 & Precision & Recall & \mbox{F1} & \mbox{样本数/张}\\\midrule
 0 & 0.958 & 0.821 & 0.885 & 28 \\
 1 & 0.962 & 1.000 & 0.980 & 25 \\
 2 & 1.000 & 1.000 & 1.000 & 25 \\
@@ -146,9 +170,9 @@ RP & \mbox{ResNet-18 等比例填充} & 4.79 & 7.92 & 1523.5 \\
 11 & 0.722 & 0.520 & 0.605 & 25 \\
 12 & 0.857 & 0.800 & 0.828 & 15 \\
 13 & 0.920 & 0.920 & 0.920 & 25 \\
-\bottomrule\end{tabular}\end{table}
+\bottomrule\end{tabular}\end{table}\FloatBarrier
 \section{复现与交付}
-本机使用已验证的GPU环境运行以下流程。目录职责如下，长路径单独列出，避免正文中生硬断词。
+\begin{samepage}本机使用已验证的GPU环境运行以下流程。目录职责如下，长路径单独列出，避免正文中生硬断词。\par\end{samepage}
 \begin{center}\small\begin{tabular}{ll}
 实验配置 & \path{configs/task01_classification}\\
 本地数据路径 & \path{configs/paths.local.yaml}\\
@@ -156,7 +180,7 @@ RP & \mbox{ResNet-18 等比例填充} & 4.79 & 7.92 & 1523.5 \\
 本地权重与日志 & \path{runs/task01}\\
 指标、预测与图表 & \path{results/task01_classification}\\
 \end{tabular}\end{center}
-\begin{Verbatim}[fontsize=\small,breaklines=true,breakanywhere=true]
+\begin{Verbatim}[fontsize=\small,breaklines=true,breakanywhere=true,samepage=true]
 python -m src.task01_classification.train
 python -m src.task01_classification.train --config configs/task01_classification/ablation.yaml
 python -m src.task01_classification.train --config configs/task01_classification/transformer.yaml
@@ -164,11 +188,11 @@ python scripts/finalize_task01.py
 python -m src.task01_classification.polish_figures
 python -m src.task01_classification.report
 \end{Verbatim}
-已完成实验会跳过同配置训练；配置变化必须使用新实验编号。脚本仅在Swin-T完成后继续padding训练、统一评价与性能计时。制图只读取既有记录和检查点，不训练或调整指标。
-提交CSV必须严格包含\texttt{number,label}两列、360行，编号0--359按序且唯一，标签为0--13整数，不附真值。格式校验不读取答案。已执行划分隔离、异常提交拒绝和padding几何保持三项检查，并验证初版三组模型的Accuracy、\macroF{}未因扩展评价而改变。
+\begin{samepage}已完成实验会跳过同配置训练；配置变化必须使用新实验编号。脚本仅在Swin-T完成后继续padding训练、统一评价与性能计时。制图只读取既有记录和检查点，不训练或调整指标。\par\end{samepage}
+\begin{samepage}提交CSV必须严格包含\texttt{number,label}两列、360行，编号0--359按序且唯一，标签为0--13整数，不附真值。格式校验不读取答案。已执行划分隔离、异常提交拒绝和padding几何保持三项检查，并验证初版三组模型的Accuracy、\macroF{}未因扩展评价而改变。\par\end{samepage}
 \section{总结与后续改进}
-本实验完成七组真实训练与统一评价，覆盖残差卷积、现代卷积和视觉Transformer，并通过独立消融、保纵横比对照与推理性能记录扩展分析。按验证指标选定的C11在本次划分下取得较高测试表现；当前证据不支持增强加权策略普遍有效，也不支持把不同训练预算下的差异完全归因于架构。
-主要限制包括验证集仅58张、单随机种子、未检查感知近重复，以及补充方案在查看初版测试错误后提出。后续可在训练数据内部进行重复分层验证，检验增强强度、主体保留和局部纹理策略；固定方案后再进行全训练集重训，并使用新的独立数据评价。所有未运行方向均为后续工作，不计入本报告实证成果。
+\begin{samepage}本实验完成七组真实训练与统一评价，覆盖残差卷积、现代卷积和视觉Transformer，并通过独立消融、保纵横比对照与推理性能记录扩展分析。按验证指标选定的C11在本次划分下取得较高测试表现；当前证据不支持增强加权策略普遍有效，也不支持把不同训练预算下的差异完全归因于架构。\par\end{samepage}
+\begin{samepage}主要限制包括验证集仅58张、单随机种子、未检查感知近重复，以及补充方案在查看初版测试错误后提出。后续可在训练数据内部进行重复分层验证，检验增强强度、主体保留和局部纹理策略；固定方案后再进行全训练集重训，并使用新的独立数据评价。所有未运行方向均为后续工作，不计入本报告实证成果。\par\end{samepage}
 \begin{thebibliography}{9}
 \bibitem{resnet} He K, Zhang X, Ren S, Sun J. Deep Residual Learning for Image Recognition. CVPR, 2016.
 \bibitem{convnext} Liu Z, Mao H, Wu C Y, et al. A ConvNet for the 2020s. CVPR, 2022.
@@ -178,6 +202,8 @@ python -m src.task01_classification.report
 \end{thebibliography}
 \clearpage\appendix
 \section{核心代码与中文说明}
-以下代码直接取自\path{src/task01_classification/appendix_core.py}，以18轮ResNet对照展示固定划分、训练计数加权、混合精度和验证检查点选择。调用时传入已构造的数据加载器与训练计数；Swin-T的分组学习率、warmup和正则化以正式\path{train.py}及配置为准。
-\VerbatimInput[fontsize=\fontsize{9}{10.5}\selectfont,baselinestretch=0.9,breaklines=true,breakanywhere=false,numbers=left,numbersep=5pt]{appendix_core.py}
+\begin{samepage}以下代码直接取自\path{src/task01_classification/appendix_core.py}，以18轮ResNet对照展示固定划分、训练计数加权、混合精度和验证检查点选择。调用时传入已构造的数据加载器与训练计数；Swin-T的分组学习率、warmup和正则化以正式\path{train.py}及配置为准。\par\end{samepage}
+\begingroup\linespread{1}\selectfont
+\lstinputlisting[style=corepython]{appendix_core.py}
+\endgroup
 \end{document}
