@@ -1,0 +1,9 @@
+seed: 2026
+epochs: 18
+batch_size: 16
+learning_rate: 0.0001
+weight_decay: 0.0001
+experiments:
+  - {id: resnet_basic, model: resnet18, augment: false, weighted: false}
+  - {id: resnet_improved, model: resnet18, augment: true, weighted: true}
+  - {id: convnext_improved, model: convnext_tiny, augment: true, weighted: true}
