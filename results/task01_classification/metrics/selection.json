@@ -1,0 +1,5 @@
+{
+  "selected_by_validation": "convnext_improved",
+  "criterion": "validation_macro_f1",
+  "test_used_for_selection": false
+}

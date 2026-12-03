@@ -109,5 +109,37 @@ predictions = predict(model, test_loader)
 \end{document}
 '''
     text=text.replace('TABLE',table).replace('SELECTED',names[chosen]).replace('CHOSEN',chosen).replace('ACC',f"{best['test_accuracy']:.4f}").replace('FONE',f"{best['test_macro_f1']:.4f}").replace('DELTA',f'{delta:+.4f}')
+    detail=json.loads((result/'metrics'/f'{chosen}_classification.json').read_text())
+    weak=sorted(((k,v) for k,v in detail.items() if k.isdigit()),key=lambda kv:kv[1]['f1-score'])[:3]
+    analysis='薄弱类别为'+ '、'.join(f"类别{k}（召回率{v['recall']:.3f}，F1为{v['f1-score']:.3f}）" for k,v in weak)+'。这些类别应优先补充视角、材质与背景变化样本。'
+    text=text.replace('具体每类指标保存在结果目录的classification.json中。','具体每类指标保存在结果目录的classification.json中。'+analysis)
+    text=text.replace('该差值来自单个随机种子', '增强加权ResNet虽然验证指标高于基础版，测试指标却下降，提示小验证集选择波动及增强分布与真实样本不匹配的可能性；当前联合对照无法定位具体原因，不能宣称类别加权一定有效。该差值来自单个随机种子')
+    text=text.replace('\\section{方法设计与对比设置}', '\\fig{samples.png}{0.98}{14类训练图像示例，类别编号与原始标注保持一致。}\n\\section{方法设计与对比设置}')
+    text=text.replace('\\begin{figure}[htbp]', '\\begin{figure}[H]')
+    text=text.replace('width=#2\\textwidth', 'width=#2\\textwidth,height=0.32\\textheight,keepaspectratio')
+    text=text.replace('\\pagestyle{plain}', '\\pagestyle{plain}\n\\raggedbottom\n\\setlength{\\intextsep}{7pt}')
+    text=text.replace('\\texttt{python -m src.task01\\_classification.train}', '\\path{python -m src.task01_classification.train}')
+    text=text.replace('\\texttt{python -m src.task01\\_classification.evaluate}', '\\path{python -m src.task01_classification.evaluate}')
+    start=text.index('训练命令为')
+    end=text.index('\\begin{thebibliography}',start)
+    text=text[:start]+r'''从仓库根目录运行以下命令（使用本机GPU环境）：
+\begin{verbatim}
+python -m src.task01_classification.train
+python -m src.task01_classification.evaluate
+python -m src.task01_classification.report
+\end{verbatim}
+完整代码见\path{src/task01_classification}；配置见\path{configs/task01_classification}。
+权重和历史见\path{runs/task01}；正式结果与提交文件见\path{results/task01_classification}。
+运行前配置本地数据路径。
+''' + text[end:]
+    text=text.replace('height=0.32\\textheight','height=0.27\\textheight')
+    perclass='\n'.join(f"{k} & {detail[str(k)]['precision']:.3f} & {detail[str(k)]['recall']:.3f} & {detail[str(k)]['f1-score']:.3f} & {int(detail[str(k)]['support'])} \\\\" for k in range(14))
+    block=r'''\begin{table}[H]\centering\small
+\caption{验证集选定模型的逐类测试指标。}
+\begin{tabular}{rrrrr}\toprule 类别 & Precision & Recall & F1 & 样本数\\\midrule
+''' + perclass + r'''
+\bottomrule\end{tabular}\end{table}
+'''
+    text=text.replace('\\begin{thebibliography}',block+'\\begin{thebibliography}')
     (report/'main.tex').write_text(text,encoding='utf-8')
 if __name__=='__main__': main()

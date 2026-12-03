@@ -23,6 +23,11 @@ def main():
     loader=DataLoader(PartsDataset([(str(p),y) for p,y in zip(test,labels)]),batch_size=16)
     result=ROOT/'results/task01_classification'; figs=result/'figures'; metrics=result/'metrics'
     report=ROOT/'report/task01_classification'; rows=[]; allpred={}; histories={}
+    fig,axs=plt.subplots(2,7,figsize=(12,4))
+    for label,ax in enumerate(axs.flat):
+        p=next(p for p,y in samples if y==label)
+        ax.imshow(Image.open(p)); ax.set_title(f'Class {label}'); ax.axis('off')
+    fig.tight_layout(); fig.savefig(figs/'samples.png',dpi=160); plt.close(fig)
     cfg=yaml.safe_load((ROOT/'configs/task01_classification/experiment.yaml').read_text(encoding='utf-8'))
     # 选择依据仅为验证集；测试指标不会改变选择。
     summaries={e['id']:json.loads((ROOT/'runs/task01'/e['id']/'summary.json').read_text()) for e in cfg['experiments']}
