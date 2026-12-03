@@ -1,0 +1,11 @@
+{
+  "pages": 12,
+  "replacement_characters": 0,
+  "overfull_warnings": 0,
+  "undefined_references": 0,
+  "class_count_total": 290,
+  "test_support_total": 360,
+  "metric_records_unchanged": true,
+  "appendix_source_identical": true,
+  "tests_passed": 4
+}

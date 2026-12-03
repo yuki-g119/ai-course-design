@@ -9,7 +9,7 @@ def main():
         raise RuntimeError('请先完成Swin-T训练，避免训练干扰计时')
     subprocess.run([sys.executable,'-m','src.task01_classification.train','--config','configs/task01_classification/padding.yaml'],cwd=ROOT,check=True)
     subprocess.run([sys.executable,'-m','src.task01_classification.evaluate'],cwd=ROOT,check=True)
-    from src.task01_classification import benchmark,analyze,report
+    from src.task01_classification import benchmark,analyze,report,polish_figures
     result=ROOT/'results/task01_classification/metrics'
     current={r['experiment']:r for r in json.loads((result/'comparison.json').read_text())}
     for original in json.loads((result/'initial_comparison.json').read_text()):
@@ -21,7 +21,7 @@ def main():
         for batch in [1,16]:
             sys.argv=['benchmark','--experiment',name,'--model',config['experiment']['model'],'--batch-size',str(batch)]
             benchmark.main()
-    analyze.main(); report.main()
+    analyze.main(); polish_figures.main(); report.main()
     from src.task01_classification.submission import validate
     print(validate(result/'test.csv',range(360)))
     print('Task 1 extended results and report source ready.',flush=True)

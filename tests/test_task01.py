@@ -3,6 +3,9 @@ import unittest
 from pathlib import Path
 import yaml
 import tempfile,csv
+import torch
+from torch.utils.data import DataLoader,TensorDataset
+from src.task01_classification.appendix_core import fit_core
 from src.task01_classification.submission import validate
 from src.task01_classification.data import Letterbox
 from PIL import Image
@@ -10,6 +13,16 @@ from src.task01_classification.data import collect,split
 from src.task01_classification.train import ROOT
 
 class DataProtocolTest(unittest.TestCase):
+    def test_appendix_core_is_executable(self):
+        # 合成数据只作代码测试，不写入任何课程实验指标。
+        torch.manual_seed(7)
+        x=torch.randn(28,4); y=torch.arange(14).repeat(2)
+        loader=DataLoader(TensorDataset(x,y,torch.arange(28)),batch_size=14)
+        model=torch.nn.Linear(4,14)
+        trained,score=fit_core(model,loader,loader,[2]*14,epochs=1)
+        self.assertIs(trained,model)
+        self.assertTrue(0<=score<=1)
+        self.assertTrue(all(torch.isfinite(p).all() for p in model.parameters()))
     def test_letterbox_preserves_geometry(self):
         # 2:1红色矩形应居中变为224x112，不能被拉伸为正方形。
         result=Letterbox()(Image.new('RGB',(400,200),'red'))
