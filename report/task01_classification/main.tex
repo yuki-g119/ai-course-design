@@ -3,6 +3,12 @@
 \usepackage[margin=2.3cm]{geometry}
 \usepackage{graphicx,booktabs,amsmath,float,caption,fvextra,needspace,listings,xcolor}
 \usepackage[section]{placeins}
+\usepackage{tocloft}
+\setlength{\cftsecnumwidth}{2em}
+\setlength{\cftsubsecnumwidth}{3em}
+\setlength{\cftsecindent}{0pt}
+\renewcommand{\cftsecfont}{\small\bfseries}
+\renewcommand{\cftsubsecfont}{\small}
 \usepackage[hidelinks]{hyperref}
 \pagestyle{plain}
 \raggedbottom
@@ -61,7 +67,7 @@
 \begin{samepage}ResNet-18作为残差卷积基线；ConvNeXt-Tiny作为现代卷积方案；Swin-T作为层次化视觉Transformer方案。均使用Torchvision公开ImageNet预训练权重，替换14类分类头并微调整个网络。各模型预训练配方、参数量和适配预算不同，因此比较对象是实际迁移学习方案，不能将差异全部归因为网络结构。\par\end{samepage}
 \begin{samepage}全文图表使用表\ref{tab:comparison}中的固定方案编号：R00为ResNet基础版，R10仅增强，R01仅加权，R11增强加权；C11为ConvNeXt增强加权，ST为Swin-T适配，RP为R11加等比例填充。编号用于显示，原始实验目录名与配置一一对应。\par\end{samepage}
 \subsection{训练设置与模型选择}
-\begin{samepage}ResNet和ConvNeXt实验均训练18轮，批大小为16，使用AdamW、初始学习率$1\times10^{-4}$、权重衰减$1\times10^{-4}$及余弦退火。增强为随机水平翻转、$\pm10^{\circ}$旋转与轻度颜色扰动。类别权重为\par\end{samepage}
+\begin{samepage}{\mbox{ResNet}} 和 ConvNeXt实验均训练18轮，批大小为16，使用AdamW、初始学习率$1\times10^{-4}$、权重衰减$1\times10^{-4}$及余弦退火。增强为随机水平翻转、$\pm10^{\circ}$旋转与轻度颜色扰动。类别权重为\par\end{samepage}
 \[
 w_c=\frac{N_{\mathrm{train}}}{C n_c},\qquad C=14,\quad N_{\mathrm{train}}=232\text{，}
 \]
@@ -150,7 +156,7 @@ C11 & \mbox{ConvNeXt-Tiny 增强加权} & 10.35 & 14.62 & 362.1 \\
 ST & \mbox{Swin-T 适配} & 23.12 & 34.98 & 269.4 \\
 RP & \mbox{ResNet-18 等比例填充} & 4.79 & 7.92 & 1523.5 \\
 \bottomrule\end{tabular}\end{table}\FloatBarrier
-\begin{samepage}本表不含磁盘读取、解码、预处理及主机至GPU传输；旧记录中的端到端时间与本表不可混排。所有计时在训练结束后顺序执行，仍受笔记本温度、功耗及系统负载影响。同结构ResNet不同权重之间的速度差异优先视为测量波动，不能解释为增强或加权加速了网络。内存记录使用$1\,\mathrm{MiB}=2^{20}$字节。\par\end{samepage}
+\begin{samepage}本表不含磁盘读取、解码、预处理及主机至GPU传输；旧记录中的端到端时间与本表不可混排。所有计时在训练结束后顺序执行，仍受笔记本温度、功耗及系统负载影响。同结构ResNet不同权重之间的速度差异优先视为测量波动，不能解释为增强或加权加速了网络。内存记录使用\mbox{1 MiB = $2^{20}$ }字节。\par\end{samepage}
 \subsection{代表模型的逐类指标}
 \begin{samepage}表\ref{tab:perclass}明确对应C11，测试样本量合计360，不是RP、R11或各模型逐类最优值拼接。该表与第\ref{sec:errors}节采用同一预测文件。\par\end{samepage}
 \begin{table}[!htbp]\centering\small

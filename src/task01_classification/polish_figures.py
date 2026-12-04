@@ -31,9 +31,9 @@ def main():
                 if cm[i,j]: ax.text(j,i,str(cm[i,j]),ha='center',va='center',fontsize=16,color='white' if cm[i,j]>17 else 'black')
         fig.colorbar(image,ax=ax,label='Images'); fig.savefig(figs/f'{key}_confusion.png',dpi=240); plt.close(fig)
     fig,ax=plt.subplots(figsize=(10,4.4),layout='constrained'); x=np.arange(7)*1.25
-    for offset,key,color,label in [(-.22,'test_accuracy','#2878B5','Accuracy'),(.22,'test_macro_f1','#E88636','Macro-F1')]:
+    for offset,key,color,label in [(-.27,'test_accuracy','#2878B5','Accuracy'),(.27,'test_macro_f1','#E88636','Macro-F1')]:
         bars=ax.bar(x+offset,[rows[k][key] for k in ORDER],.32,color=color,label=label)
-        ax.bar_label(bars,fmt='%.3f',padding=4,fontsize=12)
+        ax.bar_label(bars,fmt='%.3f',padding=5,fontsize=10)
     ax.set(xticks=x,xticklabels=[IDS[k] for k in ORDER],ylim=(0,1.02),ylabel='Test score',xlabel='Experiment ID (see Table 1)')
     ax.legend(loc='upper center',bbox_to_anchor=(.5,1.17),ncol=2,frameon=False); ax.spines[['top','right']].set_visible(False)
     fig.savefig(figs/'comparison.png',dpi=240); plt.close(fig)
