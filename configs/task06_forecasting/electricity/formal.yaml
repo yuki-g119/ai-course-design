@@ -1,0 +1,18 @@
+seed: 2026
+input_size: 168
+horizon: 24
+rolling_stride: 24
+max_steps: 1000
+validation_every: 100
+learning_rate: 0.001
+weight_decay: 0.0001
+gradient_clip: 1.0
+hidden_size: 32
+precision: float32_tf32_high
+models: [DLinear, Informer, TimesNet]
+batch_candidates: [128, 256, 512, 1024]
+selection: equal_weight_historical_rolling_and_fixed_mae
+mase_period: 168
+future_start: '2010-05-01 00:00:00'
+future_end: '2010-10-31 23:00:00'
+future_rows: 4416

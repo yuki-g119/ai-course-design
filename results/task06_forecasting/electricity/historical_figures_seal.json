@@ -1,0 +1,34 @@
+{
+  "scope": "historical_only_created_before_blind",
+  "files": [
+    {
+      "path": "results/task06_forecasting/figures/electricity/historical_error_horizon.png",
+      "sha256": "391591ecb00ed9ca7f58c8cfc2b1cc5912c5fde381288490bb15c0c779a015f4"
+    },
+    {
+      "path": "results/task06_forecasting/figures/electricity/historical_hour_weekday_errors.png",
+      "sha256": "152bfc675a38968a88efe1c5fb24790c710c3d8fd9ddfab7fcd3895d2fc60f2a"
+    },
+    {
+      "path": "results/task06_forecasting/figures/electricity/historical_overview.png",
+      "sha256": "3150a017fd0b0daead1989a7a5d5ddf04b2b9154199821b6f0fb8a2493679760"
+    },
+    {
+      "path": "results/task06_forecasting/figures/electricity/historical_period_trend.png",
+      "sha256": "224e6efcfd9b6e6ace23722110121a06648cd1ebdfe05a1fcec79209b254a933"
+    },
+    {
+      "path": "results/task06_forecasting/figures/electricity/historical_predictions.png",
+      "sha256": "f0d231bc7e5dd00d3b6321dcf52af56edd966c755910c071c5cceb6f9c40fedb"
+    },
+    {
+      "path": "results/task06_forecasting/figures/electricity/historical_residual_acf.png",
+      "sha256": "536d749f1824a4add6fb42534a6c85dc78ee95e10a6db58d9863502b106011ef"
+    },
+    {
+      "path": "results/task06_forecasting/figures/electricity/historical_validation_curves.png",
+      "sha256": "821b98b44b5c996dd0ea3db2cfc786c3545fe8723ad377e2cedb64b881b8b007"
+    }
+  ],
+  "answer_read": false
+}

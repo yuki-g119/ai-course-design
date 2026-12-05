@@ -1,0 +1,24 @@
+[
+  {
+    "file": "数据/决赛答案.xlsx",
+    "sha256": "0041d425056ae116bcc7476914c5ba1fbfe7120a3b04f3c678ed90f8fec45c95",
+    "sheet": "Sheet1",
+    "header": [
+      "Datetime",
+      "Electricity_consumption"
+    ],
+    "physical_rows_including_header": 5880,
+    "used_for_smoke": false,
+    "timestamp_rows": 4416,
+    "start": "2010-05-01 00:00:00",
+    "end": "2010-10-31 23:00:00",
+    "target_timestamp_rows": 4416,
+    "target_unique": 4416,
+    "target_missing": 0,
+    "duplicate_timestamps": 0,
+    "unparseable": 0,
+    "blank_timestamp_rows": 1463,
+    "target_missing_or_nonfinite_cells": 0,
+    "conclusion": "independent target coverage and numeric presence audited; values not used in model or scored"
+  }
+]

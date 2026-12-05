@@ -1,0 +1,10 @@
+{
+  "two_builds_identical": true,
+  "sha256": {
+    "report\\task06_forecasting\\main.tex": "ea6d5dfd750e9ec7436684650a6fa6ca82953fe171b24d22f7d283d5fc41983e",
+    "report\\task06_forecasting\\appendix_code\\part_1.py": "afe0ab744a20c2493284df943a846aeebe76779833f1df5cfdc020aa9587bca0",
+    "report\\task06_forecasting\\appendix_code\\part_2.py": "a058be1a181550a1e94a777c9ded5a403569f7eb104587b4c5a74eb9db22ad23",
+    "report\\task06_forecasting\\appendix_code\\part_3.py": "44cb88d9b235a1cea29cbbd9efebd40cd4cded74a5668fdc6c066078a3c31226",
+    "report\\task06_forecasting\\appendix_code\\part_4.py": "96f8d4169a2eb9eef03eaf9771a347588c73be429d2f4a102272ca55ca1710c7"
+  }
+}

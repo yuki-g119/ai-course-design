@@ -1,0 +1,5 @@
+# Install only into runs/task06_env, with task06_constraints.txt.
+# Existing GPU runtime is inherited read-only via shared_gpu_runtime.pth.
+neuralforecast==3.3.0
+optuna==5.1.0
+statsmodels==0.15.0

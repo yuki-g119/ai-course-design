@@ -1,0 +1,61 @@
+{
+  "status": "completed_single_blind_read",
+  "manifest_sha256": "156bfb9195efbd1ca4827af6bad64648d2cddf29128b50b28ede45f1ade02aae",
+  "answer_sha256": "0041d425056ae116bcc7476914c5ba1fbfe7120a3b04f3c678ed90f8fec45c95",
+  "truth_snapshot_sha256": "89f27cdbe4995c6cf0cfe43e537e248fd600e6c9bfb30f16e05a2bab51e9a8b0",
+  "blank_timestamp_rows_skipped": 1463,
+  "rows": 4416,
+  "start": "2010-05-01 00:00:00",
+  "end": "2010-10-31 23:00:00",
+  "mase_period": 168,
+  "mase_scale": 1036.0966387356607,
+  "results": [
+    {
+      "class": "SeasonalNaive24",
+      "representative": false,
+      "mae": 2159.0489130434785,
+      "rmse": 2933.435247529639,
+      "smape_percent": 17.182169140319974,
+      "mase": 2.083829666389176,
+      "prediction_sha256": "258ad11f005613071d5c95dfda84425b35987cbf9ee4be2ea87ffb804279d992"
+    },
+    {
+      "class": "SeasonalNaive168",
+      "representative": false,
+      "mae": 2451.1433423913045,
+      "rmse": 3465.9232974300626,
+      "smape_percent": 19.770429681580797,
+      "mase": 2.365747798759788,
+      "prediction_sha256": "a49cec95e4eb0c906e042da8d8dab35dd9f3622959810c81a18d0d026cd5082b"
+    },
+    {
+      "class": "DLinear",
+      "representative": false,
+      "mae": 2188.317195063052,
+      "rmse": 2967.169877189651,
+      "smape_percent": 17.331367599239012,
+      "mase": 2.112078268812295,
+      "prediction_sha256": "19c46f333199e8cd9182e1dcff8e083d138ffdf2ed26583afe2e0c442d65c65e"
+    },
+    {
+      "class": "Informer",
+      "representative": true,
+      "mae": 1469.5802444236865,
+      "rmse": 1879.7207334311584,
+      "smape_percent": 11.61372022703689,
+      "mase": 1.4183814419251488,
+      "prediction_sha256": "656d058b5fc8a63f6c22bf8b638c85a1104151c3c2fd65b3d47914938f9a93cf"
+    },
+    {
+      "class": "TimesNet",
+      "representative": false,
+      "mae": 2062.7762695533643,
+      "rmse": 2829.1830808445343,
+      "smape_percent": 16.77087931063846,
+      "mase": 1.9909110718383871,
+      "prediction_sha256": "2705354c535a11af8c05dc02377fda86a848660a2011a96dc818a6efcc12f23c"
+    }
+  ],
+  "selection_changed_after_blind": false,
+  "representative": "Informer"
+}

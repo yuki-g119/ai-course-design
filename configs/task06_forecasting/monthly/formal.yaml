@@ -1,0 +1,26 @@
+seed: 2026
+horizon: 12
+input_size: 24
+validation_length: 12
+max_steps: 300
+validation_every: 25
+windows_batch_size: 64
+learning_rate: 0.001
+weight_decay: 0.0
+gradient_clip: 1.0
+precision: fp32
+datasets: [air_passengers, industrial_sales, industrial_index]
+models: [LSTM, NBEATS, NHITS, DLinear, Autoformer, Informer]
+course_names: {LSTM: LSTM, NBEATS: NEATS, NHITS: NHiTS, DLinear: Dlinear, Autoformer: AutoFormer, Informer: Informer}
+search:
+  max_trials: 5
+  study_seconds: 180
+  trial_seconds: 60
+  sampler: TPESampler
+  pruner: MedianPruner
+  pruner_startup_trials: 2
+  pruner_warmup_steps: 100
+  input_sizes: [12, 24]
+  learning_rate_low: 0.0001
+  learning_rate_high: 0.003
+  hidden_sizes: [32, 64]

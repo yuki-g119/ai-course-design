@@ -1,0 +1,227 @@
+{
+  "completed": 18,
+  "expected": 18,
+  "records": [
+    {
+      "dataset": "air_passengers",
+      "class": "LSTM",
+      "course_name": "LSTM",
+      "validation_mae": 15.64648183186849,
+      "best_step": 300,
+      "seconds": 1.4039357999863569,
+      "peak_allocated_mib": 35.701171875,
+      "peak_reserved_mib": 58.0
+    },
+    {
+      "dataset": "air_passengers",
+      "class": "NBEATS",
+      "course_name": "NEATS",
+      "validation_mae": 21.43182373046875,
+      "best_step": 175,
+      "seconds": 2.033922699978575,
+      "peak_allocated_mib": 17.0986328125,
+      "peak_reserved_mib": 40.0
+    },
+    {
+      "dataset": "air_passengers",
+      "class": "NHITS",
+      "course_name": "NHiTS",
+      "validation_mae": 14.772366841634115,
+      "best_step": 250,
+      "seconds": 1.975236300000688,
+      "peak_allocated_mib": 17.103515625,
+      "peak_reserved_mib": 40.0
+    },
+    {
+      "dataset": "air_passengers",
+      "class": "DLinear",
+      "course_name": "Dlinear",
+      "validation_mae": 16.8020502726237,
+      "best_step": 150,
+      "seconds": 0.6253569000109565,
+      "peak_allocated_mib": 16.30712890625,
+      "peak_reserved_mib": 40.0
+    },
+    {
+      "dataset": "air_passengers",
+      "class": "Autoformer",
+      "course_name": "AutoFormer",
+      "validation_mae": 30.5570805867513,
+      "best_step": 300,
+      "seconds": 11.123768599994946,
+      "peak_allocated_mib": 55.4765625,
+      "peak_reserved_mib": 80.0
+    },
+    {
+      "dataset": "air_passengers",
+      "class": "Informer",
+      "course_name": "Informer",
+      "validation_mae": 28.61998748779297,
+      "best_step": 250,
+      "seconds": 6.400153299997328,
+      "peak_allocated_mib": 36.69287109375,
+      "peak_reserved_mib": 56.0
+    },
+    {
+      "dataset": "industrial_sales",
+      "class": "LSTM",
+      "course_name": "LSTM",
+      "validation_mae": 616.2298990885416,
+      "best_step": 275,
+      "seconds": 1.1375772999890614,
+      "peak_allocated_mib": 35.720703125,
+      "peak_reserved_mib": 58.0
+    },
+    {
+      "dataset": "industrial_sales",
+      "class": "NBEATS",
+      "course_name": "NEATS",
+      "validation_mae": 324.6669514973958,
+      "best_step": 100,
+      "seconds": 2.5884852999879513,
+      "peak_allocated_mib": 17.1181640625,
+      "peak_reserved_mib": 40.0
+    },
+    {
+      "dataset": "industrial_sales",
+      "class": "NHITS",
+      "course_name": "NHiTS",
+      "validation_mae": 327.7413736979167,
+      "best_step": 275,
+      "seconds": 2.689517499995418,
+      "peak_allocated_mib": 17.123046875,
+      "peak_reserved_mib": 40.0
+    },
+    {
+      "dataset": "industrial_sales",
+      "class": "DLinear",
+      "course_name": "Dlinear",
+      "validation_mae": 380.48193359375,
+      "best_step": 300,
+      "seconds": 0.9560464000096545,
+      "peak_allocated_mib": 16.32666015625,
+      "peak_reserved_mib": 40.0
+    },
+    {
+      "dataset": "industrial_sales",
+      "class": "Autoformer",
+      "course_name": "AutoFormer",
+      "validation_mae": 392.0172119140625,
+      "best_step": 175,
+      "seconds": 10.74568530000397,
+      "peak_allocated_mib": 55.49609375,
+      "peak_reserved_mib": 80.0
+    },
+    {
+      "dataset": "industrial_sales",
+      "class": "Informer",
+      "course_name": "Informer",
+      "validation_mae": 965.937744140625,
+      "best_step": 225,
+      "seconds": 5.986411399993813,
+      "peak_allocated_mib": 36.71240234375,
+      "peak_reserved_mib": 56.0
+    },
+    {
+      "dataset": "industrial_index",
+      "class": "LSTM",
+      "course_name": "LSTM",
+      "validation_mae": 2.9658670328776053,
+      "best_step": 100,
+      "seconds": 0.948248100001365,
+      "peak_allocated_mib": 35.82275390625,
+      "peak_reserved_mib": 58.0
+    },
+    {
+      "dataset": "industrial_index",
+      "class": "NBEATS",
+      "course_name": "NEATS",
+      "validation_mae": 3.8221613739013676,
+      "best_step": 100,
+      "seconds": 2.326711100002285,
+      "peak_allocated_mib": 17.22021484375,
+      "peak_reserved_mib": 40.0
+    },
+    {
+      "dataset": "industrial_index",
+      "class": "NHITS",
+      "course_name": "NHiTS",
+      "validation_mae": 3.6356474731445316,
+      "best_step": 25,
+      "seconds": 2.1673565999954008,
+      "peak_allocated_mib": 17.22509765625,
+      "peak_reserved_mib": 40.0
+    },
+    {
+      "dataset": "industrial_index",
+      "class": "DLinear",
+      "course_name": "Dlinear",
+      "validation_mae": 5.617036200968425,
+      "best_step": 75,
+      "seconds": 0.6880927000020165,
+      "peak_allocated_mib": 16.4287109375,
+      "peak_reserved_mib": 40.0
+    },
+    {
+      "dataset": "industrial_index",
+      "class": "Autoformer",
+      "course_name": "AutoFormer",
+      "validation_mae": 3.2425549997965497,
+      "best_step": 250,
+      "seconds": 9.719049300008919,
+      "peak_allocated_mib": 55.59814453125,
+      "peak_reserved_mib": 80.0
+    },
+    {
+      "dataset": "industrial_index",
+      "class": "Informer",
+      "course_name": "Informer",
+      "validation_mae": 2.126516995239258,
+      "best_step": 300,
+      "seconds": 5.488970700011123,
+      "peak_allocated_mib": 36.814453125,
+      "peak_reserved_mib": 56.0
+    }
+  ],
+  "statistical_validation": [
+    {
+      "dataset": "air_passengers",
+      "class": "Naive",
+      "validation_mae": 93.33333333333333,
+      "test_used": false
+    },
+    {
+      "dataset": "air_passengers",
+      "class": "SeasonalNaive",
+      "validation_mae": 25.916666666666668,
+      "test_used": false
+    },
+    {
+      "dataset": "industrial_sales",
+      "class": "Naive",
+      "validation_mae": 947.8333333333334,
+      "test_used": false
+    },
+    {
+      "dataset": "industrial_sales",
+      "class": "SeasonalNaive",
+      "validation_mae": 667.75,
+      "test_used": false
+    },
+    {
+      "dataset": "industrial_index",
+      "class": "Naive",
+      "validation_mae": 1.832224999999995,
+      "test_used": false
+    },
+    {
+      "dataset": "industrial_index",
+      "class": "SeasonalNaive",
+      "validation_mae": 3.3501499999999993,
+      "test_used": false
+    }
+  ],
+  "all_finite": true,
+  "test_evaluated": false,
+  "best_at_budget_count": 4
+}

@@ -1,0 +1,8 @@
+{
+  "evaluated_variants": 42,
+  "prediction_files_verified": 84,
+  "frozen_checkpoints_verified": 36,
+  "metrics_recomputed": true,
+  "protocols_separate": true,
+  "hourly_answer_read": false
+}

@@ -1,0 +1,214 @@
+{
+  "air_passengers": {
+    "purpose": "engineering_only_not_formal_results",
+    "input_size": 24,
+    "horizon": 12,
+    "training_steps": 5,
+    "scaler": {
+      "mean": 224.05825242718447,
+      "std": 80.22938294794574,
+      "fitted_rows": 103
+    },
+    "training_label_bounds_exclusive": [
+      24,
+      103
+    ],
+    "training_windows": 68,
+    "smoke_train_tail_only": false,
+    "forecast_origin": "1957-08-01 00:00:00",
+    "last_train_time": "1957-07-01 00:00:00",
+    "observed_scored_points": 12,
+    "imputed_truth_not_scored": 0,
+    "train_seconds": 0.2789873000001535,
+    "inference_seconds": 0.005364200012991205,
+    "peak_memory": {
+      "allocated_mib": 16.27294921875,
+      "reserved_mib": 22.0
+    },
+    "losses": [
+      0.7558843493461609,
+      0.4510316848754883,
+      0.7471460700035095,
+      0.6330451965332031,
+      0.7970283031463623
+    ],
+    "metrics_recomputed_from_saved_predictions": {
+      "naive": {
+        "mae": 93.33333333333333,
+        "rmse": 105.43639472844912,
+        "mape_percent": 27.145066909726008,
+        "smape_percent": 23.028299922668584
+      },
+      "dlinear_smoke": {
+        "mae": 103.59402333333334,
+        "rmse": 129.73395093908405,
+        "mape_percent": 26.502339019973654,
+        "smape_percent": 33.57107612374317
+      }
+    },
+    "save_reload_equal": true,
+    "original_hash_unchanged": true,
+    "calendar_features_built": 6,
+    "calendar_features_used_by_univariate_smoke_model": false,
+    "test_scored": false
+  },
+  "industrial_sales": {
+    "purpose": "engineering_only_not_formal_results",
+    "input_size": 24,
+    "horizon": 12,
+    "training_steps": 5,
+    "scaler": {
+      "mean": 6707.290322580645,
+      "std": 2099.407194647719,
+      "fitted_rows": 248
+    },
+    "training_label_bounds_exclusive": [
+      24,
+      248
+    ],
+    "training_windows": 213,
+    "smoke_train_tail_only": false,
+    "forecast_origin": "2012-09-01 00:00:00",
+    "last_train_time": "2012-08-01 00:00:00",
+    "observed_scored_points": 12,
+    "imputed_truth_not_scored": 0,
+    "train_seconds": 0.018948999990243465,
+    "inference_seconds": 0.0007344000041484833,
+    "peak_memory": {
+      "allocated_mib": 16.27294921875,
+      "reserved_mib": 22.0
+    },
+    "losses": [
+      1.246915340423584,
+      1.308540940284729,
+      0.824533224105835,
+      0.9932870864868164,
+      0.8647173643112183
+    ],
+    "metrics_recomputed_from_saved_predictions": {
+      "naive": {
+        "mae": 947.8333333333334,
+        "rmse": 1261.4482417708095,
+        "mape_percent": 9.830467546916376,
+        "smape_percent": 9.074749695783428
+      },
+      "dlinear_smoke": {
+        "mae": 3492.726516666666,
+        "rmse": 4118.537727663219,
+        "mape_percent": 32.14847092808902,
+        "smape_percent": 41.673985889045234
+      }
+    },
+    "save_reload_equal": true,
+    "original_hash_unchanged": true,
+    "calendar_features_built": 6,
+    "calendar_features_used_by_univariate_smoke_model": false,
+    "test_scored": false
+  },
+  "industrial_index": {
+    "purpose": "engineering_only_not_formal_results",
+    "input_size": 24,
+    "horizon": 12,
+    "training_steps": 5,
+    "scaler": {
+      "mean": 31.449715789473682,
+      "std": 24.30095116848746,
+      "fitted_rows": 988
+    },
+    "training_label_bounds_exclusive": [
+      24,
+      988
+    ],
+    "training_windows": 953,
+    "smoke_train_tail_only": false,
+    "forecast_origin": "2001-05-01 00:00:00",
+    "last_train_time": "2001-04-01 00:00:00",
+    "observed_scored_points": 12,
+    "imputed_truth_not_scored": 0,
+    "train_seconds": 0.020525500003714114,
+    "inference_seconds": 0.0008233000116888434,
+    "peak_memory": {
+      "allocated_mib": 16.27294921875,
+      "reserved_mib": 22.0
+    },
+    "losses": [
+      0.9614801406860352,
+      1.2299423217773438,
+      0.9244356155395508,
+      1.2709954977035522,
+      0.7699121236801147
+    ],
+    "metrics_recomputed_from_saved_predictions": {
+      "naive": {
+        "mae": 1.832224999999995,
+        "rmse": 1.9660906835223335,
+        "mape_percent": 2.067619262757959,
+        "smape_percent": 2.0432212582816636
+      },
+      "dlinear_smoke": {
+        "mae": 53.67730012500001,
+        "rmse": 58.41829600773878,
+        "mape_percent": 60.27755279655453,
+        "smape_percent": 95.95727233644695
+      }
+    },
+    "save_reload_equal": true,
+    "original_hash_unchanged": true,
+    "calendar_features_built": 6,
+    "calendar_features_used_by_univariate_smoke_model": false,
+    "test_scored": false
+  },
+  "electricity": {
+    "purpose": "engineering_only_not_formal_results",
+    "input_size": 168,
+    "horizon": 24,
+    "training_steps": 5,
+    "scaler": {
+      "mean": 11795.702341456428,
+      "std": 2383.1523907902324,
+      "fitted_rows": 41897
+    },
+    "training_label_bounds_exclusive": [
+      40457,
+      41897
+    ],
+    "training_windows": 1417,
+    "smoke_train_tail_only": true,
+    "forecast_origin": "2009-02-09 18:00:00",
+    "last_train_time": "2009-02-09 17:00:00",
+    "observed_scored_points": 24,
+    "imputed_truth_not_scored": 0,
+    "train_seconds": 0.0183674999861978,
+    "inference_seconds": 0.0007602999976370484,
+    "peak_memory": {
+      "allocated_mib": 16.42431640625,
+      "reserved_mib": 22.0
+    },
+    "losses": [
+      0.5670788884162903,
+      0.5385460257530212,
+      0.576740026473999,
+      0.45123642683029175,
+      0.5048894286155701
+    ],
+    "metrics_recomputed_from_saved_predictions": {
+      "naive": {
+        "mae": 1104.125,
+        "rmse": 1524.0399573720717,
+        "mape_percent": 11.107628375984891,
+        "smape_percent": 10.032975046476883
+      },
+      "dlinear_smoke": {
+        "mae": 1335.5391875000003,
+        "rmse": 1653.5469190776844,
+        "mape_percent": 12.879803361005473,
+        "smape_percent": 11.851636872187896
+      }
+    },
+    "save_reload_equal": true,
+    "original_hash_unchanged": true,
+    "calendar_features_built": 6,
+    "calendar_features_used_by_univariate_smoke_model": false,
+    "test_scored": false
+  }
+}

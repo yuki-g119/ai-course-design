@@ -1,0 +1,242 @@
+{
+  "sealed_figures_unchanged": true,
+  "protected_sha256": {
+    "results\\task06_forecasting\\figures\\electricity\\blind_errors.png": "4e7ba15c21b3e73bce2007470710f088892f2664b2fb75ac494cfef83e09672f",
+    "results\\task06_forecasting\\figures\\electricity\\blind_predictions.png": "877cf762480c58b091b9b7408601adeb9b7ddbe6344a20d0cf2a22c41ac0e813",
+    "results\\task06_forecasting\\figures\\electricity\\historical_error_horizon.png": "391591ecb00ed9ca7f58c8cfc2b1cc5912c5fde381288490bb15c0c779a015f4",
+    "results\\task06_forecasting\\figures\\electricity\\historical_hour_weekday_errors.png": "152bfc675a38968a88efe1c5fb24790c710c3d8fd9ddfab7fcd3895d2fc60f2a",
+    "results\\task06_forecasting\\figures\\electricity\\historical_overview.png": "3150a017fd0b0daead1989a7a5d5ddf04b2b9154199821b6f0fb8a2493679760",
+    "results\\task06_forecasting\\figures\\electricity\\historical_period_trend.png": "224e6efcfd9b6e6ace23722110121a06648cd1ebdfe05a1fcec79209b254a933",
+    "results\\task06_forecasting\\figures\\electricity\\historical_predictions.png": "f0d231bc7e5dd00d3b6321dcf52af56edd966c755910c071c5cceb6f9c40fedb",
+    "results\\task06_forecasting\\figures\\electricity\\historical_residual_acf.png": "536d749f1824a4add6fb42534a6c85dc78ee95e10a6db58d9863502b106011ef",
+    "results\\task06_forecasting\\figures\\electricity\\historical_validation_curves.png": "821b98b44b5c996dd0ea3db2cfc786c3545fe8723ad377e2cedb64b881b8b007",
+    "results\\task06_forecasting\\figures\\monthly\\air_passengers_fixed.png": "3982b7b341c77164d0361e0f12d387a4560e0effdf167d43446c6f61747c9c9b",
+    "results\\task06_forecasting\\figures\\monthly\\air_passengers_learning.png": "5aa91d2bc102f7e235bd510848f81d2b4492e35bc738eb762b9e7258094f0b0b",
+    "results\\task06_forecasting\\figures\\monthly\\air_passengers_optuna.png": "cc7a3278b455e6cc4be58d4d0af00d759ca074d43a4fea6b867a0c771079b032",
+    "results\\task06_forecasting\\figures\\monthly\\industrial_index_fixed.png": "dccfd31a78c85f84a9a1eed4534b15082980e28182fe7b6b7a4b74e5249dd179",
+    "results\\task06_forecasting\\figures\\monthly\\industrial_index_learning.png": "08b8b4b7e2a4cffa68257205e76f87f9499e07ba7323b982f8a2a7f188a09fb4",
+    "results\\task06_forecasting\\figures\\monthly\\industrial_index_optuna.png": "ea626ffeff1bb3960528f2255a333a779933f57e39b8d33e38ca451277b2a344",
+    "results\\task06_forecasting\\figures\\monthly\\industrial_sales_fixed.png": "7bd8ffe8c67231116628eb4b455745f7e9d631c76a62cac5c3f65cfec87bb2b6",
+    "results\\task06_forecasting\\figures\\monthly\\industrial_sales_learning.png": "62c057a39f9aecbe8af01496d6630ca1f5926d8efd51acd1cd258c2bd0f5beec",
+    "results\\task06_forecasting\\figures\\monthly\\industrial_sales_optuna.png": "6f7bdb8fac9ec6d46075684c3ba6bd6d04de98878a5fc51975fe33c118635c8c",
+    "results\\task06_forecasting\\electricity\\historical_figures_seal.json": "e29b1a4ce83ef211a27b59d031124cb202519bffd5f06b1ffa904cda41bd0feb"
+  },
+  "exports": [
+    {
+      "file": "figures/electricity/blind_errors.png",
+      "size": [
+        3334,
+        1234
+      ],
+      "dpi": [
+        299.9994,
+        299.9994
+      ],
+      "sha256": "e312af123dd061e10d0515a1079a11af2333f0d0b4a34b85ea3f56373befca69"
+    },
+    {
+      "file": "figures/electricity/blind_predictions.png",
+      "size": [
+        3634,
+        2134
+      ],
+      "dpi": [
+        299.9994,
+        299.9994
+      ],
+      "sha256": "171d00d0d2ab95764ac1209109936db0f597078753e5843ee2b7776c5df7119d"
+    },
+    {
+      "file": "figures/electricity/historical_error_horizon.png",
+      "size": [
+        3634,
+        1234
+      ],
+      "dpi": [
+        299.9994,
+        299.9994
+      ],
+      "sha256": "70db9a72f5c71d2ae5efe2d3eb264ada1a33cb3d1ef8c4b9cca99de2023528c1"
+    },
+    {
+      "file": "figures/electricity/historical_hour_weekday_errors.png",
+      "size": [
+        3331,
+        1234
+      ],
+      "dpi": [
+        299.9994,
+        299.9994
+      ],
+      "sha256": "420465f8cafde8f257bc83bd643c70bdf11bfacda1ec3412e3a19e984d6af236"
+    },
+    {
+      "file": "figures/electricity/historical_overview.png",
+      "size": [
+        3634,
+        1234
+      ],
+      "dpi": [
+        299.9994,
+        299.9994
+      ],
+      "sha256": "b550cd900ba710b584d6e503abd772f3a7207d3d24c1c56cdd9d2518f3dbdcba"
+    },
+    {
+      "file": "figures/electricity/historical_period_trend.png",
+      "size": [
+        3634,
+        1834
+      ],
+      "dpi": [
+        299.9994,
+        299.9994
+      ],
+      "sha256": "2e24c99633c20cc0b144391f220ae10d18c6c1d76756a33ba935d0c60bdad8e8"
+    },
+    {
+      "file": "figures/electricity/historical_predictions.png",
+      "size": [
+        3634,
+        2134
+      ],
+      "dpi": [
+        299.9994,
+        299.9994
+      ],
+      "sha256": "a8f2c26675850dea414ed8daa99d3b20ffe621f8dacbc842632a2dc6be233f4c"
+    },
+    {
+      "file": "figures/electricity/historical_residual_acf.png",
+      "size": [
+        3334,
+        2134
+      ],
+      "dpi": [
+        299.9994,
+        299.9994
+      ],
+      "sha256": "e8a898d28c67d349a57ed7071910d819df1e4ec3844fcb605464f36df92e89b3"
+    },
+    {
+      "file": "figures/electricity/historical_validation_curves.png",
+      "size": [
+        3934,
+        1234
+      ],
+      "dpi": [
+        299.9994,
+        299.9994
+      ],
+      "sha256": "ab234e3ff7d915151c8dd1092cbb51a5c4bab861fd38762453cafa10fc10cf64"
+    },
+    {
+      "file": "figures/monthly/air_passengers_fixed.png",
+      "size": [
+        3934,
+        2134
+      ],
+      "dpi": [
+        299.9994,
+        299.9994
+      ],
+      "sha256": "2f2a1fbc7ce484c941d0c6b5a4464e5348d9069b10741ca1522ac111b2d124a2"
+    },
+    {
+      "file": "figures/monthly/air_passengers_learning.png",
+      "size": [
+        3934,
+        2134
+      ],
+      "dpi": [
+        299.9994,
+        299.9994
+      ],
+      "sha256": "707b640b387b2fad122146b185fb74f59223d147ce2dae2b36834b6f1a5967aa"
+    },
+    {
+      "file": "figures/monthly/air_passengers_optuna.png",
+      "size": [
+        2734,
+        1534
+      ],
+      "dpi": [
+        299.9994,
+        299.9994
+      ],
+      "sha256": "e401cdd87282fead5dc3d9d1c5bd1ef8983488727cd4fad68492729d4f0d1d38"
+    },
+    {
+      "file": "figures/monthly/industrial_index_fixed.png",
+      "size": [
+        3935,
+        2134
+      ],
+      "dpi": [
+        299.9994,
+        299.9994
+      ],
+      "sha256": "c495263119934510d4ba115ebf3aa51c2e70100051ad65e284ff3840ae068245"
+    },
+    {
+      "file": "figures/monthly/industrial_index_learning.png",
+      "size": [
+        3934,
+        2134
+      ],
+      "dpi": [
+        299.9994,
+        299.9994
+      ],
+      "sha256": "3aac0930c2cca7fa1e0ba06f1c5e564074987b67eb7893c254f43f697f08cfe5"
+    },
+    {
+      "file": "figures/monthly/industrial_index_optuna.png",
+      "size": [
+        2734,
+        1534
+      ],
+      "dpi": [
+        299.9994,
+        299.9994
+      ],
+      "sha256": "f92cc62c2a4fe79a2d67b89aeff7de7eb292bef3abc5501d3a26b5b94074a40a"
+    },
+    {
+      "file": "figures/monthly/industrial_sales_fixed.png",
+      "size": [
+        3934,
+        2134
+      ],
+      "dpi": [
+        299.9994,
+        299.9994
+      ],
+      "sha256": "78d5d07d1bb5cf3b4d53a16cb983a9e5af9504f7367063e0e12e6da10f5f34c5"
+    },
+    {
+      "file": "figures/monthly/industrial_sales_learning.png",
+      "size": [
+        3934,
+        2134
+      ],
+      "dpi": [
+        299.9994,
+        299.9994
+      ],
+      "sha256": "598053b6a28b4e221f1dbecde3e30ce7d97ff1000340a95a57e34817530c00a6"
+    },
+    {
+      "file": "figures/monthly/industrial_sales_optuna.png",
+      "size": [
+        2734,
+        1534
+      ],
+      "dpi": [
+        299.9994,
+        299.9994
+      ],
+      "sha256": "e26622e9431eefde7e9dedd3969273e9ef9f55ad5a602ac30aca5ebd69412d94"
+    }
+  ]
+}

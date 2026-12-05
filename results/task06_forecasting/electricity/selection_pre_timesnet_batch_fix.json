@@ -1,0 +1,1104 @@
+{
+  "config": {
+    "seed": 2026,
+    "input_size": 168,
+    "horizon": 24,
+    "rolling_stride": 24,
+    "max_steps": 1000,
+    "validation_every": 100,
+    "learning_rate": 0.001,
+    "weight_decay": 0.0001,
+    "gradient_clip": 1.0,
+    "hidden_size": 32,
+    "precision": "float32_tf32_high",
+    "models": [
+      "DLinear",
+      "Informer",
+      "TimesNet"
+    ],
+    "batch_candidates": [
+      128,
+      256,
+      512,
+      1024
+    ],
+    "selection": "equal_weight_historical_rolling_and_fixed_mae",
+    "mase_period": 168,
+    "future_start": "2010-05-01 00:00:00",
+    "future_end": "2010-10-31 23:00:00",
+    "future_rows": 4416,
+    "batch_by_model": {
+      "DLinear": 1024,
+      "Informer": 512,
+      "TimesNet": 256
+    }
+  },
+  "rule": "min equal-weight rolling/fixed original-scale MAE; deterministic name tie-break",
+  "representative": "Informer",
+  "results": [
+    {
+      "class": "SeasonalNaive24",
+      "mase_period": 168,
+      "mase_scale": 1102.3417225817236,
+      "selection_backtest_not_independent_test": true,
+      "rolling": {
+        "mae": 706.7437434579884,
+        "rmse": 1042.7814959344998,
+        "smape_percent": 6.34457310103629,
+        "mase": 0.6411294510406169,
+        "rows": 10512,
+        "scored_rows": 10509,
+        "seconds": 0.43959819999872707,
+        "sha256": "3b00d8cf9b9abc7706b84d947023db67edf81790150fd283bbf253fac6c76bc5"
+      },
+      "fixed": {
+        "mae": 1327.3547313361864,
+        "rmse": 1717.99965393965,
+        "smape_percent": 11.85662698907396,
+        "mase": 1.2041227363031077,
+        "rows": 10518,
+        "scored_rows": 10515,
+        "seconds": 0.033013800013577566,
+        "sha256": "8dcd2e9f604d2782a32c29f72815db71a66005d5b5ec64e9408c818a3d56502f"
+      },
+      "selection_score": 1017.0492373970874
+    },
+    {
+      "class": "SeasonalNaive168",
+      "mase_period": 168,
+      "mase_scale": 1102.3417225817236,
+      "selection_backtest_not_independent_test": true,
+      "rolling": {
+        "mae": 771.8929489009421,
+        "rmse": 1336.220837673912,
+        "smape_percent": 6.594053162505031,
+        "mase": 0.7002301855119312,
+        "rows": 10512,
+        "scored_rows": 10509,
+        "seconds": 0.4561855000210926,
+        "sha256": "fa03ebc0bef086236c9273c5c97a9991cf5c0dc59e6331f5ce9b852eb661cbb5"
+      },
+      "fixed": {
+        "mae": 1088.0601046124584,
+        "rmse": 1433.6914921040793,
+        "smape_percent": 9.718402336961049,
+        "mase": 0.9870442915507025,
+        "rows": 10518,
+        "scored_rows": 10515,
+        "seconds": 0.02849710002192296,
+        "sha256": "d50b9b4e0edd257a7d11612e5b71ba8156a614eab23f4a69d1bf197c9a42038c"
+      },
+      "selection_score": 929.9765267567002
+    },
+    {
+      "class": "DLinear",
+      "mase_period": 168,
+      "mase_scale": 1102.3417225817236,
+      "selection_backtest_not_independent_test": true,
+      "rolling": {
+        "mae": 407.91849926625395,
+        "rmse": 608.377876574226,
+        "smape_percent": 3.6626681502146035,
+        "mase": 0.37004722846822335,
+        "rows": 10512,
+        "scored_rows": 10509,
+        "seconds": 0.4412894999841228,
+        "sha256": "8d250ef197d640504789ce6075bd288d3706591bde0dc80930bccf8b15c128ce"
+      },
+      "fixed": {
+        "mae": 1476.5890079833869,
+        "rmse": 1859.5607195188195,
+        "smape_percent": 13.301207891784292,
+        "mase": 1.339502059783388,
+        "rows": 10518,
+        "scored_rows": 10515,
+        "seconds": 2.575280799996108,
+        "sha256": "7950720c6b15ca71c25b1284f2937caa59dd5db1ac468d194e243b3b1cf29e9f"
+      },
+      "selection_score": 942.2537536248204
+    },
+    {
+      "class": "Informer",
+      "mase_period": 168,
+      "mase_scale": 1102.3417225817236,
+      "selection_backtest_not_independent_test": true,
+      "rolling": {
+        "mae": 429.7492344731302,
+        "rmse": 623.4386477410552,
+        "smape_percent": 3.767350757797693,
+        "mase": 0.38985119193950324,
+        "rows": 10512,
+        "scored_rows": 10509,
+        "seconds": 0.5991161999991164,
+        "sha256": "b2668684b611c13aea938371187c4cfb32eae04b957e610d09b36ef148c7f173"
+      },
+      "fixed": {
+        "mae": 783.2298503997266,
+        "rmse": 1247.9667480122082,
+        "smape_percent": 6.708186359222893,
+        "mase": 0.7105145658148313,
+        "rows": 10518,
+        "scored_rows": 10515,
+        "seconds": 5.092986700008623,
+        "sha256": "aacca664a558b1fe89dc6834d982041f2993db4754f016ac295df7435e39476c"
+      },
+      "selection_score": 606.4895424364283
+    },
+    {
+      "class": "TimesNet",
+      "mase_period": 168,
+      "mase_scale": 1102.3417225817236,
+      "selection_backtest_not_independent_test": true,
+      "rolling": {
+        "mae": 318.94238453163655,
+        "rmse": 494.21365263902277,
+        "smape_percent": 2.809135795705557,
+        "mase": 0.28933168181701596,
+        "rows": 10512,
+        "scored_rows": 10509,
+        "seconds": 0.636172099999385,
+        "sha256": "e639213fbe6f4dd191501be32c9105dcc100bf868c008a5d8ebb25e396e0db20"
+      },
+      "fixed": {
+        "mae": 1234.728408727859,
+        "rmse": 1759.2351798414988,
+        "smape_percent": 10.372365824746108,
+        "mase": 1.120095868127064,
+        "rows": 10518,
+        "scored_rows": 10515,
+        "seconds": 4.625522199989064,
+        "sha256": "fa5d49f6d250331c3e2bf195490711d5fce571378e4ed06879d91d019ca8d775"
+      },
+      "selection_score": 776.8353966297477
+    }
+  ],
+  "training": {
+    "DLinear": {
+      "class": "DLinear",
+      "course_name": "DLinear",
+      "config": {
+        "seed": 2026,
+        "input_size": 168,
+        "horizon": 24,
+        "rolling_stride": 24,
+        "max_steps": 1000,
+        "validation_every": 100,
+        "learning_rate": 0.001,
+        "weight_decay": 0.0001,
+        "gradient_clip": 1.0,
+        "hidden_size": 32,
+        "precision": "float32_tf32_high",
+        "models": [
+          "DLinear",
+          "Informer",
+          "TimesNet"
+        ],
+        "batch_candidates": [
+          128,
+          256,
+          512,
+          1024
+        ],
+        "selection": "equal_weight_historical_rolling_and_fixed_mae",
+        "mase_period": 168,
+        "future_start": "2010-05-01 00:00:00",
+        "future_end": "2010-10-31 23:00:00",
+        "future_rows": 4416,
+        "batch_by_model": {
+          "DLinear": 1024,
+          "Informer": 512,
+          "TimesNet": 256
+        }
+      },
+      "constructor": {
+        "h": 24,
+        "input_size": 168,
+        "scaler_type": "identity",
+        "random_seed": 2026,
+        "moving_avg_window": 25
+      },
+      "training_rows": 41897,
+      "scaler": {
+        "mean": 11795.702341456428,
+        "std": 2383.1523907902324,
+        "fitted_rows": 41897
+      },
+      "steps": 1000,
+      "best_step": 700,
+      "best_validation_objective": 541.8346005394345,
+      "history": [
+        {
+          "step": 100,
+          "sampled_train_mae_scaled": 0.2922983765602112,
+          "gradient_norm": 0.09176095575094223,
+          "rolling_mae": 493.5392659505208,
+          "fixed_mae": 780.4229155040923,
+          "objective": 636.9810907273065,
+          "seconds": 0.40360389999113977,
+          "gpu_sample": "11, 22.98, 181"
+        },
+        {
+          "step": 200,
+          "sampled_train_mae_scaled": 0.24675995111465454,
+          "gradient_norm": 0.1310916393995285,
+          "rolling_mae": 436.4410167875744,
+          "fixed_mae": 691.4998198009673,
+          "objective": 563.9704182942709,
+          "seconds": 0.7740294999966864,
+          "gpu_sample": "13, 21.24, 181"
+        },
+        {
+          "step": 300,
+          "sampled_train_mae_scaled": 0.23647263646125793,
+          "gradient_norm": 0.16067305207252502,
+          "rolling_mae": 427.5601283482143,
+          "fixed_mae": 685.7466808500744,
+          "objective": 556.6534045991443,
+          "seconds": 1.1829043999896385,
+          "gpu_sample": "10, 21.18, 181"
+        },
+        {
+          "step": 400,
+          "sampled_train_mae_scaled": 0.23477496206760406,
+          "gradient_norm": 0.12525436282157898,
+          "rolling_mae": 443.3728724888393,
+          "fixed_mae": 720.4379127139136,
+          "objective": 581.9053926013764,
+          "seconds": 1.5712766999786254,
+          "gpu_sample": "11, 21.40, 181"
+        },
+        {
+          "step": 500,
+          "sampled_train_mae_scaled": 0.2322779893875122,
+          "gradient_norm": 0.1257684826850891,
+          "rolling_mae": 426.4388020833333,
+          "fixed_mae": 674.0213099888393,
+          "objective": 550.2300560360864,
+          "seconds": 1.983577899984084,
+          "gpu_sample": "5, 8.17, 181"
+        },
+        {
+          "step": 600,
+          "sampled_train_mae_scaled": 0.23729956150054932,
+          "gradient_norm": 0.1271253228187561,
+          "rolling_mae": 433.78030831473217,
+          "fixed_mae": 680.8007173084077,
+          "objective": 557.2905128115699,
+          "seconds": 2.294717699987814,
+          "gpu_sample": "12, 8.89, 181"
+        },
+        {
+          "step": 700,
+          "sampled_train_mae_scaled": 0.2389640212059021,
+          "gradient_norm": 0.10299243032932281,
+          "rolling_mae": 429.2412400018601,
+          "fixed_mae": 654.427961077009,
+          "objective": 541.8346005394345,
+          "seconds": 2.6195211999875028,
+          "gpu_sample": "24, 8.92, 181"
+        },
+        {
+          "step": 800,
+          "sampled_train_mae_scaled": 0.2309708446264267,
+          "gradient_norm": 0.13297328352928162,
+          "rolling_mae": 446.67078799293154,
+          "fixed_mae": 743.9190441313244,
+          "objective": 595.294916062128,
+          "seconds": 2.93315050000092,
+          "gpu_sample": "11, 9.15, 181"
+        },
+        {
+          "step": 900,
+          "sampled_train_mae_scaled": 0.2234056144952774,
+          "gradient_norm": 0.15565139055252075,
+          "rolling_mae": 436.15771484375,
+          "fixed_mae": 663.0590239025298,
+          "objective": 549.6083693731399,
+          "seconds": 3.2480380999913905,
+          "gpu_sample": "19, 9.02, 181"
+        },
+        {
+          "step": 1000,
+          "sampled_train_mae_scaled": 0.2297845333814621,
+          "gradient_norm": 0.12791649997234344,
+          "rolling_mae": 443.4651285807292,
+          "fixed_mae": 702.3277122860864,
+          "objective": 572.8964204334078,
+          "seconds": 3.5707448000030126,
+          "gpu_sample": "14, 9.33, 181"
+        }
+      ],
+      "seconds": 3.6260450999834575,
+      "peak_allocated_mib": 33.705078125,
+      "peak_reserved_mib": 46.0,
+      "micro_batch": 1024,
+      "save_reload_equal": true,
+      "checkpoint": "runs/task06_forecasting/electricity/selection/DLinear/model.pt",
+      "checkpoint_sha256": "c343494ce474a4c8b36936595124bf6a2c1ca9fbc8e3d8fc8422d12314252c34",
+      "timing": "train/validation/checkpoint I/O incl sampled nvidia-smi; excludes initialization and tensor preparation",
+      "missing_policy": "causal forward fill; observed mask retained; imputed targets excluded from loss/metrics; native forwards do not consume insample_mask",
+      "source_sha256": "6a153358017720c4a80dedcdf134187007fc9066b74cbf9118f1b671f1b990c2"
+    },
+    "Informer": {
+      "class": "Informer",
+      "course_name": "Informer",
+      "config": {
+        "seed": 2026,
+        "input_size": 168,
+        "horizon": 24,
+        "rolling_stride": 24,
+        "max_steps": 1000,
+        "validation_every": 100,
+        "learning_rate": 0.001,
+        "weight_decay": 0.0001,
+        "gradient_clip": 1.0,
+        "hidden_size": 32,
+        "precision": "float32_tf32_high",
+        "models": [
+          "DLinear",
+          "Informer",
+          "TimesNet"
+        ],
+        "batch_candidates": [
+          128,
+          256,
+          512,
+          1024
+        ],
+        "selection": "equal_weight_historical_rolling_and_fixed_mae",
+        "mase_period": 168,
+        "future_start": "2010-05-01 00:00:00",
+        "future_end": "2010-10-31 23:00:00",
+        "future_rows": 4416,
+        "batch_by_model": {
+          "DLinear": 1024,
+          "Informer": 512,
+          "TimesNet": 256
+        }
+      },
+      "constructor": {
+        "h": 24,
+        "input_size": 168,
+        "scaler_type": "identity",
+        "random_seed": 2026,
+        "hidden_size": 32,
+        "n_head": 4,
+        "conv_hidden_size": 64,
+        "encoder_layers": 1,
+        "decoder_layers": 1,
+        "distil": false,
+        "factor": 3,
+        "futr_exog_list": [
+          "hour_sin",
+          "hour_cos",
+          "weekday_sin",
+          "weekday_cos",
+          "month_sin",
+          "month_cos"
+        ]
+      },
+      "training_rows": 41897,
+      "scaler": {
+        "mean": 11795.702341456428,
+        "std": 2383.1523907902324,
+        "fitted_rows": 41897
+      },
+      "steps": 1000,
+      "best_step": 900,
+      "best_validation_objective": 423.61696951729914,
+      "history": [
+        {
+          "step": 100,
+          "sampled_train_mae_scaled": 0.5448153018951416,
+          "gradient_norm": 0.5793527364730835,
+          "rolling_mae": 917.3327346075149,
+          "fixed_mae": 884.6314639136905,
+          "objective": 900.9820992606027,
+          "seconds": 4.784399800002575,
+          "gpu_sample": "61, 49.95, 751"
+        },
+        {
+          "step": 200,
+          "sampled_train_mae_scaled": 0.3978787064552307,
+          "gradient_norm": 0.6876726150512695,
+          "rolling_mae": 634.3809116908482,
+          "fixed_mae": 689.2995954241071,
+          "objective": 661.8402535574776,
+          "seconds": 9.463062900002114,
+          "gpu_sample": "80, 47.41, 751"
+        },
+        {
+          "step": 300,
+          "sampled_train_mae_scaled": 0.35223641991615295,
+          "gradient_norm": 0.7365506887435913,
+          "rolling_mae": 495.593994140625,
+          "fixed_mae": 529.4762951078869,
+          "objective": 512.535144624256,
+          "seconds": 14.13573959999485,
+          "gpu_sample": "81, 32.26, 751"
+        },
+        {
+          "step": 400,
+          "sampled_train_mae_scaled": 0.3215275704860687,
+          "gradient_norm": 1.6196409463882446,
+          "rolling_mae": 485.02166457403274,
+          "fixed_mae": 570.7290504092261,
+          "objective": 527.8753574916294,
+          "seconds": 19.048376499995356,
+          "gpu_sample": "10, 41.16, 751"
+        },
+        {
+          "step": 500,
+          "sampled_train_mae_scaled": 0.2726248502731323,
+          "gradient_norm": 0.6494651436805725,
+          "rolling_mae": 435.3107677641369,
+          "fixed_mae": 487.09527297247024,
+          "objective": 461.20302036830356,
+          "seconds": 24.04189900000347,
+          "gpu_sample": "80, 40.00, 751"
+        },
+        {
+          "step": 600,
+          "sampled_train_mae_scaled": 0.27415260672569275,
+          "gradient_norm": 1.3394813537597656,
+          "rolling_mae": 413.821783156622,
+          "fixed_mae": 468.1366780598958,
+          "objective": 440.97923060825894,
+          "seconds": 29.181004899990512,
+          "gpu_sample": "84, 39.51, 751"
+        },
+        {
+          "step": 700,
+          "sampled_train_mae_scaled": 0.2666078209877014,
+          "gradient_norm": 1.0643482208251953,
+          "rolling_mae": 386.9478352864583,
+          "fixed_mae": 485.7540515718006,
+          "objective": 436.3509434291294,
+          "seconds": 34.474411700008204,
+          "gpu_sample": "35, 37.36, 751"
+        },
+        {
+          "step": 800,
+          "sampled_train_mae_scaled": 0.2655515968799591,
+          "gradient_norm": 1.7338277101516724,
+          "rolling_mae": 382.3085472470238,
+          "fixed_mae": 560.1025041852679,
+          "objective": 471.20552571614587,
+          "seconds": 39.943028400011826,
+          "gpu_sample": "48, 34.37, 751"
+        },
+        {
+          "step": 900,
+          "sampled_train_mae_scaled": 0.24845898151397705,
+          "gradient_norm": 0.34773510694503784,
+          "rolling_mae": 394.8526320684524,
+          "fixed_mae": 452.3813069661458,
+          "objective": 423.61696951729914,
+          "seconds": 45.49355939999805,
+          "gpu_sample": "42, 34.37, 751"
+        },
+        {
+          "step": 1000,
+          "sampled_train_mae_scaled": 0.24872854351997375,
+          "gradient_norm": 0.6222200393676758,
+          "rolling_mae": 399.4121326264881,
+          "fixed_mae": 458.1916271391369,
+          "objective": 428.8018798828125,
+          "seconds": 51.07010390001233,
+          "gpu_sample": "84, 34.69, 751"
+        }
+      ],
+      "seconds": 51.14095990001806,
+      "peak_allocated_mib": 514.00390625,
+      "peak_reserved_mib": 616.0,
+      "micro_batch": 512,
+      "save_reload_equal": true,
+      "checkpoint": "runs/task06_forecasting/electricity/selection/Informer/model.pt",
+      "checkpoint_sha256": "78a5859118057feecc0f824eae68704f69aea0a828f7793c5dfef7d2b3585da1",
+      "timing": "train/validation/checkpoint I/O incl sampled nvidia-smi; excludes initialization and tensor preparation",
+      "missing_policy": "causal forward fill; observed mask retained; imputed targets excluded from loss/metrics; native forwards do not consume insample_mask",
+      "source_sha256": "6a153358017720c4a80dedcdf134187007fc9066b74cbf9118f1b671f1b990c2"
+    },
+    "TimesNet": {
+      "class": "TimesNet",
+      "course_name": "TimeNet (implemented as TimesNet)",
+      "config": {
+        "seed": 2026,
+        "input_size": 168,
+        "horizon": 24,
+        "rolling_stride": 24,
+        "max_steps": 1000,
+        "validation_every": 100,
+        "learning_rate": 0.001,
+        "weight_decay": 0.0001,
+        "gradient_clip": 1.0,
+        "hidden_size": 32,
+        "precision": "float32_tf32_high",
+        "models": [
+          "DLinear",
+          "Informer",
+          "TimesNet"
+        ],
+        "batch_candidates": [
+          128,
+          256,
+          512,
+          1024
+        ],
+        "selection": "equal_weight_historical_rolling_and_fixed_mae",
+        "mase_period": 168,
+        "future_start": "2010-05-01 00:00:00",
+        "future_end": "2010-10-31 23:00:00",
+        "future_rows": 4416,
+        "batch_by_model": {
+          "DLinear": 1024,
+          "Informer": 512,
+          "TimesNet": 256
+        }
+      },
+      "constructor": {
+        "h": 24,
+        "input_size": 168,
+        "scaler_type": "identity",
+        "random_seed": 2026,
+        "hidden_size": 32,
+        "conv_hidden_size": 32,
+        "encoder_layers": 1,
+        "top_k": 3,
+        "num_kernels": 3,
+        "futr_exog_list": [
+          "hour_sin",
+          "hour_cos",
+          "weekday_sin",
+          "weekday_cos",
+          "month_sin",
+          "month_cos"
+        ]
+      },
+      "training_rows": 41897,
+      "scaler": {
+        "mean": 11795.702341456428,
+        "std": 2383.1523907902324,
+        "fitted_rows": 41897
+      },
+      "steps": 1000,
+      "best_step": 900,
+      "best_validation_objective": 382.08440871465774,
+      "history": [
+        {
+          "step": 100,
+          "sampled_train_mae_scaled": 0.2566480040550232,
+          "gradient_norm": 0.4018908143043518,
+          "rolling_mae": 435.7135765438988,
+          "fixed_mae": 642.8165225074405,
+          "objective": 539.2650495256696,
+          "seconds": 4.385843299998669,
+          "gpu_sample": "91, 25.43, 387"
+        },
+        {
+          "step": 200,
+          "sampled_train_mae_scaled": 0.21128761768341064,
+          "gradient_norm": 0.795307457447052,
+          "rolling_mae": 425.9082786923363,
+          "fixed_mae": 636.8278401692709,
+          "objective": 531.3680594308036,
+          "seconds": 8.784458200010704,
+          "gpu_sample": "91, 25.60, 387"
+        },
+        {
+          "step": 300,
+          "sampled_train_mae_scaled": 0.20281155407428741,
+          "gradient_norm": 0.48187369108200073,
+          "rolling_mae": 400.68050711495533,
+          "fixed_mae": 519.6731596447173,
+          "objective": 460.17683337983635,
+          "seconds": 13.08636590000242,
+          "gpu_sample": "93, 31.16, 387"
+        },
+        {
+          "step": 400,
+          "sampled_train_mae_scaled": 0.21957601606845856,
+          "gradient_norm": 1.0619410276412964,
+          "rolling_mae": 351.0966506231399,
+          "fixed_mae": 496.2436058407738,
+          "objective": 423.6701282319568,
+          "seconds": 17.343948299996555,
+          "gpu_sample": "93, 30.13, 387"
+        },
+        {
+          "step": 500,
+          "sampled_train_mae_scaled": 0.2184704840183258,
+          "gradient_norm": 0.4931708574295044,
+          "rolling_mae": 345.0012439546131,
+          "fixed_mae": 482.89927455357144,
+          "objective": 413.95025925409226,
+          "seconds": 21.54564830000163,
+          "gpu_sample": "91, 31.05, 387"
+        },
+        {
+          "step": 600,
+          "sampled_train_mae_scaled": 0.18493251502513885,
+          "gradient_norm": 0.42382580041885376,
+          "rolling_mae": 363.1895984468006,
+          "fixed_mae": 505.25439453125,
+          "objective": 434.2219964890253,
+          "seconds": 25.585136600013357,
+          "gpu_sample": "77, 35.44, 389"
+        },
+        {
+          "step": 700,
+          "sampled_train_mae_scaled": 0.1909070611000061,
+          "gradient_norm": 0.8504483103752136,
+          "rolling_mae": 369.4620651971726,
+          "fixed_mae": 629.8747965494791,
+          "objective": 499.66843087332586,
+          "seconds": 29.519743899989408,
+          "gpu_sample": "55, 22.11, 389"
+        },
+        {
+          "step": 800,
+          "sampled_train_mae_scaled": 0.18613547086715698,
+          "gradient_norm": 0.24738208949565887,
+          "rolling_mae": 336.8019496372768,
+          "fixed_mae": 543.135259719122,
+          "objective": 439.9686046781994,
+          "seconds": 33.51510049999342,
+          "gpu_sample": "88, 29.94, 389"
+        },
+        {
+          "step": 900,
+          "sampled_train_mae_scaled": 0.17271484434604645,
+          "gradient_norm": 0.46805059909820557,
+          "rolling_mae": 325.0365978422619,
+          "fixed_mae": 439.13221958705356,
+          "objective": 382.08440871465774,
+          "seconds": 37.49815480000689,
+          "gpu_sample": "70, 22.42, 389"
+        },
+        {
+          "step": 1000,
+          "sampled_train_mae_scaled": 0.17677275836467743,
+          "gradient_norm": 0.4163861870765686,
+          "rolling_mae": 358.49061802455356,
+          "fixed_mae": 490.05206589471726,
+          "objective": 424.2713419596354,
+          "seconds": 41.46618220000528,
+          "gpu_sample": "87, 24.97, 389"
+        }
+      ],
+      "seconds": 41.55425590000232,
+      "peak_allocated_mib": 172.3505859375,
+      "peak_reserved_mib": 254.0,
+      "micro_batch": 256,
+      "save_reload_equal": true,
+      "checkpoint": "runs/task06_forecasting/electricity/selection/TimesNet/model.pt",
+      "checkpoint_sha256": "d0168e59265f6aed6556976f3a38a6fac7ed886fa7543b8db356559e743619b8",
+      "timing": "train/validation/checkpoint I/O incl sampled nvidia-smi; excludes initialization and tensor preparation",
+      "missing_policy": "causal forward fill; observed mask retained; imputed targets excluded from loss/metrics; native forwards do not consume insample_mask",
+      "source_sha256": "6a153358017720c4a80dedcdf134187007fc9066b74cbf9118f1b671f1b990c2"
+    }
+  },
+  "historical_refits": {
+    "DLinear": {
+      "class": "DLinear",
+      "course_name": "DLinear",
+      "config": {
+        "seed": 2026,
+        "input_size": 168,
+        "horizon": 24,
+        "rolling_stride": 24,
+        "max_steps": 1000,
+        "validation_every": 100,
+        "learning_rate": 0.001,
+        "weight_decay": 0.0001,
+        "gradient_clip": 1.0,
+        "hidden_size": 32,
+        "precision": "float32_tf32_high",
+        "models": [
+          "DLinear",
+          "Informer",
+          "TimesNet"
+        ],
+        "batch_candidates": [
+          128,
+          256,
+          512,
+          1024
+        ],
+        "selection": "equal_weight_historical_rolling_and_fixed_mae",
+        "mase_period": 168,
+        "future_start": "2010-05-01 00:00:00",
+        "future_end": "2010-10-31 23:00:00",
+        "future_rows": 4416,
+        "batch_by_model": {
+          "DLinear": 1024,
+          "Informer": 512,
+          "TimesNet": 256
+        }
+      },
+      "constructor": {
+        "h": 24,
+        "input_size": 168,
+        "scaler_type": "identity",
+        "random_seed": 2026,
+        "moving_avg_window": 25
+      },
+      "training_rows": 42065,
+      "scaler": {
+        "mean": 11793.548579579223,
+        "std": 2379.861632865222,
+        "fitted_rows": 42065
+      },
+      "steps": 700,
+      "best_step": 700,
+      "best_validation_objective": null,
+      "history": [
+        {
+          "step": 100,
+          "sampled_train_mae_scaled": 0.28274813294410706,
+          "gradient_norm": 0.1185372918844223,
+          "seconds": 0.29036070001893677,
+          "gpu_sample": "8, 24.30, 181"
+        },
+        {
+          "step": 200,
+          "sampled_train_mae_scaled": 0.2584039568901062,
+          "gradient_norm": 0.08921711891889572,
+          "seconds": 0.6605248000123538,
+          "gpu_sample": "7, 24.61, 181"
+        },
+        {
+          "step": 300,
+          "sampled_train_mae_scaled": 0.2481108158826828,
+          "gradient_norm": 0.10595159977674484,
+          "seconds": 1.051095200004056,
+          "gpu_sample": "6, 24.89, 181"
+        },
+        {
+          "step": 400,
+          "sampled_train_mae_scaled": 0.2343761920928955,
+          "gradient_norm": 0.14219415187835693,
+          "seconds": 1.4434068000118714,
+          "gpu_sample": "6, 9.22, 181"
+        },
+        {
+          "step": 500,
+          "sampled_train_mae_scaled": 0.23735174536705017,
+          "gradient_norm": 0.12491930276155472,
+          "seconds": 1.9047985000070184,
+          "gpu_sample": "16, 8.96, 181"
+        },
+        {
+          "step": 600,
+          "sampled_train_mae_scaled": 0.23620906472206116,
+          "gradient_norm": 0.13462083041667938,
+          "seconds": 2.317863500007661,
+          "gpu_sample": "10, 9.05, 181"
+        },
+        {
+          "step": 700,
+          "sampled_train_mae_scaled": 0.23599177598953247,
+          "gradient_norm": 0.15462343394756317,
+          "seconds": 2.68094300001394,
+          "gpu_sample": "20, 9.09, 181"
+        }
+      ],
+      "seconds": 2.7330762000055984,
+      "peak_allocated_mib": 33.705078125,
+      "peak_reserved_mib": 46.0,
+      "micro_batch": 1024,
+      "save_reload_equal": true,
+      "checkpoint": "runs/task06_forecasting/electricity/historical_refit/DLinear/model.pt",
+      "checkpoint_sha256": "d2f10b4b9c56dec994380385610319724e0276acc578b72fd93b80e94867276a",
+      "timing": "train/validation/checkpoint I/O incl sampled nvidia-smi; excludes initialization and tensor preparation",
+      "missing_policy": "causal forward fill; observed mask retained; imputed targets excluded from loss/metrics; native forwards do not consume insample_mask",
+      "source_sha256": "6a153358017720c4a80dedcdf134187007fc9066b74cbf9118f1b671f1b990c2"
+    },
+    "Informer": {
+      "class": "Informer",
+      "course_name": "Informer",
+      "config": {
+        "seed": 2026,
+        "input_size": 168,
+        "horizon": 24,
+        "rolling_stride": 24,
+        "max_steps": 1000,
+        "validation_every": 100,
+        "learning_rate": 0.001,
+        "weight_decay": 0.0001,
+        "gradient_clip": 1.0,
+        "hidden_size": 32,
+        "precision": "float32_tf32_high",
+        "models": [
+          "DLinear",
+          "Informer",
+          "TimesNet"
+        ],
+        "batch_candidates": [
+          128,
+          256,
+          512,
+          1024
+        ],
+        "selection": "equal_weight_historical_rolling_and_fixed_mae",
+        "mase_period": 168,
+        "future_start": "2010-05-01 00:00:00",
+        "future_end": "2010-10-31 23:00:00",
+        "future_rows": 4416,
+        "batch_by_model": {
+          "DLinear": 1024,
+          "Informer": 512,
+          "TimesNet": 256
+        }
+      },
+      "constructor": {
+        "h": 24,
+        "input_size": 168,
+        "scaler_type": "identity",
+        "random_seed": 2026,
+        "hidden_size": 32,
+        "n_head": 4,
+        "conv_hidden_size": 64,
+        "encoder_layers": 1,
+        "decoder_layers": 1,
+        "distil": false,
+        "factor": 3,
+        "futr_exog_list": [
+          "hour_sin",
+          "hour_cos",
+          "weekday_sin",
+          "weekday_cos",
+          "month_sin",
+          "month_cos"
+        ]
+      },
+      "training_rows": 42065,
+      "scaler": {
+        "mean": 11793.548579579223,
+        "std": 2379.861632865222,
+        "fitted_rows": 42065
+      },
+      "steps": 900,
+      "best_step": 900,
+      "best_validation_objective": null,
+      "history": [
+        {
+          "step": 100,
+          "sampled_train_mae_scaled": 0.5852532982826233,
+          "gradient_norm": 0.5367127060890198,
+          "seconds": 4.841654700023355,
+          "gpu_sample": "79, 44.60, 751"
+        },
+        {
+          "step": 200,
+          "sampled_train_mae_scaled": 0.3986341655254364,
+          "gradient_norm": 1.067653775215149,
+          "seconds": 9.68116320000263,
+          "gpu_sample": "79, 44.43, 751"
+        },
+        {
+          "step": 300,
+          "sampled_train_mae_scaled": 0.3301171064376831,
+          "gradient_norm": 1.4560245275497437,
+          "seconds": 14.657017999998061,
+          "gpu_sample": "80, 42.15, 751"
+        },
+        {
+          "step": 400,
+          "sampled_train_mae_scaled": 0.29326432943344116,
+          "gradient_norm": 0.6157917976379395,
+          "seconds": 19.747979600011604,
+          "gpu_sample": "81, 43.09, 751"
+        },
+        {
+          "step": 500,
+          "sampled_train_mae_scaled": 0.28531211614608765,
+          "gradient_norm": 0.5724315047264099,
+          "seconds": 24.786521300004097,
+          "gpu_sample": "79, 42.17, 751"
+        },
+        {
+          "step": 600,
+          "sampled_train_mae_scaled": 0.26881420612335205,
+          "gradient_norm": 1.2188775539398193,
+          "seconds": 29.783751700015273,
+          "gpu_sample": "80, 41.55, 751"
+        },
+        {
+          "step": 700,
+          "sampled_train_mae_scaled": 0.27120909094810486,
+          "gradient_norm": 1.159175992012024,
+          "seconds": 34.83112740001525,
+          "gpu_sample": "81, 39.97, 751"
+        },
+        {
+          "step": 800,
+          "sampled_train_mae_scaled": 0.26053696870803833,
+          "gradient_norm": 2.3012118339538574,
+          "seconds": 39.83447580001666,
+          "gpu_sample": "79, 42.73, 751"
+        },
+        {
+          "step": 900,
+          "sampled_train_mae_scaled": 0.25049951672554016,
+          "gradient_norm": 1.1338518857955933,
+          "seconds": 44.90536120001343,
+          "gpu_sample": "76, 42.57, 751"
+        }
+      ],
+      "seconds": 45.0125653000141,
+      "peak_allocated_mib": 514.00390625,
+      "peak_reserved_mib": 616.0,
+      "micro_batch": 512,
+      "save_reload_equal": true,
+      "checkpoint": "runs/task06_forecasting/electricity/historical_refit/Informer/model.pt",
+      "checkpoint_sha256": "0607498124f1826e5a7b70fdb8f0585988d56a7d19df9e9fffbee401b5781138",
+      "timing": "train/validation/checkpoint I/O incl sampled nvidia-smi; excludes initialization and tensor preparation",
+      "missing_policy": "causal forward fill; observed mask retained; imputed targets excluded from loss/metrics; native forwards do not consume insample_mask",
+      "source_sha256": "6a153358017720c4a80dedcdf134187007fc9066b74cbf9118f1b671f1b990c2"
+    },
+    "TimesNet": {
+      "class": "TimesNet",
+      "course_name": "TimeNet (implemented as TimesNet)",
+      "config": {
+        "seed": 2026,
+        "input_size": 168,
+        "horizon": 24,
+        "rolling_stride": 24,
+        "max_steps": 1000,
+        "validation_every": 100,
+        "learning_rate": 0.001,
+        "weight_decay": 0.0001,
+        "gradient_clip": 1.0,
+        "hidden_size": 32,
+        "precision": "float32_tf32_high",
+        "models": [
+          "DLinear",
+          "Informer",
+          "TimesNet"
+        ],
+        "batch_candidates": [
+          128,
+          256,
+          512,
+          1024
+        ],
+        "selection": "equal_weight_historical_rolling_and_fixed_mae",
+        "mase_period": 168,
+        "future_start": "2010-05-01 00:00:00",
+        "future_end": "2010-10-31 23:00:00",
+        "future_rows": 4416,
+        "batch_by_model": {
+          "DLinear": 1024,
+          "Informer": 512,
+          "TimesNet": 256
+        }
+      },
+      "constructor": {
+        "h": 24,
+        "input_size": 168,
+        "scaler_type": "identity",
+        "random_seed": 2026,
+        "hidden_size": 32,
+        "conv_hidden_size": 32,
+        "encoder_layers": 1,
+        "top_k": 3,
+        "num_kernels": 3,
+        "futr_exog_list": [
+          "hour_sin",
+          "hour_cos",
+          "weekday_sin",
+          "weekday_cos",
+          "month_sin",
+          "month_cos"
+        ]
+      },
+      "training_rows": 42065,
+      "scaler": {
+        "mean": 11793.548579579223,
+        "std": 2379.861632865222,
+        "fitted_rows": 42065
+      },
+      "steps": 900,
+      "best_step": 900,
+      "best_validation_objective": null,
+      "history": [
+        {
+          "step": 100,
+          "sampled_train_mae_scaled": 0.2643541395664215,
+          "gradient_norm": 0.2638512849807739,
+          "seconds": 3.8402958000078797,
+          "gpu_sample": "91, 40.47, 405"
+        },
+        {
+          "step": 200,
+          "sampled_train_mae_scaled": 0.22993417084217072,
+          "gradient_norm": 0.391641765832901,
+          "seconds": 7.751025899982778,
+          "gpu_sample": "86, 41.64, 405"
+        },
+        {
+          "step": 300,
+          "sampled_train_mae_scaled": 0.2231176197528839,
+          "gradient_norm": 0.698834240436554,
+          "seconds": 11.603571599989664,
+          "gpu_sample": "85, 42.65, 405"
+        },
+        {
+          "step": 400,
+          "sampled_train_mae_scaled": 0.2112077921628952,
+          "gradient_norm": 0.8518336415290833,
+          "seconds": 15.429828299995279,
+          "gpu_sample": "86, 38.75, 405"
+        },
+        {
+          "step": 500,
+          "sampled_train_mae_scaled": 0.18950052559375763,
+          "gradient_norm": 0.8627524375915527,
+          "seconds": 19.353180000005523,
+          "gpu_sample": "86, 42.66, 405"
+        },
+        {
+          "step": 600,
+          "sampled_train_mae_scaled": 0.20526325702667236,
+          "gradient_norm": 0.9769713282585144,
+          "seconds": 23.314272199990228,
+          "gpu_sample": "88, 30.01, 405"
+        },
+        {
+          "step": 700,
+          "sampled_train_mae_scaled": 0.1910918951034546,
+          "gradient_norm": 0.28662168979644775,
+          "seconds": 27.099148899986176,
+          "gpu_sample": "86, 42.09, 405"
+        },
+        {
+          "step": 800,
+          "sampled_train_mae_scaled": 0.20192652940750122,
+          "gradient_norm": 0.37546733021736145,
+          "seconds": 30.84673349998775,
+          "gpu_sample": "92, 43.33, 405"
+        },
+        {
+          "step": 900,
+          "sampled_train_mae_scaled": 0.1800439953804016,
+          "gradient_norm": 0.41435760259628296,
+          "seconds": 34.60958029999165,
+          "gpu_sample": "92, 21.11, 405"
+        }
+      ],
+      "seconds": 34.76544489999651,
+      "peak_allocated_mib": 180.49365234375,
+      "peak_reserved_mib": 270.0,
+      "micro_batch": 256,
+      "save_reload_equal": true,
+      "checkpoint": "runs/task06_forecasting/electricity/historical_refit/TimesNet/model.pt",
+      "checkpoint_sha256": "6fd6d3f0d041a0b666aeadce732a49b8478412ff62d103abac499eb36fd2aaeb",
+      "timing": "train/validation/checkpoint I/O incl sampled nvidia-smi; excludes initialization and tensor preparation",
+      "missing_policy": "causal forward fill; observed mask retained; imputed targets excluded from loss/metrics; native forwards do not consume insample_mask",
+      "source_sha256": "6a153358017720c4a80dedcdf134187007fc9066b74cbf9118f1b671f1b990c2"
+    }
+  },
+  "source_sha256": "6a153358017720c4a80dedcdf134187007fc9066b74cbf9118f1b671f1b990c2",
+  "answer_read": false
+}

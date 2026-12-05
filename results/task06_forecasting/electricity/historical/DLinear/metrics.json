@@ -1,0 +1,27 @@
+{
+  "class": "DLinear",
+  "mase_period": 168,
+  "mase_scale": 1102.3417225817236,
+  "selection_backtest_not_independent_test": true,
+  "rolling": {
+    "mae": 407.91849926625395,
+    "rmse": 608.377876574226,
+    "smape_percent": 3.6626681502146035,
+    "mase": 0.37004722846822335,
+    "rows": 10512,
+    "scored_rows": 10509,
+    "seconds": 0.4412894999841228,
+    "sha256": "8d250ef197d640504789ce6075bd288d3706591bde0dc80930bccf8b15c128ce"
+  },
+  "fixed": {
+    "mae": 1476.5890079833869,
+    "rmse": 1859.5607195188195,
+    "smape_percent": 13.301207891784292,
+    "mase": 1.339502059783388,
+    "rows": 10518,
+    "scored_rows": 10515,
+    "seconds": 2.575280799996108,
+    "sha256": "7950720c6b15ca71c25b1284f2937caa59dd5db1ac468d194e243b3b1cf29e9f"
+  },
+  "selection_score": 942.2537536248204
+}

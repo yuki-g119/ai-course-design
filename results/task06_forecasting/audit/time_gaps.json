@@ -1,0 +1,106 @@
+[
+  {
+    "dataset": "electricity",
+    "timestamp": "2004-05-01 00:00:00",
+    "kind": "leading",
+    "previous_csv_line": null,
+    "next_csv_line": 2,
+    "line_convention": "CSV header is line 1; missing record itself has no source line"
+  },
+  {
+    "dataset": "electricity",
+    "timestamp": "2004-10-31 02:00:00",
+    "kind": "internal",
+    "previous_csv_line": 4394,
+    "next_csv_line": 4395,
+    "line_convention": "CSV header is line 1; missing record itself has no source line"
+  },
+  {
+    "dataset": "electricity",
+    "timestamp": "2005-04-03 03:00:00",
+    "kind": "internal",
+    "previous_csv_line": 8090,
+    "next_csv_line": 8091,
+    "line_convention": "CSV header is line 1; missing record itself has no source line"
+  },
+  {
+    "dataset": "electricity",
+    "timestamp": "2005-10-30 02:00:00",
+    "kind": "internal",
+    "previous_csv_line": 13128,
+    "next_csv_line": 13129,
+    "line_convention": "CSV header is line 1; missing record itself has no source line"
+  },
+  {
+    "dataset": "electricity",
+    "timestamp": "2006-04-02 03:00:00",
+    "kind": "internal",
+    "previous_csv_line": 16824,
+    "next_csv_line": 16825,
+    "line_convention": "CSV header is line 1; missing record itself has no source line"
+  },
+  {
+    "dataset": "electricity",
+    "timestamp": "2006-10-29 02:00:00",
+    "kind": "internal",
+    "previous_csv_line": 21862,
+    "next_csv_line": 21863,
+    "line_convention": "CSV header is line 1; missing record itself has no source line"
+  },
+  {
+    "dataset": "electricity",
+    "timestamp": "2007-03-11 03:00:00",
+    "kind": "internal",
+    "previous_csv_line": 25054,
+    "next_csv_line": 25055,
+    "line_convention": "CSV header is line 1; missing record itself has no source line"
+  },
+  {
+    "dataset": "electricity",
+    "timestamp": "2007-11-04 02:00:00",
+    "kind": "internal",
+    "previous_csv_line": 30764,
+    "next_csv_line": 30765,
+    "line_convention": "CSV header is line 1; missing record itself has no source line"
+  },
+  {
+    "dataset": "electricity",
+    "timestamp": "2008-03-09 03:00:00",
+    "kind": "internal",
+    "previous_csv_line": 33788,
+    "next_csv_line": 33789,
+    "line_convention": "CSV header is line 1; missing record itself has no source line"
+  },
+  {
+    "dataset": "electricity",
+    "timestamp": "2008-11-02 02:00:00",
+    "kind": "internal",
+    "previous_csv_line": 39498,
+    "next_csv_line": 39499,
+    "line_convention": "CSV header is line 1; missing record itself has no source line"
+  },
+  {
+    "dataset": "electricity",
+    "timestamp": "2009-03-08 03:00:00",
+    "kind": "internal",
+    "previous_csv_line": 42522,
+    "next_csv_line": 42523,
+    "line_convention": "CSV header is line 1; missing record itself has no source line"
+  },
+  {
+    "dataset": "electricity",
+    "timestamp": "2009-11-01 02:00:00",
+    "kind": "internal",
+    "previous_csv_line": 48232,
+    "next_csv_line": 48233,
+    "line_convention": "CSV header is line 1; missing record itself has no source line"
+  },
+  {
+    "dataset": "electricity",
+    "timestamp": "2010-03-14 03:00:00",
+    "kind": "internal",
+    "previous_csv_line": 51424,
+    "next_csv_line": 51425,
+    "line_convention": "CSV header is line 1; missing record itself has no source line"
+  }
+]

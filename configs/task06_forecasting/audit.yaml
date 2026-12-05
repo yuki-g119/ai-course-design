@@ -1,0 +1,8 @@
+version: task06-audit-v1
+monthly_train_fraction: 0.8
+electricity_expected_start: '2004-05-01 00:00:00'
+electricity_expected_end: '2010-04-30 23:00:00'
+forecast_start: '2010-05-01 00:00:00'
+forecast_end: '2010-10-31 23:00:00'
+missing_policy: causal_forward_fill_with_flag
+timezone: null

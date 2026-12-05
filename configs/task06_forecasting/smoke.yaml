@@ -1,0 +1,16 @@
+seed: 2026
+purpose: engineering_only_not_formal_results
+monthly_input: 24
+monthly_horizon: 12
+monthly_validation: 12
+electricity_input: 168
+electricity_horizon: 24
+electricity_validation: 168
+electricity_train_tail: 1440
+steps: 5
+batch_size: 16
+learning_rate: 0.001
+precision: fp32
+interface_steps: 2
+interface_input: 24
+interface_horizon: 12

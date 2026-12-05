@@ -1,0 +1,101 @@
+{
+  "dataset": "air_passengers",
+  "class": "LSTM",
+  "course_name": "LSTM",
+  "best_trial": 1,
+  "best_params": {
+    "input_size": 24,
+    "learning_rate": 0.002770824524450534,
+    "hidden_size": 64
+  },
+  "validation_mae": 15.013679504394531,
+  "selected_run": "runs\\task06_forecasting\\monthly\\tuning\\trial_1\\air_passengers\\LSTM\\result.json",
+  "max_trials": 5,
+  "study_seconds_limit": 180,
+  "trial_seconds_limit": 60,
+  "baseline_reused_as_trial_zero": true,
+  "test_used": false,
+  "search_space": {
+    "input_size": "{\"name\": \"CategoricalDistribution\", \"attributes\": {\"choices\": [12, 24]}}",
+    "learning_rate": "{\"name\": \"FloatDistribution\", \"attributes\": {\"step\": null, \"low\": 0.0001, \"high\": 0.003, \"log\": true}}",
+    "hidden_size": "{\"name\": \"CategoricalDistribution\", \"attributes\": {\"choices\": [32, 64]}}"
+  },
+  "trials": [
+    {
+      "number": 0,
+      "state": "COMPLETE",
+      "value": 15.64648183186849,
+      "params": {
+        "input_size": 24,
+        "learning_rate": 0.001,
+        "hidden_size": 64
+      },
+      "seconds": 0.0,
+      "user_attrs": {
+        "best_step": 300,
+        "run_tag": "baseline",
+        "source": "reused_baseline_no_new_training"
+      }
+    },
+    {
+      "number": 1,
+      "state": "COMPLETE",
+      "value": 15.013679504394531,
+      "params": {
+        "input_size": 24,
+        "learning_rate": 0.002770824524450534,
+        "hidden_size": 64
+      },
+      "seconds": 17.634242,
+      "user_attrs": {
+        "best_step": 300,
+        "run_tag": "tuning/trial_1"
+      }
+    },
+    {
+      "number": 2,
+      "state": "PRUNED",
+      "value": 36.33363342285156,
+      "params": {
+        "input_size": 12,
+        "learning_rate": 0.002221845587702807,
+        "hidden_size": 64
+      },
+      "seconds": 2.149469,
+      "user_attrs": {
+        "run_tag": "tuning/trial_2",
+        "stop_reason": "median_pruner"
+      }
+    },
+    {
+      "number": 3,
+      "state": "PRUNED",
+      "value": 77.0457026163737,
+      "params": {
+        "input_size": 24,
+        "learning_rate": 0.0002736400185741202,
+        "hidden_size": 32
+      },
+      "seconds": 1.674983,
+      "user_attrs": {
+        "run_tag": "tuning/trial_3",
+        "stop_reason": "median_pruner"
+      }
+    },
+    {
+      "number": 4,
+      "state": "PRUNED",
+      "value": 42.486437479654946,
+      "params": {
+        "input_size": 24,
+        "learning_rate": 0.0003445486963343728,
+        "hidden_size": 64
+      },
+      "seconds": 1.547351,
+      "user_attrs": {
+        "run_tag": "tuning/trial_4",
+        "stop_reason": "median_pruner"
+      }
+    }
+  ]
+}

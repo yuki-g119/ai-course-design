@@ -1,0 +1,13 @@
+{
+  "completed": [
+    "train",
+    "tune",
+    "freeze_monthly",
+    "evaluate",
+    "verify_monthly",
+    "monthly_summary"
+  ],
+  "current": null,
+  "all_complete": true,
+  "test_scored": true
+}

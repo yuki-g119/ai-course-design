@@ -1,0 +1,65 @@
+{
+  "pages": 20,
+  "table_captions_above": 23,
+  "report_exports_300dpi": 18,
+  "source_records_and_sealed_figures_unchanged": true,
+  "code_syntax_and_rendered_assignments_passed": true,
+  "requested_page_review": {
+    "1": {
+      "item": "摘要sMAPE与目录",
+      "status": "passed"
+    },
+    "2": {
+      "item": "表1、表2横向三线表",
+      "status": "passed"
+    },
+    "3": {
+      "item": "取整符号及表4上方标题",
+      "status": "passed"
+    },
+    "5": {
+      "item": "指数、集合符号和指标公式",
+      "status": "passed"
+    },
+    "6": {
+      "item": "搜索区间指数",
+      "status": "passed"
+    },
+    "8": {
+      "item": "表9上方标题",
+      "status": "passed"
+    },
+    "10": {
+      "item": "图3、图4及表12",
+      "status": "passed"
+    },
+    "11": {
+      "item": "完整过渡句及表13—15独立表头",
+      "status": "passed"
+    },
+    "12": {
+      "item": "表17上方标题",
+      "status": "passed"
+    },
+    "15": {
+      "item": "图7、图8无重影",
+      "status": "passed"
+    },
+    "16": {
+      "item": "图9、图10无重影",
+      "status": "passed"
+    },
+    "17": {
+      "item": "MiB上标与资源记录",
+      "status": "passed"
+    },
+    "19": {
+      "item": "A.1—A.3源码符号、行号和换行",
+      "status": "passed"
+    },
+    "20": {
+      "item": "A.4配置赋值与封存代码",
+      "status": "passed"
+    }
+  }
+}

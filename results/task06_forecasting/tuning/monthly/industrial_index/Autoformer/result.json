@@ -1,0 +1,101 @@
+{
+  "dataset": "industrial_index",
+  "class": "Autoformer",
+  "course_name": "AutoFormer",
+  "best_trial": 0,
+  "best_params": {
+    "input_size": 24,
+    "learning_rate": 0.001,
+    "hidden_size": 64
+  },
+  "validation_mae": 3.2425549997965497,
+  "selected_run": "runs\\task06_forecasting\\monthly\\baseline\\industrial_index\\Autoformer\\result.json",
+  "max_trials": 5,
+  "study_seconds_limit": 180,
+  "trial_seconds_limit": 60,
+  "baseline_reused_as_trial_zero": true,
+  "test_used": false,
+  "search_space": {
+    "input_size": "{\"name\": \"CategoricalDistribution\", \"attributes\": {\"choices\": [12, 24]}}",
+    "learning_rate": "{\"name\": \"FloatDistribution\", \"attributes\": {\"step\": null, \"low\": 0.0001, \"high\": 0.003, \"log\": true}}",
+    "hidden_size": "{\"name\": \"CategoricalDistribution\", \"attributes\": {\"choices\": [32, 64]}}"
+  },
+  "trials": [
+    {
+      "number": 0,
+      "state": "COMPLETE",
+      "value": 3.2425549997965497,
+      "params": {
+        "input_size": 24,
+        "learning_rate": 0.001,
+        "hidden_size": 64
+      },
+      "seconds": 0.0,
+      "user_attrs": {
+        "best_step": 250,
+        "run_tag": "baseline",
+        "source": "reused_baseline_no_new_training"
+      }
+    },
+    {
+      "number": 1,
+      "state": "COMPLETE",
+      "value": 3.512015042114258,
+      "params": {
+        "input_size": 24,
+        "learning_rate": 0.002770824524450534,
+        "hidden_size": 64
+      },
+      "seconds": 27.16722,
+      "user_attrs": {
+        "best_step": 250,
+        "run_tag": "tuning/trial_1"
+      }
+    },
+    {
+      "number": 2,
+      "state": "PRUNED",
+      "value": 4.080524461873373,
+      "params": {
+        "input_size": 12,
+        "learning_rate": 0.002221845587702807,
+        "hidden_size": 64
+      },
+      "seconds": 6.368177,
+      "user_attrs": {
+        "run_tag": "tuning/trial_2",
+        "stop_reason": "median_pruner"
+      }
+    },
+    {
+      "number": 3,
+      "state": "PRUNED",
+      "value": 4.093266822306315,
+      "params": {
+        "input_size": 24,
+        "learning_rate": 0.0002736400185741202,
+        "hidden_size": 32
+      },
+      "seconds": 6.908196,
+      "user_attrs": {
+        "run_tag": "tuning/trial_3",
+        "stop_reason": "median_pruner"
+      }
+    },
+    {
+      "number": 4,
+      "state": "PRUNED",
+      "value": 3.965021786499024,
+      "params": {
+        "input_size": 24,
+        "learning_rate": 0.0003445486963343728,
+        "hidden_size": 64
+      },
+      "seconds": 7.811376,
+      "user_attrs": {
+        "run_tag": "tuning/trial_4",
+        "stop_reason": "median_pruner"
+      }
+    }
+  ]
+}

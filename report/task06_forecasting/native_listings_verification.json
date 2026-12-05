@@ -1,0 +1,19 @@
+{
+  "pdf_operator_fragments_verified": [
+    "n-input_size-horizon+1",
+    "len(block)!=horizon",
+    "out=[]",
+    "forrinm['entries']:",
+    "cfg=m['config']",
+    "len(expected)==4416"
+  ],
+  "pages_reviewed": [
+    11,
+    14,
+    18,
+    19,
+    20
+  ],
+  "native_listings": true,
+  "no_literate_operator_mapping": true
+}

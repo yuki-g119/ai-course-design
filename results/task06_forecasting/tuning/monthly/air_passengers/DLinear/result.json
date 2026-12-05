@@ -1,0 +1,95 @@
+{
+  "dataset": "air_passengers",
+  "class": "DLinear",
+  "course_name": "Dlinear",
+  "best_trial": 0,
+  "best_params": {
+    "input_size": 24,
+    "learning_rate": 0.001,
+    "hidden_size": 64
+  },
+  "validation_mae": 16.8020502726237,
+  "selected_run": "runs\\task06_forecasting\\monthly\\baseline\\air_passengers\\DLinear\\result.json",
+  "max_trials": 5,
+  "study_seconds_limit": 180,
+  "trial_seconds_limit": 60,
+  "baseline_reused_as_trial_zero": true,
+  "test_used": false,
+  "search_space": {
+    "input_size": "{\"name\": \"CategoricalDistribution\", \"attributes\": {\"choices\": [12, 24]}}",
+    "learning_rate": "{\"name\": \"FloatDistribution\", \"attributes\": {\"step\": null, \"low\": 0.0001, \"high\": 0.003, \"log\": true}}"
+  },
+  "trials": [
+    {
+      "number": 0,
+      "state": "COMPLETE",
+      "value": 16.8020502726237,
+      "params": {
+        "input_size": 24,
+        "learning_rate": 0.001
+      },
+      "seconds": 0.0,
+      "user_attrs": {
+        "best_step": 150,
+        "run_tag": "baseline",
+        "source": "reused_baseline_no_new_training"
+      }
+    },
+    {
+      "number": 1,
+      "state": "COMPLETE",
+      "value": 17.971468607584637,
+      "params": {
+        "input_size": 24,
+        "learning_rate": 0.002770824524450534
+      },
+      "seconds": 1.798102,
+      "user_attrs": {
+        "best_step": 50,
+        "run_tag": "tuning/trial_1"
+      }
+    },
+    {
+      "number": 2,
+      "state": "COMPLETE",
+      "value": 17.97594960530599,
+      "params": {
+        "input_size": 24,
+        "learning_rate": 0.0028756221828628204
+      },
+      "seconds": 1.975314,
+      "user_attrs": {
+        "best_step": 50,
+        "run_tag": "tuning/trial_2"
+      }
+    },
+    {
+      "number": 3,
+      "state": "PRUNED",
+      "value": 44.48613993326823,
+      "params": {
+        "input_size": 24,
+        "learning_rate": 0.000667733415294117
+      },
+      "seconds": 1.011459,
+      "user_attrs": {
+        "run_tag": "tuning/trial_3",
+        "stop_reason": "median_pruner"
+      }
+    },
+    {
+      "number": 4,
+      "state": "PRUNED",
+      "value": 105.9423116048177,
+      "params": {
+        "input_size": 12,
+        "learning_rate": 0.0003862439963903667
+      },
+      "seconds": 0.882162,
+      "user_attrs": {
+        "run_tag": "tuning/trial_4",
+        "stop_reason": "median_pruner"
+      }
+    }
+  ]
+}

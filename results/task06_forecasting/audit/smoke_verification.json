@@ -1,0 +1,30 @@
+{
+  "datasets": {
+    "air_passengers": {
+      "predictions_aligned": true,
+      "test_scored": false,
+      "metric_recomputation_passed": true,
+      "original_unchanged": true
+    },
+    "industrial_sales": {
+      "predictions_aligned": true,
+      "test_scored": false,
+      "metric_recomputation_passed": true,
+      "original_unchanged": true
+    },
+    "industrial_index": {
+      "predictions_aligned": true,
+      "test_scored": false,
+      "metric_recomputation_passed": true,
+      "original_unchanged": true
+    },
+    "electricity": {
+      "predictions_aligned": true,
+      "test_scored": false,
+      "metric_recomputation_passed": true,
+      "original_unchanged": true
+    }
+  },
+  "interface_cases_passed": 9,
+  "answer_values_used": false
+}

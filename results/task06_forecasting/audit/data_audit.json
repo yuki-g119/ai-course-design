@@ -1,0 +1,112 @@
+{
+  "air_passengers": {
+    "path": "数据/AirPassengers.csv",
+    "sha256": "5f8b316b84545d9cfb05612298df8415ce4c44421c7012d109465564b07ebc06",
+    "rows": 144,
+    "columns": [
+      "Month",
+      "#Passengers"
+    ],
+    "start": "1949-01-01 00:00:00",
+    "end": "1960-12-01 00:00:00",
+    "expected_rows": 144,
+    "null_values": 0,
+    "duplicate_timestamps": 0,
+    "ascending": true,
+    "nonpositive_values": 0,
+    "nonfinite_values": 0,
+    "minimum": 104.0,
+    "maximum": 622.0,
+    "missing_count": 0,
+    "missing_timestamps": [],
+    "timezone": "naive; no timezone assigned",
+    "unit": "passengers as encoded; original source unit to be documented",
+    "description": ""
+  },
+  "industrial_sales": {
+    "path": "数据/美国工业销售数据集.csv",
+    "sha256": "7d5c3295ab4bc20e4a749bbcbff37131ee9a0d0d3322aab5dda26cbeb58125d4",
+    "rows": 325,
+    "columns": [
+      "DATE",
+      "S4248SM144NCEN"
+    ],
+    "start": "1992-01-01 00:00:00",
+    "end": "2019-01-01 00:00:00",
+    "expected_rows": 325,
+    "null_values": 0,
+    "duplicate_timestamps": 0,
+    "ascending": true,
+    "nonpositive_values": 0,
+    "nonfinite_values": 0,
+    "minimum": 3031.0,
+    "maximum": 15504.0,
+    "missing_count": 0,
+    "missing_timestamps": [],
+    "timezone": "naive; no timezone assigned",
+    "unit": "millions of US dollars, not seasonally adjusted",
+    "description": "Course filename retained; beer, wine and distilled alcoholic beverages nondurable merchant-wholesale sales, not total industrial sales"
+  },
+  "industrial_index": {
+    "path": "数据/美国工业指数数据集.csv",
+    "sha256": "747b4b439cd014c67e956ff3b637d37fab704a1af2386b51164b1271dd96853f",
+    "rows": 1250,
+    "columns": [
+      "DATE",
+      "INDPRO"
+    ],
+    "start": "1919-01-01 00:00:00",
+    "end": "2023-02-01 00:00:00",
+    "expected_rows": 1250,
+    "null_values": 0,
+    "duplicate_timestamps": 0,
+    "ascending": true,
+    "nonpositive_values": 0,
+    "nonfinite_values": 0,
+    "minimum": 3.6835,
+    "maximum": 104.1181,
+    "missing_count": 0,
+    "missing_timestamps": [],
+    "timezone": "naive; no timezone assigned",
+    "unit": "index; vintage base must be checked against source",
+    "description": ""
+  },
+  "electricity": {
+    "path": "数据/EC_hourly.csv",
+    "sha256": "6a153358017720c4a80dedcdf134187007fc9066b74cbf9118f1b671f1b990c2",
+    "rows": 52571,
+    "columns": [
+      "Datetime",
+      "Electricity_consumption"
+    ],
+    "start": "2004-05-01 01:00:00",
+    "end": "2010-04-30 23:00:00",
+    "expected_rows": 52584,
+    "null_values": 0,
+    "duplicate_timestamps": 0,
+    "ascending": true,
+    "nonpositive_values": 0,
+    "nonfinite_values": 0,
+    "minimum": 7003.0,
+    "maximum": 23631.0,
+    "missing_count": 13,
+    "missing_timestamps": [
+      "2004-05-01 00:00:00",
+      "2004-10-31 02:00:00",
+      "2005-04-03 03:00:00",
+      "2005-10-30 02:00:00",
+      "2006-04-02 03:00:00",
+      "2006-10-29 02:00:00",
+      "2007-03-11 03:00:00",
+      "2007-11-04 02:00:00",
+      "2008-03-09 03:00:00",
+      "2008-11-02 02:00:00",
+      "2009-03-08 03:00:00",
+      "2009-11-01 02:00:00",
+      "2010-03-14 03:00:00"
+    ],
+    "timezone": "naive; no timezone assigned",
+    "unit": "original CSV does not specify physical unit",
+    "description": ""
+  }
+}

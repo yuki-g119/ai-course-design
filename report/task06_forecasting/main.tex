@@ -1,0 +1,410 @@
+% Generated from frozen records by build_report.py; do not edit numerical tables manually.
+\documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
+\usepackage[margin=2.25cm]{geometry}
+\usepackage{graphicx,booktabs,amsmath,float,caption,needspace,listings,xcolor,array,tocloft}
+\usepackage[section]{placeins}
+\usepackage[hidelinks]{hyperref}
+\setmonofont{DejaVuSansMono.ttf}[Path=fonts/,BoldFont=DejaVuSansMono-Bold.ttf,ItalicFont=DejaVuSansMono-Oblique.ttf,BoldItalicFont=DejaVuSansMono-BoldOblique.ttf,Ligatures=NoCommon]
+\widowpenalty=10000 \clubpenalty=10000 \displaywidowpenalty=10000
+\linespread{1.16}\raggedbottom\pagestyle{plain}
+\setlength{\parskip}{3pt}\setlength{\parindent}{2em}
+\setlength{\emergencystretch}{3em}
+\renewcommand{\arraystretch}{1.16}
+\captionsetup{font=small,labelsep=quad,skip=5pt}
+\setlength{\intextsep}{8pt}\setlength{\textfloatsep}{9pt}
+\setcounter{tocdepth}{1}
+\setlength{\cftsecnumwidth}{2.0em}\setlength{\cftbeforesecskip}{5pt}
+\renewcommand{\cftsecfont}{\small}\renewcommand{\cftsecpagefont}{\small}
+\newcommand{\para}[1]{\begin{samepage}#1\par\end{samepage}}
+\let\oldsection\section\renewcommand{\section}{\FloatBarrier\Needspace{7\baselineskip}\oldsection}
+\let\oldsubsection\subsection\renewcommand{\subsection}{\FloatBarrier\Needspace{6\baselineskip}\oldsubsection}
+\lstdefinestyle{core}{language=Python,basicstyle=\ttfamily\footnotesize,
+keywordstyle=\bfseries\color{blue!45!black},commentstyle=\color{gray!80!black},stringstyle=\color{green!30!black},
+backgroundcolor=\color{gray!5},frame=single,rulecolor=\color{gray!40},framerule=.3pt,framesep=4pt,
+numbers=left,numberstyle=\tiny,numbersep=6pt,xleftmargin=1.8em,xrightmargin=.5em,
+columns=flexible,keepspaces=true,showstringspaces=false,breaklines=true,breakatwhitespace=true,
+breakindent=1em,numberblanklines=false,
+mathescape=false,texcl=false,upquote=true,tabsize=4}
+\title{人工智能课程设计：时间序列预测\\月度多模型对比与小时用电量冻结盲测}
+\author{2452983 谷俐}\date{}
+\begin{document}\maketitle
+\begin{abstract}
+\para{围绕三个月度序列与小时用电量开展时间序列预测。通过原始数据只读审计、训练前缀缩放与顺序划分，分别建立滚动起点和固定起点递推协议。月度实验完成18组固定基线及18个小预算Optuna研究，共90个trial，其中18个复用已有基线、72个新增尝试，50个完成、40个剪枝。调参在滚动协议8/18组、固定协议6/18组改善测试MAE，表明内部验证收益不保证测试泛化。小时实验以历史双协议MAE等权选定Informer，在模型及未来4416小时预测封存后单次读取独立答案，得到MAE为1469.5802、RMSE为1879.7207、sMAPE为11.6137\%。结果揭示短期精度、长期递推稳定性与季节负荷适配的差异；单种子、小预算和外部协变量缺失限制了结论。}
+\end{abstract}
+\begingroup\setlength{\parskip}{0pt}\tableofcontents\endgroup
+
+\clearpage\section{任务背景与整体实验架构}
+\para{子任务6.1在AirPassengers、课程提供的美国销售序列和工业指数上比较六种神经网络及朴素基线；子任务6.2在历史小时负荷上进行回测、冻结和未来外推。研究重点是在可复核的时间边界下比较实际工程方案，保留不利结果，而非把深度模型或调参过程预设为更优。}
+\para{实验分三阶段推进：环境隔离与Smoke Test确认数据、接口和保存重载；月度固定预算对比后开展小预算搜索；小时历史回测后冻结全部预测，最后执行单次独立计分。第一阶段的2步接口探测与5步最小训练仅是工程验证，不并入正式成绩或模型排名。}
+\subsection{运行环境与实现口径}
+\begin{table}[H]\centering\small\setlength{\tabcolsep}{4pt}\caption{落盘环境版本；新增时序依赖位于独立环境。}\begin{tabular}{ll}\toprule
+项目 & 记录\\\midrule
+torch & 2.12.0+cu126\\
+numpy & 2.2.6\\
+pandas & 2.3.3\\
+neuralforecast & 3.3.0\\
+optuna & 5.1.0\\
+pytorch-lightning & 2.6.6\\
+statsmodels & 0.15.0\\
+\bottomrule\end{tabular}\end{table}\FloatBarrier
+\para{运行于Windows、Python 3.10.8与RTX 4060 Laptop GPU。独立时序环境入口见第7节命令，复用既有GPU运行库，不覆盖原环境。正式训练调用NeuralForecast真实模型类的原生窗口字典forward，使用自定义PyTorch训练器；不能将其表述为NeuralForecast.fit默认训练配方或论文结果复现。}
+\begin{table}[H]\centering\small\setlength{\tabcolsep}{4pt}\caption{课程名称与实际调用类名；歧义名称保留候选映射。}\begin{tabular}{lll}\toprule
+课程名称 & 实际类名 & 说明\\\midrule
+LSTM & LSTM & 循环模型\\
+NEATS & NBEATS & 按课程名称作候选映射\\
+NHiTS & NHITS & 大小写规范化\\
+Dlinear & DLinear & 线性分解模型\\
+AutoFormer & Autoformer & 类名大小写规范化\\
+Informer & Informer & 稀疏注意力\\
+TimeNet & TimesNet & 候选对应，不声明算法同义\\
+\bottomrule\end{tabular}\end{table}\FloatBarrier
+\clearpage\section{数据审计、缺口处理与防泄漏划分}
+\begin{table}[H]\centering\small\setlength{\tabcolsep}{4pt}\caption{四份原始CSV的只读审计。时间范围按原始时间戳；缺口含排除的起始小时。}\begin{tabular}{lrllr}\toprule
+序列 & 原始行数 & 开始 & 结束 & 缺口\\\midrule
+AirPassengers & 144 & 1949-01-01 & 1960-12-01 & 0\\
+销售序列 & 325 & 1992-01-01 & 2019-01-01 & 0\\
+工业指数 & 1250 & 1919-01-01 & 2023-02-01 & 0\\
+小时用电量 & 52571 & 2004-05-01 & 2010-04-30 & 13\\
+\bottomrule\end{tabular}\end{table}\FloatBarrier
+\para{四份CSV均通过升序、重复时间戳、空值、非有限值和非正值检查。课程文件“美国工业销售数据集.csv”的字段\texttt{S4248SM144NCEN}实际为美国啤酒、葡萄酒和蒸馏酒非耐用品批发销售序列，不能泛称全美工业销售总量；工业指数使用\texttt{INDPRO}。小时CSV未注明物理单位，图表以原CSV单位表示。}
+\begin{table}[H]\centering\small\setlength{\tabcolsep}{4pt}\caption{月度顺序切分；内部验证仅从开发前缀末端取出。}\begin{tabular}{lllll}\toprule
+序列 & 开发/测试 & 内部训练/验证 & 开发末月 & 测试首月\\\midrule
+AirPassengers & 115/29 & 103/12 & 1958-07 & 1958-08\\
+销售序列 & 260/65 & 248/12 & 2013-08 & 2013-09\\
+工业指数 & 1000/250 & 988/12 & 2002-04 & 2002-05\\
+\bottomrule\end{tabular}\end{table}\FloatBarrier
+\para{月度开发长度为$\lfloor0.8N\rfloor$，不随机打乱；缩放与训练窗口标签均止于对应训练前缀。内部验证选择配置与检查点后，按冻结步数在完整开发集重新初始化训练，测试段不参与任何月度选择。}
+\subsection{小时缺口与两套数量口径}
+\para{原始小时记录52571条，其80\%切分为42056/10515条。先固定原始切分时间，再补齐内部网格，得到开发42065小时、回测10518小时；内部训练41897小时、验证168小时。分界为2009年2月16日18:00，不按补齐后的总行数重新取80\%。}
+\para{完整理论历史区间有52584小时，缺失13小时。其中2004年5月1日00:00不回填，可用网格从01:00开始，共52583小时；内部12个缺口仅使用此前已发生值前向填充并保留observed标记。训练损失与计分排除填补标签；不赋时区，不将春秋缺口直接归因为夏令时，也不跨边界插值。}
+\begin{figure}[H]\centering\includegraphics[width=\linewidth,height=.18\textheight,keepaspectratio]{figures/electricity/historical_overview.png}\caption{盲测前历史范围与缺口总览。曲线为日均值，红线为13个缺口；阴影区分历史选模回测与未来区间。}\end{figure}\FloatBarrier
+\para{独立答案覆盖2010年5月1日00:00至10月31日23:00。第一阶段已核验其时间覆盖与数值有效性，未用于训练、调参或误差计分，因此不能声称此前从未接触文件。第三阶段选模与外推不读取答案；全部模型、配置与预测封存后才单次读取计分，之后仅从真值快照复算与制图。}
+\subsection{缺失时间戳逐项核对}
+\begin{table}[H]\centering\small\setlength{\tabcolsep}{4pt}\caption{小时13个缺口的完整清单；缺失记录本身没有原始CSV行号。}\begin{tabular}{llrr}\toprule
+缺失时间 & 处理 & 前一原始行 & 后一原始行\\\midrule
+2004-05-01 00:00:00 & 排除起始 & -- & 2\\
+2004-10-31 02:00:00 & 历史前向填充 & 4394 & 4395\\
+2005-04-03 03:00:00 & 历史前向填充 & 8090 & 8091\\
+2005-10-30 02:00:00 & 历史前向填充 & 13128 & 13129\\
+2006-04-02 03:00:00 & 历史前向填充 & 16824 & 16825\\
+2006-10-29 02:00:00 & 历史前向填充 & 21862 & 21863\\
+2007-03-11 03:00:00 & 历史前向填充 & 25054 & 25055\\
+2007-11-04 02:00:00 & 历史前向填充 & 30764 & 30765\\
+2008-03-09 03:00:00 & 历史前向填充 & 33788 & 33789\\
+2008-11-02 02:00:00 & 历史前向填充 & 39498 & 39499\\
+2009-03-08 03:00:00 & 历史前向填充 & 42522 & 42523\\
+2009-11-01 02:00:00 & 历史前向填充 & 48232 & 48233\\
+2010-03-14 03:00:00 & 历史前向填充 & 51424 & 51425\\
+\bottomrule\end{tabular}\end{table}\FloatBarrier
+\para{表中CSV表头计为第1行。内部缺口只复制此前最近记录，不读取下一条记录的目标数值；相邻原始行号仅用于审计定位，不构成插值依据。观察标记在窗口构造、训练损失和指标复算中持续保留。}
+\clearpage\section{模型实现、窗口设置与评价协议}
+\subsection{训练配置与可解释的比较对象}
+\para{月度固定基线回看24个月、预测12个月，训练300步，每25步计算内部验证MAE，随机训练窗口批量64；AdamW初始学习率$10^{-3}$、权重衰减0、梯度裁剪1。LSTM为单层编码器，NBEATS和NHITS使用小型三栈结构，Autoformer和Informer使用单层编码/解码及64维隐藏表征；DLinear使用7点移动平均。比较对象是这些明确预算下的实际配置，不是各模型无限调优后的能力上界。}
+\para{小时模型回看168小时、预测24小时，最多1000步、每100步内部验证；AdamW学习率$10^{-3}$、权重衰减$10^{-4}$、梯度裁剪1。Informer与TimesNet采用32维隐藏表征和单层结构，传入小时、星期、月份的六列正余弦日历特征；DLinear为25点移动平均的单变量模型。缺口mask虽传入字典，但这三个原生forward不消费该字段，不能声称模型显式使用缺口指示器。}
+\subsection{滚动起点与固定起点}
+\para{月度滚动预测$h=12$，起点逐月前进，权重冻结但允许使用起点前已发生的真实值；三个序列分别有18、54、239个完整窗口，池化216、648、2868个origin--target配对。重叠目标会重复计数。固定起点从开发末端出发，以12步分块递推覆盖29/65/250步，后续只接入预测，不是直接输出完整尾段的独立预测头。}
+\para{小时滚动以24小时步进，仅保留完整24步窗口，覆盖10512个配对；固定起点以24步分块递推覆盖全部10518小时，末块裁剪。两者分别有10509和10515个原始观测标签可计分。历史留出段用于代表模型选择，必须称为选模回测；未来独立答案才构成本阶段最终盲测。}
+\subsection{原尺度指标与季节缩放}
+\para{对相应协议中的有效配对集合$\mathcal{I}$，令$e_i=\hat y_i-y_i$，所有指标先反归一化再计算。}
+\begin{samepage}
+\begin{align}
+\mathrm{MAE}&=\frac{1}{|\mathcal{I}|}\sum_{i\in\mathcal{I}}|e_i|,&
+\mathrm{RMSE}&=\sqrt{\frac{1}{|\mathcal{I}|}\sum_{i\in\mathcal{I}}e_i^2},\\
+\mathrm{sMAPE}&=\frac{100\%}{|\mathcal{I}|}\sum_{i\in\mathcal{I}}\frac{2|e_i|}{\max(|y_i|+|\hat y_i|,10^{-8})},&
+\mathrm{MASE}&=\frac{\mathrm{MAE}}{s_m}.
+\end{align}
+\end{samepage}
+\para{季节缩放$s_m$为训练前缀中$|y_t-y_{t-m}|$的均值，月度$m=12$、小时$m=168$；小时仅使用两端均为原始观测的配对。月度测试用完整开发前缀，小时历史回测用开发前缀，最终盲测用完整历史前缀。不同阶段分母会变化；MASE大于1不等于必然输给同一未来区间的季节Naive，其分母是训练侧差分尺度。}
+\clearpage\section{子任务6.1：月度对比与小预算优化}
+\para{正式基线18组完成后，才启动18个Optuna study。每study最多5个trial、墙钟上限180秒，每trial上限60秒，按25步检查预算。trial 0显式复用已测基线，其余最多4个新尝试。TPE搜索回看12/24、学习率对数范围$[10^{-4},3\times10^{-3}]$、非DLinear隐藏维32/64，MedianPruner前2个trial不剪枝、100步warmup。超时记为PRUNED并另记原因，不伪造原生TIMEOUT状态。}
+\para{实际完成18个study、90个trial：18个复用基线，72个新增尝试；COMPLETE为50、PRUNED为40。基线纳入候选集合使最佳内部验证不劣于基线，不能把这一设计保证作为泛化提升证据。全部基线与调优检查点冻结后，才统一计算最终测试成绩。}
+\para{以下B为固定基线，T为冻结调优版本，N为统计基线。每个数据集分别列出双协议，单位沿原始序列；sMAPE以百分数表示。月度固定基线训练窗口数为68、213、953。表中全矩阵结果均保留，不因测试退化回退配置。}
+\begin{figure}[H]\centering\includegraphics[width=\linewidth,height=.30\textheight,keepaspectratio]{figures/monthly/industrial_sales_optuna.png}\caption{销售序列的累计最佳内部验证MAE；trial 0复用已有基线，平段可能来自未改善或剪枝。}\end{figure}\FloatBarrier
+\clearpage
+\subsection{AirPassengers：双协议完整成绩}
+\begin{table}[H]\centering\fontsize{9}{10.3}\selectfont\setlength{\tabcolsep}{4pt}\caption{AirPassengers：滚动起点，B/T为同模型调参前后对照。}\begin{tabular}{llrrrr}\toprule
+模型 & 版本 & MAE & RMSE & sMAPE/\% & MASE\\\midrule
+LSTM & B & 33.4272 & 38.1671 & 7.6690 & 1.1363\\
+LSTM & T & 27.9363 & 31.8121 & 6.4190 & 0.9497\\
+NBEATS & B & 29.8957 & 38.0002 & 7.0231 & 1.0163\\
+NBEATS & T & 23.3613 & 30.4464 & 5.5431 & 0.7941\\
+NHITS & B & 26.1178 & 35.0445 & 6.1321 & 0.8878\\
+NHITS & T & 24.7085 & 31.5537 & 5.8937 & 0.8399\\
+DLinear & B & 33.6952 & 47.0697 & 7.5678 & 1.1454\\
+DLinear & T & 33.6952 & 47.0697 & 7.5678 & 1.1454\\
+Autoformer & B & 27.2006 & 32.9212 & 6.2624 & 0.9246\\
+Autoformer & T & 39.6788 & 51.3403 & 8.8626 & 1.3488\\
+Informer & B & 53.0669 & 66.0575 & 12.1767 & 1.8039\\
+Informer & T & 49.7147 & 61.2085 & 11.4009 & 1.6900\\
+Naive & N & 81.7731 & 102.3289 & 18.6386 & 2.7797\\
+SeasonalNaive & N & 46.7731 & 50.0508 & 11.1629 & 1.5900\\
+\bottomrule\end{tabular}\end{table}\FloatBarrier
+\begin{table}[H]\centering\fontsize{9}{10.3}\selectfont\setlength{\tabcolsep}{4pt}\caption{AirPassengers：固定起点，B/T为同模型调参前后对照。}\begin{tabular}{llrrrr}\toprule
+模型 & 版本 & MAE & RMSE & sMAPE/\% & MASE\\\midrule
+LSTM & B & 38.3353 & 51.0783 & 8.6486 & 1.3031\\
+LSTM & T & 34.3065 & 42.8742 & 7.7650 & 1.1662\\
+NBEATS & B & 49.0291 & 60.2215 & 11.2656 & 1.6667\\
+NBEATS & T & 50.2472 & 62.1881 & 11.3966 & 1.7081\\
+NHITS & B & 48.2519 & 60.7296 & 11.2661 & 1.6402\\
+NHITS & T & 49.4629 & 60.9537 & 11.2937 & 1.6814\\
+DLinear & B & 33.4464 & 40.4643 & 7.5266 & 1.1370\\
+DLinear & T & 33.4464 & 40.4643 & 7.5266 & 1.1370\\
+Autoformer & B & 41.6675 & 45.4321 & 9.5249 & 1.4164\\
+Autoformer & T & 63.1747 & 76.6863 & 14.0311 & 2.1475\\
+Informer & B & 55.5245 & 73.6216 & 12.4985 & 1.8875\\
+Informer & T & 52.2172 & 67.4850 & 11.6885 & 1.7750\\
+Naive & N & 81.4483 & 93.1339 & 18.0574 & 2.7687\\
+SeasonalNaive & N & 64.7586 & 75.2339 & 15.4304 & 2.2014\\
+\bottomrule\end{tabular}\end{table}\FloatBarrier
+\para{AirPassengers的调优NBEATS滚动MAE为23.3613，而固定起点DLinear为33.4464。不同协议对应不同信息条件与加权方式，不能把两张表合成统一模型排名。}
+\clearpage
+\subsection{销售序列：双协议完整成绩}
+\begin{table}[H]\centering\fontsize{9}{10.3}\selectfont\setlength{\tabcolsep}{4pt}\caption{销售序列：滚动起点，B/T为同模型调参前后对照。}\begin{tabular}{llrrrr}\toprule
+模型 & 版本 & MAE & RMSE & sMAPE/\% & MASE\\\midrule
+LSTM & B & 678.7518 & 836.2930 & 5.6805 & 1.7851\\
+LSTM & T & 632.3761 & 790.7277 & 5.3631 & 1.6632\\
+NBEATS & B & 483.3481 & 625.2647 & 4.1678 & 1.2712\\
+NBEATS & T & 491.7891 & 621.0505 & 4.2210 & 1.2934\\
+NHITS & B & 401.0944 & 516.1986 & 3.4123 & 1.0549\\
+NHITS & T & 419.7343 & 541.1390 & 3.6006 & 1.1039\\
+DLinear & B & 554.0366 & 715.7995 & 4.8352 & 1.4571\\
+DLinear & T & 408.5420 & 519.3705 & 3.5296 & 1.0745\\
+Autoformer & B & 466.9432 & 585.9025 & 4.0266 & 1.2281\\
+Autoformer & T & 593.1318 & 757.3609 & 5.1467 & 1.5600\\
+Informer & B & 1643.1645 & 1948.3446 & 14.3041 & 4.3216\\
+Informer & T & 1171.0071 & 1479.3259 & 9.9503 & 3.0798\\
+Naive & N & 1556.7253 & 1981.3579 & 13.5491 & 4.0943\\
+SeasonalNaive & N & 558.7006 & 694.0557 & 4.7602 & 1.4694\\
+\bottomrule\end{tabular}\end{table}\FloatBarrier
+\begin{table}[H]\centering\fontsize{9}{10.3}\selectfont\setlength{\tabcolsep}{4pt}\caption{销售序列：固定起点，B/T为同模型调参前后对照。}\begin{tabular}{llrrrr}\toprule
+模型 & 版本 & MAE & RMSE & sMAPE/\% & MASE\\\midrule
+LSTM & B & 1198.2803 & 1544.6337 & 10.0587 & 3.1515\\
+LSTM & T & 1202.8635 & 1569.5793 & 10.3833 & 3.1636\\
+NBEATS & B & 767.6367 & 1009.5093 & 6.4215 & 2.0189\\
+NBEATS & T & 827.8760 & 1014.7769 & 6.9328 & 2.1774\\
+NHITS & B & 608.4084 & 748.0204 & 5.0783 & 1.6001\\
+NHITS & T & 867.0218 & 1156.1145 & 7.3274 & 2.2803\\
+DLinear & B & 807.8855 & 1004.0359 & 6.7982 & 2.1248\\
+DLinear & T & 636.8246 & 791.6246 & 5.4080 & 1.6749\\
+Autoformer & B & 713.2725 & 961.3100 & 6.0765 & 1.8759\\
+Autoformer & T & 1118.2005 & 1456.3008 & 9.3971 & 2.9409\\
+Informer & B & 2411.8242 & 2854.2632 & 21.6750 & 6.3432\\
+Informer & T & 2074.8698 & 2520.3003 & 18.3694 & 5.4570\\
+Naive & N & 1330.3385 & 1677.9312 & 11.3148 & 3.4988\\
+SeasonalNaive & N & 1385.0462 & 1701.1871 & 11.9472 & 3.6427\\
+\bottomrule\end{tabular}\end{table}\FloatBarrier
+\para{销售序列中，基线NHITS的滚动与固定MAE分别为401.0944和608.4084，优于其调优版本。验证阶段选择的参数未稳定迁移到测试，负结果本身说明小预算搜索与单一验证时期的局限。}
+\clearpage
+\subsection{工业指数：双协议完整成绩}
+\begin{table}[H]\centering\fontsize{9}{10.3}\selectfont\setlength{\tabcolsep}{4pt}\caption{工业指数：滚动起点，B/T为同模型调参前后对照。}\begin{tabular}{llrrrr}\toprule
+模型 & 版本 & MAE & RMSE & sMAPE/\% & MASE\\\midrule
+LSTM & B & 4.1231 & 4.9125 & 4.2761 & 2.2628\\
+LSTM & T & 4.2648 & 4.9792 & 4.4225 & 2.3405\\
+NBEATS & B & 2.1288 & 3.7249 & 2.1888 & 1.1683\\
+NBEATS & T & 2.7051 & 4.1713 & 2.7762 & 1.4845\\
+NHITS & B & 2.0310 & 3.5547 & 2.0970 & 1.1146\\
+NHITS & T & 2.3499 & 3.5479 & 2.4450 & 1.2896\\
+DLinear & B & 4.1599 & 6.0086 & 4.2419 & 2.2830\\
+DLinear & T & 4.4381 & 6.1876 & 4.5432 & 2.4356\\
+Autoformer & B & 3.2190 & 4.9255 & 3.3106 & 1.7666\\
+Autoformer & T & 3.2153 & 4.9237 & 3.3065 & 1.7646\\
+Informer & B & 7.1496 & 8.0047 & 7.5130 & 3.9237\\
+Informer & T & 10.9461 & 11.5458 & 11.7858 & 6.0072\\
+Naive & N & 2.1011 & 3.3388 & 2.1901 & 1.1531\\
+SeasonalNaive & N & 3.4470 & 4.6338 & 3.5883 & 1.8917\\
+\bottomrule\end{tabular}\end{table}\FloatBarrier
+\begin{table}[H]\centering\fontsize{9}{10.3}\selectfont\setlength{\tabcolsep}{4pt}\caption{工业指数：固定起点，B/T为同模型调参前后对照。}\begin{tabular}{llrrrr}\toprule
+模型 & 版本 & MAE & RMSE & sMAPE/\% & MASE\\\midrule
+LSTM & B & 5.0167 & 5.8234 & 5.2068 & 2.7532\\
+LSTM & T & 5.3621 & 6.1788 & 5.5719 & 2.9427\\
+NBEATS & B & 23.7658 & 29.9077 & 20.3644 & 13.0426\\
+NBEATS & T & 41.4624 & 53.3912 & 31.6248 & 22.7545\\
+NHITS & B & 16.2841 & 20.1583 & 14.7558 & 8.9367\\
+NHITS & T & 6.8036 & 7.6292 & 7.1355 & 3.7338\\
+DLinear & B & 17.4730 & 21.3355 & 15.7821 & 9.5892\\
+DLinear & T & 12.9200 & 15.8718 & 12.0769 & 7.0905\\
+Autoformer & B & 8.0086 & 10.4318 & 7.7208 & 4.3951\\
+Autoformer & T & 8.9746 & 10.8690 & 8.6430 & 4.9252\\
+Informer & B & 7.9984 & 8.9466 & 8.4433 & 4.3895\\
+Informer & T & 34.8654 & 37.3403 & 44.3072 & 19.1341\\
+Naive & N & 8.2785 & 9.2277 & 8.7517 & 4.5432\\
+SeasonalNaive & N & 8.8840 & 9.8491 & 9.4312 & 4.8755\\
+\bottomrule\end{tabular}\end{table}\FloatBarrier
+\para{工业指数中基线NHITS的滚动MAE为2.0310，但Naive的RMSE为3.3388，低于NHITS的3.5547。MAE最优并非所有指标占优；固定起点基线LSTM的MAE为5.0167，显示长递推稳定性与局部精度的差异。}
+\clearpage
+\subsection{调参收益与长期失效案例}
+\begin{table}[H]\centering\small\setlength{\tabcolsep}{4pt}\caption{测试MAE的调参收益分布，不用于再次选择。}\label{tab:tuning-benefit}\begin{tabular}{lrrr}\toprule
+协议 & 改善 & 相同 & 变差\\\midrule
+滚动 & 8 & 1 & 9\\
+固定 & 6 & 1 & 11\\
+\bottomrule\end{tabular}\end{table}\FloatBarrier
+\begin{figure}[H]\centering\includegraphics[width=\linewidth,height=.32\textheight,keepaspectratio]{figures/monthly/air_passengers_fixed.png}\caption{AirPassengers固定起点预测：不同模型的基线与调优轨迹；黑线为真实值。}\end{figure}\FloatBarrier
+\begin{figure}[H]\centering\includegraphics[width=\linewidth,height=.32\textheight,keepaspectratio]{figures/monthly/industrial_index_fixed.png}\caption{工业指数固定起点预测。NBEATS、NHITS等存在递推漂移；差异不能仅归因于单一结构。}\end{figure}\FloatBarrier
+\clearpage
+\subsection{搜索轨迹与冻结超参数}
+\para{由表~\ref{tab:tuning-benefit}可见，调参在滚动协议下有8/18组改善、1组相同、9组变差；固定协议下有6/18组改善、1组相同、11组变差。AirPassengers的Autoformer滚动MAE由27.2006变为39.6788，仍保留调优版本。工业指数基线NBEATS滚动MAE为2.1288、固定起点为23.7658；无真实反馈的漂移与长期外推风险一致，但两协议跨度及配对权重不同，不能将全部差值都归为误差累积。}
+\para{4/18组基线的最佳检查点恰在300步预算末端。这只能说明预算内仍可能改善，不能断言已充分收敛，也不能反向断言所有末端检查点均未收敛。每study五个候选、单个末年验证起点不足以稳定估计参数重要性。}
+\begin{table}[H]\centering\fontsize{8.5}{10}\selectfont\setlength{\tabcolsep}{4pt}\caption{AirPassengers：仅按内部验证MAE冻结的超参数。}\begin{tabular}{lrrcrlrr}\toprule
+模型 & \shortstack{B验证\\MAE} & \shortstack{T验证\\MAE} & \mbox{trial} & 回看 & 学习率 & 隐维 & 步数\\\midrule
+LSTM & 15.6465 & 15.0137 & 1 & 24 & 2.77e-03 & 64 & 300\\
+NBEATS & 21.4318 & 13.3074 & 2 & 12 & 2.22e-03 & 64 & 125\\
+NHITS & 14.7724 & 12.9276 & 2 & 12 & 2.22e-03 & 64 & 125\\
+DLinear & 16.8021 & 16.8021 & 0 & 24 & 1.00e-03 & -- & 150\\
+Autoformer & 30.5571 & 13.7422 & 1 & 24 & 2.77e-03 & 64 & 50\\
+Informer & 28.6200 & 18.3497 & 2 & 12 & 2.22e-03 & 64 & 250\\
+\bottomrule\end{tabular}\end{table}\FloatBarrier
+\begin{table}[H]\centering\fontsize{8.5}{10}\selectfont\setlength{\tabcolsep}{4pt}\caption{销售序列：仅按内部验证MAE冻结的超参数。}\begin{tabular}{lrrcrlrr}\toprule
+模型 & \shortstack{B验证\\MAE} & \shortstack{T验证\\MAE} & \mbox{trial} & 回看 & 学习率 & 隐维 & 步数\\\midrule
+LSTM & 616.2299 & 438.7340 & 2 & 12 & 2.22e-03 & 64 & 150\\
+NBEATS & 324.6670 & 218.9830 & 1 & 24 & 2.77e-03 & 64 & 225\\
+NHITS & 327.7414 & 295.9238 & 1 & 24 & 2.77e-03 & 64 & 150\\
+DLinear & 380.4819 & 352.1790 & 1 & 24 & 2.77e-03 & -- & 225\\
+Autoformer & 392.0172 & 388.9908 & 1 & 24 & 2.77e-03 & 64 & 150\\
+Informer & 965.9377 & 747.7679 & 2 & 12 & 2.22e-03 & 64 & 275\\
+\bottomrule\end{tabular}\end{table}\FloatBarrier
+\begin{table}[H]\centering\fontsize{8.5}{10}\selectfont\setlength{\tabcolsep}{4pt}\caption{工业指数：仅按内部验证MAE冻结的超参数。}\begin{tabular}{lrrcrlrr}\toprule
+模型 & \shortstack{B验证\\MAE} & \shortstack{T验证\\MAE} & \mbox{trial} & 回看 & 学习率 & 隐维 & 步数\\\midrule
+LSTM & 2.9659 & 1.1516 & 1 & 24 & 2.77e-03 & 64 & 50\\
+NBEATS & 3.8222 & 3.5310 & 4 & 24 & 3.45e-04 & 64 & 50\\
+NHITS & 3.6356 & 2.6388 & 4 & 24 & 3.45e-04 & 64 & 25\\
+DLinear & 5.6170 & 4.6978 & 3 & 24 & 6.68e-04 & -- & 100\\
+Autoformer & 3.2426 & 3.2426 & 0 & 24 & 1.00e-03 & 64 & 250\\
+Informer & 2.1265 & 1.5039 & 1 & 24 & 2.77e-03 & 64 & 300\\
+\bottomrule\end{tabular}\end{table}\FloatBarrier
+\clearpage\section{子任务6.2：历史回测、冻结外推与独立盲测}
+\para{小时阶段先在内部验证以滚动MAE与固定MAE等权目标保存最佳检查点，再按选定步数在完整开发段重训。随后比较五个候选的历史双协议，按两者原尺度MAE等权平均最低、模型名作为确定性平局规则，选定未来代表。该历史回测用于选模，不能当作未参与选择的独立泛化估计。}
+\begin{table}[H]\centering\small\setlength{\tabcolsep}{4pt}\caption{小时历史短期滚动回测；插补标签不计分。}\begin{tabular}{lrrrr}\toprule
+模型 & MAE & RMSE & sMAPE/\% & MASE\\\midrule
+SeasonalNaive24 & 706.7437 & 1042.7815 & 6.3446 & 0.6411\\
+SeasonalNaive168 & 771.8929 & 1336.2208 & 6.5941 & 0.7002\\
+DLinear & 407.9185 & 608.3779 & 3.6627 & 0.3700\\
+Informer & 429.7492 & 623.4386 & 3.7674 & 0.3899\\
+TimesNet & 318.9424 & 494.2137 & 2.8091 & 0.2893\\
+\bottomrule\end{tabular}\end{table}\FloatBarrier
+\begin{table}[H]\centering\small\setlength{\tabcolsep}{4pt}\caption{小时历史长跨度固定起点回测；插补标签不计分。}\begin{tabular}{lrrrr}\toprule
+模型 & MAE & RMSE & sMAPE/\% & MASE\\\midrule
+SeasonalNaive24 & 1327.3547 & 1717.9997 & 11.8566 & 1.2041\\
+SeasonalNaive168 & 1088.0601 & 1433.6915 & 9.7184 & 0.9870\\
+DLinear & 1476.5890 & 1859.5607 & 13.3012 & 1.3395\\
+Informer & 783.2299 & 1247.9667 & 6.7082 & 0.7105\\
+TimesNet & 1234.7284 & 1759.2352 & 10.3724 & 1.1201\\
+\bottomrule\end{tabular}\end{table}\FloatBarrier
+\para{TimesNet滚动MAE为318.9424，短期误差最低；Informer固定起点MAE为783.2299。两项MAE等权后Informer为606.4895，因而在读取未来答案前冻结为代表方案。该选择兼顾局部预测和真实外推场景，不把较低短期误差直接等同于较好半年预测。}
+\clearpage
+\subsection{批间边界、全历史重训与预测封存}
+\begin{figure}[H]\centering\includegraphics[width=\linewidth,height=.32\textheight,keepaspectratio]{figures/electricity/historical_predictions.png}\caption{盲测前历史双协议预测。上图为首周小时预测，下图为全回测区间日均值；固定起点仅反馈预测。}\end{figure}\FloatBarrier
+\para{TimesNet原生FFT周期选择使用批内平均频谱。将不同时间起点合批，可能使较晚起点的历史影响较早起点的周期选择；因此正式滚动推理强制每批一个起点。早期合批结果已标记invalid并隔离，未纳入最终选择与表格；训练仍使用训练前缀内随机窗口大批量。修复发生于独立答案读取之前。}
+\para{Informer、DLinear、TimesNet的内部验证最佳步数分别为900、700、900。按冻结配置与步数从新初始化出发，使用截至2010年4月30日23:00的完整历史重训，缩放也仅拟合此历史。五个候选的未来预测全部先落盘，再封存文件哈希；不只保留事后表现有利的模型。}
+\begin{table}[H]\centering\small\setlength{\tabcolsep}{4pt}\caption{未来预测格式与封存核验。}\begin{tabular}{ll}\toprule
+项目 & 核验结果\\\midrule
+每份行数 & 4416\\
+开始 & 2010-05-01 00:00:00\\
+结束 & 2010-10-31 23:00:00\\
+时间网格 & 每小时连续、无时区、无重复\\
+缺失与有限性 & 全部通过\\
+极值规则 & 超出[0,5倍历史最大值]只标记不裁剪\\
+五份预测极值标记数 & 0 / 0 / 0 / 0 / 0\\
+\bottomrule\end{tabular}\end{table}\FloatBarrier
+\para{代表预测的完整SHA-256如下，可与JSON及CSV独立核对；它标识封存文件内容，而非模型质量保证。}
+\begin{center}\footnotesize\texttt{656d058b5fc8a63f6c22bf8b638c85a1}\\\texttt{104151c3c2fd65b3d47914938f9a93cf}\end{center}
+\clearpage
+\subsection{最终独立盲测}
+\begin{table}[H]\centering\small\setlength{\tabcolsep}{4pt}\caption{未来4416小时单次盲测；所有方案均在答案读取前封存。}\begin{tabular}{lrrrr}\toprule
+模型 & MAE & RMSE & sMAPE/\% & MASE\\\midrule
+SeasonalNaive24 & 2159.0489 & 2933.4352 & 17.1822 & 2.0838\\
+SeasonalNaive168 & 2451.1433 & 3465.9233 & 19.7704 & 2.3657\\
+DLinear & 2188.3172 & 2967.1699 & 17.3314 & 2.1121\\
+Informer & 1469.5802 & 1879.7207 & 11.6137 & 1.4184\\
+TimesNet & 2062.7763 & 2829.1831 & 16.7709 & 1.9909\\
+\bottomrule\end{tabular}\end{table}\FloatBarrier
+\para{答案工作表包含1463行空时间戳记录，读取时跳过；有效4416个唯一时间戳与预测严格对齐。单次读取后的真值快照用于后续复算与标注为盲测后的制图，不再次打开答案工作簿。代表仍为Informer，未依分数更换配置、检查点或方案。}
+\begin{figure}[H]\centering\includegraphics[width=\linewidth,height=.40\textheight,keepaspectratio]{figures/electricity/blind_predictions.png}\caption{盲测后展示：未来日均预测与首周小时预测。全部预测先封存，黑线仅在最终独立核验后加入。}\end{figure}\FloatBarrier
+\clearpage\section{误差诊断、资源开销与局限性}
+\subsection{误差随步长与周期位置变化}
+\begin{figure}[H]\centering\includegraphics[width=\linewidth,height=.27\textheight,keepaspectratio]{figures/electricity/historical_error_horizon.png}\caption{盲测前误差：左为24小时滚动各lead的MAE，右为固定起点按已过周汇总的MAE；不同信息条件不混排。}\end{figure}\FloatBarrier
+\begin{figure}[H]\centering\includegraphics[width=\linewidth,height=.29\textheight,keepaspectratio]{figures/electricity/historical_hour_weekday_errors.png}\caption{盲测前Informer小时与星期误差热图。颜色分别显示两种协议的条件MAE，非因果特征重要性。}\end{figure}\FloatBarrier
+\para{短期滚动始终接入起点前最新实测负荷，固定起点只能传播此前预测，因此两者的误差随时间呈现不同结构。热图用于定位时段性误差，不能仅凭颜色推断天气、节假日或人为操作的因果作用。}
+\clearpage
+\subsection{残差结构与季节转换}
+\begin{figure}[H]\centering\includegraphics[width=\linewidth,height=.29\textheight,keepaspectratio]{figures/electricity/historical_residual_acf.png}\caption{盲测前代表模型的残差分布与描述性ACF。残差为预测减真实值，插补位置保持缺失，不闭合时间缺口。}\end{figure}\FloatBarrier
+\begin{figure}[H]\centering\includegraphics[width=\linewidth,height=.20\textheight,keepaspectratio]{figures/electricity/blind_errors.png}\caption{盲测后Informer误差：小时×星期条件MAE与各月MAE。所有展示仅用于诊断，不触发重新训练。}\end{figure}\FloatBarrier
+\begin{table}[H]\centering\small\setlength{\tabcolsep}{4pt}\caption{盲测后各月误差；偏差为预测减真实值。}\begin{tabular}{lrr}\toprule
+月份 & MAE & 平均偏差\\\midrule
+2010-05 & 1080.7149 & -480.4681\\
+2010-06 & 1652.3129 & 527.2802\\
+2010-07 & 1234.3723 & -19.7085\\
+2010-08 & 1422.1278 & 298.3810\\
+2010-09 & 2162.8330 & 2000.7539\\
+2010-10 & 1293.3781 & 1286.0226\\
+\bottomrule\end{tabular}\end{table}\FloatBarrier
+\para{9月平均高估2000.7539，10月高估1286.0226；代表模型历史固定起点MAE为783.2299，未来盲测为1469.5802。两区间起点、跨度、季节覆盖与训练数据量不同，不能把差异直接解释为模型退化或改进。季节负荷转变与递推偏移是合理分析方向；没有实测温度与天气协变量，温度驱动仅是待验证假设。}
+\clearpage
+\subsection{实测资源与收敛边界}
+\begin{table}[H]\centering\fontsize{9}{10.5}\selectfont\setlength{\tabcolsep}{4pt}\caption{月度固定基线：选择训练阶段的实际记录，时间与显存不可外推为算力排名。}\begin{tabular}{llrrrr}\toprule
+数据 & 模型 & 最佳步 & 秒 & allocated/MiB & reserved/MiB\\\midrule
+AP & LSTM & 300 & 1.404 & 35.70 & 58.00\\
+AP & NBEATS & 175 & 2.034 & 17.10 & 40.00\\
+AP & NHITS & 250 & 1.975 & 17.10 & 40.00\\
+AP & DLinear & 150 & 0.625 & 16.31 & 40.00\\
+AP & Autoformer & 300 & 11.124 & 55.48 & 80.00\\
+AP & Informer & 250 & 6.400 & 36.69 & 56.00\\
+销售 & LSTM & 275 & 1.138 & 35.72 & 58.00\\
+销售 & NBEATS & 100 & 2.588 & 17.12 & 40.00\\
+销售 & NHITS & 275 & 2.690 & 17.12 & 40.00\\
+销售 & DLinear & 300 & 0.956 & 16.33 & 40.00\\
+销售 & Autoformer & 175 & 10.746 & 55.50 & 80.00\\
+销售 & Informer & 225 & 5.986 & 36.71 & 56.00\\
+指数 & LSTM & 100 & 0.948 & 35.82 & 58.00\\
+指数 & NBEATS & 100 & 2.327 & 17.22 & 40.00\\
+指数 & NHITS & 25 & 2.167 & 17.23 & 40.00\\
+指数 & DLinear & 75 & 0.688 & 16.43 & 40.00\\
+指数 & Autoformer & 250 & 9.719 & 55.60 & 80.00\\
+指数 & Informer & 300 & 5.489 & 36.81 & 56.00\\
+\bottomrule\end{tabular}\end{table}\FloatBarrier
+\begin{table}[H]\centering\fontsize{8.5}{10}\selectfont\setlength{\tabcolsep}{4pt}\caption{小时选择训练与最终全历史重训分别计时。}\begin{tabular}{lrrlrl}\toprule
+模型 & 批量 & 选择秒 & 选择A/R MiB & 重训秒 & 重训A/R MiB\\\midrule
+DLinear & 1024 & 3.626 & 33.71/46.00 & 1.980 & 33.28/46.00\\
+Informer & 512 & 51.141 & 514.00/616.00 & 43.306 & 515.15/604.00\\
+TimesNet & 256 & 41.554 & 172.35/254.00 & 32.842 & 171.66/240.00\\
+\bottomrule\end{tabular}\end{table}\FloatBarrier
+\para{A/R分别表示allocated与reserved峰值，$1\text{ MiB}=2^{20}\text{ 字节}$。耗时含训练、验证和恢复检查点I/O，小时记录另含GPU采样；不含初始化与张量准备。Informer全历史重训曾因修复滚动推理口径暂停并从保存状态恢复，累计活跃耗时不含暂停间隔，不能冒称连续墙钟计时。}
+\para{小时批量按实测前反向窗口吞吐选择，DLinear为1024、Informer为512、TimesNet为256。TimesNet选择训练日志中的GPU利用率最高采样93\%；这不是全程平均值或持续100\%保证。极小模型、验证、串行递推与I/O均会限制占用；不通过无效计算凑满GPU。单随机种子、有限步数、单周内部验证、单末年月度验证和缺少外部协变量限制结果稳定性；没有开展显著性检验或预测区间覆盖评估。}
+\clearpage\section{复现路径与交付清单}
+\para{所有命令从项目根目录执行，使用独立环境入口。训练与搜索结果、SQLite study、参数快照、恢复检查点及预测文件按模块分开保留。已盲测的小时运行禁止重新训练和选模；复核只读取封存预测与真值快照，不能再次打开独立答案来试探新方案。}
+\begin{lstlisting}[style=core,language={},numbers=none]
+# Monthly: existing completed runs are reused
+.\runs\task06_env\Scripts\python.exe -m src.task06_forecasting.run_monthly --with-tuning
+# Hourly: completed blind run verifies saved artifacts only
+.\runs\task06_env\Scripts\python.exe -m src.task06_forecasting.run_electricity --with-blind
+# Independent verification, without reopening answers
+.\runs\task06_env\Scripts\python.exe -m src.task06_forecasting.verify_monthly
+.\runs\task06_env\Scripts\python.exe -m src.task06_forecasting.verify_electricity
+\end{lstlisting}
+\begin{table}[H]\centering\small\setlength{\tabcolsep}{4pt}\caption{独立复核落盘结果。}\begin{tabular}{lr}\toprule
+核验项目 & 数量/状态\\\midrule
+月度检查点哈希 & 36\\
+月度预测文件复算 & 84\\
+小时历史检查点 & 6\\
+小时最终检查点 & 3\\
+小时未来预测文件 & 5\\
+每份未来行数 & 4416\\
+小时代表方案未更改 & 通过\\
+独立答案未重复打开 & 通过\\
+\bottomrule\end{tabular}\end{table}\FloatBarrier
+\para{主要交付为本PDF、LaTeX及自动构建脚本，三阶段记录、月度/小时JSON核验结果、冻结清单与预测CSV。18张原始图均保留，正文精选10张；其中小时7张历史图已在盲测前封存，2张盲测后图有明确标记。未嵌入的月度学习曲线与其余周期分析图可作为答辩补充证据，不能把未展示误认为未生成。}
+\para{数值表直接从JSON生成，来源哈希清单保存于report\_sources.json；附录引用真实源码的语法树等价排版副本，仅规范空格与语句换行，原文件不改动。正文未重跑训练或独立答案计分。后续改进应作为新的、重新定义评价边界的研究，不可覆盖当前冻结结果或将事后探索冒称原始盲测。}
+\clearpage\appendix\section{核心代码与边界说明}
+\subsection{顺序切分与窗口数}
+\para{顺序切分与窗口数量。实际小时切分另按原始行的时间戳保留边界。}
+\lstinputlisting[style=core]{appendix_code/part_1.py}
+\subsection{固定起点递推}
+\para{固定起点仅把预测回填到buffer，不接入未来真值。}
+\lstinputlisting[style=core]{appendix_code/part_2.py}
+\subsection{小时预测与日历特征}
+\para{小时递推只生成已知日历特征，目标历史只追加预测。}
+\lstinputlisting[style=core]{appendix_code/part_3.py}
+\clearpage
+\subsection{封存文件校验}
+\para{盲测读取器之前验证清单、预测、时间索引与检查点哈希。}
+\lstinputlisting[style=core]{appendix_code/part_4.py}
+\end{document}

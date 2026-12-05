@@ -1,0 +1,22 @@
+{
+  "basis": "original monthly rows",
+  "n": 1250,
+  "development_n": 1000,
+  "test_n": 250,
+  "internal_train_n": 988,
+  "internal_validation_n": 12,
+  "train_end_exclusive": 988,
+  "development_end_exclusive": 1000,
+  "internal_train_last": "2001-04-01 00:00:00",
+  "validation_first": "2001-05-01 00:00:00",
+  "development_last": "2002-04-01 00:00:00",
+  "test_first": "2002-05-01 00:00:00",
+  "test_last": "2023-02-01 00:00:00",
+  "input_size": 24,
+  "horizon": 12,
+  "available_training_windows": 953,
+  "available_validation_windows": 1,
+  "original_row_80pct": 1000,
+  "original_row_test_count": 250,
+  "smoke_protocol": "single fixed-origin first validation block; no test evaluation"
+}

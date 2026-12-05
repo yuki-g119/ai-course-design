@@ -1,0 +1,14 @@
+{
+  "start": "2010-05-01 00:00:00",
+  "end": "2010-10-31 23:00:00",
+  "hours": 4416,
+  "history_available_until": "2010-04-30 23:00:00",
+  "timezone": null,
+  "target_values_used": false,
+  "long_backtest_candidate": {
+    "forecast_start": "2009-05-01 00:00:00",
+    "forecast_end": "2009-10-31 23:00:00",
+    "training_rule": "strict prefix before backtest start",
+    "status": "design only, not run"
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "basis": "original-row floor(0.8*N) timestamp preserved on causally regularized grid; leading missing hour excluded",
+  "n": 52583,
+  "development_n": 42065,
+  "test_n": 10518,
+  "internal_train_n": 41897,
+  "internal_validation_n": 168,
+  "train_end_exclusive": 41897,
+  "development_end_exclusive": 42065,
+  "internal_train_last": "2009-02-09 17:00:00",
+  "validation_first": "2009-02-09 18:00:00",
+  "development_last": "2009-02-16 17:00:00",
+  "test_first": "2009-02-16 18:00:00",
+  "test_last": "2010-04-30 23:00:00",
+  "input_size": 168,
+  "horizon": 24,
+  "available_training_windows": 41706,
+  "available_validation_windows": 145,
+  "original_row_80pct": 42056,
+  "original_row_test_count": 10515,
+  "smoke_protocol": "single fixed-origin first validation block; no test evaluation"
+}

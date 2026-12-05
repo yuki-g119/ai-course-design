@@ -1,0 +1,27 @@
+{
+  "class": "Informer",
+  "mase_period": 168,
+  "mase_scale": 1102.3417225817236,
+  "selection_backtest_not_independent_test": true,
+  "rolling": {
+    "mae": 429.7492344731302,
+    "rmse": 623.4386477410552,
+    "smape_percent": 3.767350757797693,
+    "mase": 0.38985119193950324,
+    "rows": 10512,
+    "scored_rows": 10509,
+    "seconds": 0.5991161999991164,
+    "sha256": "b2668684b611c13aea938371187c4cfb32eae04b957e610d09b36ef148c7f173"
+  },
+  "fixed": {
+    "mae": 783.2298503997266,
+    "rmse": 1247.9667480122082,
+    "smape_percent": 6.708186359222893,
+    "mase": 0.7105145658148313,
+    "rows": 10518,
+    "scored_rows": 10515,
+    "seconds": 5.092986700008623,
+    "sha256": "aacca664a558b1fe89dc6834d982041f2993db4754f016ac295df7435e39476c"
+  },
+  "selection_score": 606.4895424364283
+}

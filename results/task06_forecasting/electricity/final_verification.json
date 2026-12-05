@@ -1,0 +1,19 @@
+{
+  "utc": "2026-12-05T06:17:56.605657+00:00",
+  "manifest_sha256": "156bfb9195efbd1ca4827af6bad64648d2cddf29128b50b28ede45f1ade02aae",
+  "prediction_files": 5,
+  "rows_each": 4416,
+  "historical_checkpoint_hashes_verified": 6,
+  "final_checkpoint_hashes_verified": 3,
+  "historical_metrics_recomputed": true,
+  "source_hash_unchanged": true,
+  "timesnet_origin_batch": 1,
+  "code_sha256": {
+    "src\\task06_forecasting\\forecast.py": "95012df3366e4712af44e49fef747bd3665400df3c0a4a7bbcf3f4c087368cd7",
+    "src\\task06_forecasting\\electricity.py": "8c4c4ada6053bf2641b36889a820d39d8ee2571608c91523281252ff677dcfde",
+    "configs\\task06_forecasting\\electricity\\formal.yaml": "541db8ac465f9e809991657b47f601e7d62ce68d28869c6f9676d134a3c8873f"
+  },
+  "blind_metrics_recomputed": true,
+  "independent_answer_reopened": false,
+  "representative_unchanged": true
+}

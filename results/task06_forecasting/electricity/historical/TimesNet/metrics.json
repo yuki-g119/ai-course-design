@@ -1,0 +1,28 @@
+{
+  "class": "TimesNet",
+  "mase_period": 168,
+  "mase_scale": 1102.3417225817236,
+  "selection_backtest_not_independent_test": true,
+  "timesnet_rolling_origin_batch": 1,
+  "rolling": {
+    "mae": 318.9423843922471,
+    "rmse": 494.2136545339537,
+    "smape_percent": 2.809135804323919,
+    "mase": 0.2893316816905675,
+    "rows": 10512,
+    "scored_rows": 10509,
+    "seconds": 2.9954247000277974,
+    "sha256": "bd32eb26cb9e5dd8429d15a7038464f8648cf67a70dfe294576d9951f7993acd"
+  },
+  "fixed": {
+    "mae": 1234.728408727859,
+    "rmse": 1759.2351798414988,
+    "smape_percent": 10.372365824746108,
+    "mase": 1.120095868127064,
+    "rows": 10518,
+    "scored_rows": 10515,
+    "seconds": 4.206224000023212,
+    "sha256": "fa5d49f6d250331c3e2bf195490711d5fce571378e4ed06879d91d019ca8d775"
+  },
+  "selection_score": 776.835396560053
+}

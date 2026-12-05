@@ -1,0 +1,27 @@
+{
+  "class": "SeasonalNaive24",
+  "mase_period": 168,
+  "mase_scale": 1102.3417225817236,
+  "selection_backtest_not_independent_test": true,
+  "rolling": {
+    "mae": 706.7437434579884,
+    "rmse": 1042.7814959344998,
+    "smape_percent": 6.34457310103629,
+    "mase": 0.6411294510406169,
+    "rows": 10512,
+    "scored_rows": 10509,
+    "seconds": 0.43959819999872707,
+    "sha256": "3b00d8cf9b9abc7706b84d947023db67edf81790150fd283bbf253fac6c76bc5"
+  },
+  "fixed": {
+    "mae": 1327.3547313361864,
+    "rmse": 1717.99965393965,
+    "smape_percent": 11.85662698907396,
+    "mase": 1.2041227363031077,
+    "rows": 10518,
+    "scored_rows": 10515,
+    "seconds": 0.033013800013577566,
+    "sha256": "8dcd2e9f604d2782a32c29f72815db71a66005d5b5ec64e9408c818a3d56502f"
+  },
+  "selection_score": 1017.0492373970874
+}

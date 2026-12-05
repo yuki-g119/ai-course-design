@@ -1,0 +1,95 @@
+{
+  "dataset": "industrial_index",
+  "class": "DLinear",
+  "course_name": "Dlinear",
+  "best_trial": 3,
+  "best_params": {
+    "input_size": 24,
+    "learning_rate": 0.000667733415294117,
+    "hidden_size": 64
+  },
+  "validation_mae": 4.697822588094076,
+  "selected_run": "runs\\task06_forecasting\\monthly\\tuning\\trial_3\\industrial_index\\DLinear\\result.json",
+  "max_trials": 5,
+  "study_seconds_limit": 180,
+  "trial_seconds_limit": 60,
+  "baseline_reused_as_trial_zero": true,
+  "test_used": false,
+  "search_space": {
+    "input_size": "{\"name\": \"CategoricalDistribution\", \"attributes\": {\"choices\": [12, 24]}}",
+    "learning_rate": "{\"name\": \"FloatDistribution\", \"attributes\": {\"step\": null, \"low\": 0.0001, \"high\": 0.003, \"log\": true}}"
+  },
+  "trials": [
+    {
+      "number": 0,
+      "state": "COMPLETE",
+      "value": 5.617036200968425,
+      "params": {
+        "input_size": 24,
+        "learning_rate": 0.001
+      },
+      "seconds": 0.0,
+      "user_attrs": {
+        "best_step": 75,
+        "run_tag": "baseline",
+        "source": "reused_baseline_no_new_training"
+      }
+    },
+    {
+      "number": 1,
+      "state": "COMPLETE",
+      "value": 5.40027238667806,
+      "params": {
+        "input_size": 24,
+        "learning_rate": 0.002770824524450534
+      },
+      "seconds": 3.385403,
+      "user_attrs": {
+        "best_step": 300,
+        "run_tag": "tuning/trial_1"
+      }
+    },
+    {
+      "number": 2,
+      "state": "COMPLETE",
+      "value": 5.3112214579264325,
+      "params": {
+        "input_size": 24,
+        "learning_rate": 0.0028756221828628204
+      },
+      "seconds": 4.264748,
+      "user_attrs": {
+        "best_step": 300,
+        "run_tag": "tuning/trial_2"
+      }
+    },
+    {
+      "number": 3,
+      "state": "COMPLETE",
+      "value": 4.697822588094076,
+      "params": {
+        "input_size": 24,
+        "learning_rate": 0.000667733415294117
+      },
+      "seconds": 2.468448,
+      "user_attrs": {
+        "best_step": 100,
+        "run_tag": "tuning/trial_3"
+      }
+    },
+    {
+      "number": 4,
+      "state": "PRUNED",
+      "value": 38.32824438349406,
+      "params": {
+        "input_size": 12,
+        "learning_rate": 0.0003862439963903667
+      },
+      "seconds": 1.924096,
+      "user_attrs": {
+        "run_tag": "tuning/trial_4",
+        "stop_reason": "median_pruner"
+      }
+    }
+  ]
+}
