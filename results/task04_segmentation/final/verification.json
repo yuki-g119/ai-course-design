@@ -1,0 +1,9 @@
+{
+  "passed": true,
+  "models": 6,
+  "images_per_model": 143,
+  "saved_predictions_checked": 858,
+  "metrics_independently_recomputed": true,
+  "frozen_hashes_match": true,
+  "extra_model_inference": false
+}

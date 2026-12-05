@@ -1,0 +1,86 @@
+[
+  {
+    "architecture": "unet",
+    "micro_batch": 8,
+    "size_wh": [
+      512,
+      384
+    ],
+    "precision": "bf16",
+    "loss": "CE+Dice",
+    "status": "passed",
+    "samples_per_second": 48.349713475293186,
+    "allocated_mib": 1810.65771484375,
+    "reserved_mib": 1914.0
+  },
+  {
+    "architecture": "unet",
+    "micro_batch": 16,
+    "size_wh": [
+      512,
+      384
+    ],
+    "precision": "bf16",
+    "loss": "CE+Dice",
+    "status": "passed",
+    "samples_per_second": 49.82357782476673,
+    "allocated_mib": 3272.2373046875,
+    "reserved_mib": 3476.0
+  },
+  {
+    "architecture": "unet",
+    "micro_batch": 32,
+    "size_wh": [
+      512,
+      384
+    ],
+    "precision": "bf16",
+    "loss": "CE+Dice",
+    "status": "passed",
+    "samples_per_second": 50.16553581716173,
+    "allocated_mib": 6193.7314453125,
+    "reserved_mib": 6534.0
+  },
+  {
+    "architecture": "deeplabv3plus",
+    "micro_batch": 8,
+    "size_wh": [
+      512,
+      384
+    ],
+    "precision": "bf16",
+    "loss": "CE+Dice",
+    "status": "passed",
+    "samples_per_second": 65.52836613411505,
+    "allocated_mib": 1633.96044921875,
+    "reserved_mib": 1754.0
+  },
+  {
+    "architecture": "deeplabv3plus",
+    "micro_batch": 16,
+    "size_wh": [
+      512,
+      384
+    ],
+    "precision": "bf16",
+    "loss": "CE+Dice",
+    "status": "passed",
+    "samples_per_second": 65.74374321462409,
+    "allocated_mib": 2754.2001953125,
+    "reserved_mib": 2944.0
+  },
+  {
+    "architecture": "deeplabv3plus",
+    "micro_batch": 32,
+    "size_wh": [
+      512,
+      384
+    ],
+    "precision": "bf16",
+    "loss": "CE+Dice",
+    "status": "passed",
+    "samples_per_second": 64.9822720242258,
+    "allocated_mib": 5187.46630859375,
+    "reserved_mib": 5676.0
+  }
+]

@@ -1,0 +1,378 @@
+{
+  "scope": "six fixed validation images; single cold development runs, not formal benchmark",
+  "test_accessed": false,
+  "results": [
+    {
+      "id": "0000059",
+      "prompt_components": 10,
+      "automatic": {
+        "count": 43,
+        "areas": [
+          6435,
+          276,
+          102,
+          226,
+          298,
+          5813,
+          3236,
+          890,
+          278,
+          5373,
+          179,
+          294,
+          238,
+          225,
+          388,
+          179,
+          357,
+          625,
+          451,
+          164,
+          208,
+          109,
+          275,
+          293,
+          62,
+          93,
+          180,
+          3015,
+          2040,
+          86,
+          153,
+          204,
+          257,
+          47,
+          100,
+          44,
+          130,
+          496,
+          69,
+          166,
+          36,
+          59,
+          127
+        ],
+        "area_quantiles": [
+          36.0,
+          225.0,
+          2820.000000000004,
+          6435.0
+        ],
+        "uncovered_fraction": 0.570546875,
+        "seconds": 2.5858800999994855,
+        "allocated_mib": 2769.96142578125,
+        "reserved_mib": 3096.0
+      },
+      "prompt_encoding_seconds": 0.3427601000003051,
+      "box": {
+        "decode_seconds": 0.040967699998873286,
+        "uncovered_fraction": 0.1026953125,
+        "valid_gt_uncovered_fraction": 0.1026953125,
+        "allocated_mib": 629.90478515625,
+        "reserved_mib": 3096.0,
+        "actual_final_batch": 8,
+        "oom_retries": []
+      },
+      "point": {
+        "decode_seconds": 0.033036999997420935,
+        "uncovered_fraction": 0.6654296875,
+        "valid_gt_uncovered_fraction": 0.6654296875,
+        "allocated_mib": 629.9052734375,
+        "reserved_mib": 3096.0,
+        "actual_final_batch": 8,
+        "oom_retries": []
+      }
+    },
+    {
+      "id": "0000176",
+      "prompt_components": 13,
+      "automatic": {
+        "count": 20,
+        "areas": [
+          328,
+          41,
+          528,
+          55,
+          135,
+          230,
+          77,
+          283,
+          173,
+          332,
+          440,
+          225,
+          960,
+          70,
+          237,
+          251,
+          407,
+          207,
+          180,
+          487
+        ],
+        "area_quantiles": [
+          41.0,
+          233.5,
+          491.1000000000001,
+          960.0
+        ],
+        "uncovered_fraction": 0.9328776041666667,
+        "seconds": 1.2583967999999004,
+        "allocated_mib": 2769.96142578125,
+        "reserved_mib": 3096.0
+      },
+      "prompt_encoding_seconds": 0.34329280000019935,
+      "box": {
+        "decode_seconds": 0.042816299999685725,
+        "uncovered_fraction": 0.08916666666666667,
+        "valid_gt_uncovered_fraction": 0.08916666666666667,
+        "allocated_mib": 629.90478515625,
+        "reserved_mib": 3096.0,
+        "actual_final_batch": 8,
+        "oom_retries": []
+      },
+      "point": {
+        "decode_seconds": 0.03970559999652323,
+        "uncovered_fraction": 0.28625,
+        "valid_gt_uncovered_fraction": 0.28625,
+        "allocated_mib": 629.9052734375,
+        "reserved_mib": 3096.0,
+        "actual_final_batch": 8,
+        "oom_retries": []
+      }
+    },
+    {
+      "id": "0000697",
+      "prompt_components": 16,
+      "automatic": {
+        "count": 38,
+        "areas": [
+          5334,
+          796,
+          1207,
+          1312,
+          283,
+          3801,
+          398,
+          267,
+          1019,
+          96,
+          749,
+          51,
+          66,
+          521,
+          116,
+          243,
+          6098,
+          172,
+          82,
+          932,
+          43,
+          278,
+          198,
+          444,
+          339,
+          278,
+          287,
+          1445,
+          47,
+          222,
+          1171,
+          87,
+          400,
+          60,
+          35,
+          74,
+          56,
+          1277
+        ],
+        "area_quantiles": [
+          35.0,
+          280.5,
+          1351.9000000000005,
+          6098.0
+        ],
+        "uncovered_fraction": 0.6136647727272727,
+        "seconds": 1.2538432000001194,
+        "allocated_mib": 2769.77392578125,
+        "reserved_mib": 3096.0
+      },
+      "prompt_encoding_seconds": 0.3937694000014744,
+      "box": {
+        "decode_seconds": 0.049092600002040854,
+        "uncovered_fraction": 0.08767045454545455,
+        "valid_gt_uncovered_fraction": 0.08767045454545455,
+        "allocated_mib": 639.90625,
+        "reserved_mib": 3096.0,
+        "actual_final_batch": 8,
+        "oom_retries": []
+      },
+      "point": {
+        "decode_seconds": 0.05276660000163247,
+        "uncovered_fraction": 0.35518465909090907,
+        "valid_gt_uncovered_fraction": 0.35518465909090907,
+        "allocated_mib": 639.90673828125,
+        "reserved_mib": 3096.0,
+        "actual_final_batch": 8,
+        "oom_retries": []
+      }
+    },
+    {
+      "id": "0001677",
+      "prompt_components": 10,
+      "automatic": {
+        "count": 15,
+        "areas": [
+          17821,
+          19765,
+          672,
+          782,
+          223,
+          1026,
+          306,
+          12658,
+          852,
+          522,
+          316,
+          102,
+          142,
+          3368,
+          2135
+        ],
+        "area_quantiles": [
+          102.0,
+          782.0,
+          15755.8,
+          19765.0
+        ],
+        "uncovered_fraction": 0.34036458333333336,
+        "seconds": 1.6044059000014386,
+        "allocated_mib": 2769.96142578125,
+        "reserved_mib": 3098.0
+      },
+      "prompt_encoding_seconds": 0.36585310000009486,
+      "box": {
+        "decode_seconds": 0.039891599997645244,
+        "uncovered_fraction": 0.041354166666666664,
+        "valid_gt_uncovered_fraction": 0.04135470513938984,
+        "allocated_mib": 629.90478515625,
+        "reserved_mib": 3096.0,
+        "actual_final_batch": 8,
+        "oom_retries": []
+      },
+      "point": {
+        "decode_seconds": 0.07003999999869848,
+        "uncovered_fraction": 0.12329427083333333,
+        "valid_gt_uncovered_fraction": 0.12329587624838866,
+        "allocated_mib": 629.9052734375,
+        "reserved_mib": 3096.0,
+        "actual_final_batch": 8,
+        "oom_retries": []
+      }
+    },
+    {
+      "id": "0005079",
+      "prompt_components": 5,
+      "automatic": {
+        "count": 9,
+        "areas": [
+          31518,
+          39234,
+          71344,
+          1263,
+          3663,
+          1700,
+          253,
+          97,
+          47
+        ],
+        "area_quantiles": [
+          47.0,
+          1700.0,
+          45656.00000000001,
+          71344.0
+        ],
+        "uncovered_fraction": 0.021640625,
+        "seconds": 1.6058389999998326,
+        "allocated_mib": 2769.96142578125,
+        "reserved_mib": 3098.0
+      },
+      "prompt_encoding_seconds": 0.35804429999916465,
+      "box": {
+        "decode_seconds": 0.017175099997984944,
+        "uncovered_fraction": 0.031510416666666666,
+        "valid_gt_uncovered_fraction": 0.031510416666666666,
+        "allocated_mib": 533.85791015625,
+        "reserved_mib": 3096.0,
+        "actual_final_batch": 8,
+        "oom_retries": []
+      },
+      "point": {
+        "decode_seconds": 0.02005279999866616,
+        "uncovered_fraction": 0.05260416666666667,
+        "valid_gt_uncovered_fraction": 0.05260416666666667,
+        "allocated_mib": 533.8583984375,
+        "reserved_mib": 3096.0,
+        "actual_final_batch": 8,
+        "oom_retries": []
+      }
+    },
+    {
+      "id": "0006575",
+      "prompt_components": 6,
+      "automatic": {
+        "count": 19,
+        "areas": [
+          281,
+          1141,
+          815,
+          655,
+          198,
+          127,
+          2323,
+          54,
+          201,
+          145,
+          54,
+          793,
+          321,
+          222,
+          360,
+          146,
+          637,
+          199,
+          7
+        ],
+        "area_quantiles": [
+          7.0,
+          222.0,
+          880.1999999999998,
+          2323.0
+        ],
+        "uncovered_fraction": 0.9018489583333333,
+        "seconds": 1.3133072000018728,
+        "allocated_mib": 2769.96142578125,
+        "reserved_mib": 3096.0
+      },
+      "prompt_encoding_seconds": 0.36216560000320897,
+      "box": {
+        "decode_seconds": 0.023266500000318047,
+        "uncovered_fraction": 0.05748697916666667,
+        "valid_gt_uncovered_fraction": 0.04743066428092149,
+        "allocated_mib": 565.87353515625,
+        "reserved_mib": 3096.0,
+        "actual_final_batch": 8,
+        "oom_retries": []
+      },
+      "point": {
+        "decode_seconds": 0.02160850000291248,
+        "uncovered_fraction": 0.2196484375,
+        "valid_gt_uncovered_fraction": 0.16305077163945425,
+        "allocated_mib": 565.8740234375,
+        "reserved_mib": 3096.0,
+        "actual_final_batch": 8,
+        "oom_retries": []
+      }
+    }
+  ]
+}

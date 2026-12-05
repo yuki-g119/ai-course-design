@@ -1,0 +1,104 @@
+{
+  "selection": "first two test ids plus U2 lowest mountain/foreground IoU; descriptive after frozen evaluation",
+  "class_cases": [
+    {
+      "class_id": 6,
+      "selection": "U2 lowest per-image class IoU, ties by id",
+      "examples": [
+        {
+          "id": "0101434",
+          "iou": 0.0
+        },
+        {
+          "id": "0101463",
+          "iou": 0.0
+        },
+        {
+          "id": "0102039",
+          "iou": 0.0
+        },
+        {
+          "id": "1000351",
+          "iou": 0.0
+        },
+        {
+          "id": "1100005",
+          "iou": 0.0
+        },
+        {
+          "id": "3000076",
+          "iou": 0.0
+        },
+        {
+          "id": "3002411",
+          "iou": 0.0
+        },
+        {
+          "id": "5000126",
+          "iou": 0.0
+        },
+        {
+          "id": "5000200",
+          "iou": 0.0
+        },
+        {
+          "id": "6000026",
+          "iou": 0.0
+        }
+      ]
+    },
+    {
+      "class_id": 7,
+      "selection": "U2 lowest per-image class IoU, ties by id",
+      "examples": [
+        {
+          "id": "5000126",
+          "iou": 0.0
+        },
+        {
+          "id": "5000188",
+          "iou": 0.0
+        },
+        {
+          "id": "5000198",
+          "iou": 0.0
+        },
+        {
+          "id": "5000200",
+          "iou": 0.0
+        },
+        {
+          "id": "5000201",
+          "iou": 0.0
+        },
+        {
+          "id": "6000032",
+          "iou": 0.0
+        },
+        {
+          "id": "6000255",
+          "iou": 0.026740237691001697
+        },
+        {
+          "id": "6000292",
+          "iou": 0.15639545708434183
+        },
+        {
+          "id": "8003836",
+          "iou": 0.19919090733962627
+        },
+        {
+          "id": "6000034",
+          "iou": 0.22688346883468835
+        }
+      ]
+    }
+  ],
+  "figure_ids": [
+    "0000382",
+    "0000631",
+    "0101434",
+    "5000126"
+  ],
+  "annotation_risk": "6000117/6000324 exact duplicated test RGB with differing labels retained by frozen protocol"
+}

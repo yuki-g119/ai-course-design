@@ -1,0 +1,2741 @@
+{
+  "id": "5000128",
+  "components": 156,
+  "encoding": {
+    "seconds": 0.3670936000016809,
+    "allocated_mib": 2769.96142578125,
+    "reserved_mib": 3096.0
+  },
+  "box": {
+    "metrics": {
+      "confusion_with_reject": [
+        [
+          2728,
+          3320,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          60
+        ],
+        [
+          240,
+          38796,
+          0,
+          24,
+          0,
+          0,
+          0,
+          45,
+          1144
+        ],
+        [
+          0,
+          7,
+          15568,
+          79,
+          0,
+          0,
+          0,
+          190,
+          595
+        ],
+        [
+          0,
+          0,
+          16,
+          9318,
+          0,
+          0,
+          0,
+          142,
+          239
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          22,
+          41,
+          500,
+          0,
+          0,
+          0,
+          2848,
+          878
+        ]
+      ],
+      "miou": 0.7553595649586407,
+      "macro_dice": 0.844209517722935,
+      "mean_pixel_accuracy": 0.7961405891574389,
+      "pixel_accuracy": 0.901796875,
+      "valid_gt_uncovered_fraction": 0.03796875
+    },
+    "regions": [
+      {
+        "component_id": 0,
+        "class_id": 0,
+        "area": 840,
+        "sam_quality": 0.8823205232620239,
+        "iou": 0.47545454545454546,
+        "dice": 0.6444855206407887
+      },
+      {
+        "component_id": 1,
+        "class_id": 0,
+        "area": 65,
+        "sam_quality": 0.8490070104598999,
+        "iou": 0.4857142857142857,
+        "dice": 0.6538461538461539
+      },
+      {
+        "component_id": 2,
+        "class_id": 0,
+        "area": 95,
+        "sam_quality": 0.855469822883606,
+        "iou": 0.594059405940594,
+        "dice": 0.7453416149068323
+      },
+      {
+        "component_id": 3,
+        "class_id": 0,
+        "area": 70,
+        "sam_quality": 0.8459596633911133,
+        "iou": 0.5855855855855856,
+        "dice": 0.7386363636363636
+      },
+      {
+        "component_id": 4,
+        "class_id": 0,
+        "area": 30,
+        "sam_quality": 0.7754369378089905,
+        "iou": 0.6585365853658537,
+        "dice": 0.7941176470588235
+      },
+      {
+        "component_id": 5,
+        "class_id": 0,
+        "area": 81,
+        "sam_quality": 0.9072844982147217,
+        "iou": 0.39880952380952384,
+        "dice": 0.5702127659574469
+      },
+      {
+        "component_id": 6,
+        "class_id": 0,
+        "area": 40,
+        "sam_quality": 0.8983343839645386,
+        "iou": 0.6,
+        "dice": 0.75
+      },
+      {
+        "component_id": 7,
+        "class_id": 0,
+        "area": 38,
+        "sam_quality": 0.8351934552192688,
+        "iou": 0.5263157894736842,
+        "dice": 0.6896551724137931
+      },
+      {
+        "component_id": 8,
+        "class_id": 0,
+        "area": 178,
+        "sam_quality": 0.8293965458869934,
+        "iou": 0.5627376425855514,
+        "dice": 0.7201946472019465
+      },
+      {
+        "component_id": 9,
+        "class_id": 0,
+        "area": 15,
+        "sam_quality": 0.8036162257194519,
+        "iou": 0.5555555555555556,
+        "dice": 0.7142857142857143
+      },
+      {
+        "component_id": 10,
+        "class_id": 0,
+        "area": 9,
+        "sam_quality": 0.8277556300163269,
+        "iou": 0.6,
+        "dice": 0.75
+      },
+      {
+        "component_id": 11,
+        "class_id": 0,
+        "area": 26,
+        "sam_quality": 0.863271951675415,
+        "iou": 0.34375,
+        "dice": 0.5116279069767442
+      },
+      {
+        "component_id": 12,
+        "class_id": 0,
+        "area": 25,
+        "sam_quality": 0.8205409049987793,
+        "iou": 0.5294117647058824,
+        "dice": 0.6923076923076923
+      },
+      {
+        "component_id": 13,
+        "class_id": 0,
+        "area": 9,
+        "sam_quality": 0.8325779438018799,
+        "iou": 0.6428571428571429,
+        "dice": 0.782608695652174
+      },
+      {
+        "component_id": 14,
+        "class_id": 0,
+        "area": 9,
+        "sam_quality": 0.7691293358802795,
+        "iou": 0.9,
+        "dice": 0.9473684210526315
+      },
+      {
+        "component_id": 15,
+        "class_id": 0,
+        "area": 9,
+        "sam_quality": 0.8087009191513062,
+        "iou": 0.7,
+        "dice": 0.8235294117647058
+      },
+      {
+        "component_id": 16,
+        "class_id": 0,
+        "area": 18,
+        "sam_quality": 0.7725503444671631,
+        "iou": 0.45161290322580644,
+        "dice": 0.6222222222222222
+      },
+      {
+        "component_id": 17,
+        "class_id": 0,
+        "area": 75,
+        "sam_quality": 0.806230902671814,
+        "iou": 0.5625,
+        "dice": 0.72
+      },
+      {
+        "component_id": 18,
+        "class_id": 0,
+        "area": 12,
+        "sam_quality": 0.7783776521682739,
+        "iou": 0.631578947368421,
+        "dice": 0.7741935483870968
+      },
+      {
+        "component_id": 19,
+        "class_id": 0,
+        "area": 23,
+        "sam_quality": 0.8020442128181458,
+        "iou": 0.6285714285714286,
+        "dice": 0.7719298245614035
+      },
+      {
+        "component_id": 20,
+        "class_id": 0,
+        "area": 18,
+        "sam_quality": 0.8087530732154846,
+        "iou": 0.53125,
+        "dice": 0.6938775510204082
+      },
+      {
+        "component_id": 21,
+        "class_id": 0,
+        "area": 38,
+        "sam_quality": 0.7870444655418396,
+        "iou": 0.5555555555555556,
+        "dice": 0.7142857142857143
+      },
+      {
+        "component_id": 22,
+        "class_id": 0,
+        "area": 12,
+        "sam_quality": 0.7822970151901245,
+        "iou": 0.5384615384615384,
+        "dice": 0.7
+      },
+      {
+        "component_id": 23,
+        "class_id": 0,
+        "area": 12,
+        "sam_quality": 0.8284174203872681,
+        "iou": 0.6875,
+        "dice": 0.8148148148148148
+      },
+      {
+        "component_id": 24,
+        "class_id": 0,
+        "area": 19,
+        "sam_quality": 0.8683690428733826,
+        "iou": 0.5925925925925926,
+        "dice": 0.7441860465116279
+      },
+      {
+        "component_id": 25,
+        "class_id": 0,
+        "area": 9,
+        "sam_quality": 0.804492175579071,
+        "iou": 0.7777777777777778,
+        "dice": 0.875
+      },
+      {
+        "component_id": 26,
+        "class_id": 0,
+        "area": 9,
+        "sam_quality": 0.8006258010864258,
+        "iou": 1.0,
+        "dice": 1.0
+      },
+      {
+        "component_id": 27,
+        "class_id": 0,
+        "area": 12,
+        "sam_quality": 0.8551581501960754,
+        "iou": 0.9166666666666666,
+        "dice": 0.9565217391304348
+      },
+      {
+        "component_id": 28,
+        "class_id": 0,
+        "area": 15,
+        "sam_quality": 0.913433313369751,
+        "iou": 0.7333333333333333,
+        "dice": 0.8461538461538461
+      },
+      {
+        "component_id": 29,
+        "class_id": 0,
+        "area": 25,
+        "sam_quality": 0.7955197095870972,
+        "iou": 0.6388888888888888,
+        "dice": 0.7796610169491526
+      },
+      {
+        "component_id": 30,
+        "class_id": 0,
+        "area": 9,
+        "sam_quality": 0.7880298495292664,
+        "iou": 0.8181818181818182,
+        "dice": 0.9
+      },
+      {
+        "component_id": 31,
+        "class_id": 0,
+        "area": 9,
+        "sam_quality": 0.7910091280937195,
+        "iou": 0.8181818181818182,
+        "dice": 0.9
+      },
+      {
+        "component_id": 32,
+        "class_id": 0,
+        "area": 9,
+        "sam_quality": 0.7758074998855591,
+        "iou": 0.9,
+        "dice": 0.9473684210526315
+      },
+      {
+        "component_id": 33,
+        "class_id": 0,
+        "area": 74,
+        "sam_quality": 0.9029160141944885,
+        "iou": 0.6,
+        "dice": 0.75
+      },
+      {
+        "component_id": 34,
+        "class_id": 0,
+        "area": 22,
+        "sam_quality": 0.8160572648048401,
+        "iou": 0.46875,
+        "dice": 0.6382978723404256
+      },
+      {
+        "component_id": 35,
+        "class_id": 0,
+        "area": 34,
+        "sam_quality": 0.7509264349937439,
+        "iou": 0.4107142857142857,
+        "dice": 0.5822784810126582
+      },
+      {
+        "component_id": 36,
+        "class_id": 0,
+        "area": 82,
+        "sam_quality": 0.8184685111045837,
+        "iou": 0.5422535211267606,
+        "dice": 0.7031963470319634
+      },
+      {
+        "component_id": 37,
+        "class_id": 0,
+        "area": 3175,
+        "sam_quality": 0.9549368023872375,
+        "iou": 0.785851913019543,
+        "dice": 0.8800863131935882
+      },
+      {
+        "component_id": 38,
+        "class_id": 0,
+        "area": 9,
+        "sam_quality": 0.8429772257804871,
+        "iou": 0.6428571428571429,
+        "dice": 0.782608695652174
+      },
+      {
+        "component_id": 39,
+        "class_id": 0,
+        "area": 9,
+        "sam_quality": 0.8195742964744568,
+        "iou": 0.6923076923076923,
+        "dice": 0.8181818181818182
+      },
+      {
+        "component_id": 40,
+        "class_id": 0,
+        "area": 9,
+        "sam_quality": 0.8187786340713501,
+        "iou": 0.6923076923076923,
+        "dice": 0.8181818181818182
+      },
+      {
+        "component_id": 41,
+        "class_id": 0,
+        "area": 214,
+        "sam_quality": 0.8720935583114624,
+        "iou": 0.25092707045735474,
+        "dice": 0.40118577075098816
+      },
+      {
+        "component_id": 42,
+        "class_id": 0,
+        "area": 75,
+        "sam_quality": 0.8038553595542908,
+        "iou": 0.49193548387096775,
+        "dice": 0.6594594594594595
+      },
+      {
+        "component_id": 43,
+        "class_id": 0,
+        "area": 62,
+        "sam_quality": 0.799153208732605,
+        "iou": 0.43548387096774194,
+        "dice": 0.6067415730337079
+      },
+      {
+        "component_id": 44,
+        "class_id": 0,
+        "area": 61,
+        "sam_quality": 0.9009766578674316,
+        "iou": 0.4666666666666667,
+        "dice": 0.6363636363636364
+      },
+      {
+        "component_id": 45,
+        "class_id": 0,
+        "area": 140,
+        "sam_quality": 0.7741243243217468,
+        "iou": 0.581081081081081,
+        "dice": 0.7350427350427351
+      },
+      {
+        "component_id": 46,
+        "class_id": 0,
+        "area": 9,
+        "sam_quality": 0.7862096428871155,
+        "iou": 0.8888888888888888,
+        "dice": 0.9411764705882353
+      },
+      {
+        "component_id": 47,
+        "class_id": 0,
+        "area": 12,
+        "sam_quality": 0.8337855339050293,
+        "iou": 0.7058823529411765,
+        "dice": 0.8275862068965517
+      },
+      {
+        "component_id": 48,
+        "class_id": 0,
+        "area": 17,
+        "sam_quality": 0.7424216866493225,
+        "iou": 0.6071428571428571,
+        "dice": 0.7555555555555555
+      },
+      {
+        "component_id": 49,
+        "class_id": 0,
+        "area": 16,
+        "sam_quality": 0.7982021570205688,
+        "iou": 0.64,
+        "dice": 0.7804878048780488
+      },
+      {
+        "component_id": 50,
+        "class_id": 0,
+        "area": 12,
+        "sam_quality": 0.8350861668586731,
+        "iou": 0.7857142857142857,
+        "dice": 0.88
+      },
+      {
+        "component_id": 51,
+        "class_id": 0,
+        "area": 24,
+        "sam_quality": 0.8354893922805786,
+        "iou": 0.75,
+        "dice": 0.8571428571428571
+      },
+      {
+        "component_id": 52,
+        "class_id": 0,
+        "area": 21,
+        "sam_quality": 0.7892496585845947,
+        "iou": 0.625,
+        "dice": 0.7692307692307693
+      },
+      {
+        "component_id": 53,
+        "class_id": 0,
+        "area": 21,
+        "sam_quality": 0.8319589495658875,
+        "iou": 0.6451612903225806,
+        "dice": 0.7843137254901961
+      },
+      {
+        "component_id": 54,
+        "class_id": 0,
+        "area": 108,
+        "sam_quality": 0.8566359281539917,
+        "iou": 0.3872340425531915,
+        "dice": 0.558282208588957
+      },
+      {
+        "component_id": 55,
+        "class_id": 0,
+        "area": 6,
+        "sam_quality": 0.8164011240005493,
+        "iou": 0.46153846153846156,
+        "dice": 0.631578947368421
+      },
+      {
+        "component_id": 56,
+        "class_id": 0,
+        "area": 33,
+        "sam_quality": 0.8439856171607971,
+        "iou": 0.7142857142857143,
+        "dice": 0.8333333333333334
+      },
+      {
+        "component_id": 57,
+        "class_id": 1,
+        "area": 3,
+        "sam_quality": 0.8333507776260376,
+        "iou": 0.15,
+        "dice": 0.2608695652173913
+      },
+      {
+        "component_id": 58,
+        "class_id": 1,
+        "area": 39907,
+        "sam_quality": 0.9798336625099182,
+        "iou": 0.8854410885854824,
+        "dice": 0.9392402594236114
+      },
+      {
+        "component_id": 59,
+        "class_id": 1,
+        "area": 2,
+        "sam_quality": 0.7661935091018677,
+        "iou": 0.25,
+        "dice": 0.4
+      },
+      {
+        "component_id": 60,
+        "class_id": 1,
+        "area": 4,
+        "sam_quality": 0.727490246295929,
+        "iou": 0.5,
+        "dice": 0.6666666666666666
+      },
+      {
+        "component_id": 61,
+        "class_id": 1,
+        "area": 1,
+        "sam_quality": 0.6843239665031433,
+        "iou": 0.25,
+        "dice": 0.4
+      },
+      {
+        "component_id": 62,
+        "class_id": 1,
+        "area": 3,
+        "sam_quality": 0.7947143316268921,
+        "iou": 0.375,
+        "dice": 0.5454545454545454
+      },
+      {
+        "component_id": 63,
+        "class_id": 1,
+        "area": 1,
+        "sam_quality": 0.7872644662857056,
+        "iou": 0.3333333333333333,
+        "dice": 0.5
+      },
+      {
+        "component_id": 64,
+        "class_id": 1,
+        "area": 2,
+        "sam_quality": 0.8018233776092529,
+        "iou": 0.4,
+        "dice": 0.5714285714285714
+      },
+      {
+        "component_id": 65,
+        "class_id": 1,
+        "area": 3,
+        "sam_quality": 0.8501103520393372,
+        "iou": 0.6,
+        "dice": 0.75
+      },
+      {
+        "component_id": 66,
+        "class_id": 1,
+        "area": 2,
+        "sam_quality": 0.7658644318580627,
+        "iou": 0.6666666666666666,
+        "dice": 0.8
+      },
+      {
+        "component_id": 67,
+        "class_id": 1,
+        "area": 94,
+        "sam_quality": 0.8944970369338989,
+        "iou": 0.5193370165745856,
+        "dice": 0.6836363636363636
+      },
+      {
+        "component_id": 68,
+        "class_id": 1,
+        "area": 5,
+        "sam_quality": 0.8057734370231628,
+        "iou": 0.8333333333333334,
+        "dice": 0.9090909090909091
+      },
+      {
+        "component_id": 69,
+        "class_id": 1,
+        "area": 6,
+        "sam_quality": 0.8716059923171997,
+        "iou": 0.375,
+        "dice": 0.5454545454545454
+      },
+      {
+        "component_id": 70,
+        "class_id": 1,
+        "area": 4,
+        "sam_quality": 0.7561666369438171,
+        "iou": 0.75,
+        "dice": 0.8571428571428571
+      },
+      {
+        "component_id": 71,
+        "class_id": 1,
+        "area": 59,
+        "sam_quality": 0.9109282493591309,
+        "iou": 0.42276422764227645,
+        "dice": 0.5942857142857143
+      },
+      {
+        "component_id": 72,
+        "class_id": 1,
+        "area": 1,
+        "sam_quality": 0.7363024950027466,
+        "iou": 0.5,
+        "dice": 0.6666666666666666
+      },
+      {
+        "component_id": 73,
+        "class_id": 1,
+        "area": 2,
+        "sam_quality": 0.7916858196258545,
+        "iou": 0.14285714285714285,
+        "dice": 0.25
+      },
+      {
+        "component_id": 74,
+        "class_id": 1,
+        "area": 1,
+        "sam_quality": 0.7305994033813477,
+        "iou": 0.5,
+        "dice": 0.6666666666666666
+      },
+      {
+        "component_id": 75,
+        "class_id": 1,
+        "area": 8,
+        "sam_quality": 0.8666272759437561,
+        "iou": 0.5,
+        "dice": 0.6666666666666666
+      },
+      {
+        "component_id": 76,
+        "class_id": 1,
+        "area": 2,
+        "sam_quality": 0.8811298608779907,
+        "iou": 0.6666666666666666,
+        "dice": 0.8
+      },
+      {
+        "component_id": 77,
+        "class_id": 1,
+        "area": 4,
+        "sam_quality": 0.8070381879806519,
+        "iou": 0.3333333333333333,
+        "dice": 0.5
+      },
+      {
+        "component_id": 78,
+        "class_id": 1,
+        "area": 1,
+        "sam_quality": 0.6959642171859741,
+        "iou": 0.0,
+        "dice": 0.0
+      },
+      {
+        "component_id": 79,
+        "class_id": 1,
+        "area": 65,
+        "sam_quality": 0.9312150478363037,
+        "iou": 0.6164383561643836,
+        "dice": 0.7627118644067796
+      },
+      {
+        "component_id": 80,
+        "class_id": 1,
+        "area": 2,
+        "sam_quality": 0.7994858026504517,
+        "iou": 0.5,
+        "dice": 0.6666666666666666
+      },
+      {
+        "component_id": 81,
+        "class_id": 1,
+        "area": 20,
+        "sam_quality": 0.8995974659919739,
+        "iou": 0.5,
+        "dice": 0.6666666666666666
+      },
+      {
+        "component_id": 82,
+        "class_id": 1,
+        "area": 14,
+        "sam_quality": 0.7545220255851746,
+        "iou": 0.5238095238095238,
+        "dice": 0.6875
+      },
+      {
+        "component_id": 83,
+        "class_id": 1,
+        "area": 1,
+        "sam_quality": 0.7068827152252197,
+        "iou": 0.0,
+        "dice": 0.0
+      },
+      {
+        "component_id": 84,
+        "class_id": 1,
+        "area": 1,
+        "sam_quality": 0.689338743686676,
+        "iou": 1.0,
+        "dice": 1.0
+      },
+      {
+        "component_id": 85,
+        "class_id": 1,
+        "area": 1,
+        "sam_quality": 0.65216064453125,
+        "iou": 1.0,
+        "dice": 1.0
+      },
+      {
+        "component_id": 86,
+        "class_id": 1,
+        "area": 1,
+        "sam_quality": 0.7257422208786011,
+        "iou": 0.5,
+        "dice": 0.6666666666666666
+      },
+      {
+        "component_id": 87,
+        "class_id": 1,
+        "area": 1,
+        "sam_quality": 0.7046864032745361,
+        "iou": 0.5,
+        "dice": 0.6666666666666666
+      },
+      {
+        "component_id": 88,
+        "class_id": 1,
+        "area": 2,
+        "sam_quality": 0.7759178876876831,
+        "iou": 0.4,
+        "dice": 0.5714285714285714
+      },
+      {
+        "component_id": 89,
+        "class_id": 1,
+        "area": 1,
+        "sam_quality": 0.7401024699211121,
+        "iou": 0.14285714285714285,
+        "dice": 0.25
+      },
+      {
+        "component_id": 90,
+        "class_id": 1,
+        "area": 5,
+        "sam_quality": 0.7351087331771851,
+        "iou": 0.625,
+        "dice": 0.7692307692307693
+      },
+      {
+        "component_id": 91,
+        "class_id": 1,
+        "area": 1,
+        "sam_quality": 0.8171082735061646,
+        "iou": 0.5,
+        "dice": 0.6666666666666666
+      },
+      {
+        "component_id": 92,
+        "class_id": 1,
+        "area": 2,
+        "sam_quality": 0.7646476030349731,
+        "iou": 0.3333333333333333,
+        "dice": 0.5
+      },
+      {
+        "component_id": 93,
+        "class_id": 1,
+        "area": 2,
+        "sam_quality": 0.774944543838501,
+        "iou": 0.5,
+        "dice": 0.6666666666666666
+      },
+      {
+        "component_id": 94,
+        "class_id": 1,
+        "area": 3,
+        "sam_quality": 0.7799546718597412,
+        "iou": 0.6666666666666666,
+        "dice": 0.8
+      },
+      {
+        "component_id": 95,
+        "class_id": 1,
+        "area": 4,
+        "sam_quality": 0.8075346946716309,
+        "iou": 0.3333333333333333,
+        "dice": 0.5
+      },
+      {
+        "component_id": 96,
+        "class_id": 1,
+        "area": 1,
+        "sam_quality": 0.7750294208526611,
+        "iou": 0.3333333333333333,
+        "dice": 0.5
+      },
+      {
+        "component_id": 97,
+        "class_id": 1,
+        "area": 2,
+        "sam_quality": 0.761847734451294,
+        "iou": 0.6666666666666666,
+        "dice": 0.8
+      },
+      {
+        "component_id": 98,
+        "class_id": 1,
+        "area": 1,
+        "sam_quality": 0.8278031349182129,
+        "iou": 0.5,
+        "dice": 0.6666666666666666
+      },
+      {
+        "component_id": 99,
+        "class_id": 1,
+        "area": 2,
+        "sam_quality": 0.7194576263427734,
+        "iou": 1.0,
+        "dice": 1.0
+      },
+      {
+        "component_id": 100,
+        "class_id": 1,
+        "area": 2,
+        "sam_quality": 0.7181001901626587,
+        "iou": 0.3333333333333333,
+        "dice": 0.5
+      },
+      {
+        "component_id": 101,
+        "class_id": 2,
+        "area": 2,
+        "sam_quality": 0.757810115814209,
+        "iou": 0.4,
+        "dice": 0.5714285714285714
+      },
+      {
+        "component_id": 102,
+        "class_id": 2,
+        "area": 8,
+        "sam_quality": 0.8518977165222168,
+        "iou": 0.5833333333333334,
+        "dice": 0.7368421052631579
+      },
+      {
+        "component_id": 103,
+        "class_id": 2,
+        "area": 16218,
+        "sam_quality": 0.9870243072509766,
+        "iou": 0.9563211319593972,
+        "dice": 0.9776729559748427
+      },
+      {
+        "component_id": 104,
+        "class_id": 2,
+        "area": 8,
+        "sam_quality": 0.8228340148925781,
+        "iou": 0.5,
+        "dice": 0.6666666666666666
+      },
+      {
+        "component_id": 105,
+        "class_id": 2,
+        "area": 21,
+        "sam_quality": 0.8185862302780151,
+        "iou": 0.9545454545454546,
+        "dice": 0.9767441860465116
+      },
+      {
+        "component_id": 106,
+        "class_id": 2,
+        "area": 21,
+        "sam_quality": 0.8160834312438965,
+        "iou": 0.6363636363636364,
+        "dice": 0.7777777777777778
+      },
+      {
+        "component_id": 107,
+        "class_id": 2,
+        "area": 6,
+        "sam_quality": 0.7826024293899536,
+        "iou": 0.3333333333333333,
+        "dice": 0.5
+      },
+      {
+        "component_id": 108,
+        "class_id": 2,
+        "area": 12,
+        "sam_quality": 0.8060128688812256,
+        "iou": 0.8571428571428571,
+        "dice": 0.9230769230769231
+      },
+      {
+        "component_id": 109,
+        "class_id": 2,
+        "area": 27,
+        "sam_quality": 0.6973683834075928,
+        "iou": 0.4444444444444444,
+        "dice": 0.6153846153846154
+      },
+      {
+        "component_id": 110,
+        "class_id": 2,
+        "area": 15,
+        "sam_quality": 0.8530855178833008,
+        "iou": 0.5172413793103449,
+        "dice": 0.6818181818181818
+      },
+      {
+        "component_id": 111,
+        "class_id": 2,
+        "area": 11,
+        "sam_quality": 0.8442342877388,
+        "iou": 0.47619047619047616,
+        "dice": 0.6451612903225806
+      },
+      {
+        "component_id": 112,
+        "class_id": 2,
+        "area": 12,
+        "sam_quality": 0.82709139585495,
+        "iou": 1.0,
+        "dice": 1.0
+      },
+      {
+        "component_id": 113,
+        "class_id": 2,
+        "area": 12,
+        "sam_quality": 0.8230693936347961,
+        "iou": 0.8,
+        "dice": 0.8888888888888888
+      },
+      {
+        "component_id": 114,
+        "class_id": 2,
+        "area": 10,
+        "sam_quality": 0.8595228791236877,
+        "iou": 0.5555555555555556,
+        "dice": 0.7142857142857143
+      },
+      {
+        "component_id": 115,
+        "class_id": 2,
+        "area": 7,
+        "sam_quality": 0.8045476078987122,
+        "iou": 0.5,
+        "dice": 0.6666666666666666
+      },
+      {
+        "component_id": 116,
+        "class_id": 2,
+        "area": 4,
+        "sam_quality": 0.7766332626342773,
+        "iou": 0.5714285714285714,
+        "dice": 0.7272727272727273
+      },
+      {
+        "component_id": 117,
+        "class_id": 2,
+        "area": 8,
+        "sam_quality": 0.7998166680335999,
+        "iou": 0.8,
+        "dice": 0.8888888888888888
+      },
+      {
+        "component_id": 118,
+        "class_id": 2,
+        "area": 9,
+        "sam_quality": 0.8189229965209961,
+        "iou": 0.5625,
+        "dice": 0.72
+      },
+      {
+        "component_id": 119,
+        "class_id": 2,
+        "area": 8,
+        "sam_quality": 0.8099464178085327,
+        "iou": 0.7272727272727273,
+        "dice": 0.8421052631578947
+      },
+      {
+        "component_id": 120,
+        "class_id": 2,
+        "area": 5,
+        "sam_quality": 0.8159815073013306,
+        "iou": 0.4166666666666667,
+        "dice": 0.5882352941176471
+      },
+      {
+        "component_id": 121,
+        "class_id": 2,
+        "area": 9,
+        "sam_quality": 0.7666650414466858,
+        "iou": 0.8181818181818182,
+        "dice": 0.9
+      },
+      {
+        "component_id": 122,
+        "class_id": 2,
+        "area": 6,
+        "sam_quality": 0.8061380982398987,
+        "iou": 1.0,
+        "dice": 1.0
+      },
+      {
+        "component_id": 123,
+        "class_id": 3,
+        "area": 222,
+        "sam_quality": 0.9444273114204407,
+        "iou": 0.7727272727272727,
+        "dice": 0.8717948717948718
+      },
+      {
+        "component_id": 124,
+        "class_id": 3,
+        "area": 98,
+        "sam_quality": 0.7263306975364685,
+        "iou": 0.4585987261146497,
+        "dice": 0.62882096069869
+      },
+      {
+        "component_id": 125,
+        "class_id": 3,
+        "area": 1,
+        "sam_quality": 0.7326599955558777,
+        "iou": 0.0,
+        "dice": 0.0
+      },
+      {
+        "component_id": 126,
+        "class_id": 3,
+        "area": 12,
+        "sam_quality": 0.884749710559845,
+        "iou": 0.5217391304347826,
+        "dice": 0.6857142857142857
+      },
+      {
+        "component_id": 127,
+        "class_id": 3,
+        "area": 4,
+        "sam_quality": 0.8545401692390442,
+        "iou": 0.3333333333333333,
+        "dice": 0.5
+      },
+      {
+        "component_id": 128,
+        "class_id": 3,
+        "area": 161,
+        "sam_quality": 0.9381213188171387,
+        "iou": 0.8268156424581006,
+        "dice": 0.9051987767584098
+      },
+      {
+        "component_id": 129,
+        "class_id": 3,
+        "area": 23,
+        "sam_quality": 0.8257680535316467,
+        "iou": 0.8148148148148148,
+        "dice": 0.8979591836734694
+      },
+      {
+        "component_id": 130,
+        "class_id": 3,
+        "area": 20,
+        "sam_quality": 0.8292738199234009,
+        "iou": 0.5666666666666667,
+        "dice": 0.723404255319149
+      },
+      {
+        "component_id": 131,
+        "class_id": 3,
+        "area": 9140,
+        "sam_quality": 0.9839081764221191,
+        "iou": 0.9214448354377975,
+        "dice": 0.9591166172906006
+      },
+      {
+        "component_id": 132,
+        "class_id": 3,
+        "area": 19,
+        "sam_quality": 0.8783444166183472,
+        "iou": 0.53125,
+        "dice": 0.6938775510204082
+      },
+      {
+        "component_id": 133,
+        "class_id": 3,
+        "area": 1,
+        "sam_quality": 0.8013679385185242,
+        "iou": 0.3333333333333333,
+        "dice": 0.5
+      },
+      {
+        "component_id": 134,
+        "class_id": 3,
+        "area": 13,
+        "sam_quality": 0.8364644050598145,
+        "iou": 0.5652173913043478,
+        "dice": 0.7222222222222222
+      },
+      {
+        "component_id": 135,
+        "class_id": 3,
+        "area": 1,
+        "sam_quality": 0.7593596577644348,
+        "iou": 0.16666666666666666,
+        "dice": 0.2857142857142857
+      },
+      {
+        "component_id": 136,
+        "class_id": 7,
+        "area": 3250,
+        "sam_quality": 0.9342896938323975,
+        "iou": 0.7159056083358872,
+        "dice": 0.834434720485801
+      },
+      {
+        "component_id": 137,
+        "class_id": 7,
+        "area": 1,
+        "sam_quality": 0.7509951591491699,
+        "iou": 0.5,
+        "dice": 0.6666666666666666
+      },
+      {
+        "component_id": 138,
+        "class_id": 7,
+        "area": 144,
+        "sam_quality": 0.9131739139556885,
+        "iou": 0.3237597911227154,
+        "dice": 0.4891518737672584
+      },
+      {
+        "component_id": 139,
+        "class_id": 7,
+        "area": 1,
+        "sam_quality": 0.7750887870788574,
+        "iou": 0.5,
+        "dice": 0.6666666666666666
+      },
+      {
+        "component_id": 140,
+        "class_id": 7,
+        "area": 8,
+        "sam_quality": 0.8417876362800598,
+        "iou": 0.4666666666666667,
+        "dice": 0.6363636363636364
+      },
+      {
+        "component_id": 141,
+        "class_id": 7,
+        "area": 131,
+        "sam_quality": 0.8357650637626648,
+        "iou": 0.1620603015075377,
+        "dice": 0.2789189189189189
+      },
+      {
+        "component_id": 142,
+        "class_id": 7,
+        "area": 1,
+        "sam_quality": 0.7343748807907104,
+        "iou": 1.0,
+        "dice": 1.0
+      },
+      {
+        "component_id": 143,
+        "class_id": 7,
+        "area": 1,
+        "sam_quality": 0.7542071342468262,
+        "iou": 1.0,
+        "dice": 1.0
+      },
+      {
+        "component_id": 144,
+        "class_id": 7,
+        "area": 39,
+        "sam_quality": 0.779361367225647,
+        "iou": 0.19736842105263158,
+        "dice": 0.32967032967032966
+      },
+      {
+        "component_id": 145,
+        "class_id": 7,
+        "area": 463,
+        "sam_quality": 0.974280834197998,
+        "iou": 0.8056155507559395,
+        "dice": 0.8923444976076556
+      },
+      {
+        "component_id": 146,
+        "class_id": 7,
+        "area": 1,
+        "sam_quality": 0.8405421376228333,
+        "iou": 0.5,
+        "dice": 0.6666666666666666
+      },
+      {
+        "component_id": 147,
+        "class_id": 7,
+        "area": 21,
+        "sam_quality": 0.7830612063407898,
+        "iou": 0.4883720930232558,
+        "dice": 0.65625
+      },
+      {
+        "component_id": 148,
+        "class_id": 7,
+        "area": 19,
+        "sam_quality": 0.8820457458496094,
+        "iou": 0.4634146341463415,
+        "dice": 0.6333333333333333
+      },
+      {
+        "component_id": 149,
+        "class_id": 7,
+        "area": 52,
+        "sam_quality": 0.8985830545425415,
+        "iou": 0.4188034188034188,
+        "dice": 0.5903614457831325
+      },
+      {
+        "component_id": 150,
+        "class_id": 7,
+        "area": 83,
+        "sam_quality": 0.9111908674240112,
+        "iou": 0.8602150537634409,
+        "dice": 0.9248554913294798
+      },
+      {
+        "component_id": 151,
+        "class_id": 7,
+        "area": 20,
+        "sam_quality": 0.9178063869476318,
+        "iou": 0.4864864864864865,
+        "dice": 0.6545454545454545
+      },
+      {
+        "component_id": 152,
+        "class_id": 7,
+        "area": 11,
+        "sam_quality": 0.8290249705314636,
+        "iou": 0.4583333333333333,
+        "dice": 0.6285714285714286
+      },
+      {
+        "component_id": 153,
+        "class_id": 7,
+        "area": 11,
+        "sam_quality": 0.8942467570304871,
+        "iou": 0.42857142857142855,
+        "dice": 0.6
+      },
+      {
+        "component_id": 154,
+        "class_id": 7,
+        "area": 20,
+        "sam_quality": 0.90135258436203,
+        "iou": 0.38,
+        "dice": 0.5507246376811594
+      },
+      {
+        "component_id": 155,
+        "class_id": 7,
+        "area": 12,
+        "sam_quality": 0.8692599534988403,
+        "iou": 0.4583333333333333,
+        "dice": 0.6285714285714286
+      }
+    ],
+    "uncovered_fraction": 0.03796875,
+    "decode_seconds": 0.5003534999996191,
+    "allocated_mib": 639.90625,
+    "reserved_mib": 3096.0,
+    "actual_final_batch": 8,
+    "oom_retries": []
+  },
+  "point": {
+    "metrics": {
+      "confusion_with_reject": [
+        [
+          5864,
+          162,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          82
+        ],
+        [
+          38545,
+          160,
+          20,
+          41,
+          0,
+          0,
+          0,
+          98,
+          1385
+        ],
+        [
+          6,
+          53,
+          15663,
+          297,
+          0,
+          0,
+          0,
+          204,
+          216
+        ],
+        [
+          46,
+          110,
+          35,
+          9211,
+          0,
+          0,
+          0,
+          238,
+          75
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          6,
+          206,
+          71,
+          403,
+          0,
+          0,
+          0,
+          1520,
+          2083
+        ]
+      ],
+      "miou": 0.45526386253301776,
+      "macro_dice": 0.5254466018508849,
+      "mean_pixel_accuracy": 0.6438678504116682,
+      "pixel_accuracy": 0.422109375,
+      "valid_gt_uncovered_fraction": 0.05001302083333333
+    },
+    "regions": [
+      {
+        "component_id": 0,
+        "class_id": 0,
+        "area": 840,
+        "sam_quality": 0.9077019691467285,
+        "iou": 0.13981042654028436,
+        "dice": 0.24532224532224534
+      },
+      {
+        "component_id": 1,
+        "class_id": 0,
+        "area": 65,
+        "sam_quality": 0.8823140859603882,
+        "iou": 0.4,
+        "dice": 0.5714285714285714
+      },
+      {
+        "component_id": 2,
+        "class_id": 0,
+        "area": 95,
+        "sam_quality": 0.9084745049476624,
+        "iou": 0.0026996158239019834,
+        "dice": 0.005384695039867454
+      },
+      {
+        "component_id": 3,
+        "class_id": 0,
+        "area": 70,
+        "sam_quality": 0.9181767106056213,
+        "iou": 0.001811031770671634,
+        "dice": 0.0036155157274934146
+      },
+      {
+        "component_id": 4,
+        "class_id": 0,
+        "area": 30,
+        "sam_quality": 0.952651858329773,
+        "iou": 0.0007388252678241596,
+        "dice": 0.0014765596160944998
+      },
+      {
+        "component_id": 5,
+        "class_id": 0,
+        "area": 81,
+        "sam_quality": 0.9567728638648987,
+        "iou": 0.002359589839198322,
+        "dice": 0.004708070562934116
+      },
+      {
+        "component_id": 6,
+        "class_id": 0,
+        "area": 40,
+        "sam_quality": 0.9022666215896606,
+        "iou": 0.0012022120702091848,
+        "dice": 0.0024015369836695487
+      },
+      {
+        "component_id": 7,
+        "class_id": 0,
+        "area": 38,
+        "sam_quality": 0.9739508032798767,
+        "iou": 0.0009614654757989019,
+        "dice": 0.0019210838957559213
+      },
+      {
+        "component_id": 8,
+        "class_id": 0,
+        "area": 178,
+        "sam_quality": 0.9601002335548401,
+        "iou": 0.005159569842604133,
+        "dice": 0.010266170660668454
+      },
+      {
+        "component_id": 9,
+        "class_id": 0,
+        "area": 15,
+        "sam_quality": 0.9717941880226135,
+        "iou": 0.0003829656862745098,
+        "dice": 0.0007656381594058648
+      },
+      {
+        "component_id": 10,
+        "class_id": 0,
+        "area": 9,
+        "sam_quality": 0.958564817905426,
+        "iou": 0.0002650566926814902,
+        "dice": 0.0005299729124955835
+      },
+      {
+        "component_id": 11,
+        "class_id": 0,
+        "area": 26,
+        "sam_quality": 0.9779767990112305,
+        "iou": 0.0006479104886740263,
+        "dice": 0.0012949819449632673
+      },
+      {
+        "component_id": 12,
+        "class_id": 0,
+        "area": 25,
+        "sam_quality": 0.9487337470054626,
+        "iou": 0.000641865002952579,
+        "dice": 0.0012829065530866731
+      },
+      {
+        "component_id": 13,
+        "class_id": 0,
+        "area": 9,
+        "sam_quality": 0.9731754064559937,
+        "iou": 0.0002279750747251634,
+        "dice": 0.0004558462278724644
+      },
+      {
+        "component_id": 14,
+        "class_id": 0,
+        "area": 9,
+        "sam_quality": 0.9514069557189941,
+        "iou": 0.0002712313905129287,
+        "dice": 0.0005423156879877075
+      },
+      {
+        "component_id": 15,
+        "class_id": 0,
+        "area": 9,
+        "sam_quality": 0.9549954533576965,
+        "iou": 0.0002319049704965343,
+        "dice": 0.00046370240610026277
+      },
+      {
+        "component_id": 16,
+        "class_id": 0,
+        "area": 18,
+        "sam_quality": 0.9727815985679626,
+        "iou": 0.0004590197378487275,
+        "dice": 0.0009176182707993475
+      },
+      {
+        "component_id": 17,
+        "class_id": 0,
+        "area": 75,
+        "sam_quality": 0.9249938726425171,
+        "iou": 0.0018233007105510123,
+        "dice": 0.003639964670931135
+      },
+      {
+        "component_id": 18,
+        "class_id": 0,
+        "area": 12,
+        "sam_quality": 0.9803431034088135,
+        "iou": 0.00030279326789634377,
+        "dice": 0.0006054032237721666
+      },
+      {
+        "component_id": 19,
+        "class_id": 0,
+        "area": 23,
+        "sam_quality": 0.9866106510162354,
+        "iou": 0.0005687719471783965,
+        "dice": 0.0011368972590889994
+      },
+      {
+        "component_id": 20,
+        "class_id": 0,
+        "area": 18,
+        "sam_quality": 0.9845948219299316,
+        "iou": 0.000446749894517386,
+        "dice": 0.0008931007963482101
+      },
+      {
+        "component_id": 21,
+        "class_id": 0,
+        "area": 38,
+        "sam_quality": 0.9864684343338013,
+        "iou": 0.000941036626136054,
+        "dice": 0.0018803038175115663
+      },
+      {
+        "component_id": 22,
+        "class_id": 0,
+        "area": 12,
+        "sam_quality": 0.9911551475524902,
+        "iou": 0.00030104613532023783,
+        "dice": 0.0006019110676397562
+      },
+      {
+        "component_id": 23,
+        "class_id": 0,
+        "area": 12,
+        "sam_quality": 0.9838077425956726,
+        "iou": 0.00030133340029631116,
+        "dice": 0.0006024852516631103
+      },
+      {
+        "component_id": 24,
+        "class_id": 0,
+        "area": 19,
+        "sam_quality": 0.9766477346420288,
+        "iou": 0.00047878238080838626,
+        "dice": 0.0009571065158804121
+      },
+      {
+        "component_id": 25,
+        "class_id": 0,
+        "area": 9,
+        "sam_quality": 0.9872048497200012,
+        "iou": 0.0002225024104427798,
+        "dice": 0.0004449058282663503
+      },
+      {
+        "component_id": 26,
+        "class_id": 0,
+        "area": 9,
+        "sam_quality": 0.9527668952941895,
+        "iou": 0.0002706115821757171,
+        "dice": 0.0005410767427180089
+      },
+      {
+        "component_id": 27,
+        "class_id": 0,
+        "area": 12,
+        "sam_quality": 0.9738977551460266,
+        "iou": 0.00035531341604240073,
+        "dice": 0.0007103744265206452
+      },
+      {
+        "component_id": 28,
+        "class_id": 0,
+        "area": 15,
+        "sam_quality": 0.9157373905181885,
+        "iou": 0.00045476594712587923,
+        "dice": 0.000909118458135095
+      },
+      {
+        "component_id": 29,
+        "class_id": 0,
+        "area": 25,
+        "sam_quality": 0.9709023237228394,
+        "iou": 0.0006251406566477458,
+        "dice": 0.001249500199920032
+      },
+      {
+        "component_id": 30,
+        "class_id": 0,
+        "area": 9,
+        "sam_quality": 0.9904570579528809,
+        "iou": 0.00022115195596618831,
+        "dice": 0.00044220611718462106
+      },
+      {
+        "component_id": 31,
+        "class_id": 0,
+        "area": 9,
+        "sam_quality": 0.9881386756896973,
+        "iou": 0.00022148394241417498,
+        "dice": 0.0004428697962798937
+      },
+      {
+        "component_id": 32,
+        "class_id": 0,
+        "area": 9,
+        "sam_quality": 0.9829987287521362,
+        "iou": 0.0002240980055277508,
+        "dice": 0.00044809559372666166
+      },
+      {
+        "component_id": 33,
+        "class_id": 0,
+        "area": 74,
+        "sam_quality": 0.909420371055603,
+        "iou": 0.0016311032675544147,
+        "dice": 0.0032568942043300674
+      },
+      {
+        "component_id": 34,
+        "class_id": 0,
+        "area": 22,
+        "sam_quality": 0.9714560508728027,
+        "iou": 0.000553877139979859,
+        "dice": 0.0011071410598359418
+      },
+      {
+        "component_id": 35,
+        "class_id": 0,
+        "area": 34,
+        "sam_quality": 0.9760740399360657,
+        "iou": 0.0008541640497424947,
+        "dice": 0.001706870152363262
+      },
+      {
+        "component_id": 36,
+        "class_id": 0,
+        "area": 82,
+        "sam_quality": 0.9633165597915649,
+        "iou": 0.0025846309020992244,
+        "dice": 0.0051559356136820925
+      },
+      {
+        "component_id": 37,
+        "class_id": 0,
+        "area": 3175,
+        "sam_quality": 0.9366190433502197,
+        "iou": 0.765792610250298,
+        "dice": 0.8673641579480257
+      },
+      {
+        "component_id": 38,
+        "class_id": 0,
+        "area": 9,
+        "sam_quality": 0.9250588417053223,
+        "iou": 0.00029995000833194467,
+        "dice": 0.0005997201306057173
+      },
+      {
+        "component_id": 39,
+        "class_id": 0,
+        "area": 9,
+        "sam_quality": 0.9600421786308289,
+        "iou": 0.000280925180260324,
+        "dice": 0.0005616925669350309
+      },
+      {
+        "component_id": 40,
+        "class_id": 0,
+        "area": 9,
+        "sam_quality": 0.9314872026443481,
+        "iou": 0.00022872827081427266,
+        "dice": 0.000457351932311914
+      },
+      {
+        "component_id": 41,
+        "class_id": 0,
+        "area": 214,
+        "sam_quality": 0.9492288827896118,
+        "iou": 0.006937015786573309,
+        "dice": 0.013778450246273702
+      },
+      {
+        "component_id": 42,
+        "class_id": 0,
+        "area": 75,
+        "sam_quality": 0.948723316192627,
+        "iou": 0.0023289481966387612,
+        "dice": 0.004647073599598091
+      },
+      {
+        "component_id": 43,
+        "class_id": 0,
+        "area": 62,
+        "sam_quality": 0.9363650679588318,
+        "iou": 0.0018788448134791963,
+        "dice": 0.0037506427512779407
+      },
+      {
+        "component_id": 44,
+        "class_id": 0,
+        "area": 61,
+        "sam_quality": 0.9125308394432068,
+        "iou": 0.0019069651119169688,
+        "dice": 0.00380667103497769
+      },
+      {
+        "component_id": 45,
+        "class_id": 0,
+        "area": 140,
+        "sam_quality": 0.92857825756073,
+        "iou": 0.0035523511301739337,
+        "dice": 0.007079553201531281
+      },
+      {
+        "component_id": 46,
+        "class_id": 0,
+        "area": 9,
+        "sam_quality": 0.9663099646568298,
+        "iou": 0.0002871454551255464,
+        "dice": 0.0005741260525644297
+      },
+      {
+        "component_id": 47,
+        "class_id": 0,
+        "area": 12,
+        "sam_quality": 0.9362761378288269,
+        "iou": 0.0003056701818737582,
+        "dice": 0.0006111535523300229
+      },
+      {
+        "component_id": 48,
+        "class_id": 0,
+        "area": 17,
+        "sam_quality": 0.9526755213737488,
+        "iou": 0.0004278990158322636,
+        "dice": 0.000855431993156544
+      },
+      {
+        "component_id": 49,
+        "class_id": 0,
+        "area": 16,
+        "sam_quality": 0.9172767400741577,
+        "iou": 0.0004084550188910446,
+        "dice": 0.0008165765030111259
+      },
+      {
+        "component_id": 50,
+        "class_id": 0,
+        "area": 12,
+        "sam_quality": 0.921960711479187,
+        "iou": 0.00031525851197982345,
+        "dice": 0.0006303183107469272
+      },
+      {
+        "component_id": 51,
+        "class_id": 0,
+        "area": 24,
+        "sam_quality": 0.9136245846748352,
+        "iou": 0.0006137950436050229,
+        "dice": 0.0012268370607028754
+      },
+      {
+        "component_id": 52,
+        "class_id": 0,
+        "area": 21,
+        "sam_quality": 0.8936983346939087,
+        "iou": 0.0004143646408839779,
+        "dice": 0.0008283860278889963
+      },
+      {
+        "component_id": 53,
+        "class_id": 0,
+        "area": 21,
+        "sam_quality": 0.87339848279953,
+        "iou": 0.0005561440677966102,
+        "dice": 0.0011116698869802282
+      },
+      {
+        "component_id": 54,
+        "class_id": 0,
+        "area": 108,
+        "sam_quality": 0.8982895016670227,
+        "iou": 0.0028494538546778533,
+        "dice": 0.005682715074980268
+      },
+      {
+        "component_id": 55,
+        "class_id": 0,
+        "area": 6,
+        "sam_quality": 0.8756964206695557,
+        "iou": 8.442380751371887e-05,
+        "dice": 0.00016883336147222692
+      },
+      {
+        "component_id": 56,
+        "class_id": 0,
+        "area": 33,
+        "sam_quality": 0.9315990209579468,
+        "iou": 0.09375,
+        "dice": 0.17142857142857143
+      },
+      {
+        "component_id": 57,
+        "class_id": 1,
+        "area": 3,
+        "sam_quality": 0.8893611431121826,
+        "iou": 7.992540295723991e-05,
+        "dice": 0.0001598380307954606
+      },
+      {
+        "component_id": 58,
+        "class_id": 1,
+        "area": 39907,
+        "sam_quality": 0.9796925187110901,
+        "iou": 0.8133556793503919,
+        "dice": 0.8970724150948308
+      },
+      {
+        "component_id": 59,
+        "class_id": 1,
+        "area": 2,
+        "sam_quality": 0.9347832202911377,
+        "iou": 5.1274162949289855e-05,
+        "dice": 0.00010254306808859722
+      },
+      {
+        "component_id": 60,
+        "class_id": 1,
+        "area": 4,
+        "sam_quality": 0.915959358215332,
+        "iou": 0.00010332446465011754,
+        "dice": 0.00020662757961618927
+      },
+      {
+        "component_id": 61,
+        "class_id": 1,
+        "area": 1,
+        "sam_quality": 0.913552463054657,
+        "iou": 2.468160726626518e-05,
+        "dice": 4.9361996199126294e-05
+      },
+      {
+        "component_id": 62,
+        "class_id": 1,
+        "area": 3,
+        "sam_quality": 0.9490145444869995,
+        "iou": 0.02830188679245283,
+        "dice": 0.05504587155963303
+      },
+      {
+        "component_id": 63,
+        "class_id": 1,
+        "area": 1,
+        "sam_quality": 0.8334025144577026,
+        "iou": 0.029411764705882353,
+        "dice": 0.05714285714285714
+      },
+      {
+        "component_id": 64,
+        "class_id": 1,
+        "area": 2,
+        "sam_quality": 0.9519723057746887,
+        "iou": 5.996641880546894e-05,
+        "dice": 0.00011992564609941837
+      },
+      {
+        "component_id": 65,
+        "class_id": 1,
+        "area": 3,
+        "sam_quality": 0.8733599185943604,
+        "iou": 0.08823529411764706,
+        "dice": 0.16216216216216217
+      },
+      {
+        "component_id": 66,
+        "class_id": 1,
+        "area": 2,
+        "sam_quality": 0.8961917161941528,
+        "iou": 0.015748031496062992,
+        "dice": 0.031007751937984496
+      },
+      {
+        "component_id": 67,
+        "class_id": 1,
+        "area": 94,
+        "sam_quality": 0.9220150709152222,
+        "iou": 0.0024440342164790308,
+        "dice": 0.004876150953183764
+      },
+      {
+        "component_id": 68,
+        "class_id": 1,
+        "area": 5,
+        "sam_quality": 0.8897626399993896,
+        "iou": 0.010471204188481676,
+        "dice": 0.02072538860103627
+      },
+      {
+        "component_id": 69,
+        "class_id": 1,
+        "area": 6,
+        "sam_quality": 0.8349915742874146,
+        "iou": 0.0,
+        "dice": 0.0
+      },
+      {
+        "component_id": 70,
+        "class_id": 1,
+        "area": 4,
+        "sam_quality": 0.878916323184967,
+        "iou": 0.00010881984874041024,
+        "dice": 0.00021761601653881726
+      },
+      {
+        "component_id": 71,
+        "class_id": 1,
+        "area": 59,
+        "sam_quality": 0.9104723930358887,
+        "iou": 0.001568076132799827,
+        "dice": 0.0031312422393780705
+      },
+      {
+        "component_id": 72,
+        "class_id": 1,
+        "area": 1,
+        "sam_quality": 0.9363953471183777,
+        "iou": 2.5425237090335867e-05,
+        "dice": 5.0849181328180614e-05
+      },
+      {
+        "component_id": 73,
+        "class_id": 1,
+        "area": 2,
+        "sam_quality": 0.8647846579551697,
+        "iou": 0.0,
+        "dice": 0.0
+      },
+      {
+        "component_id": 74,
+        "class_id": 1,
+        "area": 1,
+        "sam_quality": 0.8770833015441895,
+        "iou": 0.0,
+        "dice": 0.0
+      },
+      {
+        "component_id": 75,
+        "class_id": 1,
+        "area": 8,
+        "sam_quality": 0.916411817073822,
+        "iou": 0.00010742003920831431,
+        "dice": 0.0002148170027657689
+      },
+      {
+        "component_id": 76,
+        "class_id": 1,
+        "area": 2,
+        "sam_quality": 0.8105282783508301,
+        "iou": 5.5401662049861494e-05,
+        "dice": 0.00011079718575148191
+      },
+      {
+        "component_id": 77,
+        "class_id": 1,
+        "area": 4,
+        "sam_quality": 0.8915021419525146,
+        "iou": 5.3198563638781753e-05,
+        "dice": 0.00010639146740431418
+      },
+      {
+        "component_id": 78,
+        "class_id": 1,
+        "area": 1,
+        "sam_quality": 0.9289629459381104,
+        "iou": 0.00035248501938667606,
+        "dice": 0.0007047216349541931
+      },
+      {
+        "component_id": 79,
+        "class_id": 1,
+        "area": 65,
+        "sam_quality": 0.9467139840126038,
+        "iou": 0.6164383561643836,
+        "dice": 0.7627118644067796
+      },
+      {
+        "component_id": 80,
+        "class_id": 1,
+        "area": 2,
+        "sam_quality": 0.9272620677947998,
+        "iou": 6.664889362836577e-05,
+        "dice": 0.00013328890369876707
+      },
+      {
+        "component_id": 81,
+        "class_id": 1,
+        "area": 20,
+        "sam_quality": 0.8845598697662354,
+        "iou": 0.46875,
+        "dice": 0.6382978723404256
+      },
+      {
+        "component_id": 82,
+        "class_id": 1,
+        "area": 14,
+        "sam_quality": 0.846788227558136,
+        "iou": 0.00024412738024195735,
+        "dice": 0.000488135593220339
+      },
+      {
+        "component_id": 83,
+        "class_id": 1,
+        "area": 1,
+        "sam_quality": 0.9355223178863525,
+        "iou": 0.00034916201117318437,
+        "dice": 0.0006980802792321117
+      },
+      {
+        "component_id": 84,
+        "class_id": 1,
+        "area": 1,
+        "sam_quality": 0.7917214632034302,
+        "iou": 0.0,
+        "dice": 0.0
+      },
+      {
+        "component_id": 85,
+        "class_id": 1,
+        "area": 1,
+        "sam_quality": 0.9147919416427612,
+        "iou": 0.0003325573661456601,
+        "dice": 0.0006648936170212766
+      },
+      {
+        "component_id": 86,
+        "class_id": 1,
+        "area": 1,
+        "sam_quality": 0.9336234927177429,
+        "iou": 0.00033112582781456954,
+        "dice": 0.0006620324395895399
+      },
+      {
+        "component_id": 87,
+        "class_id": 1,
+        "area": 1,
+        "sam_quality": 0.9635390639305115,
+        "iou": 0.0,
+        "dice": 0.0
+      },
+      {
+        "component_id": 88,
+        "class_id": 1,
+        "area": 2,
+        "sam_quality": 0.9350025653839111,
+        "iou": 0.0,
+        "dice": 0.0
+      },
+      {
+        "component_id": 89,
+        "class_id": 1,
+        "area": 1,
+        "sam_quality": 0.8958731889724731,
+        "iou": 0.006024096385542169,
+        "dice": 0.011976047904191617
+      },
+      {
+        "component_id": 90,
+        "class_id": 1,
+        "area": 5,
+        "sam_quality": 0.8450778722763062,
+        "iou": 0.05,
+        "dice": 0.09523809523809523
+      },
+      {
+        "component_id": 91,
+        "class_id": 1,
+        "area": 1,
+        "sam_quality": 0.7345918416976929,
+        "iou": 0.07142857142857142,
+        "dice": 0.13333333333333333
+      },
+      {
+        "component_id": 92,
+        "class_id": 1,
+        "area": 2,
+        "sam_quality": 0.7460317611694336,
+        "iou": 0.0011129660545353367,
+        "dice": 0.0022234574763757642
+      },
+      {
+        "component_id": 93,
+        "class_id": 1,
+        "area": 2,
+        "sam_quality": 0.7785061001777649,
+        "iou": 0.0020942408376963353,
+        "dice": 0.0041797283176593526
+      },
+      {
+        "component_id": 94,
+        "class_id": 1,
+        "area": 3,
+        "sam_quality": 0.824669599533081,
+        "iou": 0.0625,
+        "dice": 0.11764705882352941
+      },
+      {
+        "component_id": 95,
+        "class_id": 1,
+        "area": 4,
+        "sam_quality": 0.8761190176010132,
+        "iou": 0.0,
+        "dice": 0.0
+      },
+      {
+        "component_id": 96,
+        "class_id": 1,
+        "area": 1,
+        "sam_quality": 0.796383798122406,
+        "iou": 0.001040582726326743,
+        "dice": 0.002079002079002079
+      },
+      {
+        "component_id": 97,
+        "class_id": 1,
+        "area": 2,
+        "sam_quality": 0.7725812792778015,
+        "iou": 0.0007280669821623589,
+        "dice": 0.0014550745725718443
+      },
+      {
+        "component_id": 98,
+        "class_id": 1,
+        "area": 1,
+        "sam_quality": 0.8422887325286865,
+        "iou": 0.03333333333333333,
+        "dice": 0.06451612903225806
+      },
+      {
+        "component_id": 99,
+        "class_id": 1,
+        "area": 2,
+        "sam_quality": 0.924004316329956,
+        "iou": 0.00024239486122894195,
+        "dice": 0.00048467224039743125
+      },
+      {
+        "component_id": 100,
+        "class_id": 1,
+        "area": 2,
+        "sam_quality": 0.9112414717674255,
+        "iou": 0.00017391304347826088,
+        "dice": 0.0003477656059815684
+      },
+      {
+        "component_id": 101,
+        "class_id": 2,
+        "area": 2,
+        "sam_quality": 0.9382210969924927,
+        "iou": 6.486135884546781e-05,
+        "dice": 0.0001297143042449006
+      },
+      {
+        "component_id": 102,
+        "class_id": 2,
+        "area": 8,
+        "sam_quality": 0.9154703617095947,
+        "iou": 0.00010868974512254769,
+        "dice": 0.00021735586589143074
+      },
+      {
+        "component_id": 103,
+        "class_id": 2,
+        "area": 16218,
+        "sam_quality": 0.9813671708106995,
+        "iou": 0.9602697731453096,
+        "dice": 0.9797322657325159
+      },
+      {
+        "component_id": 104,
+        "class_id": 2,
+        "area": 8,
+        "sam_quality": 0.7715688943862915,
+        "iou": 0.16666666666666666,
+        "dice": 0.2857142857142857
+      },
+      {
+        "component_id": 105,
+        "class_id": 2,
+        "area": 21,
+        "sam_quality": 0.8341044783592224,
+        "iou": 0.00621301775147929,
+        "dice": 0.012349309026756836
+      },
+      {
+        "component_id": 106,
+        "class_id": 2,
+        "area": 21,
+        "sam_quality": 0.7516443133354187,
+        "iou": 0.007622504537205082,
+        "dice": 0.015129682997118156
+      },
+      {
+        "component_id": 107,
+        "class_id": 2,
+        "area": 6,
+        "sam_quality": 0.7491538524627686,
+        "iou": 0.0,
+        "dice": 0.0
+      },
+      {
+        "component_id": 108,
+        "class_id": 2,
+        "area": 12,
+        "sam_quality": 0.870977520942688,
+        "iou": 0.02857142857142857,
+        "dice": 0.05555555555555555
+      },
+      {
+        "component_id": 109,
+        "class_id": 2,
+        "area": 27,
+        "sam_quality": 0.862148642539978,
+        "iou": 0.11904761904761904,
+        "dice": 0.2127659574468085
+      },
+      {
+        "component_id": 110,
+        "class_id": 2,
+        "area": 15,
+        "sam_quality": 0.8472458124160767,
+        "iou": 0.12121212121212122,
+        "dice": 0.21621621621621623
+      },
+      {
+        "component_id": 111,
+        "class_id": 2,
+        "area": 11,
+        "sam_quality": 0.8369149565696716,
+        "iou": 0.0033475349969567863,
+        "dice": 0.006672732787382469
+      },
+      {
+        "component_id": 112,
+        "class_id": 2,
+        "area": 12,
+        "sam_quality": 0.833765983581543,
+        "iou": 0.09090909090909091,
+        "dice": 0.16666666666666666
+      },
+      {
+        "component_id": 113,
+        "class_id": 2,
+        "area": 12,
+        "sam_quality": 0.8199102878570557,
+        "iou": 0.0037926675094816687,
+        "dice": 0.007556675062972292
+      },
+      {
+        "component_id": 114,
+        "class_id": 2,
+        "area": 10,
+        "sam_quality": 0.7110452651977539,
+        "iou": 0.0029691211401425177,
+        "dice": 0.005920663114268798
+      },
+      {
+        "component_id": 115,
+        "class_id": 2,
+        "area": 7,
+        "sam_quality": 0.7764286398887634,
+        "iou": 0.0027311744049941474,
+        "dice": 0.005447470817120622
+      },
+      {
+        "component_id": 116,
+        "class_id": 2,
+        "area": 4,
+        "sam_quality": 0.7457485198974609,
+        "iou": 0.07894736842105263,
+        "dice": 0.14634146341463414
+      },
+      {
+        "component_id": 117,
+        "class_id": 2,
+        "area": 8,
+        "sam_quality": 0.867088794708252,
+        "iou": 0.06666666666666667,
+        "dice": 0.125
+      },
+      {
+        "component_id": 118,
+        "class_id": 2,
+        "area": 9,
+        "sam_quality": 0.8546395301818848,
+        "iou": 0.07407407407407407,
+        "dice": 0.13793103448275862
+      },
+      {
+        "component_id": 119,
+        "class_id": 2,
+        "area": 8,
+        "sam_quality": 0.8192720413208008,
+        "iou": 0.06666666666666667,
+        "dice": 0.125
+      },
+      {
+        "component_id": 120,
+        "class_id": 2,
+        "area": 5,
+        "sam_quality": 0.8738490343093872,
+        "iou": 0.0,
+        "dice": 0.0
+      },
+      {
+        "component_id": 121,
+        "class_id": 2,
+        "area": 9,
+        "sam_quality": 0.8153658509254456,
+        "iou": 0.0029811195760185492,
+        "dice": 0.0059445178335535
+      },
+      {
+        "component_id": 122,
+        "class_id": 2,
+        "area": 6,
+        "sam_quality": 0.8574880361557007,
+        "iou": 0.06896551724137931,
+        "dice": 0.12903225806451613
+      },
+      {
+        "component_id": 123,
+        "class_id": 3,
+        "area": 222,
+        "sam_quality": 0.9243212938308716,
+        "iou": 0.748062015503876,
+        "dice": 0.8558758314855875
+      },
+      {
+        "component_id": 124,
+        "class_id": 3,
+        "area": 98,
+        "sam_quality": 0.7783347368240356,
+        "iou": 0.024163568773234202,
+        "dice": 0.047186932849364795
+      },
+      {
+        "component_id": 125,
+        "class_id": 3,
+        "area": 1,
+        "sam_quality": 0.8834301233291626,
+        "iou": 6.145526057030482e-05,
+        "dice": 0.00012290296810667977
+      },
+      {
+        "component_id": 126,
+        "class_id": 3,
+        "area": 12,
+        "sam_quality": 0.74677973985672,
+        "iou": 0.0004917932009589968,
+        "dice": 0.0009831029185867896
+      },
+      {
+        "component_id": 127,
+        "class_id": 3,
+        "area": 4,
+        "sam_quality": 0.7473331689834595,
+        "iou": 0.001557632398753894,
+        "dice": 0.003110419906687403
+      },
+      {
+        "component_id": 128,
+        "class_id": 3,
+        "area": 161,
+        "sam_quality": 0.9229288101196289,
+        "iou": 0.6114285714285714,
+        "dice": 0.7588652482269503
+      },
+      {
+        "component_id": 129,
+        "class_id": 3,
+        "area": 23,
+        "sam_quality": 0.8446553945541382,
+        "iou": 0.125,
+        "dice": 0.2222222222222222
+      },
+      {
+        "component_id": 130,
+        "class_id": 3,
+        "area": 20,
+        "sam_quality": 0.8288161754608154,
+        "iou": 0.13157894736842105,
+        "dice": 0.23255813953488372
+      },
+      {
+        "component_id": 131,
+        "class_id": 3,
+        "area": 9140,
+        "sam_quality": 0.9459480047225952,
+        "iou": 0.9283997073272708,
+        "dice": 0.9628706162935661
+      },
+      {
+        "component_id": 132,
+        "class_id": 3,
+        "area": 19,
+        "sam_quality": 0.697616696357727,
+        "iou": 0.021764032073310423,
+        "dice": 0.042600896860986545
+      },
+      {
+        "component_id": 133,
+        "class_id": 3,
+        "area": 1,
+        "sam_quality": 0.6586539149284363,
+        "iou": 0.0005524861878453039,
+        "dice": 0.0011043622308117063
+      },
+      {
+        "component_id": 134,
+        "class_id": 3,
+        "area": 13,
+        "sam_quality": 0.8490654230117798,
+        "iou": 0.0038782816229116944,
+        "dice": 0.007726597325408618
+      },
+      {
+        "component_id": 135,
+        "class_id": 3,
+        "area": 1,
+        "sam_quality": 0.8906599283218384,
+        "iou": 0.010526315789473684,
+        "dice": 0.020833333333333332
+      },
+      {
+        "component_id": 136,
+        "class_id": 7,
+        "area": 3250,
+        "sam_quality": 0.8844456672668457,
+        "iou": 0.2835225529303467,
+        "dice": 0.4417881902940473
+      },
+      {
+        "component_id": 137,
+        "class_id": 7,
+        "area": 1,
+        "sam_quality": 0.7436405420303345,
+        "iou": 0.00030807147258163895,
+        "dice": 0.0006159531875577456
+      },
+      {
+        "component_id": 138,
+        "class_id": 7,
+        "area": 144,
+        "sam_quality": 0.7478615045547485,
+        "iou": 0.06005859375,
+        "dice": 0.11331183786273606
+      },
+      {
+        "component_id": 139,
+        "class_id": 7,
+        "area": 1,
+        "sam_quality": 0.860572338104248,
+        "iou": 0.038461538461538464,
+        "dice": 0.07407407407407407
+      },
+      {
+        "component_id": 140,
+        "class_id": 7,
+        "area": 8,
+        "sam_quality": 0.8052303791046143,
+        "iou": 0.0010686615014694097,
+        "dice": 0.0021350413664264745
+      },
+      {
+        "component_id": 141,
+        "class_id": 7,
+        "area": 131,
+        "sam_quality": 0.8250704407691956,
+        "iou": 0.03995120463555962,
+        "dice": 0.07683284457478005
+      },
+      {
+        "component_id": 142,
+        "class_id": 7,
+        "area": 1,
+        "sam_quality": 0.8072636723518372,
+        "iou": 0.0011013215859030838,
+        "dice": 0.0022002200220022
+      },
+      {
+        "component_id": 143,
+        "class_id": 7,
+        "area": 1,
+        "sam_quality": 0.6929128170013428,
+        "iou": 0.0004440497335701599,
+        "dice": 0.000887705281846427
+      },
+      {
+        "component_id": 144,
+        "class_id": 7,
+        "area": 39,
+        "sam_quality": 0.7191281914710999,
+        "iou": 0.014879816863792446,
+        "dice": 0.029323308270676692
+      },
+      {
+        "component_id": 145,
+        "class_id": 7,
+        "area": 463,
+        "sam_quality": 0.9609721899032593,
+        "iou": 0.8012958963282938,
+        "dice": 0.8896882494004796
+      },
+      {
+        "component_id": 146,
+        "class_id": 7,
+        "area": 1,
+        "sam_quality": 0.6734013557434082,
+        "iou": 0.16666666666666666,
+        "dice": 0.2857142857142857
+      },
+      {
+        "component_id": 147,
+        "class_id": 7,
+        "area": 21,
+        "sam_quality": 0.6753431558609009,
+        "iou": 0.004697986577181208,
+        "dice": 0.009352037408149633
+      },
+      {
+        "component_id": 148,
+        "class_id": 7,
+        "area": 19,
+        "sam_quality": 0.7757264375686646,
+        "iou": 0.0019091639871382637,
+        "dice": 0.0038110520509477483
+      },
+      {
+        "component_id": 149,
+        "class_id": 7,
+        "area": 52,
+        "sam_quality": 0.8009679317474365,
+        "iou": 0.5617977528089888,
+        "dice": 0.7194244604316546
+      },
+      {
+        "component_id": 150,
+        "class_id": 7,
+        "area": 83,
+        "sam_quality": 0.8710794448852539,
+        "iou": 0.026383526383526385,
+        "dice": 0.05141065830721003
+      },
+      {
+        "component_id": 151,
+        "class_id": 7,
+        "area": 20,
+        "sam_quality": 0.8927849531173706,
+        "iou": 0.006642311524410495,
+        "dice": 0.013196964698119432
+      },
+      {
+        "component_id": 152,
+        "class_id": 7,
+        "area": 11,
+        "sam_quality": 0.8948264122009277,
+        "iou": 0.0011729579867775645,
+        "dice": 0.002343167536478858
+      },
+      {
+        "component_id": 153,
+        "class_id": 7,
+        "area": 11,
+        "sam_quality": 0.8612896203994751,
+        "iou": 0.3333333333333333,
+        "dice": 0.5
+      },
+      {
+        "component_id": 154,
+        "class_id": 7,
+        "area": 20,
+        "sam_quality": 0.8906315565109253,
+        "iou": 0.2289156626506024,
+        "dice": 0.37254901960784315
+      },
+      {
+        "component_id": 155,
+        "class_id": 7,
+        "area": 12,
+        "sam_quality": 0.8763706684112549,
+        "iou": 0.23404255319148937,
+        "dice": 0.3793103448275862
+      }
+    ],
+    "uncovered_fraction": 0.05001302083333333,
+    "decode_seconds": 0.5014092000019446,
+    "allocated_mib": 639.90673828125,
+    "reserved_mib": 3096.0,
+    "actual_final_batch": 8,
+    "oom_retries": []
+  },
+  "automatic": {
+    "count": 11,
+    "areas": [
+      15758,
+      170,
+      1108,
+      1248,
+      371,
+      143,
+      67,
+      94,
+      122,
+      93,
+      139
+    ],
+    "uncovered_fraction": 0.7486979166666666,
+    "seconds": 1.4256893999991007,
+    "allocated_mib": 2769.96142578125,
+    "reserved_mib": 3096.0,
+    "actual_points_per_batch": 8,
+    "oom_retries": []
+  }
+}

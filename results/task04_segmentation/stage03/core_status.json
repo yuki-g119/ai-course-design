@@ -1,0 +1,35 @@
+{
+  "started_at": 1796406527.6103466,
+  "test_evaluated": false,
+  "experiments": {
+    "U1": {
+      "status": "completed",
+      "started_at": 1796406527.6306915,
+      "log": "F:\\学习\\大三\\人工智能\\runs\\task04\\core\\U1.log",
+      "exit_code": 0,
+      "ended_at": 1796407034.9721627
+    },
+    "D1": {
+      "status": "completed",
+      "started_at": 1796407034.9746392,
+      "log": "F:\\学习\\大三\\人工智能\\runs\\task04\\core\\D1.log",
+      "exit_code": 0,
+      "ended_at": 1796407458.7583916
+    },
+    "U2": {
+      "status": "completed",
+      "started_at": 1796407458.7795646,
+      "log": "F:\\学习\\大三\\人工智能\\runs\\task04\\core\\U2.log",
+      "exit_code": 0,
+      "ended_at": 1796408031.993159
+    },
+    "D2": {
+      "status": "completed",
+      "started_at": 1796408031.9945114,
+      "log": "F:\\学习\\大三\\人工智能\\runs\\task04\\core\\D2.log",
+      "exit_code": 0,
+      "ended_at": 1796408494.614406
+    }
+  },
+  "completed_at": 1796408494.6334214
+}

@@ -1,0 +1,18 @@
+{
+  "stage01_mapping_frozen": true,
+  "mapping_sha256": "0e60514a4fb1496130141f59a893bdff720bc874a2e3ea9fed39ab01b3da6b31",
+  "split_unchanged": true,
+  "counts": {
+    "train": 500,
+    "validation": 72,
+    "test": 143
+  },
+  "segmentation_probe_cases_passed": 12,
+  "sam_fp32_prompt": true,
+  "sam_bf16_adapter": true,
+  "sam_automatic": true,
+  "stage03_ready": true,
+  "stage03_started": false,
+  "sam_reference_precision": "fp32",
+  "initial_bf16_failure_retained": true
+}

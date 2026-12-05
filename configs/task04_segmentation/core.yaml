@@ -1,0 +1,19 @@
+# 全部配置在读取验证结果前固定；不采用测试集调参。
+seed: 2026
+epochs: 40
+size_wh: [512, 384]
+preprocessing: letterbox
+micro_batch: 16
+validation_batch: 8
+precision: bf16
+encoder_lr: 0.0001
+decoder_lr: 0.001
+weight_decay: 0.0001
+poly_power: 0.9
+max_grad_norm: 1.0
+horizontal_flip_probability: 0.5
+experiments:
+  - {id: U1, architecture: unet, dice_weight: 0.0}
+  - {id: D1, architecture: deeplabv3plus, dice_weight: 0.0}
+  - {id: U2, architecture: unet, dice_weight: 1.0}
+  - {id: D2, architecture: deeplabv3plus, dice_weight: 1.0}

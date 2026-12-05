@@ -1,0 +1,12 @@
+{
+  "python": "3.10.8",
+  "torch": "2.12.0+cu126",
+  "torchvision": "0.27.0+cu126",
+  "timm": "1.0.31",
+  "segmentation_models_pytorch": "0.6.0",
+  "cuda": "12.6",
+  "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
+  "mapping_sha256": "0e60514a4fb1496130141f59a893bdff720bc874a2e3ea9fed39ab01b3da6b31",
+  "split_sha256": "bd5a45e9b3a43a034c0ed268b8926f380be147b3411e7b3ab1e3167c275174ee",
+  "test_evaluated": false
+}

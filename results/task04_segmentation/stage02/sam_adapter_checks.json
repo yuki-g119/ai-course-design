@@ -1,0 +1,8 @@
+{
+  "status": "passed",
+  "sample_id": "0000047",
+  "role": "train",
+  "fp32_mask_exact_agreement": true,
+  "score_max_abs_difference": 0.0,
+  "scope": "same cached image and box, official API vs BF16-safe adapter"
+}

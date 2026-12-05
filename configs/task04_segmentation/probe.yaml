@@ -1,0 +1,10 @@
+seed: 2026
+purpose: engineering_only_not_formal_training
+sizes_wh: [[320, 256], [512, 384]]
+micro_batches: [2, 4, 8]
+training_precision: bf16
+steps: 2
+sam_model: vit_b
+sam_automatic_points_per_side: 8
+sam_automatic_points_per_batch: 8
+sam_automatic_crop_layers: 0

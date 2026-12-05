@@ -1,0 +1,20 @@
+# 阶段一只做审计与固定划分，不训练模型。
+seed: 2026
+expected_images: 715
+ignore_index: 255
+targets: {train: 500, validation: 72, test: 143}
+# 近重复是保守分组线索，不是“已确认重复”的语义结论。
+near_duplicate_hamming: 4
+near_duplicate_rgb_rmse: 0.035
+overlay_examples_per_class: 2
+small_component_pixels: [16, 64, 256]
+classes: [sky, tree, road, grass, water, building, mountain, foreground object]
+colors:
+  - [128, 180, 255]
+  - [34, 139, 34]
+  - [128, 128, 128]
+  - [150, 210, 60]
+  - [30, 100, 210]
+  - [190, 100, 70]
+  - [150, 110, 170]
+  - [255, 180, 30]

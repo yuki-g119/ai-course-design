@@ -1,0 +1,83 @@
+{
+  "passed": true,
+  "images": 715,
+  "whole_image_split": true,
+  "group_overlap": 0,
+  "sha256_overlap": 0,
+  "decoded_pixel_hash_overlap": 0,
+  "summary": {
+    "train": {
+      "images": 500,
+      "target": 500,
+      "class_image_presence": [
+        425,
+        399,
+        398,
+        144,
+        73,
+        382,
+        55,
+        473
+      ],
+      "class_pixels": [
+        5616083,
+        5139113,
+        8486325,
+        2525394,
+        1512448,
+        8677929,
+        393218,
+        5220460
+      ]
+    },
+    "validation": {
+      "images": 72,
+      "target": 72,
+      "class_image_presence": [
+        62,
+        57,
+        57,
+        21,
+        10,
+        54,
+        8,
+        68
+      ],
+      "class_pixels": [
+        741283,
+        928329,
+        1221012,
+        318628,
+        227460,
+        1083879,
+        146786,
+        761699
+      ]
+    },
+    "test": {
+      "images": 143,
+      "target": 143,
+      "class_image_presence": [
+        120,
+        115,
+        112,
+        41,
+        21,
+        108,
+        16,
+        136
+      ],
+      "class_pixels": [
+        1451252,
+        1495426,
+        2439536,
+        848700,
+        417329,
+        2431365,
+        182470,
+        1386906
+      ]
+    }
+  },
+  "missing_class_warnings": []
+}

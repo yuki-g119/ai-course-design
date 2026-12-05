@@ -1,0 +1,4262 @@
+{
+  "model": "U2",
+  "information": "RGB only at inference; supervised training labels",
+  "test_images": 143,
+  "miou": 0.7399771822374741,
+  "pixel_accuracy": 0.8830859973130534,
+  "mean_pixel_accuracy": 0.8213815194100426,
+  "macro_dice": 0.8372770756270449,
+  "per_class_iou": [
+    0.8637752424497308,
+    0.6924389585209526,
+    0.8866094618016809,
+    0.8308783367773868,
+    0.8210377974587826,
+    0.7878844578192039,
+    0.3248914482515993,
+    0.712301754820456
+  ],
+  "per_class_dice": [
+    0.9269092353801113,
+    0.8182734804522406,
+    0.9398971856687112,
+    0.9076281258970533,
+    0.9017251576046608,
+    0.8813594797733592,
+    0.49044236594680146,
+    0.8319815742934219
+  ],
+  "valid_pixels": 10652984,
+  "absent_policy": "IoU/Dice omit only zero denominator; mean recall omits absent GT",
+  "confusion_matrix": [
+    [
+      1321672,
+      80256,
+      3528,
+      410,
+      1308,
+      31641,
+      2839,
+      9598
+    ],
+    [
+      21119,
+      1287118,
+      14147,
+      34650,
+      552,
+      90316,
+      8517,
+      39007
+    ],
+    [
+      342,
+      13101,
+      2343839,
+      4832,
+      3323,
+      12873,
+      918,
+      60308
+    ],
+    [
+      255,
+      23360,
+      29527,
+      765165,
+      634,
+      5064,
+      13971,
+      10724
+    ],
+    [
+      18989,
+      3216,
+      23080,
+      1322,
+      358305,
+      1309,
+      2182,
+      8926
+    ],
+    [
+      20547,
+      146283,
+      46961,
+      8093,
+      3875,
+      2122270,
+      2881,
+      80455
+    ],
+    [
+      1260,
+      63951,
+      13553,
+      8665,
+      2275,
+      19538,
+      70185,
+      3043
+    ],
+    [
+      16347,
+      33225,
+      73266,
+      14239,
+      7109,
+      101525,
+      2248,
+      1138947
+    ]
+  ],
+  "per_image": [
+    {
+      "id": "0000382",
+      "miou": 0.7107868030713399,
+      "pixel_accuracy": 0.9012121567019968,
+      "mean_pixel_accuracy": 0.8985216971468649,
+      "macro_dice": 0.8118553613983256,
+      "per_class_iou": [
+        0.8451483560545309,
+        0.5718725718725719,
+        0.917684078036501,
+        null,
+        null,
+        0.8494811102334323,
+        null,
+        0.3697478991596639
+      ],
+      "per_class_dice": [
+        0.9160763179625364,
+        0.7276322293623332,
+        0.9570753478603308,
+        null,
+        null,
+        0.9186156111929308,
+        null,
+        0.5398773006134969
+      ],
+      "valid_pixels": 68308,
+      "absent_policy": "IoU/Dice omit only zero denominator; mean recall omits absent GT"
+    },
+    {
+      "id": "0000631",
+      "miou": 0.4863075784297095,
+      "pixel_accuracy": 0.9054513888888889,
+      "mean_pixel_accuracy": 0.8083971314190521,
+      "macro_dice": 0.5439597380372075,
+      "per_class_iou": [
+        0.9563785114393282,
+        0.0,
+        0.0,
+        null,
+        0.9364210526315789,
+        0.6890574923147361,
+        null,
+        0.33598841419261405
+      ],
+      "per_class_dice": [
+        0.9777029402512813,
+        0.0,
+        0.0,
+        null,
+        0.9671667753859534,
+        0.8159076827757125,
+        null,
+        0.5029810298102981
+      ],
+      "valid_pixels": 57600,
+      "absent_policy": "IoU/Dice omit only zero denominator; mean recall omits absent GT"
+    },
+    {
+      "id": "0011088",
+      "miou": 0.9122425885956483,
+      "pixel_accuracy": 0.9676302083333334,
+      "mean_pixel_accuracy": 0.9350492839443689,
+      "macro_dice": 0.9531412285717994,
+      "per_class_iou": [
+        0.9387093036728074,
+        0.9604766056378959,
+        0.8146502057613169,
+        0.9351342393105734,
+        null,
+        null,
+        null,
+        null
+      ],
+      "per_class_dice": [
+        0.9683858244188132,
+        0.9798399051289653,
+        0.8978592162554426,
+        0.9664799684839765,
+        null,
+        null,
+        null,
+        null
+      ],
+      "valid_pixels": 76800,
+      "absent_policy": "IoU/Dice omit only zero denominator; mean recall omits absent GT"
+    },
+    {
+      "id": "0100026",
+      "miou": 0.48364389440587124,
+      "pixel_accuracy": 0.7382188967136151,
+      "mean_pixel_accuracy": 0.6906610855678996,
+      "macro_dice": 0.5971435604431364,
+      "per_class_iou": [
+        null,
+        0.6450930192865677,
+        0.4588879448692533,
+        0.7821079896393703,
+        null,
+        0.0,
+        null,
+        0.532130518234165
+      ],
+      "per_class_dice": [
+        null,
+        0.7842632747494449,
+        0.6290927915102886,
+        0.8777335539555476,
+        null,
+        0.0,
+        null,
+        0.6946281820004009
+      ],
+      "valid_pixels": 68160,
+      "absent_policy": "IoU/Dice omit only zero denominator; mean recall omits absent GT"
+    },
+    {
+      "id": "0100477",
+      "miou": 0.6858598737010053,
+      "pixel_accuracy": 0.9094923708920187,
+      "mean_pixel_accuracy": 0.9373188867528505,
+      "macro_dice": 0.7381472824534054,
+      "per_class_iou": [
+        0.9207006369426751,
+        0.0,
+        0.8552816451654106,
+        null,
+        null,
+        0.8433427998663549,
+        null,
+        0.8099742865305863
+      ],
+      "per_class_dice": [
+        0.9587133145415354,
+        0.0,
+        0.9219965576592083,
+        null,
+        null,
+        0.9150146135895054,
+        null,
+        0.8950119264767784
+      ],
+      "valid_pixels": 68160,
+      "absent_policy": "IoU/Dice omit only zero denominator; mean recall omits absent GT"
+    },
+    {
+      "id": "0100822",
+      "miou": 0.6258369100119064,
+      "pixel_accuracy": 0.8481183147213432,
+      "mean_pixel_accuracy": 0.8563363377087612,
+      "macro_dice": 0.7124313956007824,
+      "per_class_iou": [
+        0.7996717211192746,
+        0.592110581197963,
+        0.0,
+        0.7806235201262826,
+        null,
+        0.8406598513011152,
+        null,
+        0.7419557863268036
+      ],
+      "per_class_dice": [
+        0.888686210640608,
+        0.7438058489033307,
+        0.0,
+        0.8767979433079941,
+        null,
+        0.9134331372598521,
+        null,
+        0.8518652334929094
+      ],
+      "valid_pixels": 76474,
+      "absent_policy": "IoU/Dice omit only zero denominator; mean recall omits absent GT"
+    },
+    {
+      "id": "0101434",
+      "miou": 0.5036750673530945,
+      "pixel_accuracy": 0.857566196850858,
+      "mean_pixel_accuracy": 0.7832660458104849,
+      "macro_dice": 0.5555260429860207,
+      "per_class_iou": [
+        0.9078740157480315,
+        0.6472781027058294,
+        0.9129036248917481,
+        0.0,
+        0.0,
+        0.8267768942445791,
+        0.0,
+        0.7345679012345679
+      ],
+      "per_class_dice": [
+        0.9517127527858027,
+        0.7858759266484588,
+        0.954469020825249,
+        0.0,
+        0.0,
+        0.9051755546606838,
+        0.0,
+        0.8469750889679716
+      ],
+      "valid_pixels": 67828,
+      "absent_policy": "IoU/Dice omit only zero denominator; mean recall omits absent GT"
+    },
+    {
+      "id": "0101463",
+      "miou": 0.6686054175792115,
+      "pixel_accuracy": 0.9561067708333333,
+      "mean_pixel_accuracy": 0.9629790504092588,
+      "macro_dice": 0.7063618133220689,
+      "per_class_iou": [
+        0.9426111643684094,
+        null,
+        null,
+        null,
+        0.9114691614691615,
+        null,
+        0.0,
+        0.8203413444792755
+      ],
+      "per_class_dice": [
+        0.9704578884934757,
+        null,
+        null,
+        null,
+        0.9536844013414303,
+        null,
+        0.0,
+        0.9013049634533695
+      ],
+      "valid_pixels": 76800,
+      "absent_policy": "IoU/Dice omit only zero denominator; mean recall omits absent GT"
+    },
+    {
+      "id": "0102039",
+      "miou": 0.48124473295243636,
+      "pixel_accuracy": 0.8219861295558507,
+      "mean_pixel_accuracy": 0.7416719163948802,
+      "macro_dice": 0.5210050631599374,
+      "per_class_iou": [
+        0.8711679170139853,
+        0.0,
+        null,
+        0.0,
+        0.9740819459204156,
+        0.735831046414509,
+        0.0,
+        0.7876322213181448
+      ],
+      "per_class_dice": [
+        0.9311488392812949,
+        0.0,
+        null,
+        0.0,
+        0.9868708317133714,
+        0.8478141325268078,
+        0.0,
+        0.8812016385980883
+      ],
+      "valid_pixels": 67770,
+      "absent_policy": "IoU/Dice omit only zero denominator; mean recall omits absent GT"
+    },
+    {
+      "id": "0102170",
+      "miou": 0.5139878240566773,
+      "pixel_accuracy": 0.9491203167120291,
+      "mean_pixel_accuracy": 0.7010027947079056,
+      "macro_dice": 0.5526675521175276,
+      "per_class_iou": [
+        0.0,
+        0.0,
+        0.8562086290772789,
+        null,
+        null,
+        0.9464789228817143,
+        null,
+        0.7672515683243931
+      ],
+      "per_class_dice": [
+        0.0,
+        0.0,
+        0.9225349087003223,
+        null,
+        null,
+        0.9725036441498945,
+        null,
+        0.8682992077374215
+      ],
+      "valid_pixels": 76789,
+      "absent_policy": "IoU/Dice omit only zero denominator; mean recall omits absent GT"
+    },
+    {
+      "id": "0102234",
+      "miou": 0.29017090874645524,
+      "pixel_accuracy": 0.6888020833333334,
+      "mean_pixel_accuracy": 0.6899888669757895,
+      "macro_dice": 0.31647748347833815,
+      "per_class_iou": [
+        null,
+        0.0,
+        0.0,
+        0.0,
+        0.9749871130857409,
+        0.0,
+        0.16749289203178538,
+        0.8887163561076604
+      ],
+      "per_class_dice": [
+        null,
+        0.0,
+        0.0,
+        0.0,
+        0.9873351644937173,
+        0.0,
+        0.2869274719785195,
+        0.9410797478761305
+      ],
+      "valid_pixels": 76800,
+      "absent_policy": "IoU/Dice omit only zero denominator; mean recall omits absent GT"
+    },
+    {
+      "id": "0102566",
+      "miou": 0.6465248190884777,
+      "pixel_accuracy": 0.9330737374000468,
+      "mean_pixel_accuracy": 0.8585684155839228,
+      "macro_dice": 0.7211849451135599,
+      "per_class_iou": [
+        0.9444009036005717,
+        0.7013355768219581,
+        0.9686778408627856,
+        0.0,
+        null,
+        0.5812034940148819,
+        null,
+        0.6835310992306689
+      ],
+      "per_class_dice": [
+        0.9714055386949925,
+        0.8244529608109779,
+        0.9840897487201424,
+        0.0,
+        null,
+        0.7351406649616369,
+        null,
+        0.8120207574936101
+      ],
+      "valid_pixels": 76786,
+      "absent_policy": "IoU/Dice omit only zero denominator; mean recall omits absent GT"
+    },
+    {
+      "id": "0103344",
+      "miou": 0.7114863474069139,
+      "pixel_accuracy": 0.9334450525797922,
+      "mean_pixel_accuracy": 0.9459088971631461,
+      "macro_dice": 0.7529583412098193,
+      "per_class_iou": [
+        0.9231731731731732,
+        0.8772394881170018,
+        0.9078180551992083,
+        null,
+        null,
+        0.0,
+        null,
+        0.849201020545186
+      ],
+      "per_class_dice": [
+        0.9600520494469746,
+        0.9346058333739105,
+        0.9516820041882,
+        null,
+        null,
+        0.0,
+        null,
+        0.9184518190400116
+      ],
+      "valid_pixels": 65044,
+      "absent_policy": "IoU/Dice omit only zero denominator; mean recall omits absent GT"
+    },
+    {
+      "id": "0103468",
+      "miou": 0.7460360702893669,
+      "pixel_accuracy": 0.9626294641081067,
+      "mean_pixel_accuracy": 0.7826024170506126,
+      "macro_dice": 0.785674425627373,
+      "per_class_iou": [
+        0.992508759917838,
+        0.9087191138881,
+        0.9478912839737582,
+        0.8681184668989547,
+        null,
+        0.0,
+        null,
+        0.7589787970575509
+      ],
+      "per_class_dice": [
+        0.996240297542044,
+        0.9521768889682469,
+        0.9732486528098537,
+        0.9294040846777953,
+        null,
+        0.0,
+        null,
+        0.8629766297662976
+      ],
+      "valid_pixels": 75407,
+      "absent_policy": "IoU/Dice omit only zero denominator; mean recall omits absent GT"
+    },
+    {
+      "id": "0104439",
+      "miou": 0.6851349091298414,
+      "pixel_accuracy": 0.9519421728971963,
+      "mean_pixel_accuracy": 0.9319147883546279,
+      "macro_dice": 0.7328850682512396,
+      "per_class_iou": [
+        0.9841793721973094,
+        0.0,
+        0.9163819095477387,
+        null,
+        null,
+        0.9031744883939548,
+        null,
+        0.621938775510204
+      ],
+      "per_class_dice": [
+        0.9920266141134354,
+        0.0,
+        0.9563666876442207,
+        null,
+        null,
+        0.9491242068467647,
+        null,
+        0.7669078326517773
+      ],
+      "valid_pixels": 68480,
+      "absent_policy": "IoU/Dice omit only zero denominator; mean recall omits absent GT"
+    },
+    {
+      "id": "0105064",
+      "miou": 0.5431009796343578,
+      "pixel_accuracy": 0.9515422775268132,
+      "mean_pixel_accuracy": 0.7506834180007345,
+      "macro_dice": 0.5948171969700172,
+      "per_class_iou": [
+        0.9715921603171108,
+        0.12668621700879765,
+        0.9818315800172791,
+        0.0,
+        0.5547785547785548,
+        0.0,
+        0.8620251376924163,
+        0.8478941872607031
+      ],
+      "per_class_dice": [
+        0.9855914218697643,
+        0.22488287350338365,
+        0.9908325106099265,
+        0.0,
+        0.7136431784107946,
+        0.0,
+        0.9259006446719757,
+        0.9176869466942927
+      ],
+      "valid_pixels": 72166,
+      "absent_policy": "IoU/Dice omit only zero denominator; mean recall omits absent GT"
+    },
+    {
+      "id": "0105305",
+      "miou": 0.816109709736167,
+      "pixel_accuracy": 0.9461841951067071,
+      "mean_pixel_accuracy": 0.9216205931439072,
+      "macro_dice": 0.886402614135565,
+      "per_class_iou": [
+        0.9700125563187828,
+        0.9386406944738513,
+        0.8371593502483555,
+        0.47173489278752434,
+        null,
+        null,
+        null,
+        0.8630010548523207
+      ],
+      "per_class_dice": [
+        0.9847780443911218,
+        0.9683493152181036,
+        0.911362805991962,
+        0.6410596026490066,
+        null,
+        null,
+        null,
+        0.9264633024276311
+      ],
+      "valid_pixels": 76799,
+      "absent_policy": "IoU/Dice omit only zero denominator; mean recall omits absent GT"
+    },
+    {
+      "id": "1000097",
+      "miou": 0.6838480413131016,
+      "pixel_accuracy": 0.9516479795809405,
+      "mean_pixel_accuracy": 0.9502074480567925,
+      "macro_dice": 0.7150756430149324,
+      "per_class_iou": [
+        null,
+        0.9643400243309003,
+        0.0,
+        0.899700698370469,
+        null,
+        null,
+        null,
+        0.8713514425510376
+      ],
+      "per_class_dice": [
+        null,
+        0.9818463324946778,
+        0.0,
+        0.9472025768503606,
+        null,
+        null,
+        null,
+        0.9312536627146915
+      ],
+      "valid_pixels": 76791,
+      "absent_policy": "IoU/Dice omit only zero denominator; mean recall omits absent GT"
+    },
+    {
+      "id": "1000351",
+      "miou": 0.5262719121872813,
+      "pixel_accuracy": 0.9260233651554421,
+      "mean_pixel_accuracy": 0.7773269285299309,
+      "macro_dice": 0.5664279105963271,
+      "per_class_iou": [
+        0.9860579844850391,
+        0.3193975225225225,
+        0.0,
+        0.9830958768525513,
+        null,
+        null,
+        0.0,
+        0.8690800892635755
+      ],
+      "per_class_dice": [
+        0.9929800561595508,
+        0.48415662007895016,
+        0.0,
+        0.991475892141797,
+        null,
+        null,
+        0.0,
+        0.9299548951976652
+      ],
+      "valid_pixels": 76781,
+      "absent_policy": "IoU/Dice omit only zero denominator; mean recall omits absent GT"
+    },
+    {
+      "id": "1000947",
+      "miou": 0.7448988004004184,
+      "pixel_accuracy": 0.9279919788533406,
+      "mean_pixel_accuracy": 0.9378649621633194,
+      "macro_dice": 0.7862618554898413,
+      "per_class_iou": [
+        0.9443314692425012,
+        0.9340035420356287,
+        0.8812127562045707,
+        0.8678736517719569,
+        null,
+        0.0,
+        null,
+        0.8419713831478537
+      ],
+      "per_class_dice": [
+        0.971368806379919,
+        0.9658757305610169,
+        0.9368560289612922,
+        0.9292637657248918,
+        null,
+        0.0,
+        null,
+        0.9142068013119282
+      ],
+      "valid_pixels": 76797,
+      "absent_policy": "IoU/Dice omit only zero denominator; mean recall omits absent GT"
+    },
+    {
+      "id": "1001685",
+      "miou": 0.6181808493850398,
+      "pixel_accuracy": 0.91418720657277,
+      "mean_pixel_accuracy": 0.9374453002233428,
+      "macro_dice": 0.6767708199069885,
+      "per_class_iou": [
+        null,
+        null,
+        0.881411194248213,
+        0.0,
+        null,
+        0.853160453808752,
+        null,
+        0.7381517494831943
+      ],
+      "per_class_dice": [
+        null,
+        null,
+        0.9369681619231709,
+        0.0,
+        null,
+        0.9207626377470701,
+        null,
+        0.849352479957713
+      ],
+      "valid_pixels": 68160,
+      "absent_policy": "IoU/Dice omit only zero denominator; mean recall omits absent GT"
+    },
+    {
+      "id": "1001875",
+      "miou": 0.7534631330350945,
+      "pixel_accuracy": 0.9541806657961531,
+      "mean_pixel_accuracy": 0.7862685353971597,
+      "macro_dice": 0.8145536335080856,
+      "per_class_iou": [
+        null,
+        0.22626112759643918,
+        0.9614650115945983,
+        null,
+        null,
+        0.8910089742514468,
+        null,
+        0.9351174186978934
+      ],
+      "per_class_dice": [
+        null,
+        0.3690260133091349,
+        0.9803539761465976,
+        null,
+        null,
+        0.9423635597542855,
+        null,
+        0.9664709848223242
+      ],
+      "valid_pixels": 68159,
+      "absent_policy": "IoU/Dice omit only zero denominator; mean recall omits absent GT"
+    },
+    {
+      "id": "1100005",
+      "miou": 0.5479973827988033,
+      "pixel_accuracy": 0.94960407239819,
+      "mean_pixel_accuracy": 0.7139168900359316,
+      "macro_dice": 0.5758758573769126,
+      "per_class_iou": [
+        0.9708872750236818,
+        0.01310615989515072,
+        null,
+        null,
+        0.9324681398339764,
+        null,
+        0.0,
+        0.8235253392412074
+      ],
+      "per_class_dice": [
+        0.9852286199493736,
+        0.0258732212160414,
+        null,
+        null,
+        0.9650540887200213,
+        null,
+        0.0,
+        0.9032233569991268
+      ],
+      "valid_pixels": 70720,
+      "absent_policy": "IoU/Dice omit only zero denominator; mean recall omits absent GT"
+    },
+    {
+      "id": "1100008",
+      "miou": 0.28961165445265297,
+      "pixel_accuracy": 0.6387109375,
+      "mean_pixel_accuracy": 0.6811337602769805,
+      "macro_dice": 0.3510049173430314,
+      "per_class_iou": [
+        0.9288332315210751,
+        0.0,
+        0.0,
+        0.0,
+        0.5084456128820243,
+        0.0,
+        0.2464075382803298,
+        0.6332068529377947
+      ],
+      "per_class_dice": [
+        0.9631037212984956,
+        0.0,
+        0.0,
+        0.0,
+        0.6741318461069234,
+        0.0,
+        0.3953883953883954,
+        0.7754153759504365
+      ],
+      "valid_pixels": 76800,
+      "absent_policy": "IoU/Dice omit only zero denominator; mean recall omits absent GT"
+    },
+    {
+      "id": "1100027",
+      "miou": 0.4712842589140283,
+      "pixel_accuracy": 0.8236361228813559,
+      "mean_pixel_accuracy": 0.8511732652183116,
+      "macro_dice": 0.5470728600103284,
+      "per_class_iou": [
+        null,
+        0.5470467385721623,
+        0.8826127382612738,
+        0.0,
+        0.0,
+        0.5993555316863588,
+        null,
+        0.7986905449643751
+      ],
+      "per_class_dice": [
+        null,
+        0.7072142359151422,
+        0.9376466230398814,
+        0.0,
+        0.0,
+        0.7494963062458025,
+        null,
+        0.8880799948611439
+      ],
+      "valid_pixels": 75520,
+      "absent_policy": "IoU/Dice omit only zero denominator; mean recall omits absent GT"
+    },
+    {
+      "id": "2000012",
+      "miou": 0.6403981848718546,
+      "pixel_accuracy": 0.7575651041666667,
+      "mean_pixel_accuracy": 0.7827482963815161,
+      "macro_dice": 0.735557495204047,
+      "per_class_iou": [
+        0.904936760505916,
+        0.7435713774084951,
+        0.4841107124551512,
+        0.09704862247235128,
+        null,
+        0.8886217467091423,
+        null,
+        0.7240998896800722
+      ],
+      "per_class_dice": [
+        0.950096380381238,
+        0.8529290937474324,
+        0.652391642203419,
+        0.17692674779288953,
+        null,
+        0.9410267018872729,
+        null,
+        0.8399744052120296
+      ],
+      "valid_pixels": 76800,
+      "absent_policy": "IoU/Dice omit only zero denominator; mean recall omits absent GT"
+    },
+    {
+      "id": "2000019",
+      "miou": 0.8040644570893926,
+      "pixel_accuracy": 0.9471473029045643,
+      "mean_pixel_accuracy": 0.8960900011069808,
+      "macro_dice": 0.8843079541999553,
+      "per_class_iou": [
+        0.881693955435184,
+        0.8958316339016233,
+        0.9559177625486202,
+        0.6130732735898787,
+        null,
+        0.6052845528455284,
+        null,
+        0.8725855642155201
+      ],
+      "per_class_dice": [
+        0.9371279031730455,
+        0.9450539993976163,
+        0.9774621212121212,
+        0.7601307189542483,
+        null,
+        0.7541149658141302,
+        null,
+        0.9319580166485704
+      ],
+      "valid_pixels": 77120,
+      "absent_policy": "IoU/Dice omit only zero denominator; mean recall omits absent GT"
+    },
+    {
+      "id": "2000031",
+      "miou": 0.5707301512391624,
+      "pixel_accuracy": 0.9451313445231811,
+      "mean_pixel_accuracy": 0.9102858451059704,
+      "macro_dice": 0.6132990663609369,
+      "per_class_iou": [
+        0.9948538011695907,
+        null,
+        0.8795336787564767,
+        0.0,
+        0.7780884408799941,
+        0.0,
+        null,
+        0.771904986628913
+      ],
+      "per_class_dice": [
+        0.9974202626641651,
+        null,
+        0.9359062715368711,
+        0.0,
+        0.875196557146404,
+        0.0,
+        null,
+        0.8712713068181818
+      ],
+      "valid_pixels": 74651,
+      "absent_policy": "IoU/Dice omit only zero denominator; mean recall omits absent GT"
+    },
+    {
+      "id": "2000036",
+      "miou": 0.6995509942691361,
+      "pixel_accuracy": 0.9739713541666667,
+      "mean_pixel_accuracy": 0.9277725318675618,
+      "macro_dice": 0.7401407595352933,
+      "per_class_iou": [
+        0.9676686851211073,
+        0.0,
+        0.9666825159625051,
+        null,
+        null,
+        0.9527318335031747,
+        null,
+        0.6106719367588933
+      ],
+      "per_class_dice": [
+        0.9835687201187009,
+        0.0,
+        0.9830590429481755,
+        null,
+        null,
+        0.9757938260206335,
+        null,
+        0.758282208588957
+      ],
+      "valid_pixels": 76800,
+      "absent_policy": "IoU/Dice omit only zero denominator; mean recall omits absent GT"
+    },
+    {
+      "id": "2000037",
+      "miou": 0.6055533298855245,
+      "pixel_accuracy": 0.8698975065849631,
+      "mean_pixel_accuracy": 0.8040964247462024,
+      "macro_dice": 0.6972319553180508,
+      "per_class_iou": [
+        0.9683608739916987,
+        0.6521068169618894,
+        0.9422900763358779,
+        0.8589901477832512,
+        0.0,
+        0.5541096799893772,
+        0.33229773462783174,
+        0.5362713093942691
+      ],
+      "per_class_dice": [
+        0.9839261558048858,
+        0.7894245217885717,
+        0.9702876906146832,
+        0.9241470685657502,
+        0.0,
+        0.7130895420369104,
+        0.49883404586086283,
+        0.6981466178727423
+      ],
+      "valid_pixels": 73273,
+      "absent_policy": "IoU/Dice omit only zero denominator; mean recall omits absent GT"
+    },
+    {
+      "id": "2000039",
+      "miou": 0.5552742114212867,
+      "pixel_accuracy": 0.9649150450379474,
+      "mean_pixel_accuracy": 0.9548334449698187,
+      "macro_dice": 0.5764078427872248,
+      "per_class_iou": [
+        0.957002892049814,
+        0.0,
+        null,
+        null,
+        0.9590849268405977,
+        0.0,
+        null,
+        0.8602832382160219
+      ],
+      "per_class_dice": [
+        0.9780291035210736,
+        0.0,
+        null,
+        null,
+        0.9791152121080398,
+        0.0,
+        null,
+        0.9248948983070105
+      ],
+      "valid_pixels": 76158,
+      "absent_policy": "IoU/Dice omit only zero denominator; mean recall omits absent GT"
+    },
+    {
+      "id": "2000041",
+      "miou": 0.6687213003772396,
+      "pixel_accuracy": 0.9503080985915493,
+      "mean_pixel_accuracy": 0.9497648599275188,
+      "macro_dice": 0.7363462826559243,
+      "per_class_iou": [
+        0.9279617616934107,
+        0.6783872480075012,
+        0.8837945305526251,
+        null,
+        0.0,
+        0.9253499975778714,
+        null,
+        0.5968342644320298
+      ],
+      "per_class_dice": [
+        0.9626350274482026,
+        0.8083798882681564,
+        0.9383130869303007,
+        null,
+        0.0,
+        0.9612278273996729,
+        null,
+        0.7475218658892129
+      ],
+      "valid_pixels": 68160,
+      "absent_policy": "IoU/Dice omit only zero denominator; mean recall omits absent GT"
+    },
+    {
+      "id": "3000076",
+      "miou": 0.5133781634989151,
+      "pixel_accuracy": 0.9052864583333333,
+      "mean_pixel_accuracy": 0.9340728405498789,
+      "macro_dice": 0.5405919087373222,
+      "per_class_iou": [
+        0.9477715877437326,
+        0.8685353335965259,
+        0.0,
+        0.8521362340315665,
+        null,
+        0.0,
+        0.0,
+        0.9252039891205802
+      ],
+      "per_class_dice": [
+        0.9731855559528065,
+        0.9296429326008874,
+        0.0,
+        0.9201658262218774,
+        null,
+        0.0,
+        0.0,
+        0.961149046385684
+      ],
+      "valid_pixels": 76800,
+      "absent_policy": "IoU/Dice omit only zero denominator; mean recall omits absent GT"
+    },
+    {
+      "id": "3000119",
+      "miou": 0.39983129944881834,
+      "pixel_accuracy": 0.9695572916666667,
+      "mean_pixel_accuracy": 0.9540868015700045,
+      "macro_dice": 0.41364715479018804,
+      "per_class_iou": [
+        0.0,
+        0.0,
+        0.0,
+        0.9550610820244329,
+        0.9036382536382537,
+        0.0,
+        null,
+        0.9401197604790419
+      ],
+      "per_class_dice": [
+        0.0,
+        0.0,
+        0.0,
+        0.9770140593617496,
+        0.9493802217004313,
+        0.0,
+        null,
+        0.9691358024691358
+      ],
+      "valid_pixels": 76800,
+      "absent_policy": "IoU/Dice omit only zero denominator; mean recall omits absent GT"
+    },
+    {
+      "id": "3000299",
+      "miou": 0.6367400553270811,
+      "pixel_accuracy": 0.98515625,
+      "mean_pixel_accuracy": 0.9653143337212513,
+      "macro_dice": 0.6512333778003124,
+      "per_class_iou": [
+        null,
+        0.0,
+        null,
+        0.981726962347925,
+        null,
+        null,
+        null,
+        0.9284932036333183
+      ],
+      "per_class_dice": [
+        null,
+        0.0,
+        null,
+        0.9907792354853843,
+        null,
+        null,
+        null,
+        0.9629208979155531
+      ],
+      "valid_pixels": 76800,
+      "absent_policy": "IoU/Dice omit only zero denominator; mean recall omits absent GT"
+    },
+    {
+      "id": "3000323",
+      "miou": 0.40758639720663864,
+      "pixel_accuracy": 0.912245543719017,
+      "mean_pixel_accuracy": 0.6559732008587909,
+      "macro_dice": 0.4475181255824996,
+      "per_class_iou": [
+        0.6357285429141717,
+        0.0054132833645638145,
+        null,
+        0.8877300942738054,
+        0.0,
+        0.0,
+        null,
+        0.9166464626872909
+      ],
+      "per_class_dice": [
+        0.7773032336790726,
+        0.010768275005177056,
+        null,
+        0.9405265053162254,
+        0.0,
+        0.0,
+        null,
+        0.9565107394945227
+      ],
+      "valid_pixels": 75848,
+      "absent_policy": "IoU/Dice omit only zero denominator; mean recall omits absent GT"
+    },
+    {
+      "id": "3001004",
+      "miou": 0.612746489942253,
+      "pixel_accuracy": 0.9653698288530332,
+      "mean_pixel_accuracy": 0.789195207042191,
+      "macro_dice": 0.6604533587524586,
+      "per_class_iou": [
+        0.24888093106535364,
+        0.956743415711363,
+        0.9628843655262018,
+        0.0,
+        null,
+        null,
+        null,
+        0.8952237374083465
+      ],
+      "per_class_dice": [
+        0.3985663082437276,
+        0.9778935838284595,
+        0.9810912781589921,
+        0.0,
+        null,
+        null,
+        null,
+        0.9447156235311133
+      ],
+      "valid_pixels": 67369,
+      "absent_policy": "IoU/Dice omit only zero denominator; mean recall omits absent GT"
+    },
+    {
+      "id": "3001460",
+      "miou": 0.4568692048939773,
+      "pixel_accuracy": 0.8471875,
+      "mean_pixel_accuracy": 0.8499528782146756,
+      "macro_dice": 0.5253380860754078,
+      "per_class_iou": [
+        null,
+        0.3956475205137353,
+        0.0,
+        0.9369093802844922,
+        null,
+        0.0,
+        0.49655243921405984,
+        0.9121058893515764
+      ],
+      "per_class_dice": [
+        null,
+        0.5669734151329243,
+        0.0,
+        0.9674271701310874,
+        null,
+        0.0,
+        0.6635951086015173,
+        0.9540328225869177
+      ],
+      "valid_pixels": 76800,
+      "absent_policy": "IoU/Dice omit only zero denominator; mean recall omits absent GT"
+    },
+    {
+      "id": "3001976",
+      "miou": 0.5557926407768499,
+      "pixel_accuracy": 0.924678738317757,
+      "mean_pixel_accuracy": 0.8957085097398032,
+      "macro_dice": 0.6039147145358967,
+      "per_class_iou": [
+        0.9487937273823884,
+        0.6815134099616859,
+        0.0,
+        0.8970487693710119,
+        null,
+        0.0,
+        null,
+        0.8073999379460131
+      ],
+      "per_class_dice": [
+        0.9737241187211786,
+        0.8105952720022785,
+        0.0,
+        0.9457308466228189,
+        null,
+        0.0,
+        null,
+        0.8934380498691044
+      ],
+      "valid_pixels": 68480,
+      "absent_policy": "IoU/Dice omit only zero denominator; mean recall omits absent GT"
+    },
+    {
+      "id": "3002082",
+      "miou": 0.5349688944477634,
+      "pixel_accuracy": 0.9245765186915887,
+      "mean_pixel_accuracy": 0.8856283021206961,
+      "macro_dice": 0.6035460755021079,
+      "per_class_iou": [
+        0.867752936718454,
+        0.8268216942297971,
+        0.0,
+        0.9583541324966127,
+        0.0,
+        0.5176824680210684,
+        null,
+        0.5741710296684118
+      ],
+      "per_class_dice": [
+        0.9291945627916413,
+        0.9052024035420619,
+        0.0,
+        0.9787342509649698,
+        0.0,
+        0.6822012890431334,
+        null,
+        0.729490022172949
+      ],
+      "valid_pixels": 68480,
+      "absent_policy": "IoU/Dice omit only zero denominator; mean recall omits absent GT"
+    },
+    {
+      "id": "3002221",
+      "miou": 0.5037045943252203,
+      "pixel_accuracy": 0.9317298986535821,
+      "mean_pixel_accuracy": 0.6396379729956753,
+      "macro_dice": 0.5579874939422552,
+      "per_class_iou": [
+        0.9652154143457997,
+        0.7799684542586751,
+        0.0,
+        0.9112002482049464,
+        0.0,
+        null,
+        null,
+        0.36584344914190037
+      ],
+      "per_class_dice": [
+        0.9822998611753818,
+        0.8763845813026141,
+        0.0,
+        0.9535371806913185,
+        0.0,
+        null,
+        null,
+        0.535703340484217
+      ],
+      "valid_pixels": 68478,
+      "absent_policy": "IoU/Dice omit only zero denominator; mean recall omits absent GT"
+    },
+    {
+      "id": "3002411",
+      "miou": 0.3729769965026493,
+      "pixel_accuracy": 0.9445267682917883,
+      "mean_pixel_accuracy": 0.8952548661955754,
+      "macro_dice": 0.39727253365848575,
+      "per_class_iou": [
+        0.9798614639886604,
+        0.0,
+        0.0,
+        0.9073646986469864,
+        null,
+        0.0,
+        0.0,
+        0.7236128128828987
+      ],
+      "per_class_dice": [
+        0.9898283105269556,
+        0.0,
+        0.0,
+        0.9514328322115191,
+        null,
+        0.0,
+        0.0,
+        0.8396465928709251
+      ],
+      "valid_pixels": 68159,
+      "absent_policy": "IoU/Dice omit only zero denominator; mean recall omits absent GT"
+    },
+    {
+      "id": "3003791",
+      "miou": 0.3859903634332201,
+      "pixel_accuracy": 0.6636544746676389,
+      "mean_pixel_accuracy": 0.5929471999539204,
+      "macro_dice": 0.4376538719763737,
+      "per_class_iou": [
+        0.5056399662961051,
+        0.0,
+        null,
+        0.8753784056508577,
+        0.0,
+        0.039413773477518496,
+        null,
+        0.8955100351748396
+      ],
+      "per_class_dice": [
+        0.6716611907426797,
+        0.0,
+        null,
+        0.9335485606672047,
+        0.0,
+        0.07583846680355921,
+        null,
+        0.9448750136447986
+      ],
+      "valid_pixels": 76799,
+      "absent_policy": "IoU/Dice omit only zero denominator; mean recall omits absent GT"
+    },
+    {
+      "id": "4100280",
+      "miou": 0.5402724147181126,
+      "pixel_accuracy": 0.7769658603936279,
+      "mean_pixel_accuracy": 0.868068802438251,
+      "macro_dice": 0.6414474075898764,
+      "per_class_iou": [
+        0.5828045290531293,
+        0.6612623762376237,
+        0.8493221615514969,
+        0.0,
+        null,
+        null,
+        null,
+        0.6079730067483129
+      ],
+      "per_class_dice": [
+        0.7364200927600032,
+        0.7960962527005886,
+        0.9185226665309135,
+        0.0,
+        null,
+        null,
+        null,
+        0.7561980259578768
+      ],
+      "valid_pixels": 76773,
+      "absent_policy": "IoU/Dice omit only zero denominator; mean recall omits absent GT"
+    },
+    {
+      "id": "5000122",
+      "miou": 0.6920271944380078,
+      "pixel_accuracy": 0.9171190469203908,
+      "mean_pixel_accuracy": 0.9290288286797527,
+      "macro_dice": 0.7532339096609791,
+      "per_class_iou": [
+        0.9529436442455601,
+        0.6722956436612825,
+        0.9288564658935029,
+        0.0,
+        null,
+        0.8177652180554494,
+        null,
+        0.780302194772251
+      ],
+      "per_class_dice": [
+        0.9759049085245785,
+        0.8040392214254354,
+        0.9631162114110231,
+        0.0,
+        null,
+        0.8997478991596639,
+        null,
+        0.8765952174451741
+      ],
+      "valid_pixels": 68158,
+      "absent_policy": "IoU/Dice omit only zero denominator; mean recall omits absent GT"
+    },
+    {
+      "id": "5000126",
+      "miou": 0.3052136362526551,
+      "pixel_accuracy": 0.8999046291541339,
+      "mean_pixel_accuracy": 0.5591532365855252,
+      "macro_dice": 0.3366356910664446,
+      "per_class_iou": [
+        0.0,
+        0.9369184159272884,
+        0.9291248206599713,
+        0.0,
+        null,
+        0.2704522171813259,
+        0.0,
+        0.0
+      ],
+      "per_class_dice": [
+        0.0,
+        0.9674319870398301,
+        0.9632604492042243,
+        0.0,
+        null,
+        0.4257574012210575,
+        0.0,
+        0.0
+      ],
+      "valid_pixels": 68155,
+      "absent_policy": "IoU/Dice omit only zero denominator; mean recall omits absent GT"
+    },
+    {
+      "id": "5000128",
+      "miou": 0.7048529771313372,
+      "pixel_accuracy": 0.8999609375,
+      "mean_pixel_accuracy": 0.7965264781563757,
+      "macro_dice": 0.808566305794565,
+      "per_class_iou": [
+        0.3537690067939178,
+        0.8928006769545951,
+        0.9005891866913124,
+        0.7373356436652737,
+        null,
+        null,
+        null,
+        0.6397703715515867
+      ],
+      "per_class_dice": [
+        0.5226430875851357,
+        0.943364705882353,
+        0.9476947390815427,
+        0.8488119683191552,
+        null,
+        null,
+        null,
+        0.7803170281046388
+      ],
+      "valid_pixels": 76800,
+      "absent_policy": "IoU/Dice omit only zero denominator; mean recall omits absent GT"
+    },
+    {
+      "id": "5000133",
+      "miou": 0.6395044931615514,
+      "pixel_accuracy": 0.9235227656233951,
+      "mean_pixel_accuracy": 0.8257621077057035,
+      "macro_dice": 0.7044355443899262,
+      "per_class_iou": [
+        0.9487779891702034,
+        0.8000767950851145,
+        0.9630383180739234,
+        0.0,
+        null,
+        0.7938113508396034,
+        null,
+        0.331322505800464
+      ],
+      "per_class_dice": [
+        0.9737158305797536,
+        0.8889362912400455,
+        0.98117118673346,
+        0.0,
+        null,
+        0.8850555555555556,
+        null,
+        0.49773440223074245
+      ],
+      "valid_pixels": 68151,
+      "absent_policy": "IoU/Dice omit only zero denominator; mean recall omits absent GT"
+    },
+    {
+      "id": "5000149",
+      "miou": 0.8999298858994181,
+      "pixel_accuracy": 0.9598867321038191,
+      "mean_pixel_accuracy": 0.934862285913541,
+      "macro_dice": 0.946979829996475,
+      "per_class_iou": [
+        null,
+        0.8578706591807028,
+        null,
+        0.9426930493837512,
+        null,
+        null,
+        null,
+        0.8992259491338003
+      ],
+      "per_class_dice": [
+        null,
+        0.9234987967989255,
+        null,
+        0.9705012839602081,
+        null,
+        null,
+        null,
+        0.9469394092302915
+      ],
+      "valid_pixels": 68157,
+      "absent_policy": "IoU/Dice omit only zero denominator; mean recall omits absent GT"
+    },
+    {
+      "id": "5000173",
+      "miou": 0.573362816201554,
+      "pixel_accuracy": 0.8308766081566749,
+      "mean_pixel_accuracy": 0.7547265233268601,
+      "macro_dice": 0.6021443450480057,
+      "per_class_iou": [
+        0.9871261199172984,
+        null,
+        null,
+        0.0,
+        0.9700275608635738,
+        null,
+        0.060407344545594814,
+        0.8492530556813037
+      ],
+      "per_class_dice": [
+        0.9935213573241957,
+        null,
+        null,
+        0.0,
+        0.9847857767414748,
+        null,
+        0.11393233903237542,
+        0.9184822521419829
+      ],
+      "valid_pixels": 76796,
+      "absent_policy": "IoU/Dice omit only zero denominator; mean recall omits absent GT"
+    },
+    {
+      "id": "5000188",
+      "miou": 0.6531186210545896,
+      "pixel_accuracy": 0.9290191875743207,
+      "mean_pixel_accuracy": 0.9298304903397924,
+      "macro_dice": 0.6978351606708528,
+      "per_class_iou": [
+        0.8583028826634186,
+        0.8282098941950243,
+        null,
+        0.9259617073599157,
+        null,
+        null,
+        null,
+        0.0
+      ],
+      "per_class_dice": [
+        0.9237491806860388,
+        0.9060337074258007,
+        null,
+        0.9615577545715719,
+        null,
+        null,
+        null,
+        0.0
+      ],
+      "valid_pixels": 68117,
+      "absent_policy": "IoU/Dice omit only zero denominator; mean recall omits absent GT"
+    },
+    {
+      "id": "5000191",
+      "miou": 0.5297302743516394,
+      "pixel_accuracy": 0.751474515097274,
+      "mean_pixel_accuracy": 0.6672698476809493,
+      "macro_dice": 0.6263179635854572,
+      "per_class_iou": [
+        null,
+        0.034045635639261135,
+        null,
+        0.5942445695508252,
+        null,
+        0.8823468685478321,
+        null,
+        0.6082840236686391
+      ],
+      "per_class_dice": [
+        null,
+        0.0658493870402802,
+        null,
+        0.7454873372637577,
+        null,
+        0.9374965722747299,
+        null,
+        0.7564385577630611
+      ],
+      "valid_pixels": 68158,
+      "absent_policy": "IoU/Dice omit only zero denominator; mean recall omits absent GT"
+    },
+    {
+      "id": "5000198",
+      "miou": 0.4951640540419341,
+      "pixel_accuracy": 0.864994131455399,
+      "mean_pixel_accuracy": 0.9140432490302073,
+      "macro_dice": 0.5291927565471185,
+      "per_class_iou": [
+        0.9597000937207123,
+        0.8103146853146853,
+        0.0,
+        0.9442779442779443,
+        0.0,
+        0.7518556549801966,
+        null,
+        0.0
+      ],
+      "per_class_dice": [
+        0.9794356767097083,
+        0.895219700627716,
+        0.0,
+        0.9713404886960493,
+        0.0,
+        0.8583534297963559,
+        null,
+        0.0
+      ],
+      "valid_pixels": 68160,
+      "absent_policy": "IoU/Dice omit only zero denominator; mean recall omits absent GT"
+    },
+    {
+      "id": "5000200",
+      "miou": 0.28818281141472146,
+      "pixel_accuracy": 0.9322714618228287,
+      "mean_pixel_accuracy": 0.9700607258861743,
+      "macro_dice": 0.31950781712506887,
+      "per_class_iou": [
+        0.9188695828544385,
+        0.0,
+        0.47641073080481033,
+        0.0,
+        0.0,
+        0.9101821776585228,
+        0.0,
+        0.0
+      ],
+      "per_class_dice": [
+        0.9577196814882672,
+        0.0,
+        0.6453634085213033,
+        0.0,
+        0.0,
+        0.9529794469909804,
+        0.0,
+        0.0
+      ],
+      "valid_pixels": 65733,
+      "absent_policy": "IoU/Dice omit only zero denominator; mean recall omits absent GT"
+    },
+    {
+      "id": "5000201",
+      "miou": 0.26635832667706577,
+      "pixel_accuracy": 0.9112548421587702,
+      "mean_pixel_accuracy": 0.6542855455689865,
+      "macro_dice": 0.27561651511138135,
+      "per_class_iou": [
+        0.9003836010549029,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.9641246856845573,
+        null,
+        0.0
+      ],
+      "per_class_dice": [
+        0.9475808995142875,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.9817347062653821,
+        null,
+        0.0
+      ],
+      "valid_pixels": 57051,
+      "absent_policy": "IoU/Dice omit only zero denominator; mean recall omits absent GT"
+    },
+    {
+      "id": "5000264",
+      "miou": 0.7556749577237003,
+      "pixel_accuracy": 0.9212147887323944,
+      "mean_pixel_accuracy": 0.8209613706596744,
+      "macro_dice": 0.841049740964316,
+      "per_class_iou": [
+        0.35079631181894383,
+        0.774355649213811,
+        0.9419065678331322,
+        null,
+        null,
+        0.8069152542372882,
+        null,
+        0.9044010055153267
+      ],
+      "per_class_dice": [
+        0.5193918709277071,
+        0.8728302576283574,
+        0.9700843320017755,
+        null,
+        null,
+        0.8931412276752214,
+        null,
+        0.9498010165885181
+      ],
+      "valid_pixels": 68160,
+      "absent_policy": "IoU/Dice omit only zero denominator; mean recall omits absent GT"
+    },
+    {
+      "id": "6000017",
+      "miou": 0.8370345857186289,
+      "pixel_accuracy": 0.9144791666666666,
+      "mean_pixel_accuracy": 0.9253353741018333,
+      "macro_dice": 0.9089831366159025,
+      "per_class_iou": [
+        0.921049092131809,
+        0.7006733578960742,
+        0.916679934193069,
+        null,
+        null,
+        0.857956985050158,
+        null,
+        0.7888135593220339
+      ],
+      "per_class_dice": [
+        0.9589021914163691,
+        0.8239952188854026,
+        0.9565289622328054,
+        null,
+        null,
+        0.9235488140507153,
+        null,
+        0.8819404964942202
+      ],
+      "valid_pixels": 76800,
+      "absent_policy": "IoU/Dice omit only zero denominator; mean recall omits absent GT"
+    },
+    {
+      "id": "6000020",
+      "miou": 0.6506577677607089,
+      "pixel_accuracy": 0.8799479166666667,
+      "mean_pixel_accuracy": 0.8941126980030946,
+      "macro_dice": 0.7304136501392314,
+      "per_class_iou": [
+        0.8081492040864814,
+        0.7207312680115274,
+        0.8041223285343826,
+        0.0,
+        null,
+        0.804019611026332,
+        null,
+        0.7669241949055304
+      ],
+      "per_class_dice": [
+        0.8938965902371723,
+        0.8377034594651175,
+        0.8914277217417165,
+        0.0,
+        null,
+        0.8913646017062021,
+        null,
+        0.8680895276851812
+      ],
+      "valid_pixels": 76800,
+      "absent_policy": "IoU/Dice omit only zero denominator; mean recall omits absent GT"
+    },
+    {
+      "id": "6000026",
+      "miou": 0.5237519986703119,
+      "pixel_accuracy": 0.8203059732664996,
+      "mean_pixel_accuracy": 0.8500942257137977,
+      "macro_dice": 0.5966236547486828,
+      "per_class_iou": [
+        0.9482159194876487,
+        0.5080116855524079,
+        0.903969891950953,
+        0.0,
+        null,
+        0.678482323588947,
+        0.0,
+        0.6275841701122268
+      ],
+      "per_class_dice": [
+        0.9734197426505119,
+        0.6737503302122164,
+        0.9495632213224511,
+        0.0,
+        null,
+        0.808447386134171,
+        0.0,
+        0.7711849029214298
+      ],
+      "valid_pixels": 76608,
+      "absent_policy": "IoU/Dice omit only zero denominator; mean recall omits absent GT"
+    },
+    {
+      "id": "6000032",
+      "miou": 0.35712938413982437,
+      "pixel_accuracy": 0.7431119791666667,
+      "mean_pixel_accuracy": 0.730605519064681,
+      "macro_dice": 0.43405685813821443,
+      "per_class_iou": [
+        0.439965483234714,
+        0.5764147746526601,
+        0.8408339689804221,
+        0.0,
+        0.0,
+        0.6426914621109744,
+        null,
+        0.0
+      ],
+      "per_class_dice": [
+        0.6110778186799075,
+        0.7312983662940671,
+        0.9135359116022099,
+        0.0,
+        0.0,
+        0.7824859103913167,
+        null,
+        0.0
+      ],
+      "valid_pixels": 76800,
+      "absent_policy": "IoU/Dice omit only zero denominator; mean recall omits absent GT"
+    },
+    {
+      "id": "6000034",
+      "miou": 0.2143280340201383,
+      "pixel_accuracy": 0.5074811506257081,
+      "mean_pixel_accuracy": 0.664737548426855,
+      "macro_dice": 0.30784539864173716,
+      "per_class_iou": [
+        0.0,
+        0.408411109861689,
+        0.47599140906650306,
+        0.0,
+        null,
+        0.0,
+        0.38901025037808773,
+        0.22688346883468835
+      ],
+      "per_class_dice": [
+        0.0,
+        0.5799600798403194,
+        0.6449785630765233,
+        0.0,
+        null,
+        0.0,
+        0.5601258165981128,
+        0.36985333097720446
+      ],
+      "valid_pixels": 76793,
+      "absent_policy": "IoU/Dice omit only zero denominator; mean recall omits absent GT"
+    },
+    {
+      "id": "6000036",
+      "miou": 0.5097251502231571,
+      "pixel_accuracy": 0.7509247036373855,
+      "mean_pixel_accuracy": 0.8029133900709258,
+      "macro_dice": 0.6171507677983575,
+      "per_class_iou": [
+        0.7749132374814081,
+        0.5737033195020746,
+        0.7636350262954654,
+        0.0,
+        null,
+        0.6709558823529411,
+        null,
+        0.2751434357070537
+      ],
+      "per_class_dice": [
+        0.8731843575418995,
+        0.7291124221350648,
+        0.8659785215306016,
+        0.0,
+        null,
+        0.8030803080308031,
+        null,
+        0.4315489975517766
+      ],
+      "valid_pixels": 76511,
+      "absent_policy": "IoU/Dice omit only zero denominator; mean recall omits absent GT"
+    },
+    {
+      "id": "6000039",
+      "miou": 0.6757962374250125,
+      "pixel_accuracy": 0.8932310657360142,
+      "mean_pixel_accuracy": 0.7648947668936669,
+      "macro_dice": 0.7659214120641398,
+      "per_class_iou": [
+        null,
+        null,
+        0.8762603116406966,
+        null,
+        null,
+        0.8785833104539802,
+        null,
+        0.2725450901803607
+      ],
+      "per_class_dice": [
+        null,
+        null,
+        0.9340498290180752,
+        null,
+        null,
+        0.9353679504814305,
+        null,
+        0.4283464566929134
+      ],
+      "valid_pixels": 76792,
+      "absent_policy": "IoU/Dice omit only zero denominator; mean recall omits absent GT"
+    },
+    {
+      "id": "6000042",
+      "miou": 0.5904027863025748,
+      "pixel_accuracy": 0.8651749781847071,
+      "mean_pixel_accuracy": 0.7087074235702301,
+      "macro_dice": 0.6811315434453048,
+      "per_class_iou": [
+        0.8135491606714629,
+        0.7600145100274655,
+        0.9450020802995631,
+        0.0,
+        null,
+        0.5228046289993192,
+        null,
+        0.5010463378176383
+      ],
+      "per_class_dice": [
+        0.8971900826446281,
+        0.8636457321202485,
+        0.9717234648448467,
+        0.0,
+        null,
+        0.6866338846669647,
+        null,
+        0.6675960963951404
+      ],
+      "valid_pixels": 76781,
+      "absent_policy": "IoU/Dice omit only zero denominator; mean recall omits absent GT"
+    },
+    {
+      "id": "6000044",
+      "miou": 0.6903728981577053,
+      "pixel_accuracy": 0.9391015625,
+      "mean_pixel_accuracy": 0.9209125133530436,
+      "macro_dice": 0.7399744684248601,
+      "per_class_iou": [
+        null,
+        0.8378259809895199,
+        0.9555971021266652,
+        0.0,
+        null,
+        0.7679488421664568,
+        null,
+        0.8904925655058846
+      ],
+      "per_class_dice": [
+        null,
+        0.911757685064849,
+        0.9772944550669216,
+        0.0,
+        null,
+        0.8687455472132405,
+        null,
+        0.9420746547792893
+      ],
+      "valid_pixels": 76800,
+      "absent_policy": "IoU/Dice omit only zero denominator; mean recall omits absent GT"
+    },
+    {
+      "id": "6000045",
+      "miou": 0.617749854664878,
+      "pixel_accuracy": 0.8260677083333333,
+      "mean_pixel_accuracy": 0.8403929430157664,
+      "macro_dice": 0.7350430550216928,
+      "per_class_iou": [
+        0.9152182068275604,
+        0.24412344057780697,
+        0.8065160626681437,
+        null,
+        null,
+        0.6240755957271981,
+        null,
+        0.4988159675236806
+      ],
+      "per_class_dice": [
+        0.9557325672499347,
+        0.3924424741397509,
+        0.8928966415908369,
+        null,
+        null,
+        0.7685302302049076,
+        null,
+        0.6656133619230336
+      ],
+      "valid_pixels": 76800,
+      "absent_policy": "IoU/Dice omit only zero denominator; mean recall omits absent GT"
+    },
+    {
+      "id": "6000047",
+      "miou": 0.8210433905387622,
+      "pixel_accuracy": 0.9191536458333334,
+      "mean_pixel_accuracy": 0.9062407091523685,
+      "macro_dice": 0.899649268688509,
+      "per_class_iou": [
+        null,
+        0.7698677400805061,
+        0.9454509814902972,
+        null,
+        null,
+        0.735012860251929,
+        null,
+        0.833841980332316
+      ],
+      "per_class_dice": [
+        null,
+        0.8699720579634804,
+        0.9719607335118173,
+        null,
+        null,
+        0.8472707921544778,
+        null,
+        0.9093934911242604
+      ],
+      "valid_pixels": 76800,
+      "absent_policy": "IoU/Dice omit only zero denominator; mean recall omits absent GT"
+    },
+    {
+      "id": "6000052",
+      "miou": 0.4805631141170971,
+      "pixel_accuracy": 0.7669661458333333,
+      "mean_pixel_accuracy": 0.8049015462773751,
+      "macro_dice": 0.5838342342452291,
+      "per_class_iou": [
+        0.8782549881636794,
+        0.4339512195121951,
+        0.8651466672633298,
+        0.0,
+        null,
+        0.2794625022698384,
+        null,
+        0.42656330749354004
+      ],
+      "per_class_dice": [
+        0.9351818509182571,
+        0.605252415294598,
+        0.9276982689331685,
+        0.0,
+        null,
+        0.4368435992052228,
+        null,
+        0.5980292711201275
+      ],
+      "valid_pixels": 76800,
+      "absent_policy": "IoU/Dice omit only zero denominator; mean recall omits absent GT"
+    },
+    {
+      "id": "6000059",
+      "miou": 0.6319787494767225,
+      "pixel_accuracy": 0.8838960091695321,
+      "mean_pixel_accuracy": 0.839705954531591,
+      "macro_dice": 0.7130591637380612,
+      "per_class_iou": [
+        0.5269101817540145,
+        0.707807486631016,
+        0.9095160158989947,
+        null,
+        null,
+        0.809634916277793,
+        0.0,
+        0.8380038962985165
+      ],
+      "per_class_dice": [
+        0.690165260603259,
+        0.8289078156312625,
+        0.9526141790131015,
+        null,
+        null,
+        0.8948047023132347,
+        0.0,
+        0.9118630248675091
+      ],
+      "valid_pixels": 76776,
+      "absent_policy": "IoU/Dice omit only zero denominator; mean recall omits absent GT"
+    },
+    {
+      "id": "6000067",
+      "miou": 0.5592559358583296,
+      "pixel_accuracy": 0.8337760416666666,
+      "mean_pixel_accuracy": 0.7680553088270492,
+      "macro_dice": 0.6409332641268034,
+      "per_class_iou": [
+        0.8021372328458942,
+        0.7944713500571366,
+        0.9114652811907604,
+        0.0,
+        null,
+        0.1953006219765031,
+        null,
+        0.6521611290796825
+      ],
+      "per_class_dice": [
+        0.8902066038324699,
+        0.8854656275586015,
+        0.953682277318641,
+        0.0,
+        null,
+        0.32678075855689176,
+        null,
+        0.7894643174942161
+      ],
+      "valid_pixels": 76800,
+      "absent_policy": "IoU/Dice omit only zero denominator; mean recall omits absent GT"
+    },
+    {
+      "id": "6000089",
+      "miou": 0.6659080485459931,
+      "pixel_accuracy": 0.9058723958333333,
+      "mean_pixel_accuracy": 0.9119000479015419,
+      "macro_dice": 0.7371497186989678,
+      "per_class_iou": [
+        0.9242960714887877,
+        0.6943926573928008,
+        0.925967365967366,
+        0.0,
+        null,
+        0.7542651432149006,
+        null,
+        0.6965270532121032
+      ],
+      "per_class_dice": [
+        0.9606588977481819,
+        0.8196360558611934,
+        0.961560805577072,
+        0.0,
+        null,
+        0.8599214846538187,
+        null,
+        0.8211210683535407
+      ],
+      "valid_pixels": 76800,
+      "absent_policy": "IoU/Dice omit only zero denominator; mean recall omits absent GT"
+    },
+    {
+      "id": "6000098",
+      "miou": 0.5499257185391911,
+      "pixel_accuracy": 0.9166536458333333,
+      "mean_pixel_accuracy": 0.7231086268280187,
+      "macro_dice": 0.6046628547812242,
+      "per_class_iou": [
+        0.8116405190780553,
+        0.8399916986614091,
+        0.947478227117246,
+        0.0,
+        null,
+        0.017398181099248716,
+        null,
+        0.6830456852791879
+      ],
+      "per_class_dice": [
+        0.8960282247287111,
+        0.9130385743288969,
+        0.9730308805760056,
+        0.0,
+        null,
+        0.034201321414691024,
+        null,
+        0.8116781276390397
+      ],
+      "valid_pixels": 76800,
+      "absent_policy": "IoU/Dice omit only zero denominator; mean recall omits absent GT"
+    },
+    {
+      "id": "6000100",
+      "miou": 0.8861645242257259,
+      "pixel_accuracy": 0.9501692708333334,
+      "mean_pixel_accuracy": 0.9371219474110513,
+      "macro_dice": 0.9385757622197156,
+      "per_class_iou": [
+        0.9256153428061185,
+        0.8281799442221414,
+        0.9658755843221862,
+        null,
+        null,
+        0.8068975880982794,
+        null,
+        0.9042541616799042
+      ],
+      "per_class_dice": [
+        0.9613709677419355,
+        0.9060157856337467,
+        0.9826416198715956,
+        null,
+        null,
+        0.8931304058549567,
+        null,
+        0.9497200319963433
+      ],
+      "valid_pixels": 76800,
+      "absent_policy": "IoU/Dice omit only zero denominator; mean recall omits absent GT"
+    },
+    {
+      "id": "6000101",
+      "miou": 0.5773528071305631,
+      "pixel_accuracy": 0.8860553304056608,
+      "mean_pixel_accuracy": 0.6893233558021571,
+      "macro_dice": 0.6925399459149946,
+      "per_class_iou": [
+        0.4477491961414791,
+        0.19302788844621513,
+        0.8992505258168676,
+        null,
+        null,
+        0.8772050906882367,
+        null,
+        0.46953133456001733
+      ],
+      "per_class_dice": [
+        0.6185452526374237,
+        0.32359325429954916,
+        0.9469530360457318,
+        null,
+        null,
+        0.9345863113620989,
+        null,
+        0.6390218752301686
+      ],
+      "valid_pixels": 76739,
+      "absent_policy": "IoU/Dice omit only zero denominator; mean recall omits absent GT"
+    },
+    {
+      "id": "6000102",
+      "miou": 0.744033665038785,
+      "pixel_accuracy": 0.8919126551126968,
+      "mean_pixel_accuracy": 0.8566832168084968,
+      "macro_dice": 0.8446605789949462,
+      "per_class_iou": [
+        0.7013654618473896,
+        0.49456906729634004,
+        0.8990380915736822,
+        null,
+        null,
+        0.8799395629939563,
+        null,
+        0.7452561414825566
+      ],
+      "per_class_dice": [
+        0.8244736096685865,
+        0.6618216288806383,
+        0.9468352378636843,
+        null,
+        null,
+        0.9361360123647604,
+        null,
+        0.8540364061970617
+      ],
+      "valid_pixels": 76799,
+      "absent_policy": "IoU/Dice omit only zero denominator; mean recall omits absent GT"
+    },
+    {
+      "id": "6000103",
+      "miou": 0.5647224408317685,
+      "pixel_accuracy": 0.9559465055408696,
+      "mean_pixel_accuracy": 0.8863281940107051,
+      "macro_dice": 0.6095512935980842,
+      "per_class_iou": [
+        0.7151394422310757,
+        0.0,
+        0.9794887977279899,
+        null,
+        0.0,
+        0.8718934911242604,
+        null,
+        0.8218129139072847
+      ],
+      "per_class_dice": [
+        0.8339140534262486,
+        0.0,
+        0.9896381316754344,
+        null,
+        0.0,
+        0.9315631420894579,
+        null,
+        0.9021924343973645
+      ],
+      "valid_pixels": 76793,
+      "absent_policy": "IoU/Dice omit only zero denominator; mean recall omits absent GT"
+    },
+    {
+      "id": "6000104",
+      "miou": 0.7325835057707684,
+      "pixel_accuracy": 0.9211763633285143,
+      "mean_pixel_accuracy": 0.8508420930070393,
+      "macro_dice": 0.8279898789720803,
+      "per_class_iou": [
+        0.9714507973551147,
+        0.7487603305785124,
+        0.9379028520874584,
+        null,
+        null,
+        0.4230126158990728,
+        null,
+        0.581790932933683
+      ],
+      "per_class_dice": [
+        0.9855186836601822,
+        0.8563327032136105,
+        0.9679565217391304,
+        null,
+        null,
+        0.5945310831019013,
+        null,
+        0.7356104031455777
+      ],
+      "valid_pixels": 76779,
+      "absent_policy": "IoU/Dice omit only zero denominator; mean recall omits absent GT"
+    },
+    {
+      "id": "6000111",
+      "miou": 0.44473715055829116,
+      "pixel_accuracy": 0.7808984375,
+      "mean_pixel_accuracy": 0.7946434430662511,
+      "macro_dice": 0.5397023133088166,
+      "per_class_iou": [
+        0.574212271973466,
+        0.7506161774591082,
+        0.4842904603701946,
+        null,
+        0.0,
+        0.8637336112787317,
+        0.0,
+        0.4403075328265377
+      ],
+      "per_class_dice": [
+        0.7295233078746379,
+        0.8575451171125048,
+        0.6525548378845047,
+        null,
+        0.0,
+        0.9268852652028021,
+        0.0,
+        0.6114076650872668
+      ],
+      "valid_pixels": 76800,
+      "absent_policy": "IoU/Dice omit only zero denominator; mean recall omits absent GT"
+    },
+    {
+      "id": "6000115",
+      "miou": 0.5163634442917975,
+      "pixel_accuracy": 0.8967317708333333,
+      "mean_pixel_accuracy": 0.7024436145737762,
+      "macro_dice": 0.6141370557740261,
+      "per_class_iou": [
+        0.5950413223140496,
+        0.23843744241754192,
+        0.9492865774800178,
+        null,
+        null,
+        0.7491600458516147,
+        0.0,
+        0.5662552776875609
+      ],
+      "per_class_dice": [
+        0.7461139896373057,
+        0.38506174676387445,
+        0.973983598355485,
+        null,
+        null,
+        0.8565940522462262,
+        0.0,
+        0.723068947641265
+      ],
+      "valid_pixels": 76800,
+      "absent_policy": "IoU/Dice omit only zero denominator; mean recall omits absent GT"
+    },
+    {
+      "id": "6000117",
+      "miou": 0.5496175892527141,
+      "pixel_accuracy": 0.8853776041666667,
+      "mean_pixel_accuracy": 0.8418955543186243,
+      "macro_dice": 0.6179516283209135,
+      "per_class_iou": [
+        0.8424031345232913,
+        0.6783982874771769,
+        0.9074558152237525,
+        0.0,
+        null,
+        0.6045929018789145,
+        0.0,
+        0.8144729856658636
+      ],
+      "per_class_dice": [
+        0.9144612476370511,
+        0.8083877260109535,
+        0.9514829208427081,
+        0.0,
+        null,
+        0.7535779339058027,
+        0.0,
+        0.8977515698498796
+      ],
+      "valid_pixels": 76800,
+      "absent_policy": "IoU/Dice omit only zero denominator; mean recall omits absent GT"
+    },
+    {
+      "id": "6000119",
+      "miou": 0.5874425805276949,
+      "pixel_accuracy": 0.8769877224082463,
+      "mean_pixel_accuracy": 0.8241508984249816,
+      "macro_dice": 0.6800271895793033,
+      "per_class_iou": [
+        0.6148293963254593,
+        0.4730338824992229,
+        0.9671240548865864,
+        0.0,
+        null,
+        0.695844385499558,
+        null,
+        0.7738237639553429
+      ],
+      "per_class_dice": [
+        0.7614790735473385,
+        0.6422579794249539,
+        0.9832873046152094,
+        0.0,
+        null,
+        0.8206465067778936,
+        null,
+        0.8724922731104243
+      ],
+      "valid_pixels": 76155,
+      "absent_policy": "IoU/Dice omit only zero denominator; mean recall omits absent GT"
+    },
+    {
+      "id": "6000120",
+      "miou": 0.7063322605163785,
+      "pixel_accuracy": 0.861484375,
+      "mean_pixel_accuracy": 0.8216637843123984,
+      "macro_dice": 0.8221012843553497,
+      "per_class_iou": [
+        0.6304179137567897,
+        0.5511798209926769,
+        0.863730138622462,
+        null,
+        null,
+        0.8298009723488301,
+        null,
+        0.6565324568611339
+      ],
+      "per_class_dice": [
+        0.7733206418275769,
+        0.7106588334032732,
+        0.9268832656865982,
+        null,
+        null,
+        0.9069849507005708,
+        null,
+        0.7926587301587301
+      ],
+      "valid_pixels": 76800,
+      "absent_policy": "IoU/Dice omit only zero denominator; mean recall omits absent GT"
+    },
+    {
+      "id": "6000122",
+      "miou": 0.7998462197853963,
+      "pixel_accuracy": 0.9032463896448895,
+      "mean_pixel_accuracy": 0.8942355670732863,
+      "macro_dice": 0.8832495750693737,
+      "per_class_iou": [
+        0.924596549805231,
+        0.6212424849699398,
+        0.9629366253271134,
+        0.8677248677248677,
+        null,
+        0.7382110091743119,
+        null,
+        0.6843657817109144
+      ],
+      "per_class_dice": [
+        0.9608211652450485,
+        0.7663782447466008,
+        0.9811184048457448,
+        0.9291784702549575,
+        null,
+        0.8493917082310717,
+        null,
+        0.8126094570928196
+      ],
+      "valid_pixels": 76793,
+      "absent_policy": "IoU/Dice omit only zero denominator; mean recall omits absent GT"
+    },
+    {
+      "id": "6000140",
+      "miou": 0.5361306067505704,
+      "pixel_accuracy": 0.7994136043784207,
+      "mean_pixel_accuracy": 0.7871415311898518,
+      "macro_dice": 0.6413485975193258,
+      "per_class_iou": [
+        null,
+        0.6187602852441031,
+        0.7269078201737816,
+        null,
+        0.0,
+        0.6978013600463514,
+        null,
+        0.637183568288616
+      ],
+      "per_class_dice": [
+        null,
+        0.7644866147068791,
+        0.8418605923049578,
+        null,
+        0.0,
+        0.8220058912278181,
+        null,
+        0.7783898893569742
+      ],
+      "valid_pixels": 76740,
+      "absent_policy": "IoU/Dice omit only zero denominator; mean recall omits absent GT"
+    },
+    {
+      "id": "6000146",
+      "miou": 0.8609271109673646,
+      "pixel_accuracy": 0.9481119791666667,
+      "mean_pixel_accuracy": 0.9293932369451813,
+      "macro_dice": 0.9222764583729104,
+      "per_class_iou": [
+        0.9776651998668787,
+        0.6993508249932378,
+        0.9394250513347022,
+        null,
+        null,
+        0.855822948001719,
+        null,
+        0.8323715306402858
+      ],
+      "per_class_dice": [
+        0.9887064806850903,
+        0.8230799840827696,
+        0.9687665431445209,
+        null,
+        null,
+        0.9223109876114391,
+        null,
+        0.9085182963407319
+      ],
+      "valid_pixels": 76800,
+      "absent_policy": "IoU/Dice omit only zero denominator; mean recall omits absent GT"
+    },
+    {
+      "id": "6000149",
+      "miou": 0.7133073502570095,
+      "pixel_accuracy": 0.9263802083333333,
+      "mean_pixel_accuracy": 0.9288614050690281,
+      "macro_dice": 0.7674514607893083,
+      "per_class_iou": [
+        0.8626091778732844,
+        0.7548507462686567,
+        0.9696907951709032,
+        0.0,
+        null,
+        0.8483085604584194,
+        null,
+        0.8443848217707934
+      ],
+      "per_class_dice": [
+        0.9262374395236324,
+        0.8603019349351477,
+        0.9846122016189516,
+        0.0,
+        null,
+        0.9179295909856318,
+        null,
+        0.9156275976724855
+      ],
+      "valid_pixels": 76800,
+      "absent_policy": "IoU/Dice omit only zero denominator; mean recall omits absent GT"
+    },
+    {
+      "id": "6000151",
+      "miou": 0.7631413298164071,
+      "pixel_accuracy": 0.9081532352131689,
+      "mean_pixel_accuracy": 0.8515135861728573,
+      "macro_dice": 0.861322446781893,
+      "per_class_iou": [
+        0.6367169638774577,
+        0.8615558412216119,
+        0.9107517220724768,
+        null,
+        null,
+        0.7533366783743101,
+        null,
+        0.6533454435361792
+      ],
+      "per_class_dice": [
+        0.7780416259254086,
+        0.9256298652381351,
+        0.9532915360501567,
+        null,
+        null,
+        0.8593177655677655,
+        null,
+        0.7903314411279986
+      ],
+      "valid_pixels": 76301,
+      "absent_policy": "IoU/Dice omit only zero denominator; mean recall omits absent GT"
+    },
+    {
+      "id": "6000155",
+      "miou": 0.7924450078351222,
+      "pixel_accuracy": 0.9134505208333333,
+      "mean_pixel_accuracy": 0.8758498506223662,
+      "macro_dice": 0.8797030661474764,
+      "per_class_iou": [
+        0.8359316067387478,
+        0.6248612652608213,
+        0.9469949916527546,
+        null,
+        null,
+        0.8453559789420908,
+        null,
+        0.7090811965811966
+      ],
+      "per_class_dice": [
+        0.9106348010682737,
+        0.7691256830601093,
+        0.9727759914255091,
+        null,
+        null,
+        0.9161982713240163,
+        null,
+        0.8297805838594736
+      ],
+      "valid_pixels": 76800,
+      "absent_policy": "IoU/Dice omit only zero denominator; mean recall omits absent GT"
+    },
+    {
+      "id": "6000158",
+      "miou": 0.7583950749806851,
+      "pixel_accuracy": 0.8987017045824489,
+      "mean_pixel_accuracy": 0.854549629119197,
+      "macro_dice": 0.8505809127675293,
+      "per_class_iou": [
+        0.7416808149405772,
+        0.8305014504765852,
+        0.9422274007185164,
+        null,
+        null,
+        0.44229303247446256,
+        null,
+        0.8352726762932847
+      ],
+      "per_class_dice": [
+        0.8516839693912366,
+        0.9074032148517093,
+        0.9702544618307254,
+        null,
+        null,
+        0.6133192389006342,
+        null,
+        0.9102436788633412
+      ],
+      "valid_pixels": 76793,
+      "absent_policy": "IoU/Dice omit only zero denominator; mean recall omits absent GT"
+    },
+    {
+      "id": "6000164",
+      "miou": 0.8387193703369651,
+      "pixel_accuracy": 0.9325772470995716,
+      "mean_pixel_accuracy": 0.9140508702611401,
+      "macro_dice": 0.9088510912637796,
+      "per_class_iou": [
+        0.8910738714090287,
+        0.8615232092907977,
+        0.9775815217391305,
+        null,
+        null,
+        0.6740639269406393,
+        null,
+        0.7893543223052295
+      ],
+      "per_class_dice": [
+        0.9423998553214576,
+        0.9256110318592486,
+        0.9886636894537959,
+        null,
+        null,
+        0.8053024930445694,
+        null,
+        0.882278386639827
+      ],
+      "valid_pixels": 76799,
+      "absent_policy": "IoU/Dice omit only zero denominator; mean recall omits absent GT"
+    },
+    {
+      "id": "6000173",
+      "miou": 0.8788395040051693,
+      "pixel_accuracy": 0.942447167280824,
+      "mean_pixel_accuracy": 0.9424603425979328,
+      "macro_dice": 0.934579245511802,
+      "per_class_iou": [
+        0.9266077415422127,
+        0.8508051082731816,
+        0.9615127622611253,
+        null,
+        null,
+        0.8431670144817556,
+        null,
+        0.812104893467572
+      ],
+      "per_class_dice": [
+        0.9619059672214136,
+        0.919389193891939,
+        0.9803787982013898,
+        null,
+        null,
+        0.9149111370342414,
+        null,
+        0.8963111312100265
+      ],
+      "valid_pixels": 76799,
+      "absent_policy": "IoU/Dice omit only zero denominator; mean recall omits absent GT"
+    },
+    {
+      "id": "6000174",
+      "miou": 0.720670978838757,
+      "pixel_accuracy": 0.8634730071095601,
+      "mean_pixel_accuracy": 0.8366409133835256,
+      "macro_dice": 0.8298699734254071,
+      "per_class_iou": [
+        0.5443563148261135,
+        0.742811745653436,
+        0.9515254639705591,
+        null,
+        null,
+        0.6011585897595615,
+        null,
+        0.7635027799841144
+      ],
+      "per_class_dice": [
+        0.7049620733249052,
+        0.8524291249539773,
+        0.9751606950949977,
+        null,
+        null,
+        0.7509044932892434,
+        null,
+        0.8658934804639117
+      ],
+      "valid_pixels": 76798,
+      "absent_policy": "IoU/Dice omit only zero denominator; mean recall omits absent GT"
+    },
+    {
+      "id": "6000189",
+      "miou": 0.5068149516309816,
+      "pixel_accuracy": 0.7141089753607335,
+      "mean_pixel_accuracy": 0.667175857368691,
+      "macro_dice": 0.6449624929979589,
+      "per_class_iou": [
+        0.5317073170731708,
+        0.388883506120208,
+        0.9454940199588634,
+        null,
+        null,
+        0.3756095251621455,
+        null,
+        0.2923803898405198
+      ],
+      "per_class_dice": [
+        0.6942675159235668,
+        0.5599944191238024,
+        0.9719834759285001,
+        null,
+        null,
+        0.5460990467013113,
+        null,
+        0.4524680073126143
+      ],
+      "valid_pixels": 76788,
+      "absent_policy": "IoU/Dice omit only zero denominator; mean recall omits absent GT"
+    },
+    {
+      "id": "6000191",
+      "miou": 0.5525839998275153,
+      "pixel_accuracy": 0.9177488049806583,
+      "mean_pixel_accuracy": 0.7559376248215305,
+      "macro_dice": 0.6139862543597191,
+      "per_class_iou": [
+        0.9398686205154119,
+        0.06998939554612937,
+        0.9321434882488072,
+        0.0,
+        null,
+        0.7925413682390714,
+        null,
+        0.5809611264156719
+      ],
+      "per_class_dice": [
+        0.9690023443605106,
+        0.13082259663032705,
+        0.9648801902323029,
+        0.0,
+        null,
+        0.8842656379167815,
+        null,
+        0.7349467570183931
+      ],
+      "valid_pixels": 76777,
+      "absent_policy": "IoU/Dice omit only zero denominator; mean recall omits absent GT"
+    },
+    {
+      "id": "6000193",
+      "miou": 0.735727101263152,
+      "pixel_accuracy": 0.886015625,
+      "mean_pixel_accuracy": 0.8299042463535681,
+      "macro_dice": 0.8194339103256013,
+      "per_class_iou": [
+        0.8693798982538155,
+        0.2703016241299304,
+        0.9823466888488378,
+        null,
+        null,
+        0.7984186158378931,
+        null,
+        0.758188679245283
+      ],
+      "per_class_dice": [
+        0.9301265077964107,
+        0.42557077625570777,
+        0.99109474076837,
+        null,
+        null,
+        0.8879118674668584,
+        null,
+        0.8624656593406593
+      ],
+      "valid_pixels": 76800,
+      "absent_policy": "IoU/Dice omit only zero denominator; mean recall omits absent GT"
+    },
+    {
+      "id": "6000196",
+      "miou": 0.681866405380563,
+      "pixel_accuracy": 0.8194981574801099,
+      "mean_pixel_accuracy": 0.811393473560304,
+      "macro_dice": 0.8044320325831842,
+      "per_class_iou": [
+        0.7397009459871834,
+        0.4867873674342298,
+        0.8447504135448088,
+        null,
+        null,
+        0.720721562762875,
+        null,
+        0.6173717371737174
+      ],
+      "per_class_dice": [
+        0.8503771268198561,
+        0.6548177339901478,
+        0.915842498087929,
+        null,
+        null,
+        0.8376969038565997,
+        null,
+        0.763425900161389
+      ],
+      "valid_pixels": 76797,
+      "absent_policy": "IoU/Dice omit only zero denominator; mean recall omits absent GT"
+    },
+    {
+      "id": "6000200",
+      "miou": 0.6705116551795137,
+      "pixel_accuracy": 0.8374479166666666,
+      "mean_pixel_accuracy": 0.7914607809827486,
+      "macro_dice": 0.7791487440763254,
+      "per_class_iou": [
+        0.8209108549252369,
+        0.318888769709321,
+        0.9459135766982849,
+        null,
+        null,
+        0.7513725927371032,
+        null,
+        0.5154724818276221
+      ],
+      "per_class_dice": [
+        0.9016485927411773,
+        0.4835718932986337,
+        0.9722051256801004,
+        null,
+        null,
+        0.8580385417163954,
+        null,
+        0.68027956694532
+      ],
+      "valid_pixels": 76800,
+      "absent_policy": "IoU/Dice omit only zero denominator; mean recall omits absent GT"
+    },
+    {
+      "id": "6000204",
+      "miou": 0.6470401870065966,
+      "pixel_accuracy": 0.9351163426607118,
+      "mean_pixel_accuracy": 0.7071191393012901,
+      "macro_dice": 0.716956867643264,
+      "per_class_iou": [
+        0.9221734823829064,
+        0.5146681857020792,
+        0.9293671135646687,
+        null,
+        null,
+        0.9429054054054054,
+        0.0,
+        0.5731269349845202
+      ],
+      "per_class_dice": [
+        0.9595111896348646,
+        0.6795787890184279,
+        0.9633906445596914,
+        null,
+        null,
+        0.9706138062945575,
+        0.0,
+        0.7286467763520428
+      ],
+      "valid_pixels": 76799,
+      "absent_policy": "IoU/Dice omit only zero denominator; mean recall omits absent GT"
+    },
+    {
+      "id": "6000211",
+      "miou": 0.8062845756219008,
+      "pixel_accuracy": 0.8986260337305463,
+      "mean_pixel_accuracy": 0.8976301632024637,
+      "macro_dice": 0.8902644862162077,
+      "per_class_iou": [
+        0.8122235625251307,
+        0.6924223317665941,
+        0.9595574733749541,
+        null,
+        null,
+        0.791254851228978,
+        null,
+        0.7759646592138478
+      ],
+      "per_class_dice": [
+        0.8963834035944087,
+        0.8182618708934498,
+        0.9793613980837257,
+        null,
+        null,
+        0.8834642939681072,
+        null,
+        0.8738514645413473
+      ],
+      "valid_pixels": 76785,
+      "absent_policy": "IoU/Dice omit only zero denominator; mean recall omits absent GT"
+    },
+    {
+      "id": "6000213",
+      "miou": 0.5041200475164225,
+      "pixel_accuracy": 0.7924609375,
+      "mean_pixel_accuracy": 0.6198315683439755,
+      "macro_dice": 0.5988213768100689,
+      "per_class_iou": [
+        0.3508514386376982,
+        0.2685279491941765,
+        0.928655466139583,
+        0.0,
+        null,
+        0.8628191183057138,
+        null,
+        0.6138663128213634
+      ],
+      "per_class_dice": [
+        0.519452292979787,
+        0.4233693855381854,
+        0.9630081499194768,
+        0.0,
+        null,
+        0.9263584529779487,
+        null,
+        0.7607399794450154
+      ],
+      "valid_pixels": 76800,
+      "absent_policy": "IoU/Dice omit only zero denominator; mean recall omits absent GT"
+    },
+    {
+      "id": "6000215",
+      "miou": 0.6412361302691828,
+      "pixel_accuracy": 0.9041536458333334,
+      "mean_pixel_accuracy": 0.9237002862993885,
+      "macro_dice": 0.6906479188561847,
+      "per_class_iou": [
+        null,
+        0.0,
+        0.909592158235603,
+        null,
+        null,
+        0.875392500455807,
+        null,
+        0.7799598623853211
+      ],
+      "per_class_dice": [
+        null,
+        0.0,
+        0.9526559420688391,
+        null,
+        null,
+        0.9335565757493924,
+        null,
+        0.8763791576065072
+      ],
+      "valid_pixels": 76800,
+      "absent_policy": "IoU/Dice omit only zero denominator; mean recall omits absent GT"
+    },
+    {
+      "id": "6000217",
+      "miou": 0.49641699322482635,
+      "pixel_accuracy": 0.9421224798321408,
+      "mean_pixel_accuracy": 0.6314154466179528,
+      "macro_dice": 0.5468485432074025,
+      "per_class_iou": [
+        0.28455039227519613,
+        0.0,
+        0.9028705882352941,
+        0.0,
+        null,
+        0.9296631343154993,
+        null,
+        0.8614178445229682
+      ],
+      "per_class_dice": [
+        0.44303500117453604,
+        0.0,
+        0.948956375506974,
+        0.0,
+        null,
+        0.9635496660356466,
+        null,
+        0.9255502165272587
+      ],
+      "valid_pixels": 76731,
+      "absent_policy": "IoU/Dice omit only zero denominator; mean recall omits absent GT"
+    },
+    {
+      "id": "6000233",
+      "miou": 0.6650016628393048,
+      "pixel_accuracy": 0.8968899802766493,
+      "mean_pixel_accuracy": 0.9048414462257565,
+      "macro_dice": 0.7389397838525813,
+      "per_class_iou": [
+        0.7892156862745098,
+        0.8155211912943872,
+        0.8196834136269787,
+        0.0,
+        null,
+        0.8596791317683142,
+        null,
+        0.7059105540716389
+      ],
+      "per_class_dice": [
+        0.8821917808219178,
+        0.8983879617653554,
+        0.9009077155824509,
+        0.0,
+        null,
+        0.9245456563798408,
+        null,
+        0.8276055885659226
+      ],
+      "valid_pixels": 76559,
+      "absent_policy": "IoU/Dice omit only zero denominator; mean recall omits absent GT"
+    },
+    {
+      "id": "6000237",
+      "miou": 0.7493758165484644,
+      "pixel_accuracy": 0.8781170649130803,
+      "mean_pixel_accuracy": 0.8613268874920337,
+      "macro_dice": 0.8538625379418352,
+      "per_class_iou": [
+        0.7978067169294037,
+        0.7140294682895579,
+        0.7420631778956536,
+        null,
+        null,
+        0.8777355388883181,
+        null,
+        0.6152441807393884
+      ],
+      "per_class_dice": [
+        0.8875333587495234,
+        0.8331589176259531,
+        0.8519360116342484,
+        null,
+        null,
+        0.9348872838695557,
+        null,
+        0.7617971178298955
+      ],
+      "valid_pixels": 76795,
+      "absent_policy": "IoU/Dice omit only zero denominator; mean recall omits absent GT"
+    },
+    {
+      "id": "6000240",
+      "miou": 0.6478162702017037,
+      "pixel_accuracy": 0.8772041778449197,
+      "mean_pixel_accuracy": 0.8619809788475982,
+      "macro_dice": 0.7218865380323959,
+      "per_class_iou": [
+        0.8106096296994252,
+        0.8773012607480086,
+        0.8423359101876016,
+        0.0,
+        null,
+        0.8648781205552013,
+        null,
+        0.49177270001998535
+      ],
+      "per_class_dice": [
+        0.8953996669442131,
+        0.9346408901877037,
+        0.9144216378020098,
+        0.0,
+        null,
+        0.9275438550351103,
+        null,
+        0.6593131782253383
+      ],
+      "valid_pixels": 76786,
+      "absent_policy": "IoU/Dice omit only zero denominator; mean recall omits absent GT"
+    },
+    {
+      "id": "6000243",
+      "miou": 0.783430273219626,
+      "pixel_accuracy": 0.9248840360660864,
+      "mean_pixel_accuracy": 0.8720309629735222,
+      "macro_dice": 0.8632782742846062,
+      "per_class_iou": [
+        0.9131334815609906,
+        0.8378276162021103,
+        0.9365627073656271,
+        null,
+        null,
+        0.818726093464161,
+        null,
+        0.4109014675052411
+      ],
+      "per_class_dice": [
+        0.9545946379192882,
+        0.911758653331687,
+        0.9672423245614035,
+        null,
+        null,
+        0.9003291880029262,
+        null,
+        0.5824665676077266
+      ],
+      "valid_pixels": 76748,
+      "absent_policy": "IoU/Dice omit only zero denominator; mean recall omits absent GT"
+    },
+    {
+      "id": "6000244",
+      "miou": 0.532579592578929,
+      "pixel_accuracy": 0.7832833485460947,
+      "mean_pixel_accuracy": 0.744686772024043,
+      "macro_dice": 0.648796765608189,
+      "per_class_iou": [
+        0.5500315159155373,
+        0.6620568905579943,
+        0.8402871517977666,
+        0.5833137485311398,
+        0.0,
+        0.3866904944260063,
+        null,
+        0.7056773468240585
+      ],
+      "per_class_dice": [
+        0.7097036547552483,
+        0.7966717557251909,
+        0.9132130830527123,
+        0.7368264806293603,
+        0.0,
+        0.5577170911322492,
+        null,
+        0.8274452939625626
+      ],
+      "valid_pixels": 76690,
+      "absent_policy": "IoU/Dice omit only zero denominator; mean recall omits absent GT"
+    },
+    {
+      "id": "6000249",
+      "miou": 0.6729464603394806,
+      "pixel_accuracy": 0.8359114583333334,
+      "mean_pixel_accuracy": 0.7743462022397456,
+      "macro_dice": 0.7969590135314534,
+      "per_class_iou": [
+        null,
+        0.5776566757493188,
+        0.881062508259548,
+        null,
+        null,
+        0.7011673151750972,
+        null,
+        0.5318993421739584
+      ],
+      "per_class_dice": [
+        null,
+        0.7322970639032815,
+        0.9367711114233526,
+        null,
+        null,
+        0.8243366880146387,
+        null,
+        0.694431190784541
+      ],
+      "valid_pixels": 76800,
+      "absent_policy": "IoU/Dice omit only zero denominator; mean recall omits absent GT"
+    },
+    {
+      "id": "6000250",
+      "miou": 0.7641587780381819,
+      "pixel_accuracy": 0.9017356929682182,
+      "mean_pixel_accuracy": 0.9149047818666182,
+      "macro_dice": 0.8582847460035412,
+      "per_class_iou": [
+        0.8598139534883721,
+        0.5364378911636788,
+        0.9329109734764314,
+        null,
+        null,
+        0.8319131076234324,
+        null,
+        0.6597179644389944
+      ],
+      "per_class_dice": [
+        0.9246236182663933,
+        0.6982877658105495,
+        0.9652911968299782,
+        null,
+        null,
+        0.9082451609319893,
+        null,
+        0.7949759881787957
+      ],
+      "valid_pixels": 76396,
+      "absent_policy": "IoU/Dice omit only zero denominator; mean recall omits absent GT"
+    },
+    {
+      "id": "6000255",
+      "miou": 0.5983594374906966,
+      "pixel_accuracy": 0.8761067708333333,
+      "mean_pixel_accuracy": 0.6570501555265729,
+      "macro_dice": 0.6758973565868485,
+      "per_class_iou": [
+        0.8209020902090209,
+        0.38161065313887127,
+        0.9082542655861873,
+        null,
+        null,
+        0.8542899408284024,
+        null,
+        0.026740237691001697
+      ],
+      "per_class_dice": [
+        0.9016433059449009,
+        0.5524141729392326,
+        0.9519216405966582,
+        null,
+        null,
+        0.9214200239329876,
+        null,
+        0.052087639520463004
+      ],
+      "valid_pixels": 76800,
+      "absent_policy": "IoU/Dice omit only zero denominator; mean recall omits absent GT"
+    },
+    {
+      "id": "6000259",
+      "miou": 0.8172773054477365,
+      "pixel_accuracy": 0.9309720684940426,
+      "mean_pixel_accuracy": 0.8935294828695444,
+      "macro_dice": 0.8906788740633517,
+      "per_class_iou": [
+        0.9171195652173914,
+        null,
+        0.8961685380252344,
+        null,
+        null,
+        0.9042354099975376,
+        null,
+        0.5515857085507828
+      ],
+      "per_class_dice": [
+        0.9567682494684621,
+        null,
+        0.945241438251633,
+        null,
+        null,
+        0.949709689516494,
+        null,
+        0.7109961190168176
+      ],
+      "valid_pixels": 76795,
+      "absent_policy": "IoU/Dice omit only zero denominator; mean recall omits absent GT"
+    },
+    {
+      "id": "6000274",
+      "miou": 0.7264723411564139,
+      "pixel_accuracy": 0.9232506232623706,
+      "mean_pixel_accuracy": 0.7900417071098831,
+      "macro_dice": 0.8171668211091414,
+      "per_class_iou": [
+        0.8784804418893022,
+        0.9075827102653788,
+        0.9427453315751414,
+        0.5203252032520326,
+        null,
+        0.8012801204819278,
+        null,
+        0.30842023947470065
+      ],
+      "per_class_dice": [
+        0.935309649543927,
+        0.9515526696497661,
+        0.9705289893151164,
+        0.6844919786096256,
+        null,
+        0.8896785251452698,
+        null,
+        0.4714391143911439
+      ],
+      "valid_pixels": 76613,
+      "absent_policy": "IoU/Dice omit only zero denominator; mean recall omits absent GT"
+    },
+    {
+      "id": "6000278",
+      "miou": 0.4769187226430165,
+      "pixel_accuracy": 0.927329103534531,
+      "mean_pixel_accuracy": 0.8154112325966352,
+      "macro_dice": 0.5439544328056293,
+      "per_class_iou": [
+        0.0,
+        0.9213783471392796,
+        0.9288825820077883,
+        0.5446009389671361,
+        null,
+        0.0,
+        null,
+        0.466650467743895
+      ],
+      "per_class_dice": [
+        0.0,
+        0.9590805980624382,
+        0.9631302503036836,
+        0.7051671732522796,
+        null,
+        0.0,
+        null,
+        0.6363485752153745
+      ],
+      "valid_pixels": 76757,
+      "absent_policy": "IoU/Dice omit only zero denominator; mean recall omits absent GT"
+    },
+    {
+      "id": "6000283",
+      "miou": 0.3262094217192478,
+      "pixel_accuracy": 0.723847077871207,
+      "mean_pixel_accuracy": 0.6431753328210313,
+      "macro_dice": 0.41210936063035386,
+      "per_class_iou": [
+        0.8321805709731591,
+        0.4772199957814807,
+        0.613502749857766,
+        0.0,
+        0.18768046198267566,
+        0.0,
+        0.0,
+        0.49909159515890095
+      ],
+      "per_class_dice": [
+        0.9084045362746621,
+        0.6461055186692368,
+        0.7604607428302774,
+        0.0,
+        0.3160453808752026,
+        0.0,
+        0.0,
+        0.6658587063934518
+      ],
+      "valid_pixels": 76588,
+      "absent_policy": "IoU/Dice omit only zero denominator; mean recall omits absent GT"
+    },
+    {
+      "id": "6000292",
+      "miou": 0.7040539136373707,
+      "pixel_accuracy": 0.9148237440542125,
+      "mean_pixel_accuracy": 0.7605353664920302,
+      "macro_dice": 0.7827034123155313,
+      "per_class_iou": [
+        0.6833333333333333,
+        0.9113268868113791,
+        0.8846778084835724,
+        null,
+        null,
+        0.8845360824742268,
+        null,
+        0.15639545708434183
+      ],
+      "per_class_dice": [
+        0.8118811881188119,
+        0.9536065160802755,
+        0.9388106598394041,
+        null,
+        null,
+        0.9387308533916849,
+        null,
+        0.2704878441474803
+      ],
+      "valid_pixels": 76735,
+      "absent_policy": "IoU/Dice omit only zero denominator; mean recall omits absent GT"
+    },
+    {
+      "id": "6000295",
+      "miou": 0.8030257802568718,
+      "pixel_accuracy": 0.9059643182706082,
+      "mean_pixel_accuracy": 0.8879691000914154,
+      "macro_dice": 0.8887007641159416,
+      "per_class_iou": [
+        0.7817307692307692,
+        0.811069603675555,
+        0.9286076884027874,
+        null,
+        null,
+        0.8082608993224283,
+        null,
+        0.685459940652819
+      ],
+      "per_class_dice": [
+        0.8774959525094441,
+        0.895680212433022,
+        0.9629824603383503,
+        null,
+        null,
+        0.8939649136087507,
+        null,
+        0.8133802816901409
+      ],
+      "valid_pixels": 76790,
+      "absent_policy": "IoU/Dice omit only zero denominator; mean recall omits absent GT"
+    },
+    {
+      "id": "6000300",
+      "miou": 0.6891407062211292,
+      "pixel_accuracy": 0.8284173926632027,
+      "mean_pixel_accuracy": 0.7909566526391545,
+      "macro_dice": 0.8054484753292203,
+      "per_class_iou": [
+        0.7004982953055336,
+        0.6942266166609842,
+        0.9190677750012749,
+        null,
+        null,
+        0.7027027027027027,
+        null,
+        0.4292081414351508
+      ],
+      "per_class_dice": [
+        0.8238741517581739,
+        0.8195203756498407,
+        0.95782732321756,
+        null,
+        null,
+        0.8253968253968254,
+        null,
+        0.6006237006237006
+      ],
+      "valid_pixels": 76791,
+      "absent_policy": "IoU/Dice omit only zero denominator; mean recall omits absent GT"
+    },
+    {
+      "id": "6000306",
+      "miou": 0.7812866840436967,
+      "pixel_accuracy": 0.9171758047025841,
+      "mean_pixel_accuracy": 0.8643664149659711,
+      "macro_dice": 0.8676971930208086,
+      "per_class_iou": [
+        0.9309780830879948,
+        0.6083916083916084,
+        0.923493568043331,
+        null,
+        null,
+        0.8782566035787136,
+        null,
+        0.5653135571168358
+      ],
+      "per_class_dice": [
+        0.9642554633237337,
+        0.7565217391304347,
+        0.9602252727912707,
+        null,
+        null,
+        0.9351827667266953,
+        null,
+        0.7223007231319092
+      ],
+      "valid_pixels": 75618,
+      "absent_policy": "IoU/Dice omit only zero denominator; mean recall omits absent GT"
+    },
+    {
+      "id": "6000319",
+      "miou": 0.7054905510109187,
+      "pixel_accuracy": 0.8715885416666667,
+      "mean_pixel_accuracy": 0.8685438814745016,
+      "macro_dice": 0.8174725398852715,
+      "per_class_iou": [
+        0.7350636866137947,
+        0.4817078419557545,
+        0.9412596833950825,
+        null,
+        null,
+        0.7663926307448494,
+        null,
+        0.6030289123451125
+      ],
+      "per_class_dice": [
+        0.8473045598094078,
+        0.6502062394701679,
+        0.9697411340134638,
+        null,
+        null,
+        0.867748899542995,
+        null,
+        0.7523618665903236
+      ],
+      "valid_pixels": 76800,
+      "absent_policy": "IoU/Dice omit only zero denominator; mean recall omits absent GT"
+    },
+    {
+      "id": "6000324",
+      "miou": 0.591494722232756,
+      "pixel_accuracy": 0.9173177083333334,
+      "mean_pixel_accuracy": 0.887037051878039,
+      "macro_dice": 0.6456793982519996,
+      "per_class_iou": [
+        0.8633816596993685,
+        0.7634466149317635,
+        0.9275257400257401,
+        0.0,
+        null,
+        0.7139134966128192,
+        0.0,
+        0.8721955443596001
+      ],
+      "per_class_dice": [
+        0.9266825775656324,
+        0.8658573596358118,
+        0.9624003672328173,
+        0.0,
+        null,
+        0.8330799635147461,
+        0.0,
+        0.93173551981499
+      ],
+      "valid_pixels": 76800,
+      "absent_policy": "IoU/Dice omit only zero denominator; mean recall omits absent GT"
+    },
+    {
+      "id": "6000325",
+      "miou": 0.8254394195866028,
+      "pixel_accuracy": 0.9282090176796736,
+      "mean_pixel_accuracy": 0.9010785671808064,
+      "macro_dice": 0.8963792810809214,
+      "per_class_iou": [
+        0.947846041514551,
+        0.5415562913907285,
+        0.9309093399068749,
+        null,
+        null,
+        0.8492980494471363,
+        null,
+        0.8575873756737235
+      ],
+      "per_class_dice": [
+        0.9732248045410732,
+        0.7026098163462571,
+        0.9642185893116777,
+        null,
+        null,
+        0.9185085656701377,
+        null,
+        0.9233346295354611
+      ],
+      "valid_pixels": 76472,
+      "absent_policy": "IoU/Dice omit only zero denominator; mean recall omits absent GT"
+    },
+    {
+      "id": "6000332",
+      "miou": 0.5765745355192454,
+      "pixel_accuracy": 0.8349838013667187,
+      "mean_pixel_accuracy": 0.6957774206181565,
+      "macro_dice": 0.6746958323849627,
+      "per_class_iou": [
+        0.0,
+        0.47218958088523305,
+        0.6107784431137725,
+        0.8322499272339187,
+        null,
+        0.8358568782524329,
+        null,
+        0.7083723836301156
+      ],
+      "per_class_dice": [
+        0.0,
+        0.6414793135559399,
+        0.758364312267658,
+        0.9084458564998676,
+        null,
+        0.9105904584981503,
+        null,
+        0.8292950534881595
+      ],
+      "valid_pixels": 76241,
+      "absent_policy": "IoU/Dice omit only zero denominator; mean recall omits absent GT"
+    },
+    {
+      "id": "6000334",
+      "miou": 0.7406344647732478,
+      "pixel_accuracy": 0.8936067708333333,
+      "mean_pixel_accuracy": 0.8027874880808363,
+      "macro_dice": 0.8403042658957405,
+      "per_class_iou": [
+        null,
+        0.6784295118913469,
+        0.9658385093167702,
+        null,
+        null,
+        0.8055410350235233,
+        null,
+        0.5127288028613507
+      ],
+      "per_class_dice": [
+        null,
+        0.8084098939929328,
+        0.9826224328593997,
+        null,
+        null,
+        0.8922987840185292,
+        null,
+        0.6778859527121002
+      ],
+      "valid_pixels": 76800,
+      "absent_policy": "IoU/Dice omit only zero denominator; mean recall omits absent GT"
+    },
+    {
+      "id": "6000338",
+      "miou": 0.8670740433655411,
+      "pixel_accuracy": 0.9622756986222882,
+      "mean_pixel_accuracy": 0.9262588375706565,
+      "macro_dice": 0.9239765576098516,
+      "per_class_iou": [
+        null,
+        null,
+        0.9551079251932242,
+        null,
+        null,
+        0.9517717166107776,
+        null,
+        0.6943424882926212
+      ],
+      "per_class_dice": [
+        null,
+        null,
+        0.9770385694680568,
+        null,
+        null,
+        0.9752899978113373,
+        null,
+        0.8196011055501606
+      ],
+      "valid_pixels": 76794,
+      "absent_policy": "IoU/Dice omit only zero denominator; mean recall omits absent GT"
+    },
+    {
+      "id": "6000339",
+      "miou": 0.5892750884575914,
+      "pixel_accuracy": 0.8671921980808952,
+      "mean_pixel_accuracy": 0.8012319165909659,
+      "macro_dice": 0.6830894867466121,
+      "per_class_iou": [
+        0.6784830997526793,
+        0.46951988564701924,
+        0.9116397621070518,
+        null,
+        null,
+        0.7778319955107718,
+        0.0,
+        0.6981757877280266
+      ],
+      "per_class_dice": [
+        0.8084479371316307,
+        0.6390112719574298,
+        0.9537777777777777,
+        null,
+        null,
+        0.8750343086128342,
+        0.0,
+        0.822265625
+      ],
+      "valid_pixels": 76494,
+      "absent_policy": "IoU/Dice omit only zero denominator; mean recall omits absent GT"
+    },
+    {
+      "id": "6000344",
+      "miou": 0.7508595448540916,
+      "pixel_accuracy": 0.9224088541666666,
+      "mean_pixel_accuracy": 0.8206747187788902,
+      "macro_dice": 0.8232808411454743,
+      "per_class_iou": [
+        0.8936392075078207,
+        null,
+        0.9264127626109426,
+        null,
+        null,
+        0.9022640585085908,
+        null,
+        0.28112215078901226
+      ],
+      "per_class_dice": [
+        0.9438325991189427,
+        null,
+        0.9618008981162885,
+        null,
+        null,
+        0.9486212542079799,
+        null,
+        0.43886861313868614
+      ],
+      "valid_pixels": 76800,
+      "absent_policy": "IoU/Dice omit only zero denominator; mean recall omits absent GT"
+    },
+    {
+      "id": "6000349",
+      "miou": 0.6568616118338398,
+      "pixel_accuracy": 0.9148307291666666,
+      "mean_pixel_accuracy": 0.7369943972599542,
+      "macro_dice": 0.7132722698770776,
+      "per_class_iou": [
+        0.9602649006622517,
+        0.0,
+        0.9623172489532569,
+        null,
+        null,
+        0.8113797799124066,
+        null,
+        0.5503461296412838
+      ],
+      "per_class_dice": [
+        0.9797297297297297,
+        0.0,
+        0.9807968099618735,
+        null,
+        null,
+        0.8958693134486052,
+        null,
+        0.7099654962451796
+      ],
+      "valid_pixels": 76800,
+      "absent_policy": "IoU/Dice omit only zero denominator; mean recall omits absent GT"
+    },
+    {
+      "id": "6000354",
+      "miou": 0.6947696569706062,
+      "pixel_accuracy": 0.9395166540795333,
+      "mean_pixel_accuracy": 0.9271462516327839,
+      "macro_dice": 0.7527431066436837,
+      "per_class_iou": [
+        0.92918528704022,
+        0.8028863076381556,
+        0.9524210680536225,
+        0.0,
+        null,
+        0.891424832576399,
+        null,
+        0.5927004465152398
+      ],
+      "per_class_dice": [
+        0.9632929436920884,
+        0.8906677079265912,
+        0.975630803864553,
+        0.0,
+        null,
+        0.9425960971043689,
+        null,
+        0.7442710872745002
+      ],
+      "valid_pixels": 76798,
+      "absent_policy": "IoU/Dice omit only zero denominator; mean recall omits absent GT"
+    },
+    {
+      "id": "8003836",
+      "miou": 0.309140503622369,
+      "pixel_accuracy": 0.7945228691719131,
+      "mean_pixel_accuracy": 0.6073570166620506,
+      "macro_dice": 0.378864284577312,
+      "per_class_iou": [
+        0.8159393640400053,
+        0.22110118189680023,
+        0.0,
+        0.0,
+        0.9227314882608484,
+        0.31416108744167176,
+        0.0,
+        0.19919090733962627
+      ],
+      "per_class_dice": [
+        0.8986416399110891,
+        0.362134088762984,
+        0.0,
+        0.0,
+        0.9598131552892792,
+        0.47811655731377845,
+        0.0,
+        0.33220883534136547
+      ],
+      "valid_pixels": 76719,
+      "absent_policy": "IoU/Dice omit only zero denominator; mean recall omits absent GT"
+    },
+    {
+      "id": "8003952",
+      "miou": 0.34955965958041463,
+      "pixel_accuracy": 0.7142270279786969,
+      "mean_pixel_accuracy": 0.490943032439427,
+      "macro_dice": 0.4370615970346167,
+      "per_class_iou": [
+        0.16442048517520216,
+        0.341066906298505,
+        0.0012217470983506415,
+        0.5457892314772205,
+        0.9782493368700266,
+        0.0,
+        0.13053143452587704,
+        0.6351981351981352
+      ],
+      "per_class_dice": [
+        0.2824074074074074,
+        0.508650097465887,
+        0.0024405125076266015,
+        0.7061625483774933,
+        0.9890050951997854,
+        0.0,
+        0.23092048666584736,
+        0.7769066286528866
+      ],
+      "valid_pixels": 68159,
+      "absent_policy": "IoU/Dice omit only zero denominator; mean recall omits absent GT"
+    },
+    {
+      "id": "8005616",
+      "miou": 0.3808953819585391,
+      "pixel_accuracy": 0.6402522621332603,
+      "mean_pixel_accuracy": 0.47403489757984596,
+      "macro_dice": 0.48813476583190096,
+      "per_class_iou": [
+        0.6754839485391367,
+        0.24798829553767374,
+        0.01976470588235294,
+        0.0,
+        0.48202040474995816,
+        0.5302505812451563,
+        null,
+        0.7107597377554956
+      ],
+      "per_class_dice": [
+        0.8063150340868317,
+        0.3974208675263775,
+        0.03876326718966313,
+        0.0,
+        0.6504909152465862,
+        0.6930245121210075,
+        null,
+        0.8309287646528404
+      ],
+      "valid_pixels": 43764,
+      "absent_policy": "IoU/Dice omit only zero denominator; mean recall omits absent GT"
+    },
+    {
+      "id": "8006160",
+      "miou": 0.3752105495371134,
+      "pixel_accuracy": 0.9195182291666667,
+      "mean_pixel_accuracy": 0.8617570711423271,
+      "macro_dice": 0.4185832485233492,
+      "per_class_iou": [
+        0.9910416935587969,
+        0.0,
+        0.0,
+        0.0,
+        0.9260001822655609,
+        0.0,
+        0.6589668447968741,
+        0.42567567567567566
+      ],
+      "per_class_dice": [
+        0.9955006936970813,
+        0.0,
+        0.0,
+        0.0,
+        0.9615784991009747,
+        0.0,
+        0.7944303972844723,
+        0.5971563981042654
+      ],
+      "valid_pixels": 76800,
+      "absent_policy": "IoU/Dice omit only zero denominator; mean recall omits absent GT"
+    },
+    {
+      "id": "8008545",
+      "miou": 0.38851213080709873,
+      "pixel_accuracy": 0.8764713541666667,
+      "mean_pixel_accuracy": 0.8097121728032717,
+      "macro_dice": 0.4486667510578007,
+      "per_class_iou": [
+        0.8339074368486133,
+        null,
+        0.0,
+        0.0,
+        0.9747691220007954,
+        0.0,
+        0.532413434001562,
+        0.37849492279872027
+      ],
+      "per_class_dice": [
+        0.9094324174633371,
+        null,
+        0.0,
+        0.0,
+        0.9872233783088318,
+        0.0,
+        0.6948691811077132,
+        0.5491422805247225
+      ],
+      "valid_pixels": 76800,
+      "absent_policy": "IoU/Dice omit only zero denominator; mean recall omits absent GT"
+    },
+    {
+      "id": "9000001",
+      "miou": 0.7206506015350241,
+      "pixel_accuracy": 0.949592962184874,
+      "mean_pixel_accuracy": 0.9418800466756093,
+      "macro_dice": 0.7579874812218159,
+      "per_class_iou": [
+        0.9162803381510771,
+        0.8708226557188432,
+        0.0,
+        null,
+        0.949149588735536,
+        null,
+        null,
+        0.8670004250696642
+      ],
+      "per_class_dice": [
+        0.9563113704283478,
+        0.9309515822430952,
+        0.0,
+        null,
+        0.9739114886008047,
+        null,
+        null,
+        0.9287629648368327
+      ],
+      "valid_pixels": 76160,
+      "absent_policy": "IoU/Dice omit only zero denominator; mean recall omits absent GT"
+    },
+    {
+      "id": "9000127",
+      "miou": 0.3562227823870107,
+      "pixel_accuracy": 0.8092218344705453,
+      "mean_pixel_accuracy": 0.5019023657121465,
+      "macro_dice": 0.41694052911895585,
+      "per_class_iou": [
+        0.022843157250662858,
+        0.819527032581591,
+        0.7803300550091682,
+        0.0,
+        null,
+        0.0,
+        null,
+        0.5146364494806421
+      ],
+      "per_class_dice": [
+        0.04466600199401795,
+        0.9008132530120482,
+        0.8766127975131552,
+        0.0,
+        null,
+        0.0,
+        null,
+        0.6795511221945137
+      ],
+      "valid_pixels": 76796,
+      "absent_policy": "IoU/Dice omit only zero denominator; mean recall omits absent GT"
+    },
+    {
+      "id": "9000868",
+      "miou": 0.4775233951485607,
+      "pixel_accuracy": 0.8199786046026196,
+      "mean_pixel_accuracy": 0.580364045070578,
+      "macro_dice": 0.5573731483761575,
+      "per_class_iou": [
+        0.0920138888888889,
+        0.5236488213938744,
+        0.9478810570296815,
+        null,
+        null,
+        0.04151667866570674,
+        null,
+        0.7825565297646516
+      ],
+      "per_class_dice": [
+        0.1685214626391097,
+        0.6873615678904624,
+        0.9732432620656034,
+        null,
+        null,
+        0.07972350230414746,
+        null,
+        0.8780159469814642
+      ],
+      "valid_pixels": 76652,
+      "absent_policy": "IoU/Dice omit only zero denominator; mean recall omits absent GT"
+    },
+    {
+      "id": "9001001",
+      "miou": 0.8711985710593125,
+      "pixel_accuracy": 0.9327994791666666,
+      "mean_pixel_accuracy": 0.9262759090237336,
+      "macro_dice": 0.9302391008680152,
+      "per_class_iou": [
+        0.8948912668277529,
+        null,
+        0.8948564933219665,
+        null,
+        null,
+        0.9165275459098498,
+        null,
+        0.7785189781776812
+      ],
+      "per_class_dice": [
+        0.9445304672556699,
+        null,
+        0.944511097780444,
+        null,
+        null,
+        0.9564459930313589,
+        null,
+        0.8754688454045881
+      ],
+      "valid_pixels": 76800,
+      "absent_policy": "IoU/Dice omit only zero denominator; mean recall omits absent GT"
+    },
+    {
+      "id": "9001619",
+      "miou": 0.6966741858655107,
+      "pixel_accuracy": 0.928159009449332,
+      "mean_pixel_accuracy": 0.7480134004400542,
+      "macro_dice": 0.7571936730756272,
+      "per_class_iou": [
+        0.0,
+        0.7971967963386728,
+        0.9264358108108108,
+        0.75,
+        null,
+        0.7684090909090909,
+        null,
+        0.9380034171344886
+      ],
+      "per_class_dice": [
+        0.0,
+        0.8871558172847366,
+        0.9618133193037836,
+        0.8571428571428571,
+        null,
+        0.8690399691556355,
+        null,
+        0.9680100755667507
+      ],
+      "valid_pixels": 76725,
+      "absent_policy": "IoU/Dice omit only zero denominator; mean recall omits absent GT"
+    },
+    {
+      "id": "9002577",
+      "miou": 0.6945656314501086,
+      "pixel_accuracy": 0.9625260416666667,
+      "mean_pixel_accuracy": 0.8639018948451661,
+      "macro_dice": 0.7590707051280118,
+      "per_class_iou": [
+        0.9362936198535704,
+        0.8330618892508144,
+        null,
+        0.9734796435161557,
+        0.0,
+        0.750161186331399,
+        0.49106711733462094,
+        0.8778959638641993
+      ],
+      "per_class_dice": [
+        0.9670988018071106,
+        0.9089293647267881,
+        null,
+        0.986561626530592,
+        0.0,
+        0.8572481119911586,
+        0.658678756476684,
+        0.9349782743637493
+      ],
+      "valid_pixels": 76800,
+      "absent_policy": "IoU/Dice omit only zero denominator; mean recall omits absent GT"
+    },
+    {
+      "id": "9003339",
+      "miou": 0.5887477826411386,
+      "pixel_accuracy": 0.9268880208333333,
+      "mean_pixel_accuracy": 0.8319818720831174,
+      "macro_dice": 0.6781195347744312,
+      "per_class_iou": [
+        null,
+        0.5381642512077295,
+        0.9657118759528984,
+        0.8953994773933012,
+        0.0,
+        0.4965859714463066,
+        null,
+        0.6366251198465963
+      ],
+      "per_class_dice": [
+        null,
+        0.699748743718593,
+        0.9825568922553922,
+        0.944813468688641,
+        0.0,
+        0.6636250518457072,
+        null,
+        0.7779730521382543
+      ],
+      "valid_pixels": 76800,
+      "absent_policy": "IoU/Dice omit only zero denominator; mean recall omits absent GT"
+    },
+    {
+      "id": "9003585",
+      "miou": 0.5957418287288612,
+      "pixel_accuracy": 0.8883469626168224,
+      "mean_pixel_accuracy": 0.8733236018585488,
+      "macro_dice": 0.647375242977006,
+      "per_class_iou": [
+        0.8915906788247214,
+        null,
+        0.9288168400677475,
+        0.0,
+        0.0,
+        0.8016084272526477,
+        0.6600255894717602,
+        0.888151265485152
+      ],
+      "per_class_dice": [
+        0.9426888055704339,
+        null,
+        0.9630949095561856,
+        0.0,
+        0.0,
+        0.88988085882242,
+        0.7951992953094033,
+        0.9407628315805996
+      ],
+      "valid_pixels": 68480,
+      "absent_policy": "IoU/Dice omit only zero denominator; mean recall omits absent GT"
+    },
+    {
+      "id": "9004353",
+      "miou": 0.6826016948009392,
+      "pixel_accuracy": 0.9259895833333334,
+      "mean_pixel_accuracy": 0.7842296328937189,
+      "macro_dice": 0.775335837718609,
+      "per_class_iou": [
+        0.2297410192147034,
+        0.5219512195121951,
+        0.9751628344973711,
+        null,
+        null,
+        0.8441528083884325,
+        null,
+        0.8420005923919942
+      ],
+      "per_class_dice": [
+        0.3736413043478261,
+        0.6858974358974359,
+        0.9874252567591728,
+        null,
+        null,
+        0.9154911724762336,
+        null,
+        0.914224019112377
+      ],
+      "valid_pixels": 76800,
+      "absent_policy": "IoU/Dice omit only zero denominator; mean recall omits absent GT"
+    },
+    {
+      "id": "9004427",
+      "miou": 0.641921017091885,
+      "pixel_accuracy": 0.8930208333333334,
+      "mean_pixel_accuracy": 0.8572187939000255,
+      "macro_dice": 0.7198048121661401,
+      "per_class_iou": [
+        0.9183685309816663,
+        0.6447543160690571,
+        0.91732,
+        0.0,
+        null,
+        0.5982333665764354,
+        null,
+        0.7728498889241511
+      ],
+      "per_class_dice": [
+        0.9574474519885074,
+        0.7840129188534517,
+        0.9568773079089562,
+        0.0,
+        null,
+        0.748618292030665,
+        null,
+        0.8718729022152607
+      ],
+      "valid_pixels": 76800,
+      "absent_policy": "IoU/Dice omit only zero denominator; mean recall omits absent GT"
+    }
+  ]
+}

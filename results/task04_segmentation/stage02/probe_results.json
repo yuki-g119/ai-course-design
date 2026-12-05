@@ -1,0 +1,457 @@
+{
+  "purpose": "engineering_only_not_formal_training",
+  "config": {
+    "seed": 2026,
+    "purpose": "engineering_only_not_formal_training",
+    "sizes_wh": [
+      [
+        320,
+        256
+      ],
+      [
+        512,
+        384
+      ]
+    ],
+    "micro_batches": [
+      2,
+      4,
+      8
+    ],
+    "training_precision": "bf16",
+    "steps": 2,
+    "sam_model": "vit_b",
+    "sam_automatic_points_per_side": 8,
+    "sam_automatic_points_per_batch": 8,
+    "sam_automatic_crop_layers": 0
+  },
+  "environment": {
+    "torch": "2.12.0+cu126",
+    "torchvision": "0.27.0+cu126",
+    "timm": "1.0.31",
+    "segmentation-models-pytorch": "0.6.0",
+    "segment-anything": "1.0"
+  },
+  "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
+  "total_memory_mib": 8187.5,
+  "segmentation": {
+    "unet": {
+      "initialization": "ImageNet ResNet34 encoder + newly initialized segmentation decoder",
+      "probes": [
+        {
+          "size_wh": [
+            320,
+            256
+          ],
+          "micro_batch": 2,
+          "precision": "bf16",
+          "steps": 2,
+          "sample_ids": [
+            "0000047",
+            "0000051"
+          ],
+          "status": "passed",
+          "training_wall_ms": 627.8657999937423,
+          "peak_allocated_mib": 493.744140625,
+          "peak_reserved_mib": 548.0,
+          "output_shape": [
+            2,
+            8,
+            256,
+            320
+          ],
+          "restored_hw": [
+            240,
+            320
+          ]
+        },
+        {
+          "size_wh": [
+            320,
+            256
+          ],
+          "micro_batch": 4,
+          "precision": "bf16",
+          "steps": 2,
+          "sample_ids": [
+            "0000047",
+            "0000051",
+            "0000072",
+            "0000087"
+          ],
+          "status": "passed",
+          "training_wall_ms": 207.74889999302104,
+          "peak_allocated_mib": 651.85400390625,
+          "peak_reserved_mib": 708.0,
+          "output_shape": [
+            4,
+            8,
+            256,
+            320
+          ],
+          "restored_hw": [
+            240,
+            320
+          ]
+        },
+        {
+          "size_wh": [
+            320,
+            256
+          ],
+          "micro_batch": 8,
+          "precision": "bf16",
+          "steps": 2,
+          "sample_ids": [
+            "0000047",
+            "0000051",
+            "0000072",
+            "0000087",
+            "0000643",
+            "0000759",
+            "0000794",
+            "0000952"
+          ],
+          "status": "passed",
+          "training_wall_ms": 265.05010001710616,
+          "peak_allocated_mib": 961.103515625,
+          "peak_reserved_mib": 1008.0,
+          "output_shape": [
+            8,
+            8,
+            256,
+            320
+          ],
+          "restored_hw": [
+            240,
+            320
+          ]
+        },
+        {
+          "size_wh": [
+            512,
+            384
+          ],
+          "micro_batch": 2,
+          "precision": "bf16",
+          "steps": 2,
+          "sample_ids": [
+            "0000047",
+            "0000051"
+          ],
+          "status": "passed",
+          "training_wall_ms": 175.31940000480972,
+          "peak_allocated_mib": 708.75927734375,
+          "peak_reserved_mib": 776.0,
+          "output_shape": [
+            2,
+            8,
+            384,
+            512
+          ],
+          "restored_hw": [
+            240,
+            320
+          ]
+        },
+        {
+          "size_wh": [
+            512,
+            384
+          ],
+          "micro_batch": 4,
+          "precision": "bf16",
+          "steps": 2,
+          "sample_ids": [
+            "0000047",
+            "0000051",
+            "0000072",
+            "0000087"
+          ],
+          "status": "passed",
+          "training_wall_ms": 301.89819997758605,
+          "peak_allocated_mib": 1085.13427734375,
+          "peak_reserved_mib": 1130.0,
+          "output_shape": [
+            4,
+            8,
+            384,
+            512
+          ],
+          "restored_hw": [
+            240,
+            320
+          ]
+        },
+        {
+          "size_wh": [
+            512,
+            384
+          ],
+          "micro_batch": 8,
+          "precision": "bf16",
+          "steps": 2,
+          "sample_ids": [
+            "0000047",
+            "0000051",
+            "0000072",
+            "0000087",
+            "0000643",
+            "0000759",
+            "0000794",
+            "0000952"
+          ],
+          "status": "passed",
+          "training_wall_ms": 421.17089999374,
+          "peak_allocated_mib": 1835.21484375,
+          "peak_reserved_mib": 1872.0,
+          "output_shape": [
+            8,
+            8,
+            384,
+            512
+          ],
+          "restored_hw": [
+            240,
+            320
+          ]
+        }
+      ]
+    },
+    "deeplabv3plus": {
+      "initialization": "ImageNet ResNet34 encoder + newly initialized segmentation decoder",
+      "probes": [
+        {
+          "size_wh": [
+            320,
+            256
+          ],
+          "micro_batch": 2,
+          "precision": "bf16",
+          "steps": 2,
+          "sample_ids": [
+            "0000047",
+            "0000051"
+          ],
+          "status": "passed",
+          "training_wall_ms": 259.35199999366887,
+          "peak_allocated_mib": 540.2724609375,
+          "peak_reserved_mib": 614.0,
+          "output_shape": [
+            2,
+            8,
+            256,
+            320
+          ],
+          "restored_hw": [
+            240,
+            320
+          ]
+        },
+        {
+          "size_wh": [
+            320,
+            256
+          ],
+          "micro_batch": 4,
+          "precision": "bf16",
+          "steps": 2,
+          "sample_ids": [
+            "0000047",
+            "0000051",
+            "0000072",
+            "0000087"
+          ],
+          "status": "passed",
+          "training_wall_ms": 130.99679999868385,
+          "peak_allocated_mib": 575.89794921875,
+          "peak_reserved_mib": 586.0,
+          "output_shape": [
+            4,
+            8,
+            256,
+            320
+          ],
+          "restored_hw": [
+            240,
+            320
+          ]
+        },
+        {
+          "size_wh": [
+            320,
+            256
+          ],
+          "micro_batch": 8,
+          "precision": "bf16",
+          "steps": 2,
+          "sample_ids": [
+            "0000047",
+            "0000051",
+            "0000072",
+            "0000087",
+            "0000643",
+            "0000759",
+            "0000794",
+            "0000952"
+          ],
+          "status": "passed",
+          "training_wall_ms": 225.7378000067547,
+          "peak_allocated_mib": 835.1240234375,
+          "peak_reserved_mib": 900.0,
+          "output_shape": [
+            8,
+            8,
+            256,
+            320
+          ],
+          "restored_hw": [
+            240,
+            320
+          ]
+        },
+        {
+          "size_wh": [
+            512,
+            384
+          ],
+          "micro_batch": 2,
+          "precision": "bf16",
+          "steps": 2,
+          "sample_ids": [
+            "0000047",
+            "0000051"
+          ],
+          "status": "passed",
+          "training_wall_ms": 156.79750000708736,
+          "peak_allocated_mib": 624.77099609375,
+          "peak_reserved_mib": 668.0,
+          "output_shape": [
+            2,
+            8,
+            384,
+            512
+          ],
+          "restored_hw": [
+            240,
+            320
+          ]
+        },
+        {
+          "size_wh": [
+            512,
+            384
+          ],
+          "micro_batch": 4,
+          "precision": "bf16",
+          "steps": 2,
+          "sample_ids": [
+            "0000047",
+            "0000051",
+            "0000072",
+            "0000087"
+          ],
+          "status": "passed",
+          "training_wall_ms": 199.51209999271668,
+          "peak_allocated_mib": 939.64990234375,
+          "peak_reserved_mib": 1012.0,
+          "output_shape": [
+            4,
+            8,
+            384,
+            512
+          ],
+          "restored_hw": [
+            240,
+            320
+          ]
+        },
+        {
+          "size_wh": [
+            512,
+            384
+          ],
+          "micro_batch": 8,
+          "precision": "bf16",
+          "steps": 2,
+          "sample_ids": [
+            "0000047",
+            "0000051",
+            "0000072",
+            "0000087",
+            "0000643",
+            "0000759",
+            "0000794",
+            "0000952"
+          ],
+          "status": "passed",
+          "training_wall_ms": 288.87550000217743,
+          "peak_allocated_mib": 1565.69677734375,
+          "peak_reserved_mib": 1664.0,
+          "output_shape": [
+            8,
+            8,
+            384,
+            512
+          ],
+          "restored_hw": [
+            240,
+            320
+          ]
+        }
+      ]
+    }
+  },
+  "sam": {
+    "sample_id": "0000047",
+    "prompt_source": "GT connected component; not automatic or no-prior semantic evaluation",
+    "model": "vit_b",
+    "image_hw": [
+      240,
+      320
+    ],
+    "load_seconds": 0.7851083999848925,
+    "fp32": {
+      "precision": "fp32",
+      "timing_boundary": "synchronized wall; set_image includes CPU resize/H2D/encoder; predict includes prompt transform/decoder/D2H",
+      "set_image_ms": 425.38250001962297,
+      "cached_box_predict_ms": 32.298100006300956,
+      "cached_point_predict_ms": 44.25509998691268,
+      "status": "passed",
+      "mask_shape": [
+        240,
+        320
+      ],
+      "peak_allocated_mib": 2857.9228515625,
+      "peak_reserved_mib": 3186.0
+    },
+    "bf16": {
+      "precision": "bf16",
+      "timing_boundary": "synchronized wall; set_image includes CPU resize/H2D/encoder; predict includes prompt transform/decoder/D2H",
+      "set_image_ms": 243.50360000971705,
+      "cached_box_predict_ms": 22.51589999650605,
+      "cached_point_predict_ms": 14.012400002684444,
+      "status": "passed",
+      "mask_shape": [
+        240,
+        320
+      ],
+      "peak_allocated_mib": 2429.9228515625,
+      "peak_reserved_mib": 3498.0
+    },
+    "precision_mask_agreement_iou": 0.9385071309501759,
+    "automatic": {
+      "status": "passed",
+      "precision": "fp32",
+      "points_per_side": 8,
+      "points_per_batch": 8,
+      "crop_layers": 0,
+      "mask_count": 9,
+      "wall_ms": 627.5762000004761,
+      "peak_allocated_mib": 2857.9228515625,
+      "peak_reserved_mib": 3186.0,
+      "scope": "class-agnostic engineering probe, not eight-class semantic mIoU"
+    }
+  },
+  "final_test_accessed": false
+}

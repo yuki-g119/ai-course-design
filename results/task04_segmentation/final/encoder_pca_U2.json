@@ -1,0 +1,14 @@
+{
+  "sample_id": "0000382",
+  "feature_shape": [
+    512,
+    12,
+    16
+  ],
+  "explained_variance_ratio": [
+    0.25794506072998047,
+    0.1252337247133255,
+    0.088348388671875
+  ],
+  "scope": "spatial encoder features; separate PCA per model; colors not comparable across models; not causal attribution"
+}

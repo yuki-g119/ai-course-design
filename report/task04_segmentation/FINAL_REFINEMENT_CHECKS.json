@@ -1,0 +1,26 @@
+{
+  "target_pages": [
+    2,
+    3,
+    4,
+    8,
+    9,
+    10,
+    12,
+    13,
+    14
+  ],
+  "mapping_written_as_words": true,
+  "macro_dice_complete": true,
+  "memory_slash_protected": true,
+  "unit_exponent": true,
+  "unittest_verbose": true,
+  "tectonic_flag": true,
+  "isolated_punctuation_lines": [],
+  "original_source_hashes_match": true,
+  "original_17_figures_preserved": true,
+  "compiled_exit_code": 0,
+  "pages": 15,
+  "visual_review_all_pages": true,
+  "data_or_frozen_rules_changed": false
+}

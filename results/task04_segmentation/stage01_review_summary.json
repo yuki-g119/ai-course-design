@@ -1,0 +1,207 @@
+{
+  "executions": [
+    {
+      "command": "audit",
+      "exit_code": 0,
+      "seconds": 29.441508799999998
+    },
+    {
+      "command": "splits",
+      "exit_code": 0,
+      "seconds": 0.7517836
+    }
+  ],
+  "duplicate_groups": [
+    {
+      "ids": [
+        "1000288",
+        "9000288"
+      ],
+      "exact_image_bytes": false,
+      "different_label_pixels": null,
+      "split": "train",
+      "group": "1000288"
+    },
+    {
+      "ids": [
+        "1000875",
+        "9000875"
+      ],
+      "exact_image_bytes": false,
+      "different_label_pixels": null,
+      "split": "train",
+      "group": "1000875"
+    },
+    {
+      "ids": [
+        "1001184",
+        "9001184"
+      ],
+      "exact_image_bytes": false,
+      "different_label_pixels": null,
+      "split": "train",
+      "group": "1001184"
+    },
+    {
+      "ids": [
+        "6000068",
+        "6000318"
+      ],
+      "exact_image_bytes": true,
+      "different_label_pixels": 9088,
+      "split": "train",
+      "group": "6000068"
+    },
+    {
+      "ids": [
+        "6000117",
+        "6000324"
+      ],
+      "exact_image_bytes": true,
+      "different_label_pixels": 6982,
+      "split": "test",
+      "group": "6000117"
+    },
+    {
+      "ids": [
+        "6000257",
+        "6000348"
+      ],
+      "exact_image_bytes": true,
+      "different_label_pixels": 5734,
+      "split": "train",
+      "group": "6000257"
+    }
+  ],
+  "overlay_files": [
+    {
+      "path": "F:\\学习\\大三\\人工智能\\results\\task04_segmentation\\audit\\overlays\\class0_0_3000676.png",
+      "id": "3000676",
+      "unknown_pixels": 0,
+      "present_classes": 3,
+      "components_at_most_64_pixels": 0,
+      "recommended": true
+    },
+    {
+      "path": "F:\\学习\\大三\\人工智能\\results\\task04_segmentation\\audit\\overlays\\class0_1_0101463.png",
+      "id": "0101463",
+      "unknown_pixels": 0,
+      "present_classes": 3,
+      "components_at_most_64_pixels": 17,
+      "recommended": false
+    },
+    {
+      "path": "F:\\学习\\大三\\人工智能\\results\\task04_segmentation\\audit\\overlays\\class1_0_9004965.png",
+      "id": "9004965",
+      "unknown_pixels": 0,
+      "present_classes": 5,
+      "components_at_most_64_pixels": 0,
+      "recommended": false
+    },
+    {
+      "path": "F:\\学习\\大三\\人工智能\\results\\task04_segmentation\\audit\\overlays\\class1_1_5000130.png",
+      "id": "5000130",
+      "unknown_pixels": 27,
+      "present_classes": 4,
+      "components_at_most_64_pixels": 35,
+      "recommended": true
+    },
+    {
+      "path": "F:\\学习\\大三\\人工智能\\results\\task04_segmentation\\audit\\overlays\\class2_0_6000004.png",
+      "id": "6000004",
+      "unknown_pixels": 10,
+      "present_classes": 5,
+      "components_at_most_64_pixels": 10,
+      "recommended": false
+    },
+    {
+      "path": "F:\\学习\\大三\\人工智能\\results\\task04_segmentation\\audit\\overlays\\class2_1_6000045.png",
+      "id": "6000045",
+      "unknown_pixels": 0,
+      "present_classes": 5,
+      "components_at_most_64_pixels": 42,
+      "recommended": true
+    },
+    {
+      "path": "F:\\学习\\大三\\人工智能\\results\\task04_segmentation\\audit\\overlays\\class3_0_3000299.png",
+      "id": "3000299",
+      "unknown_pixels": 0,
+      "present_classes": 2,
+      "components_at_most_64_pixels": 0,
+      "recommended": false
+    },
+    {
+      "path": "F:\\学习\\大三\\人工智能\\results\\task04_segmentation\\audit\\overlays\\class3_1_3002340.png",
+      "id": "3002340",
+      "unknown_pixels": 0,
+      "present_classes": 4,
+      "components_at_most_64_pixels": 0,
+      "recommended": false
+    },
+    {
+      "path": "F:\\学习\\大三\\人工智能\\results\\task04_segmentation\\audit\\overlays\\class4_0_0102403.png",
+      "id": "0102403",
+      "unknown_pixels": 3,
+      "present_classes": 4,
+      "components_at_most_64_pixels": 0,
+      "recommended": true
+    },
+    {
+      "path": "F:\\学习\\大三\\人工智能\\results\\task04_segmentation\\audit\\overlays\\class4_1_0004028.png",
+      "id": "0004028",
+      "unknown_pixels": 0,
+      "present_classes": 3,
+      "components_at_most_64_pixels": 0,
+      "recommended": false
+    },
+    {
+      "path": "F:\\学习\\大三\\人工智能\\results\\task04_segmentation\\audit\\overlays\\class5_0_6000031.png",
+      "id": "6000031",
+      "unknown_pixels": 0,
+      "present_classes": 2,
+      "components_at_most_64_pixels": 0,
+      "recommended": false
+    },
+    {
+      "path": "F:\\学习\\大三\\人工智能\\results\\task04_segmentation\\audit\\overlays\\class5_1_2000034.png",
+      "id": "2000034",
+      "unknown_pixels": 1,
+      "present_classes": 3,
+      "components_at_most_64_pixels": 0,
+      "recommended": false
+    },
+    {
+      "path": "F:\\学习\\大三\\人工智能\\results\\task04_segmentation\\audit\\overlays\\class6_0_6000034.png",
+      "id": "6000034",
+      "unknown_pixels": 7,
+      "present_classes": 4,
+      "components_at_most_64_pixels": 3,
+      "recommended": true
+    },
+    {
+      "path": "F:\\学习\\大三\\人工智能\\results\\task04_segmentation\\audit\\overlays\\class6_1_1100016.png",
+      "id": "1100016",
+      "unknown_pixels": 1,
+      "present_classes": 4,
+      "components_at_most_64_pixels": 0,
+      "recommended": false
+    },
+    {
+      "path": "F:\\学习\\大三\\人工智能\\results\\task04_segmentation\\audit\\overlays\\class7_0_3001061.png",
+      "id": "3001061",
+      "unknown_pixels": 1324,
+      "present_classes": 5,
+      "components_at_most_64_pixels": 1,
+      "recommended": true
+    },
+    {
+      "path": "F:\\学习\\大三\\人工智能\\results\\task04_segmentation\\audit\\overlays\\class7_1_6000118.png",
+      "id": "6000118",
+      "unknown_pixels": 0,
+      "present_classes": 4,
+      "components_at_most_64_pixels": 16,
+      "recommended": false
+    }
+  ],
+  "mapping_frozen": false
+}

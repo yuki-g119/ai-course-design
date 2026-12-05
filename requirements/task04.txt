@@ -1,0 +1,3 @@
+# 核心torch/torchvision/timm沿用已验证GPU环境，实际版本见stage02/probe_results.json。
+segmentation-models-pytorch==0.6.0
+segment-anything==1.0

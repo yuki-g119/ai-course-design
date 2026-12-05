@@ -1,0 +1,24 @@
+seed: 2026
+precision: fp32
+model: vit_b
+development_role: validation
+development_count: 6
+sample_selection: lexicographic_first
+connectivity: 4
+minimum_component_area: 1
+prompt_batch: 8
+automatic:
+  points_per_side: 16
+  points_per_batch: 8
+  crop_n_layers: 0
+  pred_iou_thresh: 0.88
+  stability_score_thresh: 0.95
+  box_nms_thresh: 0.7
+  min_mask_region_area: 0
+selection: sam_predicted_quality_argmax_first_tie
+fusion: descending_quality_then_component_id_first_claim
+uncovered_prediction: 255
+uncovered_scoring: count_as_false_negative_for_valid_gt
+point: padded_distance_transform_argmax_row_major
+box: xyxy_exclusive_upper
+test_access: forbidden_in_stage04

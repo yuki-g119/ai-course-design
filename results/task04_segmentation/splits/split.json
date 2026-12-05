@@ -1,0 +1,2948 @@
+{
+  "seed": 2026,
+  "method": "rare-label-first grouped multilabel greedy objective; not guaranteed optimal",
+  "audit_sha256": "73b451637375fe516a4f0b0636e1fea6aef0f8c2de4f60347d971641c87e9a84",
+  "assignments": {
+    "1000288": {
+      "split": "train",
+      "group": "1000288"
+    },
+    "9000288": {
+      "split": "train",
+      "group": "1000288"
+    },
+    "5000144": {
+      "split": "train",
+      "group": "5000144"
+    },
+    "3000945": {
+      "split": "train",
+      "group": "3000945"
+    },
+    "8003952": {
+      "split": "test",
+      "group": "8003952"
+    },
+    "1100029": {
+      "split": "train",
+      "group": "1100029"
+    },
+    "5000203": {
+      "split": "train",
+      "group": "5000203"
+    },
+    "3000072": {
+      "split": "train",
+      "group": "3000072"
+    },
+    "0007323": {
+      "split": "train",
+      "group": "0007323"
+    },
+    "5000173": {
+      "split": "test",
+      "group": "5000173"
+    },
+    "1000580": {
+      "split": "train",
+      "group": "1000580"
+    },
+    "9003378": {
+      "split": "validation",
+      "group": "9003378"
+    },
+    "8001974": {
+      "split": "train",
+      "group": "8001974"
+    },
+    "5000165": {
+      "split": "train",
+      "group": "5000165"
+    },
+    "0105064": {
+      "split": "test",
+      "group": "0105064"
+    },
+    "0003463": {
+      "split": "train",
+      "group": "0003463"
+    },
+    "1100011": {
+      "split": "train",
+      "group": "1100011"
+    },
+    "0011154": {
+      "split": "train",
+      "group": "0011154"
+    },
+    "0102039": {
+      "split": "test",
+      "group": "0102039"
+    },
+    "0002136": {
+      "split": "train",
+      "group": "0002136"
+    },
+    "9002090": {
+      "split": "validation",
+      "group": "9002090"
+    },
+    "0003957": {
+      "split": "train",
+      "group": "0003957"
+    },
+    "3002206": {
+      "split": "train",
+      "group": "3002206"
+    },
+    "0003728": {
+      "split": "train",
+      "group": "0003728"
+    },
+    "2000037": {
+      "split": "test",
+      "group": "2000037"
+    },
+    "6000090": {
+      "split": "train",
+      "group": "6000090"
+    },
+    "0104194": {
+      "split": "train",
+      "group": "0104194"
+    },
+    "5000172": {
+      "split": "train",
+      "group": "5000172"
+    },
+    "8008545": {
+      "split": "test",
+      "group": "8008545"
+    },
+    "8006302": {
+      "split": "train",
+      "group": "8006302"
+    },
+    "5000174": {
+      "split": "train",
+      "group": "5000174"
+    },
+    "5000147": {
+      "split": "validation",
+      "group": "5000147"
+    },
+    "0100241": {
+      "split": "train",
+      "group": "0100241"
+    },
+    "8006160": {
+      "split": "test",
+      "group": "8006160"
+    },
+    "5000168": {
+      "split": "train",
+      "group": "5000168"
+    },
+    "0010830": {
+      "split": "train",
+      "group": "0010830"
+    },
+    "1100014": {
+      "split": "train",
+      "group": "1100014"
+    },
+    "1100015": {
+      "split": "train",
+      "group": "1100015"
+    },
+    "1100008": {
+      "split": "test",
+      "group": "1100008"
+    },
+    "8001155": {
+      "split": "train",
+      "group": "8001155"
+    },
+    "1100016": {
+      "split": "validation",
+      "group": "1100016"
+    },
+    "8002764": {
+      "split": "train",
+      "group": "8002764"
+    },
+    "8002274": {
+      "split": "train",
+      "group": "8002274"
+    },
+    "9005245": {
+      "split": "train",
+      "group": "9005245"
+    },
+    "9002577": {
+      "split": "test",
+      "group": "9002577"
+    },
+    "9000029": {
+      "split": "train",
+      "group": "9000029"
+    },
+    "0100164": {
+      "split": "train",
+      "group": "0100164"
+    },
+    "9004520": {
+      "split": "train",
+      "group": "9004520"
+    },
+    "3002059": {
+      "split": "validation",
+      "group": "3002059"
+    },
+    "0102234": {
+      "split": "test",
+      "group": "0102234"
+    },
+    "1100007": {
+      "split": "train",
+      "group": "1100007"
+    },
+    "2000042": {
+      "split": "train",
+      "group": "2000042"
+    },
+    "3001336": {
+      "split": "train",
+      "group": "3001336"
+    },
+    "3001826": {
+      "split": "train",
+      "group": "3001826"
+    },
+    "8005616": {
+      "split": "test",
+      "group": "8005616"
+    },
+    "5000205": {
+      "split": "train",
+      "group": "5000205"
+    },
+    "2000004": {
+      "split": "train",
+      "group": "2000004"
+    },
+    "9002827": {
+      "split": "train",
+      "group": "9002827"
+    },
+    "1000351": {
+      "split": "test",
+      "group": "1000351"
+    },
+    "8008099": {
+      "split": "train",
+      "group": "8008099"
+    },
+    "3001555": {
+      "split": "validation",
+      "group": "3001555"
+    },
+    "9004066": {
+      "split": "train",
+      "group": "9004066"
+    },
+    "9004070": {
+      "split": "train",
+      "group": "9004070"
+    },
+    "6000154": {
+      "split": "train",
+      "group": "6000154"
+    },
+    "6000204": {
+      "split": "test",
+      "group": "6000204"
+    },
+    "0004498": {
+      "split": "train",
+      "group": "0004498"
+    },
+    "6000147": {
+      "split": "validation",
+      "group": "6000147"
+    },
+    "0103740": {
+      "split": "train",
+      "group": "0103740"
+    },
+    "9004199": {
+      "split": "train",
+      "group": "9004199"
+    },
+    "0101434": {
+      "split": "test",
+      "group": "0101434"
+    },
+    "0000794": {
+      "split": "train",
+      "group": "0000794"
+    },
+    "3001751": {
+      "split": "train",
+      "group": "3001751"
+    },
+    "5000194": {
+      "split": "train",
+      "group": "5000194"
+    },
+    "5000196": {
+      "split": "train",
+      "group": "5000196"
+    },
+    "9000989": {
+      "split": "train",
+      "group": "9000989"
+    },
+    "3001460": {
+      "split": "test",
+      "group": "3001460"
+    },
+    "5000016": {
+      "split": "train",
+      "group": "5000016"
+    },
+    "9001300": {
+      "split": "validation",
+      "group": "9001300"
+    },
+    "9004581": {
+      "split": "train",
+      "group": "9004581"
+    },
+    "9000003": {
+      "split": "train",
+      "group": "9000003"
+    },
+    "3003791": {
+      "split": "test",
+      "group": "3003791"
+    },
+    "9001991": {
+      "split": "train",
+      "group": "9001991"
+    },
+    "9003585": {
+      "split": "test",
+      "group": "9003585"
+    },
+    "0100935": {
+      "split": "train",
+      "group": "0100935"
+    },
+    "9003250": {
+      "split": "train",
+      "group": "9003250"
+    },
+    "5000164": {
+      "split": "train",
+      "group": "5000164"
+    },
+    "2000032": {
+      "split": "train",
+      "group": "2000032"
+    },
+    "3002221": {
+      "split": "test",
+      "group": "3002221"
+    },
+    "0104463": {
+      "split": "train",
+      "group": "0104463"
+    },
+    "0100892": {
+      "split": "validation",
+      "group": "0100892"
+    },
+    "6000265": {
+      "split": "train",
+      "group": "6000265"
+    },
+    "0003423": {
+      "split": "train",
+      "group": "0003423"
+    },
+    "6000285": {
+      "split": "train",
+      "group": "6000285"
+    },
+    "5000226": {
+      "split": "train",
+      "group": "5000226"
+    },
+    "9003836": {
+      "split": "train",
+      "group": "9003836"
+    },
+    "6000034": {
+      "split": "test",
+      "group": "6000034"
+    },
+    "2000033": {
+      "split": "train",
+      "group": "2000033"
+    },
+    "1000875": {
+      "split": "train",
+      "group": "1000875"
+    },
+    "9000875": {
+      "split": "train",
+      "group": "1000875"
+    },
+    "6000117": {
+      "split": "test",
+      "group": "6000117"
+    },
+    "6000324": {
+      "split": "test",
+      "group": "6000117"
+    },
+    "2000008": {
+      "split": "validation",
+      "group": "2000008"
+    },
+    "5000137": {
+      "split": "train",
+      "group": "5000137"
+    },
+    "0100061": {
+      "split": "train",
+      "group": "0100061"
+    },
+    "8003836": {
+      "split": "test",
+      "group": "8003836"
+    },
+    "8003131": {
+      "split": "train",
+      "group": "8003131"
+    },
+    "0002395": {
+      "split": "train",
+      "group": "0002395"
+    },
+    "0009212": {
+      "split": "train",
+      "group": "0009212"
+    },
+    "5000175": {
+      "split": "validation",
+      "group": "5000175"
+    },
+    "1100003": {
+      "split": "train",
+      "group": "1100003"
+    },
+    "6000283": {
+      "split": "test",
+      "group": "6000283"
+    },
+    "0004294": {
+      "split": "train",
+      "group": "0004294"
+    },
+    "0000051": {
+      "split": "train",
+      "group": "0000051"
+    },
+    "3000119": {
+      "split": "test",
+      "group": "3000119"
+    },
+    "3003122": {
+      "split": "train",
+      "group": "3003122"
+    },
+    "3002154": {
+      "split": "train",
+      "group": "3002154"
+    },
+    "3003448": {
+      "split": "train",
+      "group": "3003448"
+    },
+    "5000166": {
+      "split": "train",
+      "group": "5000166"
+    },
+    "0102403": {
+      "split": "validation",
+      "group": "0102403"
+    },
+    "0000631": {
+      "split": "test",
+      "group": "0000631"
+    },
+    "1100017": {
+      "split": "train",
+      "group": "1100017"
+    },
+    "2000044": {
+      "split": "train",
+      "group": "2000044"
+    },
+    "8008998": {
+      "split": "train",
+      "group": "8008998"
+    },
+    "2000031": {
+      "split": "test",
+      "group": "2000031"
+    },
+    "1100009": {
+      "split": "train",
+      "group": "1100009"
+    },
+    "0004774": {
+      "split": "train",
+      "group": "0004774"
+    },
+    "1100006": {
+      "split": "train",
+      "group": "1100006"
+    },
+    "0005633": {
+      "split": "train",
+      "group": "0005633"
+    },
+    "1100005": {
+      "split": "test",
+      "group": "1100005"
+    },
+    "8004573": {
+      "split": "train",
+      "group": "8004573"
+    },
+    "9000002": {
+      "split": "validation",
+      "group": "9000002"
+    },
+    "1100001": {
+      "split": "train",
+      "group": "1100001"
+    },
+    "0104958": {
+      "split": "train",
+      "group": "0104958"
+    },
+    "9000001": {
+      "split": "test",
+      "group": "9000001"
+    },
+    "1100013": {
+      "split": "train",
+      "group": "1100013"
+    },
+    "6000068": {
+      "split": "train",
+      "group": "6000068"
+    },
+    "6000318": {
+      "split": "train",
+      "group": "6000068"
+    },
+    "6000257": {
+      "split": "train",
+      "group": "6000257"
+    },
+    "6000348": {
+      "split": "train",
+      "group": "6000257"
+    },
+    "0100851": {
+      "split": "validation",
+      "group": "0100851"
+    },
+    "6000343": {
+      "split": "train",
+      "group": "6000343"
+    },
+    "6000074": {
+      "split": "train",
+      "group": "6000074"
+    },
+    "2000002": {
+      "split": "train",
+      "group": "2000002"
+    },
+    "2000012": {
+      "split": "test",
+      "group": "2000012"
+    },
+    "1001252": {
+      "split": "train",
+      "group": "1001252"
+    },
+    "6000308": {
+      "split": "train",
+      "group": "6000308"
+    },
+    "0102544": {
+      "split": "train",
+      "group": "0102544"
+    },
+    "6000122": {
+      "split": "test",
+      "group": "6000122"
+    },
+    "6000159": {
+      "split": "train",
+      "group": "6000159"
+    },
+    "6000048": {
+      "split": "validation",
+      "group": "6000048"
+    },
+    "6000023": {
+      "split": "train",
+      "group": "6000023"
+    },
+    "0007932": {
+      "split": "train",
+      "group": "0007932"
+    },
+    "2000003": {
+      "split": "train",
+      "group": "2000003"
+    },
+    "2000019": {
+      "split": "test",
+      "group": "2000019"
+    },
+    "2000001": {
+      "split": "train",
+      "group": "2000001"
+    },
+    "6000161": {
+      "split": "train",
+      "group": "6000161"
+    },
+    "0003793": {
+      "split": "train",
+      "group": "0003793"
+    },
+    "6000274": {
+      "split": "test",
+      "group": "6000274"
+    },
+    "9000395": {
+      "split": "train",
+      "group": "9000395"
+    },
+    "9004971": {
+      "split": "validation",
+      "group": "9004971"
+    },
+    "6000049": {
+      "split": "train",
+      "group": "6000049"
+    },
+    "6000280": {
+      "split": "train",
+      "group": "6000280"
+    },
+    "6000213": {
+      "split": "test",
+      "group": "6000213"
+    },
+    "6000141": {
+      "split": "train",
+      "group": "6000141"
+    },
+    "6000262": {
+      "split": "train",
+      "group": "6000262"
+    },
+    "4100246": {
+      "split": "train",
+      "group": "4100246"
+    },
+    "6000212": {
+      "split": "train",
+      "group": "6000212"
+    },
+    "6000332": {
+      "split": "test",
+      "group": "6000332"
+    },
+    "0104552": {
+      "split": "validation",
+      "group": "0104552"
+    },
+    "3001421": {
+      "split": "train",
+      "group": "3001421"
+    },
+    "1100023": {
+      "split": "train",
+      "group": "1100023"
+    },
+    "0000643": {
+      "split": "train",
+      "group": "0000643"
+    },
+    "0103468": {
+      "split": "test",
+      "group": "0103468"
+    },
+    "9001071": {
+      "split": "train",
+      "group": "9001071"
+    },
+    "6000350": {
+      "split": "train",
+      "group": "6000350"
+    },
+    "6000073": {
+      "split": "train",
+      "group": "6000073"
+    },
+    "6000011": {
+      "split": "train",
+      "group": "6000011"
+    },
+    "6000217": {
+      "split": "test",
+      "group": "6000217"
+    },
+    "6000231": {
+      "split": "validation",
+      "group": "6000231"
+    },
+    "6000051": {
+      "split": "train",
+      "group": "6000051"
+    },
+    "6000346": {
+      "split": "train",
+      "group": "6000346"
+    },
+    "6000210": {
+      "split": "train",
+      "group": "6000210"
+    },
+    "6000042": {
+      "split": "test",
+      "group": "6000042"
+    },
+    "3001230": {
+      "split": "train",
+      "group": "3001230"
+    },
+    "6000277": {
+      "split": "train",
+      "group": "6000277"
+    },
+    "6000253": {
+      "split": "train",
+      "group": "6000253"
+    },
+    "5000127": {
+      "split": "train",
+      "group": "5000127"
+    },
+    "6000244": {
+      "split": "test",
+      "group": "6000244"
+    },
+    "6000086": {
+      "split": "validation",
+      "group": "6000086"
+    },
+    "6000248": {
+      "split": "train",
+      "group": "6000248"
+    },
+    "5000162": {
+      "split": "train",
+      "group": "5000162"
+    },
+    "6000353": {
+      "split": "train",
+      "group": "6000353"
+    },
+    "9001619": {
+      "split": "test",
+      "group": "9001619"
+    },
+    "5000163": {
+      "split": "train",
+      "group": "5000163"
+    },
+    "1001184": {
+      "split": "train",
+      "group": "1001184"
+    },
+    "9001184": {
+      "split": "train",
+      "group": "1001184"
+    },
+    "5000201": {
+      "split": "test",
+      "group": "5000201"
+    },
+    "0004028": {
+      "split": "train",
+      "group": "0004028"
+    },
+    "0101121": {
+      "split": "train",
+      "group": "0101121"
+    },
+    "0005079": {
+      "split": "validation",
+      "group": "0005079"
+    },
+    "1100004": {
+      "split": "train",
+      "group": "1100004"
+    },
+    "2000039": {
+      "split": "test",
+      "group": "2000039"
+    },
+    "8000811": {
+      "split": "train",
+      "group": "8000811"
+    },
+    "0100740": {
+      "split": "train",
+      "group": "0100740"
+    },
+    "1100002": {
+      "split": "train",
+      "group": "1100002"
+    },
+    "0102435": {
+      "split": "train",
+      "group": "0102435"
+    },
+    "0101463": {
+      "split": "test",
+      "group": "0101463"
+    },
+    "4000086": {
+      "split": "train",
+      "group": "4000086"
+    },
+    "5000197": {
+      "split": "validation",
+      "group": "5000197"
+    },
+    "5000183": {
+      "split": "train",
+      "group": "5000183"
+    },
+    "6000018": {
+      "split": "train",
+      "group": "6000018"
+    },
+    "0100026": {
+      "split": "test",
+      "group": "0100026"
+    },
+    "6000124": {
+      "split": "train",
+      "group": "6000124"
+    },
+    "0002755": {
+      "split": "train",
+      "group": "0002755"
+    },
+    "6000116": {
+      "split": "train",
+      "group": "6000116"
+    },
+    "3001061": {
+      "split": "train",
+      "group": "3001061"
+    },
+    "9003339": {
+      "split": "test",
+      "group": "9003339"
+    },
+    "0006575": {
+      "split": "validation",
+      "group": "0006575"
+    },
+    "9004965": {
+      "split": "train",
+      "group": "9004965"
+    },
+    "9002021": {
+      "split": "train",
+      "group": "9002021"
+    },
+    "0101488": {
+      "split": "train",
+      "group": "0101488"
+    },
+    "2000022": {
+      "split": "train",
+      "group": "2000022"
+    },
+    "3002082": {
+      "split": "test",
+      "group": "3002082"
+    },
+    "2000023": {
+      "split": "train",
+      "group": "2000023"
+    },
+    "0101492": {
+      "split": "train",
+      "group": "0101492"
+    },
+    "9004766": {
+      "split": "train",
+      "group": "9004766"
+    },
+    "0100822": {
+      "split": "test",
+      "group": "0100822"
+    },
+    "0104808": {
+      "split": "train",
+      "group": "0104808"
+    },
+    "6000152": {
+      "split": "train",
+      "group": "6000152"
+    },
+    "0001677": {
+      "split": "validation",
+      "group": "0001677"
+    },
+    "1000615": {
+      "split": "train",
+      "group": "1000615"
+    },
+    "0105003": {
+      "split": "train",
+      "group": "0105003"
+    },
+    "5000128": {
+      "split": "test",
+      "group": "5000128"
+    },
+    "3003817": {
+      "split": "train",
+      "group": "3003817"
+    },
+    "5000129": {
+      "split": "train",
+      "group": "5000129"
+    },
+    "1000947": {
+      "split": "test",
+      "group": "1000947"
+    },
+    "0100030": {
+      "split": "train",
+      "group": "0100030"
+    },
+    "9005273": {
+      "split": "train",
+      "group": "9005273"
+    },
+    "2000030": {
+      "split": "validation",
+      "group": "2000030"
+    },
+    "0007545": {
+      "split": "train",
+      "group": "0007545"
+    },
+    "0102534": {
+      "split": "train",
+      "group": "0102534"
+    },
+    "0105305": {
+      "split": "test",
+      "group": "0105305"
+    },
+    "1000993": {
+      "split": "train",
+      "group": "1000993"
+    },
+    "6000022": {
+      "split": "train",
+      "group": "6000022"
+    },
+    "9004242": {
+      "split": "train",
+      "group": "9004242"
+    },
+    "9000127": {
+      "split": "test",
+      "group": "9000127"
+    },
+    "9004368": {
+      "split": "train",
+      "group": "9004368"
+    },
+    "1000882": {
+      "split": "train",
+      "group": "1000882"
+    },
+    "0011003": {
+      "split": "validation",
+      "group": "0011003"
+    },
+    "2000025": {
+      "split": "train",
+      "group": "2000025"
+    },
+    "3001319": {
+      "split": "train",
+      "group": "3001319"
+    },
+    "5000198": {
+      "split": "test",
+      "group": "5000198"
+    },
+    "5000202": {
+      "split": "train",
+      "group": "5000202"
+    },
+    "4000066": {
+      "split": "train",
+      "group": "4000066"
+    },
+    "0011088": {
+      "split": "test",
+      "group": "0011088"
+    },
+    "5000184": {
+      "split": "train",
+      "group": "5000184"
+    },
+    "5000130": {
+      "split": "train",
+      "group": "5000130"
+    },
+    "9003234": {
+      "split": "validation",
+      "group": "9003234"
+    },
+    "6000121": {
+      "split": "train",
+      "group": "6000121"
+    },
+    "9004879": {
+      "split": "train",
+      "group": "9004879"
+    },
+    "3001018": {
+      "split": "train",
+      "group": "3001018"
+    },
+    "5000191": {
+      "split": "test",
+      "group": "5000191"
+    },
+    "5000204": {
+      "split": "train",
+      "group": "5000204"
+    },
+    "1001944": {
+      "split": "train",
+      "group": "1001944"
+    },
+    "0100787": {
+      "split": "train",
+      "group": "0100787"
+    },
+    "6000278": {
+      "split": "test",
+      "group": "6000278"
+    },
+    "0003178": {
+      "split": "train",
+      "group": "0003178"
+    },
+    "9003116": {
+      "split": "validation",
+      "group": "9003116"
+    },
+    "3002340": {
+      "split": "train",
+      "group": "3002340"
+    },
+    "3002909": {
+      "split": "train",
+      "group": "3002909"
+    },
+    "3001667": {
+      "split": "train",
+      "group": "3001667"
+    },
+    "3000323": {
+      "split": "test",
+      "group": "3000323"
+    },
+    "5000234": {
+      "split": "train",
+      "group": "5000234"
+    },
+    "3002020": {
+      "split": "train",
+      "group": "3002020"
+    },
+    "3000454": {
+      "split": "train",
+      "group": "3000454"
+    },
+    "3001976": {
+      "split": "test",
+      "group": "3001976"
+    },
+    "3001569": {
+      "split": "train",
+      "group": "3001569"
+    },
+    "3001131": {
+      "split": "validation",
+      "group": "3001131"
+    },
+    "9004383": {
+      "split": "train",
+      "group": "9004383"
+    },
+    "3002905": {
+      "split": "train",
+      "group": "3002905"
+    },
+    "2000043": {
+      "split": "train",
+      "group": "2000043"
+    },
+    "3000076": {
+      "split": "test",
+      "group": "3000076"
+    },
+    "6000190": {
+      "split": "train",
+      "group": "6000190"
+    },
+    "6000142": {
+      "split": "train",
+      "group": "6000142"
+    },
+    "6000024": {
+      "split": "train",
+      "group": "6000024"
+    },
+    "5000264": {
+      "split": "test",
+      "group": "5000264"
+    },
+    "6000208": {
+      "split": "train",
+      "group": "6000208"
+    },
+    "0103256": {
+      "split": "train",
+      "group": "0103256"
+    },
+    "6000076": {
+      "split": "validation",
+      "group": "6000076"
+    },
+    "6000137": {
+      "split": "train",
+      "group": "6000137"
+    },
+    "6000303": {
+      "split": "train",
+      "group": "6000303"
+    },
+    "6000102": {
+      "split": "test",
+      "group": "6000102"
+    },
+    "6000126": {
+      "split": "train",
+      "group": "6000126"
+    },
+    "6000226": {
+      "split": "train",
+      "group": "6000226"
+    },
+    "6000299": {
+      "split": "train",
+      "group": "6000299"
+    },
+    "6000149": {
+      "split": "test",
+      "group": "6000149"
+    },
+    "6000322": {
+      "split": "train",
+      "group": "6000322"
+    },
+    "6000153": {
+      "split": "validation",
+      "group": "6000153"
+    },
+    "6000130": {
+      "split": "train",
+      "group": "6000130"
+    },
+    "6000206": {
+      "split": "train",
+      "group": "6000206"
+    },
+    "6000041": {
+      "split": "train",
+      "group": "6000041"
+    },
+    "6000173": {
+      "split": "test",
+      "group": "6000173"
+    },
+    "0104019": {
+      "split": "train",
+      "group": "0104019"
+    },
+    "6000335": {
+      "split": "train",
+      "group": "6000335"
+    },
+    "6000093": {
+      "split": "train",
+      "group": "6000093"
+    },
+    "6000089": {
+      "split": "test",
+      "group": "6000089"
+    },
+    "6000040": {
+      "split": "train",
+      "group": "6000040"
+    },
+    "6000273": {
+      "split": "validation",
+      "group": "6000273"
+    },
+    "6000229": {
+      "split": "train",
+      "group": "6000229"
+    },
+    "6000004": {
+      "split": "train",
+      "group": "6000004"
+    },
+    "6000177": {
+      "split": "train",
+      "group": "6000177"
+    },
+    "6000211": {
+      "split": "test",
+      "group": "6000211"
+    },
+    "6000317": {
+      "split": "train",
+      "group": "6000317"
+    },
+    "6000064": {
+      "split": "train",
+      "group": "6000064"
+    },
+    "6000072": {
+      "split": "train",
+      "group": "6000072"
+    },
+    "6000111": {
+      "split": "test",
+      "group": "6000111"
+    },
+    "6000070": {
+      "split": "train",
+      "group": "6000070"
+    },
+    "6000316": {
+      "split": "validation",
+      "group": "6000316"
+    },
+    "6000304": {
+      "split": "train",
+      "group": "6000304"
+    },
+    "6000083": {
+      "split": "train",
+      "group": "6000083"
+    },
+    "6000254": {
+      "split": "train",
+      "group": "6000254"
+    },
+    "6000300": {
+      "split": "test",
+      "group": "6000300"
+    },
+    "0000047": {
+      "split": "train",
+      "group": "0000047"
+    },
+    "6000268": {
+      "split": "train",
+      "group": "6000268"
+    },
+    "0100091": {
+      "split": "train",
+      "group": "0100091"
+    },
+    "6000026": {
+      "split": "test",
+      "group": "6000026"
+    },
+    "6000037": {
+      "split": "train",
+      "group": "6000037"
+    },
+    "6000167": {
+      "split": "validation",
+      "group": "6000167"
+    },
+    "6000194": {
+      "split": "train",
+      "group": "6000194"
+    },
+    "6000069": {
+      "split": "train",
+      "group": "6000069"
+    },
+    "6000174": {
+      "split": "test",
+      "group": "6000174"
+    },
+    "6000315": {
+      "split": "train",
+      "group": "6000315"
+    },
+    "6000132": {
+      "split": "train",
+      "group": "6000132"
+    },
+    "6000235": {
+      "split": "train",
+      "group": "6000235"
+    },
+    "6000279": {
+      "split": "train",
+      "group": "6000279"
+    },
+    "9000868": {
+      "split": "test",
+      "group": "9000868"
+    },
+    "6000202": {
+      "split": "train",
+      "group": "6000202"
+    },
+    "6000297": {
+      "split": "validation",
+      "group": "6000297"
+    },
+    "1000105": {
+      "split": "train",
+      "group": "1000105"
+    },
+    "6000284": {
+      "split": "train",
+      "group": "6000284"
+    },
+    "6000100": {
+      "split": "test",
+      "group": "6000100"
+    },
+    "6000331": {
+      "split": "train",
+      "group": "6000331"
+    },
+    "6000108": {
+      "split": "train",
+      "group": "6000108"
+    },
+    "9005105": {
+      "split": "train",
+      "group": "9005105"
+    },
+    "6000123": {
+      "split": "train",
+      "group": "6000123"
+    },
+    "6000200": {
+      "split": "test",
+      "group": "6000200"
+    },
+    "6000310": {
+      "split": "train",
+      "group": "6000310"
+    },
+    "0011116": {
+      "split": "validation",
+      "group": "0011116"
+    },
+    "6000223": {
+      "split": "train",
+      "group": "6000223"
+    },
+    "6000355": {
+      "split": "train",
+      "group": "6000355"
+    },
+    "6000250": {
+      "split": "test",
+      "group": "6000250"
+    },
+    "6000342": {
+      "split": "train",
+      "group": "6000342"
+    },
+    "6000296": {
+      "split": "train",
+      "group": "6000296"
+    },
+    "6000080": {
+      "split": "train",
+      "group": "6000080"
+    },
+    "6000351": {
+      "split": "train",
+      "group": "6000351"
+    },
+    "6000146": {
+      "split": "test",
+      "group": "6000146"
+    },
+    "0000697": {
+      "split": "validation",
+      "group": "0000697"
+    },
+    "9005011": {
+      "split": "train",
+      "group": "9005011"
+    },
+    "9001317": {
+      "split": "train",
+      "group": "9001317"
+    },
+    "6000225": {
+      "split": "train",
+      "group": "6000225"
+    },
+    "6000052": {
+      "split": "test",
+      "group": "6000052"
+    },
+    "5000123": {
+      "split": "train",
+      "group": "5000123"
+    },
+    "6000128": {
+      "split": "train",
+      "group": "6000128"
+    },
+    "0011033": {
+      "split": "train",
+      "group": "0011033"
+    },
+    "6000027": {
+      "split": "train",
+      "group": "6000027"
+    },
+    "6000196": {
+      "split": "test",
+      "group": "6000196"
+    },
+    "6000176": {
+      "split": "validation",
+      "group": "6000176"
+    },
+    "6000000": {
+      "split": "train",
+      "group": "6000000"
+    },
+    "6000269": {
+      "split": "train",
+      "group": "6000269"
+    },
+    "6000219": {
+      "split": "train",
+      "group": "6000219"
+    },
+    "6000354": {
+      "split": "test",
+      "group": "6000354"
+    },
+    "6000246": {
+      "split": "train",
+      "group": "6000246"
+    },
+    "6000013": {
+      "split": "train",
+      "group": "6000013"
+    },
+    "0000087": {
+      "split": "train",
+      "group": "0000087"
+    },
+    "6000099": {
+      "split": "train",
+      "group": "6000099"
+    },
+    "5000133": {
+      "split": "test",
+      "group": "5000133"
+    },
+    "6000113": {
+      "split": "validation",
+      "group": "6000113"
+    },
+    "0000072": {
+      "split": "train",
+      "group": "0000072"
+    },
+    "6000092": {
+      "split": "train",
+      "group": "6000092"
+    },
+    "6000311": {
+      "split": "train",
+      "group": "6000311"
+    },
+    "6000115": {
+      "split": "test",
+      "group": "6000115"
+    },
+    "6000087": {
+      "split": "train",
+      "group": "6000087"
+    },
+    "6000320": {
+      "split": "train",
+      "group": "6000320"
+    },
+    "9002861": {
+      "split": "train",
+      "group": "9002861"
+    },
+    "6000136": {
+      "split": "train",
+      "group": "6000136"
+    },
+    "6000191": {
+      "split": "test",
+      "group": "6000191"
+    },
+    "6000054": {
+      "split": "validation",
+      "group": "6000054"
+    },
+    "6000057": {
+      "split": "train",
+      "group": "6000057"
+    },
+    "6000192": {
+      "split": "train",
+      "group": "6000192"
+    },
+    "6000327": {
+      "split": "train",
+      "group": "6000327"
+    },
+    "6000306": {
+      "split": "test",
+      "group": "6000306"
+    },
+    "6000075": {
+      "split": "train",
+      "group": "6000075"
+    },
+    "6000232": {
+      "split": "train",
+      "group": "6000232"
+    },
+    "6000012": {
+      "split": "train",
+      "group": "6000012"
+    },
+    "6000188": {
+      "split": "train",
+      "group": "6000188"
+    },
+    "5000122": {
+      "split": "test",
+      "group": "5000122"
+    },
+    "2000035": {
+      "split": "validation",
+      "group": "2000035"
+    },
+    "6000230": {
+      "split": "train",
+      "group": "6000230"
+    },
+    "6000015": {
+      "split": "train",
+      "group": "6000015"
+    },
+    "0010950": {
+      "split": "train",
+      "group": "0010950"
+    },
+    "2000041": {
+      "split": "test",
+      "group": "2000041"
+    },
+    "6000347": {
+      "split": "train",
+      "group": "6000347"
+    },
+    "6000312": {
+      "split": "train",
+      "group": "6000312"
+    },
+    "6000143": {
+      "split": "train",
+      "group": "6000143"
+    },
+    "6000340": {
+      "split": "train",
+      "group": "6000340"
+    },
+    "6000059": {
+      "split": "test",
+      "group": "6000059"
+    },
+    "0000059": {
+      "split": "validation",
+      "group": "0000059"
+    },
+    "6000079": {
+      "split": "train",
+      "group": "6000079"
+    },
+    "0100628": {
+      "split": "train",
+      "group": "0100628"
+    },
+    "6000163": {
+      "split": "train",
+      "group": "6000163"
+    },
+    "6000104": {
+      "split": "test",
+      "group": "6000104"
+    },
+    "6000205": {
+      "split": "train",
+      "group": "6000205"
+    },
+    "6000287": {
+      "split": "train",
+      "group": "6000287"
+    },
+    "6000095": {
+      "split": "train",
+      "group": "6000095"
+    },
+    "5000119": {
+      "split": "train",
+      "group": "5000119"
+    },
+    "6000233": {
+      "split": "test",
+      "group": "6000233"
+    },
+    "0100579": {
+      "split": "validation",
+      "group": "0100579"
+    },
+    "6000238": {
+      "split": "train",
+      "group": "6000238"
+    },
+    "6000165": {
+      "split": "train",
+      "group": "6000165"
+    },
+    "6000209": {
+      "split": "train",
+      "group": "6000209"
+    },
+    "6000017": {
+      "split": "test",
+      "group": "6000017"
+    },
+    "0101060": {
+      "split": "train",
+      "group": "0101060"
+    },
+    "9000210": {
+      "split": "train",
+      "group": "9000210"
+    },
+    "6000326": {
+      "split": "train",
+      "group": "6000326"
+    },
+    "6000329": {
+      "split": "validation",
+      "group": "6000329"
+    },
+    "6000270": {
+      "split": "train",
+      "group": "6000270"
+    },
+    "6000020": {
+      "split": "test",
+      "group": "6000020"
+    },
+    "6000081": {
+      "split": "train",
+      "group": "6000081"
+    },
+    "6000046": {
+      "split": "train",
+      "group": "6000046"
+    },
+    "6000010": {
+      "split": "train",
+      "group": "6000010"
+    },
+    "6000067": {
+      "split": "test",
+      "group": "6000067"
+    },
+    "6000298": {
+      "split": "train",
+      "group": "6000298"
+    },
+    "6000323": {
+      "split": "train",
+      "group": "6000323"
+    },
+    "5000121": {
+      "split": "train",
+      "group": "5000121"
+    },
+    "6000025": {
+      "split": "validation",
+      "group": "6000025"
+    },
+    "9004427": {
+      "split": "test",
+      "group": "9004427"
+    },
+    "6000258": {
+      "split": "train",
+      "group": "6000258"
+    },
+    "9003423": {
+      "split": "train",
+      "group": "9003423"
+    },
+    "6000267": {
+      "split": "train",
+      "group": "6000267"
+    },
+    "6000236": {
+      "split": "train",
+      "group": "6000236"
+    },
+    "6000240": {
+      "split": "test",
+      "group": "6000240"
+    },
+    "6000139": {
+      "split": "train",
+      "group": "6000139"
+    },
+    "6000028": {
+      "split": "train",
+      "group": "6000028"
+    },
+    "6000183": {
+      "split": "train",
+      "group": "6000183"
+    },
+    "6000218": {
+      "split": "validation",
+      "group": "6000218"
+    },
+    "6000295": {
+      "split": "test",
+      "group": "6000295"
+    },
+    "6000239": {
+      "split": "train",
+      "group": "6000239"
+    },
+    "6000261": {
+      "split": "train",
+      "group": "6000261"
+    },
+    "6000114": {
+      "split": "train",
+      "group": "6000114"
+    },
+    "6000171": {
+      "split": "train",
+      "group": "6000171"
+    },
+    "6000339": {
+      "split": "test",
+      "group": "6000339"
+    },
+    "6000170": {
+      "split": "train",
+      "group": "6000170"
+    },
+    "6000144": {
+      "split": "train",
+      "group": "6000144"
+    },
+    "1000505": {
+      "split": "train",
+      "group": "1000505"
+    },
+    "6000305": {
+      "split": "validation",
+      "group": "6000305"
+    },
+    "6000120": {
+      "split": "test",
+      "group": "6000120"
+    },
+    "1000929": {
+      "split": "train",
+      "group": "1000929"
+    },
+    "6000294": {
+      "split": "train",
+      "group": "6000294"
+    },
+    "6000333": {
+      "split": "train",
+      "group": "6000333"
+    },
+    "6000065": {
+      "split": "train",
+      "group": "6000065"
+    },
+    "6000101": {
+      "split": "test",
+      "group": "6000101"
+    },
+    "6000082": {
+      "split": "train",
+      "group": "6000082"
+    },
+    "6000175": {
+      "split": "train",
+      "group": "6000175"
+    },
+    "6000127": {
+      "split": "train",
+      "group": "6000127"
+    },
+    "1001195": {
+      "split": "validation",
+      "group": "1001195"
+    },
+    "6000193": {
+      "split": "test",
+      "group": "6000193"
+    },
+    "6000289": {
+      "split": "train",
+      "group": "6000289"
+    },
+    "6000247": {
+      "split": "train",
+      "group": "6000247"
+    },
+    "6000302": {
+      "split": "train",
+      "group": "6000302"
+    },
+    "6000055": {
+      "split": "train",
+      "group": "6000055"
+    },
+    "6000189": {
+      "split": "test",
+      "group": "6000189"
+    },
+    "1100030": {
+      "split": "train",
+      "group": "1100030"
+    },
+    "6000135": {
+      "split": "train",
+      "group": "6000135"
+    },
+    "6000005": {
+      "split": "train",
+      "group": "6000005"
+    },
+    "6000162": {
+      "split": "validation",
+      "group": "6000162"
+    },
+    "6000045": {
+      "split": "test",
+      "group": "6000045"
+    },
+    "6000021": {
+      "split": "train",
+      "group": "6000021"
+    },
+    "6000301": {
+      "split": "train",
+      "group": "6000301"
+    },
+    "6000056": {
+      "split": "train",
+      "group": "6000056"
+    },
+    "6000242": {
+      "split": "train",
+      "group": "6000242"
+    },
+    "6000292": {
+      "split": "test",
+      "group": "6000292"
+    },
+    "6000260": {
+      "split": "train",
+      "group": "6000260"
+    },
+    "0101801": {
+      "split": "train",
+      "group": "0101801"
+    },
+    "6000252": {
+      "split": "train",
+      "group": "6000252"
+    },
+    "6000179": {
+      "split": "validation",
+      "group": "6000179"
+    },
+    "6000349": {
+      "split": "test",
+      "group": "6000349"
+    },
+    "6000131": {
+      "split": "train",
+      "group": "6000131"
+    },
+    "6000066": {
+      "split": "train",
+      "group": "6000066"
+    },
+    "6000008": {
+      "split": "train",
+      "group": "6000008"
+    },
+    "6000016": {
+      "split": "train",
+      "group": "6000016"
+    },
+    "9004353": {
+      "split": "test",
+      "group": "9004353"
+    },
+    "6000256": {
+      "split": "train",
+      "group": "6000256"
+    },
+    "6000168": {
+      "split": "train",
+      "group": "6000168"
+    },
+    "6000002": {
+      "split": "validation",
+      "group": "6000002"
+    },
+    "6000112": {
+      "split": "train",
+      "group": "6000112"
+    },
+    "6000325": {
+      "split": "test",
+      "group": "6000325"
+    },
+    "6000214": {
+      "split": "train",
+      "group": "6000214"
+    },
+    "6000138": {
+      "split": "train",
+      "group": "6000138"
+    },
+    "6000352": {
+      "split": "train",
+      "group": "6000352"
+    },
+    "6000264": {
+      "split": "train",
+      "group": "6000264"
+    },
+    "6000319": {
+      "split": "test",
+      "group": "6000319"
+    },
+    "5000150": {
+      "split": "train",
+      "group": "5000150"
+    },
+    "6000084": {
+      "split": "train",
+      "group": "6000084"
+    },
+    "6000085": {
+      "split": "validation",
+      "group": "6000085"
+    },
+    "6000071": {
+      "split": "train",
+      "group": "6000071"
+    },
+    "6000158": {
+      "split": "test",
+      "group": "6000158"
+    },
+    "0100855": {
+      "split": "train",
+      "group": "0100855"
+    },
+    "6000341": {
+      "split": "train",
+      "group": "6000341"
+    },
+    "6000336": {
+      "split": "train",
+      "group": "6000336"
+    },
+    "6000328": {
+      "split": "train",
+      "group": "6000328"
+    },
+    "6000164": {
+      "split": "test",
+      "group": "6000164"
+    },
+    "6000345": {
+      "split": "train",
+      "group": "6000345"
+    },
+    "9002474": {
+      "split": "train",
+      "group": "9002474"
+    },
+    "6000043": {
+      "split": "validation",
+      "group": "6000043"
+    },
+    "6000197": {
+      "split": "train",
+      "group": "6000197"
+    },
+    "6000119": {
+      "split": "test",
+      "group": "6000119"
+    },
+    "6000182": {
+      "split": "train",
+      "group": "6000182"
+    },
+    "6000275": {
+      "split": "train",
+      "group": "6000275"
+    },
+    "6000263": {
+      "split": "train",
+      "group": "6000263"
+    },
+    "9003635": {
+      "split": "train",
+      "group": "9003635"
+    },
+    "6000036": {
+      "split": "test",
+      "group": "6000036"
+    },
+    "6000133": {
+      "split": "train",
+      "group": "6000133"
+    },
+    "6000222": {
+      "split": "train",
+      "group": "6000222"
+    },
+    "6000088": {
+      "split": "validation",
+      "group": "6000088"
+    },
+    "6000007": {
+      "split": "train",
+      "group": "6000007"
+    },
+    "6000151": {
+      "split": "test",
+      "group": "6000151"
+    },
+    "6000272": {
+      "split": "train",
+      "group": "6000272"
+    },
+    "6000199": {
+      "split": "train",
+      "group": "6000199"
+    },
+    "6000035": {
+      "split": "train",
+      "group": "6000035"
+    },
+    "6000006": {
+      "split": "train",
+      "group": "6000006"
+    },
+    "6000098": {
+      "split": "test",
+      "group": "6000098"
+    },
+    "6000282": {
+      "split": "train",
+      "group": "6000282"
+    },
+    "6000178": {
+      "split": "train",
+      "group": "6000178"
+    },
+    "3003322": {
+      "split": "validation",
+      "group": "3003322"
+    },
+    "6000062": {
+      "split": "train",
+      "group": "6000062"
+    },
+    "0000382": {
+      "split": "test",
+      "group": "0000382"
+    },
+    "6000134": {
+      "split": "train",
+      "group": "6000134"
+    },
+    "6000330": {
+      "split": "train",
+      "group": "6000330"
+    },
+    "6000063": {
+      "split": "train",
+      "group": "6000063"
+    },
+    "6000243": {
+      "split": "test",
+      "group": "6000243"
+    },
+    "9000933": {
+      "split": "train",
+      "group": "9000933"
+    },
+    "4100066": {
+      "split": "train",
+      "group": "4100066"
+    },
+    "6000321": {
+      "split": "train",
+      "group": "6000321"
+    },
+    "9000136": {
+      "split": "validation",
+      "group": "9000136"
+    },
+    "6000109": {
+      "split": "train",
+      "group": "6000109"
+    },
+    "6000155": {
+      "split": "test",
+      "group": "6000155"
+    },
+    "6000291": {
+      "split": "train",
+      "group": "6000291"
+    },
+    "6000251": {
+      "split": "train",
+      "group": "6000251"
+    },
+    "6000061": {
+      "split": "train",
+      "group": "6000061"
+    },
+    "0102566": {
+      "split": "test",
+      "group": "0102566"
+    },
+    "6000293": {
+      "split": "train",
+      "group": "6000293"
+    },
+    "6000207": {
+      "split": "train",
+      "group": "6000207"
+    },
+    "6000060": {
+      "split": "validation",
+      "group": "6000060"
+    },
+    "6000172": {
+      "split": "train",
+      "group": "6000172"
+    },
+    "5000125": {
+      "split": "train",
+      "group": "5000125"
+    },
+    "6000255": {
+      "split": "test",
+      "group": "6000255"
+    },
+    "6000288": {
+      "split": "train",
+      "group": "6000288"
+    },
+    "6000314": {
+      "split": "train",
+      "group": "6000314"
+    },
+    "6000009": {
+      "split": "train",
+      "group": "6000009"
+    },
+    "6000237": {
+      "split": "test",
+      "group": "6000237"
+    },
+    "5000192": {
+      "split": "train",
+      "group": "5000192"
+    },
+    "5000180": {
+      "split": "train",
+      "group": "5000180"
+    },
+    "5000176": {
+      "split": "validation",
+      "group": "5000176"
+    },
+    "5000182": {
+      "split": "train",
+      "group": "5000182"
+    },
+    "5000181": {
+      "split": "train",
+      "group": "5000181"
+    },
+    "5000188": {
+      "split": "test",
+      "group": "5000188"
+    },
+    "9002972": {
+      "split": "train",
+      "group": "9002972"
+    },
+    "3000099": {
+      "split": "train",
+      "group": "3000099"
+    },
+    "3000716": {
+      "split": "train",
+      "group": "3000716"
+    },
+    "6000001": {
+      "split": "train",
+      "group": "6000001"
+    },
+    "5000149": {
+      "split": "test",
+      "group": "5000149"
+    },
+    "3001767": {
+      "split": "validation",
+      "group": "3001767"
+    },
+    "3001891": {
+      "split": "train",
+      "group": "3001891"
+    },
+    "0100113": {
+      "split": "train",
+      "group": "0100113"
+    },
+    "3000759": {
+      "split": "train",
+      "group": "3000759"
+    },
+    "1000097": {
+      "split": "test",
+      "group": "1000097"
+    },
+    "3003356": {
+      "split": "train",
+      "group": "3003356"
+    },
+    "9004294": {
+      "split": "train",
+      "group": "9004294"
+    },
+    "3000148": {
+      "split": "train",
+      "group": "3000148"
+    },
+    "3002411": {
+      "split": "test",
+      "group": "3002411"
+    },
+    "3002594": {
+      "split": "train",
+      "group": "3002594"
+    },
+    "9002004": {
+      "split": "train",
+      "group": "9002004"
+    },
+    "3000676": {
+      "split": "train",
+      "group": "3000676"
+    },
+    "3000469": {
+      "split": "validation",
+      "group": "3000469"
+    },
+    "6000181": {
+      "split": "train",
+      "group": "6000181"
+    },
+    "6000220": {
+      "split": "train",
+      "group": "6000220"
+    },
+    "6000032": {
+      "split": "test",
+      "group": "6000032"
+    },
+    "6000169": {
+      "split": "train",
+      "group": "6000169"
+    },
+    "6000180": {
+      "split": "train",
+      "group": "6000180"
+    },
+    "6000166": {
+      "split": "validation",
+      "group": "6000166"
+    },
+    "5000132": {
+      "split": "train",
+      "group": "5000132"
+    },
+    "5000126": {
+      "split": "test",
+      "group": "5000126"
+    },
+    "6000276": {
+      "split": "train",
+      "group": "6000276"
+    },
+    "5000120": {
+      "split": "train",
+      "group": "5000120"
+    },
+    "6000234": {
+      "split": "train",
+      "group": "6000234"
+    },
+    "6000125": {
+      "split": "train",
+      "group": "6000125"
+    },
+    "1000731": {
+      "split": "train",
+      "group": "1000731"
+    },
+    "6000140": {
+      "split": "test",
+      "group": "6000140"
+    },
+    "6000156": {
+      "split": "validation",
+      "group": "6000156"
+    },
+    "6000019": {
+      "split": "train",
+      "group": "6000019"
+    },
+    "6000221": {
+      "split": "train",
+      "group": "6000221"
+    },
+    "6000003": {
+      "split": "train",
+      "group": "6000003"
+    },
+    "1001875": {
+      "split": "test",
+      "group": "1001875"
+    },
+    "6000118": {
+      "split": "train",
+      "group": "6000118"
+    },
+    "6000227": {
+      "split": "train",
+      "group": "6000227"
+    },
+    "6000078": {
+      "split": "train",
+      "group": "6000078"
+    },
+    "9003135": {
+      "split": "train",
+      "group": "9003135"
+    },
+    "6000044": {
+      "split": "test",
+      "group": "6000044"
+    },
+    "6000228": {
+      "split": "validation",
+      "group": "6000228"
+    },
+    "6000038": {
+      "split": "train",
+      "group": "6000038"
+    },
+    "0004069": {
+      "split": "train",
+      "group": "0004069"
+    },
+    "6000281": {
+      "split": "train",
+      "group": "6000281"
+    },
+    "0102170": {
+      "split": "test",
+      "group": "0102170"
+    },
+    "5000131": {
+      "split": "train",
+      "group": "5000131"
+    },
+    "6000307": {
+      "split": "train",
+      "group": "6000307"
+    },
+    "6000313": {
+      "split": "train",
+      "group": "6000313"
+    },
+    "0000952": {
+      "split": "train",
+      "group": "0000952"
+    },
+    "6000047": {
+      "split": "test",
+      "group": "6000047"
+    },
+    "0000176": {
+      "split": "validation",
+      "group": "0000176"
+    },
+    "6000198": {
+      "split": "train",
+      "group": "6000198"
+    },
+    "6000094": {
+      "split": "train",
+      "group": "6000094"
+    },
+    "6000201": {
+      "split": "train",
+      "group": "6000201"
+    },
+    "1100027": {
+      "split": "test",
+      "group": "1100027"
+    },
+    "6000271": {
+      "split": "train",
+      "group": "6000271"
+    },
+    "6000053": {
+      "split": "train",
+      "group": "6000053"
+    },
+    "0102436": {
+      "split": "train",
+      "group": "0102436"
+    },
+    "6000050": {
+      "split": "train",
+      "group": "6000050"
+    },
+    "6000334": {
+      "split": "test",
+      "group": "6000334"
+    },
+    "6000014": {
+      "split": "validation",
+      "group": "6000014"
+    },
+    "6000150": {
+      "split": "train",
+      "group": "6000150"
+    },
+    "0105146": {
+      "split": "train",
+      "group": "0105146"
+    },
+    "6000096": {
+      "split": "train",
+      "group": "6000096"
+    },
+    "6000249": {
+      "split": "test",
+      "group": "6000249"
+    },
+    "9001713": {
+      "split": "train",
+      "group": "9001713"
+    },
+    "6000105": {
+      "split": "train",
+      "group": "6000105"
+    },
+    "6000259": {
+      "split": "test",
+      "group": "6000259"
+    },
+    "6000241": {
+      "split": "train",
+      "group": "6000241"
+    },
+    "6000187": {
+      "split": "train",
+      "group": "6000187"
+    },
+    "6000097": {
+      "split": "train",
+      "group": "6000097"
+    },
+    "6000157": {
+      "split": "validation",
+      "group": "6000157"
+    },
+    "2000036": {
+      "split": "test",
+      "group": "2000036"
+    },
+    "6000091": {
+      "split": "train",
+      "group": "6000091"
+    },
+    "6000107": {
+      "split": "train",
+      "group": "6000107"
+    },
+    "6000203": {
+      "split": "train",
+      "group": "6000203"
+    },
+    "6000286": {
+      "split": "train",
+      "group": "6000286"
+    },
+    "0100477": {
+      "split": "test",
+      "group": "0100477"
+    },
+    "6000106": {
+      "split": "train",
+      "group": "6000106"
+    },
+    "0005074": {
+      "split": "train",
+      "group": "0005074"
+    },
+    "6000185": {
+      "split": "train",
+      "group": "6000185"
+    },
+    "9005294": {
+      "split": "validation",
+      "group": "9005294"
+    },
+    "6000103": {
+      "split": "test",
+      "group": "6000103"
+    },
+    "9001034": {
+      "split": "train",
+      "group": "9001034"
+    },
+    "1000063": {
+      "split": "train",
+      "group": "1000063"
+    },
+    "5000124": {
+      "split": "train",
+      "group": "5000124"
+    },
+    "6000245": {
+      "split": "train",
+      "group": "6000245"
+    },
+    "0104439": {
+      "split": "test",
+      "group": "0104439"
+    },
+    "9004060": {
+      "split": "train",
+      "group": "9004060"
+    },
+    "6000290": {
+      "split": "train",
+      "group": "6000290"
+    },
+    "6000337": {
+      "split": "train",
+      "group": "6000337"
+    },
+    "0011073": {
+      "split": "validation",
+      "group": "0011073"
+    },
+    "6000344": {
+      "split": "test",
+      "group": "6000344"
+    },
+    "0105159": {
+      "split": "train",
+      "group": "0105159"
+    },
+    "6000216": {
+      "split": "train",
+      "group": "6000216"
+    },
+    "6000309": {
+      "split": "train",
+      "group": "6000309"
+    },
+    "6000195": {
+      "split": "train",
+      "group": "6000195"
+    },
+    "9001001": {
+      "split": "test",
+      "group": "9001001"
+    },
+    "6000224": {
+      "split": "train",
+      "group": "6000224"
+    },
+    "6000184": {
+      "split": "train",
+      "group": "6000184"
+    },
+    "0000759": {
+      "split": "train",
+      "group": "0000759"
+    },
+    "9002114": {
+      "split": "validation",
+      "group": "9002114"
+    },
+    "6000033": {
+      "split": "train",
+      "group": "6000033"
+    },
+    "3003328": {
+      "split": "train",
+      "group": "3003328"
+    },
+    "4100280": {
+      "split": "test",
+      "group": "4100280"
+    },
+    "3002366": {
+      "split": "train",
+      "group": "3002366"
+    },
+    "3003731": {
+      "split": "train",
+      "group": "3003731"
+    },
+    "0103420": {
+      "split": "train",
+      "group": "0103420"
+    },
+    "0103344": {
+      "split": "test",
+      "group": "0103344"
+    },
+    "2000028": {
+      "split": "train",
+      "group": "2000028"
+    },
+    "6000148": {
+      "split": "validation",
+      "group": "6000148"
+    },
+    "0100132": {
+      "split": "train",
+      "group": "0100132"
+    },
+    "1100031": {
+      "split": "train",
+      "group": "1100031"
+    },
+    "1100025": {
+      "split": "train",
+      "group": "1100025"
+    },
+    "3001004": {
+      "split": "test",
+      "group": "3001004"
+    },
+    "6000058": {
+      "split": "train",
+      "group": "6000058"
+    },
+    "9000928": {
+      "split": "train",
+      "group": "9000928"
+    },
+    "3000299": {
+      "split": "test",
+      "group": "3000299"
+    },
+    "5000200": {
+      "split": "test",
+      "group": "5000200"
+    },
+    "6000186": {
+      "split": "train",
+      "group": "6000186"
+    },
+    "5000199": {
+      "split": "train",
+      "group": "5000199"
+    },
+    "5000190": {
+      "split": "validation",
+      "group": "5000190"
+    },
+    "1001688": {
+      "split": "train",
+      "group": "1001688"
+    },
+    "1001770": {
+      "split": "train",
+      "group": "1001770"
+    },
+    "5000265": {
+      "split": "train",
+      "group": "5000265"
+    },
+    "1000413": {
+      "split": "train",
+      "group": "1000413"
+    },
+    "1001685": {
+      "split": "test",
+      "group": "1001685"
+    },
+    "6000029": {
+      "split": "train",
+      "group": "6000029"
+    },
+    "6000160": {
+      "split": "validation",
+      "group": "6000160"
+    },
+    "6000030": {
+      "split": "train",
+      "group": "6000030"
+    },
+    "9003333": {
+      "split": "train",
+      "group": "9003333"
+    },
+    "6000039": {
+      "split": "test",
+      "group": "6000039"
+    },
+    "5000257": {
+      "split": "train",
+      "group": "5000257"
+    },
+    "6000110": {
+      "split": "train",
+      "group": "6000110"
+    },
+    "1000061": {
+      "split": "train",
+      "group": "1000061"
+    },
+    "6000077": {
+      "split": "train",
+      "group": "6000077"
+    },
+    "6000215": {
+      "split": "test",
+      "group": "6000215"
+    },
+    "6000129": {
+      "split": "train",
+      "group": "6000129"
+    },
+    "6000266": {
+      "split": "validation",
+      "group": "6000266"
+    },
+    "2000034": {
+      "split": "train",
+      "group": "2000034"
+    },
+    "6000145": {
+      "split": "train",
+      "group": "6000145"
+    },
+    "6000338": {
+      "split": "test",
+      "group": "6000338"
+    },
+    "9000747": {
+      "split": "train",
+      "group": "9000747"
+    },
+    "9003301": {
+      "split": "train",
+      "group": "9003301"
+    },
+    "1001794": {
+      "split": "train",
+      "group": "1001794"
+    },
+    "6000031": {
+      "split": "train",
+      "group": "6000031"
+    },
+    "5000195": {
+      "split": "train",
+      "group": "5000195"
+    }
+  },
+  "summary": {
+    "train": {
+      "images": 500,
+      "target": 500,
+      "class_image_presence": [
+        425,
+        399,
+        398,
+        144,
+        73,
+        382,
+        55,
+        473
+      ],
+      "class_pixels": [
+        5616083,
+        5139113,
+        8486325,
+        2525394,
+        1512448,
+        8677929,
+        393218,
+        5220460
+      ]
+    },
+    "validation": {
+      "images": 72,
+      "target": 72,
+      "class_image_presence": [
+        62,
+        57,
+        57,
+        21,
+        10,
+        54,
+        8,
+        68
+      ],
+      "class_pixels": [
+        741283,
+        928329,
+        1221012,
+        318628,
+        227460,
+        1083879,
+        146786,
+        761699
+      ]
+    },
+    "test": {
+      "images": 143,
+      "target": 143,
+      "class_image_presence": [
+        120,
+        115,
+        112,
+        41,
+        21,
+        108,
+        16,
+        136
+      ],
+      "class_pixels": [
+        1451252,
+        1495426,
+        2439536,
+        848700,
+        417329,
+        2431365,
+        182470,
+        1386906
+      ]
+    }
+  },
+  "group_count": 709,
+  "corpus_fingerprint": "e1da7c5c567b2491e776a0d178083dfcfa09acad012a355578810608180fc9b4",
+  "mapping_confirmed_at_creation": true,
+  "training_requires": "audit/classes_frozen.json must exist and match audit before training",
+  "test_policy": "whole images held out until all model/prompt rules frozen",
+  "notes": "Near candidates conservatively grouped, not deleted. Group size may cause target deviations.",
+  "missing_class_warnings": []
+}

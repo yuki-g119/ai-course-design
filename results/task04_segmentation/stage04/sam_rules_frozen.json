@@ -1,0 +1,45 @@
+{
+  "status": "frozen_after_engineering_verification",
+  "rules": {
+    "seed": 2026,
+    "precision": "fp32",
+    "model": "vit_b",
+    "development_role": "validation",
+    "development_count": 6,
+    "sample_selection": "lexicographic_first",
+    "connectivity": 4,
+    "minimum_component_area": 1,
+    "prompt_batch": 8,
+    "automatic": {
+      "points_per_side": 16,
+      "points_per_batch": 8,
+      "crop_n_layers": 0,
+      "pred_iou_thresh": 0.88,
+      "stability_score_thresh": 0.95,
+      "box_nms_thresh": 0.7,
+      "min_mask_region_area": 0
+    },
+    "selection": "sam_predicted_quality_argmax_first_tie",
+    "fusion": "descending_quality_then_component_id_first_claim",
+    "uncovered_prediction": 255,
+    "uncovered_scoring": "count_as_false_negative_for_valid_gt",
+    "point": "padded_distance_transform_argmax_row_major",
+    "box": "xyxy_exclusive_upper",
+    "test_access": "forbidden_in_stage04"
+  },
+  "config_sha256": "f70468aa1cc6d1fdd5c4c668dd16d21aacbe60f7fd9a4b630420186cda41924f",
+  "mapping_sha256": "0e60514a4fb1496130141f59a893bdff720bc874a2e3ea9fed39ab01b3da6b31",
+  "split_sha256": "bd5a45e9b3a43a034c0ed268b8926f380be147b3411e7b3ab1e3167c275174ee",
+  "checkpoint_sha256": "ec2df62732614e57411cdcf32a23ffdf28910380d03139ee0f4fcbe91eb8c912",
+  "development_ids": [
+    "0000059",
+    "0000176",
+    "0000697",
+    "0001677",
+    "0005079",
+    "0006575"
+  ],
+  "test_accessed": false,
+  "prompt_prior": "GT class and connected components; not automatic semantic segmentation",
+  "timing": "CUDA synchronized wall time; cold single-image development probe, not pure GPU benchmark"
+}

@@ -1,0 +1,16 @@
+F:\学习\大三\人工智能\results\task04_segmentation\audit\overlays\class0_0_3000676.png
+F:\学习\大三\人工智能\results\task04_segmentation\audit\overlays\class0_1_0101463.png
+F:\学习\大三\人工智能\results\task04_segmentation\audit\overlays\class1_0_9004965.png
+F:\学习\大三\人工智能\results\task04_segmentation\audit\overlays\class1_1_5000130.png
+F:\学习\大三\人工智能\results\task04_segmentation\audit\overlays\class2_0_6000004.png
+F:\学习\大三\人工智能\results\task04_segmentation\audit\overlays\class2_1_6000045.png
+F:\学习\大三\人工智能\results\task04_segmentation\audit\overlays\class3_0_3000299.png
+F:\学习\大三\人工智能\results\task04_segmentation\audit\overlays\class3_1_3002340.png
+F:\学习\大三\人工智能\results\task04_segmentation\audit\overlays\class4_0_0102403.png
+F:\学习\大三\人工智能\results\task04_segmentation\audit\overlays\class4_1_0004028.png
+F:\学习\大三\人工智能\results\task04_segmentation\audit\overlays\class5_0_6000031.png
+F:\学习\大三\人工智能\results\task04_segmentation\audit\overlays\class5_1_2000034.png
+F:\学习\大三\人工智能\results\task04_segmentation\audit\overlays\class6_0_6000034.png
+F:\学习\大三\人工智能\results\task04_segmentation\audit\overlays\class6_1_1100016.png
+F:\学习\大三\人工智能\results\task04_segmentation\audit\overlays\class7_0_3001061.png
+F:\学习\大三\人工智能\results\task04_segmentation\audit\overlays\class7_1_6000118.png

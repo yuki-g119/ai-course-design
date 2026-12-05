@@ -1,0 +1,13 @@
+{
+  "passed": true,
+  "validation_images": 6,
+  "test_accessed": false,
+  "mapping_split_checkpoint_config_hashes_match": true,
+  "actual_prompt_batch": 8,
+  "oom_observed": false,
+  "rules_frozen_sha256": "83c3e5ee791dbc1ad794d983f8807b975cffeff715d5a326adc0400d5cd6474b",
+  "source_sha256": {
+    "sam_infer.py": "ee785f34fa723d2160eebeea6e98f61b090fda251aabad0ec18376498e1785e0",
+    "sam_develop.py": "56d033aa3db1ed5b47d5de1a27e9103810ba47674c9a00c3346878b59066ae42"
+  }
+}

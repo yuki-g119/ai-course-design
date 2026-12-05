@@ -1,0 +1,294 @@
+{
+  "hardware": "NVIDIA GeForce RTX 4060 Laptop GPU",
+  "torch": "2.12.0+cu126",
+  "cuda": "12.6",
+  "sample_role": "validation",
+  "sample_id": "0000059",
+  "supervised": [
+    {
+      "model": "U1",
+      "scope": "GPU forward only; device-resident input; no preprocessing/H2D/restore/D2H",
+      "precision": "FP32",
+      "size_wh": [
+        512,
+        384
+      ],
+      "batch": 1,
+      "warmup": 10,
+      "repetitions": 30,
+      "mean_ms": 13.760750865936279,
+      "median_ms": 12.886015892028809,
+      "p95_ms": 21.92158708572387,
+      "images_per_second": 72.67045306920177,
+      "allocated_mib": 192.91259765625,
+      "reserved_mib": 218.0
+    },
+    {
+      "model": "U1",
+      "scope": "GPU forward only; device-resident input; no preprocessing/H2D/restore/D2H",
+      "precision": "FP32",
+      "size_wh": [
+        512,
+        384
+      ],
+      "batch": 8,
+      "warmup": 10,
+      "repetitions": 30,
+      "mean_ms": 66.33383242289226,
+      "median_ms": 66.78220748901367,
+      "p95_ms": 71.2254955291748,
+      "images_per_second": 120.60210766955696,
+      "allocated_mib": 877.53759765625,
+      "reserved_mib": 1228.0
+    },
+    {
+      "model": "D1",
+      "scope": "GPU forward only; device-resident input; no preprocessing/H2D/restore/D2H",
+      "precision": "FP32",
+      "size_wh": [
+        512,
+        384
+      ],
+      "batch": 1,
+      "warmup": 10,
+      "repetitions": 30,
+      "mean_ms": 10.023287455240885,
+      "median_ms": 8.80844783782959,
+      "p95_ms": 19.23374090194702,
+      "images_per_second": 99.7676664932052,
+      "allocated_mib": 164.0869140625,
+      "reserved_mib": 186.0
+    },
+    {
+      "model": "D1",
+      "scope": "GPU forward only; device-resident input; no preprocessing/H2D/restore/D2H",
+      "precision": "FP32",
+      "size_wh": [
+        512,
+        384
+      ],
+      "batch": 8,
+      "warmup": 10,
+      "repetitions": 30,
+      "mean_ms": 53.97818031311035,
+      "median_ms": 53.20550346374512,
+      "p95_ms": 55.90676441192627,
+      "images_per_second": 148.20803431302298,
+      "allocated_mib": 693.3359375,
+      "reserved_mib": 792.0
+    },
+    {
+      "model": "U2",
+      "scope": "GPU forward only; device-resident input; no preprocessing/H2D/restore/D2H",
+      "precision": "FP32",
+      "size_wh": [
+        512,
+        384
+      ],
+      "batch": 1,
+      "warmup": 10,
+      "repetitions": 30,
+      "mean_ms": 13.49314570426941,
+      "median_ms": 10.029056072235107,
+      "p95_ms": 29.368371677398674,
+      "images_per_second": 74.11170248340139,
+      "allocated_mib": 192.91259765625,
+      "reserved_mib": 218.0
+    },
+    {
+      "model": "U2",
+      "scope": "GPU forward only; device-resident input; no preprocessing/H2D/restore/D2H",
+      "precision": "FP32",
+      "size_wh": [
+        512,
+        384
+      ],
+      "batch": 8,
+      "warmup": 10,
+      "repetitions": 30,
+      "mean_ms": 74.22296727498373,
+      "median_ms": 73.87238311767578,
+      "p95_ms": 80.41974029541015,
+      "images_per_second": 107.7833491938059,
+      "allocated_mib": 877.53759765625,
+      "reserved_mib": 1228.0
+    },
+    {
+      "model": "D2",
+      "scope": "GPU forward only; device-resident input; no preprocessing/H2D/restore/D2H",
+      "precision": "FP32",
+      "size_wh": [
+        512,
+        384
+      ],
+      "batch": 1,
+      "warmup": 10,
+      "repetitions": 30,
+      "mean_ms": 8.24722768465678,
+      "median_ms": 8.163327693939209,
+      "p95_ms": 10.544076538085935,
+      "images_per_second": 121.25286681006872,
+      "allocated_mib": 164.0869140625,
+      "reserved_mib": 186.0
+    },
+    {
+      "model": "D2",
+      "scope": "GPU forward only; device-resident input; no preprocessing/H2D/restore/D2H",
+      "precision": "FP32",
+      "size_wh": [
+        512,
+        384
+      ],
+      "batch": 8,
+      "warmup": 10,
+      "repetitions": 30,
+      "mean_ms": 59.587276713053384,
+      "median_ms": 56.46540832519531,
+      "p95_ms": 76.46187515258784,
+      "images_per_second": 134.25684879885597,
+      "allocated_mib": 693.3359375,
+      "reserved_mib": 792.0
+    }
+  ],
+  "sam": [
+    {
+      "stage": "encoding",
+      "scope": "synchronized wall time; includes Python/transforms/device transfer/CPU mask output where applicable; not pure GPU",
+      "precision": "FP32",
+      "image_hw": [
+        240,
+        320
+      ],
+      "encoder_long_side": 1024,
+      "prompt_components": 10,
+      "prompt_batch": 8,
+      "warmup": 2,
+      "repetitions": 5,
+      "mean_ms": 350.2983399994264,
+      "median_ms": 351.4465000007476,
+      "allocated_mib": 2769.96142578125,
+      "reserved_mib": 3096.0
+    },
+    {
+      "stage": "box_decode",
+      "scope": "synchronized wall time; includes Python/transforms/device transfer/CPU mask output where applicable; not pure GPU",
+      "precision": "FP32",
+      "image_hw": [
+        240,
+        320
+      ],
+      "encoder_long_side": 1024,
+      "prompt_components": 10,
+      "prompt_batch": 8,
+      "warmup": 2,
+      "repetitions": 5,
+      "mean_ms": 44.95246000151383,
+      "median_ms": 38.695700000971556,
+      "allocated_mib": 629.90478515625,
+      "reserved_mib": 3096.0
+    },
+    {
+      "stage": "point_decode",
+      "scope": "synchronized wall time; includes Python/transforms/device transfer/CPU mask output where applicable; not pure GPU",
+      "precision": "FP32",
+      "image_hw": [
+        240,
+        320
+      ],
+      "encoder_long_side": 1024,
+      "prompt_components": 10,
+      "prompt_batch": 8,
+      "warmup": 2,
+      "repetitions": 5,
+      "mean_ms": 46.836060001078295,
+      "median_ms": 40.06010000011884,
+      "allocated_mib": 629.9052734375,
+      "reserved_mib": 3096.0
+    },
+    {
+      "stage": "automatic",
+      "scope": "synchronized wall time; includes Python/transforms/device transfer/CPU mask output where applicable; not pure GPU",
+      "precision": "FP32",
+      "image_hw": [
+        240,
+        320
+      ],
+      "encoder_long_side": 1024,
+      "prompt_components": 10,
+      "prompt_batch": 8,
+      "warmup": 2,
+      "repetitions": 5,
+      "mean_ms": 1646.4961400008178,
+      "median_ms": 1589.628800000355,
+      "allocated_mib": 2773.96142578125,
+      "reserved_mib": 3096.0
+    }
+  ],
+  "note": "SAM encoding reused for box/point; GT component construction/fusion and disk I/O excluded; automatic includes encoding/grid decoding/filter/NMS/CPU output",
+  "supervised_end_to_end": [
+    {
+      "model": "U1",
+      "scope": "CPU RGB in memory -> resize/normalize -> H2D -> FP32 forward -> crop/restore/argmax -> D2H; excludes disk I/O/model loading",
+      "batch": 1,
+      "size_wh": [
+        512,
+        384
+      ],
+      "precision": "FP32",
+      "warmup": 5,
+      "repetitions": 10,
+      "mean_ms": 20.67875000066124,
+      "allocated_mib": 192.91259765625,
+      "reserved_mib": 218.0
+    },
+    {
+      "model": "D1",
+      "scope": "CPU RGB in memory -> resize/normalize -> H2D -> FP32 forward -> crop/restore/argmax -> D2H; excludes disk I/O/model loading",
+      "batch": 1,
+      "size_wh": [
+        512,
+        384
+      ],
+      "precision": "FP32",
+      "warmup": 5,
+      "repetitions": 10,
+      "mean_ms": 25.521840000146767,
+      "allocated_mib": 164.0869140625,
+      "reserved_mib": 186.0
+    },
+    {
+      "model": "U2",
+      "scope": "CPU RGB in memory -> resize/normalize -> H2D -> FP32 forward -> crop/restore/argmax -> D2H; excludes disk I/O/model loading",
+      "batch": 1,
+      "size_wh": [
+        512,
+        384
+      ],
+      "precision": "FP32",
+      "warmup": 5,
+      "repetitions": 10,
+      "mean_ms": 28.662989999429556,
+      "allocated_mib": 192.91259765625,
+      "reserved_mib": 218.0
+    },
+    {
+      "model": "D2",
+      "scope": "CPU RGB in memory -> resize/normalize -> H2D -> FP32 forward -> crop/restore/argmax -> D2H; excludes disk I/O/model loading",
+      "batch": 1,
+      "size_wh": [
+        512,
+        384
+      ],
+      "precision": "FP32",
+      "warmup": 5,
+      "repetitions": 10,
+      "mean_ms": 24.67892000095162,
+      "allocated_mib": 164.0869140625,
+      "reserved_mib": 186.0
+    }
+  ],
+  "backend": {
+    "matmul_allow_tf32": false,
+    "cudnn_allow_tf32": true
+  }
+}

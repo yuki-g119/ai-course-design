@@ -1,0 +1,21 @@
+{
+  "reviewer": "agent_under_explicit_user_authorization",
+  "method": "directly viewed six requested overlay PNGs and two additional class examples",
+  "mapping_passed": true,
+  "scope": "visual semantic correspondence and gross alignment, not pixel-perfect annotation validation",
+  "observations": [
+    {"file":"class0_0_3000676.png","conclusion":"蓝色大面积天空、浅绿草地、橙色牛只对应0/3/7，无整图错位。未知像素0；没有≤64像素连通区域。"},
+    {"file":"class1_1_5000130.png","conclusion":"树冠深绿、道路灰、草地浅绿、天空蓝，符合1/2/3/0。树冠和枝干边界较粗，无系统偏移。27未知像素及35个≤64像素区域来自标签统计，不能仅凭缩略图精确定位全部小像素。"},
+    {"file":"class2_1_6000045.png","conclusion":"街道路面灰、建筑棕、树绿、天空蓝、车辆与杆件橙，映射一致。部分行人、自行车和远处小物体没有单独标出，属于粗标/遗漏风险，不是类别ID互换。未知像素0；有42个≤64像素区域。"},
+    {"file":"class4_0_0102403.png","conclusion":"蓝色水面、橙色船只/鸟/栈桥及棕色建筑对应4/7/5，位置吻合，帆与细杆边界粗糙。未知像素3，肉眼不能可靠定位全部。"},
+    {"file":"class6_0_6000034.png","conclusion":"紫色山岩、橙色人物/部分人工前景、灰色行走平台及绿色植被对应6/7/2/1。山岩与平台分界具有标注主观性，未见整图错位。未知像素7，≤64像素区域3个。"},
+    {"file":"class7_0_3001061.png","conclusion":"羊群、人物、围栏/部分前景橙色，建筑棕、草地浅绿、树深绿。右上背景有明显白色未知区；1324未知像素统计与白区存在相符，但没有逐像素人工复核。≤64像素区域1个。"}
+  ],
+  "additional_checks": [
+    {"file":"class3_0_3000299.png","conclusion":"草地浅绿、羊橙，支持3=grass和7=foreground object。"},
+    {"file":"class5_0_6000031.png","conclusion":"建筑主体棕、地面灰，支持5=building和2=road；地面类别含铺装地面而非仅车行道。"}
+  ],
+  "duplicate_policy": "retain all samples; preserve grouped 500/72/143 split; no test adjustment",
+  "test_annotation_risk": "6000117 / 6000324 are identical images in test with 6982 different semantic pixels; retain both and disclose ambiguity",
+  "no_training_performed": true
+}

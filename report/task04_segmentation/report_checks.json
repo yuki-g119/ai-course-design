@@ -1,0 +1,135 @@
+{
+  "pages": 15,
+  "all_source_hashes_unchanged": true,
+  "table_numeric_tokens_checked": 194,
+  "missing_table_numeric_tokens": [],
+  "overfull_box_count": 0,
+  "missing_character_count": 0,
+  "page_reviews": [
+    {
+      "page": 1,
+      "start": "人工智能课程设计：任务四图像分割\n小样本监督语义分割与SAM 提示分割的边界对照\n2452983 谷俐\n摘要\n基于Stanford Background Dataset 的715 张图像，完成数据审计、类别映射核实、重复分\n组隔离及500/72/143 固定划分。在统一ResNe",
+      "end": "率、分口径性能基准及空间特征PCA，分析山体与前景物体错例。全部\n结论限定于单次划分、单随机种子和既定标注；测试结果不用于反向调参。\n目录\n1\n任务背景与研究目标\n2\n2\n数据审计、类别冻结与固定划分\n2\n3\n方法设计与实验协议\n4\n4\n监督分割与SAM 评测结果\n6\n5\n性能与显存基准\n9\n6\n可视化与误差分析\n11\n7\n复现说明、局限性与总结\n14\n1\n",
+      "text_outside_page": false,
+      "replacement_character": false
+    },
+    {
+      "page": 2,
+      "start": "1\n任务背景与研究目标\n语义分割需要为每个像素赋予类别，而提示分割通常根据点或框输出区域掩码。本任务同时考\n察小规模标注数据上的监督学习与基础分割模型的代码部署能力，重点建立可核查的实验对照：比\n较相同骨干下的架构与损失，说明提示先验能解决什么、仍不能解决什么，并把预测质量、运行",
+      "end": "\n677\n13.735\n2658\n类别语义已通过叠图核实后冻结，名称和颜色以classes_frozen.json 为准。mountain 仅占有\n效像素约1.347%，出现于79 张图；这提供了类别稀缺的证据，但不能单凭分布证明所有山体错分\n都由不均衡导致。小连通区域的16/64/256 像素阈值统计保留在audit.json 中，未据此删除小区域。\n2\n",
+      "text_outside_page": false,
+      "replacement_character": false
+    },
+    {
+      "page": 3,
+      "start": "2.2\n重复分组与划分边界\n未发现经核实的官方训练/验证/测试清单，本文采用固定种子2026 的分组、多标签出现数近\n似分层，实际为500 张训练、72 张验证、143 张测试。整图先划分，不先切patch 再随机分配；贪\n心分配不保证全局最优或严格同分布。分组隔离、容量与边界自",
+      "end": "验证/测试不随机增强：先裁除logits 的padding，再双线性恢复至原图，最后argmax，禁止\n先插值离散类别编号。\n哈希将原始文件、审计、类别冻结与划分关联。阶段三与阶段五配置分别记录冻结摘要和检查\n点来源；最终评价完成后再次执行evaluate 只检查完成状态并退出。独立核验从858 张已保存语义\n预测重算指标，不再运行质量推理或重新选模。\n3\n",
+      "text_outside_page": false,
+      "replacement_character": false
+    },
+    {
+      "page": 4,
+      "start": "3\n方法设计与实验协议\n3.1\n监督核心矩阵与训练设置\n表3\n核心对照。四组使用同一ImageNet 预训练ResNet-34 编码器及新初始化解码器。\n编号\n架构\n损失\n训练预算\nU1\nU-Net\nCE\n40 轮\nD1\nDeepLabv3+\nCE\n40 轮\nU2\nU-Net\nC",
+      "end": "∑\nc Ic\n∑\nc Tc\n,\nMPA =\n1\n|CT |\n∑\nc∈CT\nIc\nTc\n.\n(2)\nmIoU、Macro Dice对分母非零类别取算术均值，MPA 对真值出现类别取均值。SAM 未覆盖预测\n255 存入8 × 9 矩阵的拒识列：对应Tc 仍增加而Ic 不增加，形成漏检；仅真值255 排除。若把预\n测255 也忽略，会人为抬高SAM 成绩。\n4\n",
+      "text_outside_page": false,
+      "replacement_character": false
+    },
+    {
+      "page": 5,
+      "start": "3.3\nSAM 两种模式与冻结规则\n代码加载本地sam_vit_b_01ec64.pth，FP32、inference_mode()，不微调SAM。内部图像编码\n长边1024，输入为原始RGB。模式A 使用SamAutomaticMaskGenerator 生成无语义掩码；模式B",
+      "end": "小组件与大组件相同权重，可能受微小或碎片区域\n明显影响，不等于全数据集语义mIoU。自动模式的覆盖率与掩码面积统计不赋语义类别，不计算\n八类mIoU。\n阶段四只在固定六张验证图检查工程行为，19 项边界测试通过；规则在阶段五前冻结。阶段五\n新增累计拒识指标检查后，合计22 项测试通过。测试输出出现后未更换检查点、调整阈值、增删连\n通区域或修改重叠规则。\n5\n",
+      "text_outside_page": false,
+      "replacement_character": false
+    },
+    {
+      "page": 6,
+      "start": "4\n监督分割与SAM 评测结果\n4.1\n验证集选模与训练过程\n表5\n72 张验证图的最佳轮次指标与实际训练记录。A/R 为allocated/reserved。\n组别\n最佳轮\nmIoU\nPA\nDice\n墙钟/s\nA/R MiB\nU1\n29\n0.7306\n0.8727\n0.8375",
+      "end": "影响。当\n前仅有一个种子与固定学习率配方，不能将负效应确定归因于某个单一机制。\n四组最佳轮次分别为29、20、15、28，均早于末轮；采用验证最佳点而非末轮是明确选模协议。\n墙钟包含训练、验证及检查点I/O，不含数据缓存与初始加载。PyTorch 显存峰值以MiB 计，不等\n同于nvidia-smi 整卡占用。所有40 轮日志、最佳和续训检查点均保留。\n6\n",
+      "text_outside_page": false,
+      "replacement_character": false
+    },
+    {
+      "page": 7,
+      "start": "4.2\n143 张测试图统一评价\n表6\n原图累计语义指标。PA 为像素准确率，MPA 为平均类别召回，Dice 为Macro Dice；SAM 具有额外\nGT 先验。\n模型\n信息条件\nmIoU\nPA\nMPA\nDice\nU1\nRGB 输入\n0.7300\n0.8822\n0.8129\n",
+      "end": "、61,075 像素。掩码可能重叠，面积之和不能\n直接当覆盖面积；覆盖按布尔并集计算。单图未覆盖率的算术均值为53.407%，此值不是像素加权\n全数据集未覆盖率。\n该模式能展示部件拆分、细节捕获及覆盖不足，但没有八类标签。自动结果不会进入表中的语\n义成绩；需要额外语义赋类才能评价八类语义分割，而该步骤未在本实验实现，也不以GT 匹配后\n冒充无先验结果。\n7\n",
+      "text_outside_page": false,
+      "replacement_character": false
+    },
+    {
+      "page": 8,
+      "start": "4.4\n逐类IoU、Dice 与类别差异\n表8\n测试集逐类IoU。foreground 表示foreground object；SAM 具有GT 提示与类别先验。\n模型\nsky\ntree\nroad\ngrass\nwater building mountain foreground\n",
+      "end": "23–0.7241；SAM 框提示为0.6566，点提\n示为0.4021。即使有GT 框，局部部件选择、跨物体覆盖与重叠先占规则也可能使该类受损。SAM\n框提示对mountain 的0.8754 是在GT 组件与类别已知条件下取得，不证明它能自行识别山体语\n义。\n图2\n逐类IoU 图。监督与GT 提示条件不同，应在各自条件下讨论，不构造无先验模型排名。\n8\n",
+      "text_outside_page": false,
+      "replacement_character": false
+    },
+    {
+      "page": 9,
+      "start": "5\n性能与显存基准\n5.1\n监督模型纯GPU 前向与端到端\n固定RTX 4060 Laptop GPU 及FP32，输入画布512 × 384，以验证图0000059 作固定基准，\n不依据测试分数挑性能样本。纯前向预热10 次、测量30 次，输入已在GPU，以CUDA Event",
+      "end": "与\n纯前向是独立测量，不能将两者相减当作精确CPU 开销，也不能将显存或速度差全部归因于损失\n函数。\nU1/U2 以及D1/D2 分别具有相同推理结构，损失仅改变训练。测得的同架构速度差反映有限\n重复、设备状态与调度波动，不能解释为CE+Dice 改变了网络计算复杂度。笔记本功耗、温度和\nWDDM 调度未固定成实验室恒定条件，应把数字视为本机实测快照。\n9\n",
+      "text_outside_page": false,
+      "replacement_character": false
+    },
+    {
+      "page": 10,
+      "start": "5.2\nSAM 分阶段同步墙钟与显存边界\n表12\n固定验证图的SAM FP32 阶段基准：预热2 次、测量5 次，内部编码长边1024。\n阶段\n同步墙钟/ms\nA/R MiB\nencoding\n350.30\n2769.96/3096.00\nbox_decode\n44.95\n629",
+      "end": "hing 1.0。训练采用BF16，正式质量评价与本\n节推理采用FP32；这些精度边界在配置和基准JSON 中分开保存。\n测试逐图耗时保留在sam/各ID/result.json 中，属于一次性评测过程记录；开发图的冷探测则\n属于阶段四工程验证。正文性能表只使用benchmark.json 中的统一基准，不将三类来源混排以制造\n更快或更省显存的结论。\n10\n",
+      "text_outside_page": false,
+      "replacement_character": false
+    },
+    {
+      "page": 11,
+      "start": "6\n可视化与误差分析\n6.1\n山体与植被语义混淆\n图3\n0101434：GT 山体（紫色）被U2/D1 主要预测为tree（绿色）。洋红在GT 中表示忽略、在预测中表\n示未覆盖；错误图红色为U2 错误像素。\n该图的山坡与近处树木在纹理和颜色上接近，GT 仍区分山体与tree；两个",
+      "end": "的方向包括按训练侧类别频率构造采样策略、增加多尺度上下文、分\n析边界附近的类别混淆；这些方向未在本轮补跑，不为其填入预期提升值。\n对比图中U2 和D1 分别代表验证侧较好的U-Net 与DeepLabv3+ 方案，选择在测试前已有依\n据；没有因为测试D1 整体得分较高再改U2 检查点。全四组、所有测试图的原始预测仍完整保留，\n精选图并不代替全量指标。\n11\n",
+      "text_outside_page": false,
+      "replacement_character": false
+    },
+    {
+      "page": 12,
+      "start": "6.2\n栏杆区域的foreground 假阳性\n图4\n5000126：GT 没有foreground 类；U2/D1 将部分栏杆及邻近区域预测为foreground（黄色），属于假\n阳性，而不是该类漏检。\nGT 将栏杆相关区域标为building，监督模型输出包含黄色foregr",
+      "end": "长结构、遮\n挡和组件尺度对输出可能有影响，但当前没有逐因素控制实验，不把这些观察写成确定因果。\n本例由U2 的foreground 逐图IoU 最低、平分按ID 规则选取；完整候选列表及规则\n见error_cases.json。6000117/6000324 的标注分歧也应保留在讨论中：模型错误、提示不足与标\n注不一致是不同来源，不能混成同一种失败。\n12\n",
+      "text_outside_page": false,
+      "replacement_character": false
+    },
+    {
+      "page": 13,
+      "start": "6.3\n自动掩码粒度与空间特征投影\n图5\n固定首张测试图的自动掩码可视化。随机颜色表示区域片段，不是八类语义；重叠掩码仅为显示顺序\n叠加，不作为语义融合。\n自动模式可以把同一语义区域拆成多个片段，也可能不输出大范围背景。并集覆盖率只说明有\n多少像素被某个掩码覆盖，不说明类别是否正",
+      "end": "的U2 深层编码器空间特征PCA，以前三主成分映射RGB。图像只作描述性展示，不\n是因果归因。\nPCA 在单图空间位置的特征向量上拟合，分别为每个模型拟合；通道符号、尺度与颜色没有跨\n模型统一语义，不能直接比较颜色，也不能由二维/三维投影断言高维可分性。D1 对应图、六组混\n淆矩阵、逐类IoU 图及其来源JSON 一并保留，总计17 张阶段五可视化。\n13\n",
+      "text_outside_page": false,
+      "replacement_character": false
+    },
+    {
+      "page": 14,
+      "start": "7\n复现说明、局限性与总结\n7.1\n目录、命令与核查入口\n工作区为F:\\学习\\大三\\人工智能；数据和SAM 权重通过configs/paths.local.yaml 读\n取。源码在src/task04_segmentation/，配置在同名\nconfigs\n子目录，训练日志与检查",
+      "end": "tests.test_task04_sam tests.test_task04_final ‐v\n# 报告数据与排版（不运行训练或测试推理）\npython report/task04_segmentation/build_report.py\ntectonic ‐X compile report/task04_segmentation/main.tex\n14\n",
+      "text_outside_page": false,
+      "replacement_character": false
+    },
+    {
+      "page": 15,
+      "start": "7.2\n局限性与后续可检验方向\n第一，固定单次500/72/143 划分与随机种子2026 限制了泛化结论，最佳验证轮次也带有通常\n的验证选择偏差；未进行多种子或置信区间检验。第二，重复测试RGB 的不同标签保留了原任务\n的不确定性，数据规模和场景分布有限。第三，监督画布缩放与S",
+      "end": "tion for Semantic\nImage Segmentation. 2018. https://arxiv.org/abs/1802.02611.\n[3] Kirillov A, Mintun E, Ravi N, et al. Segment Anything. 2023. https://arxiv.org/abs/2304.02643.\n15\n",
+      "text_outside_page": false,
+      "replacement_character": false
+    }
+  ],
+  "visual_review_required": false,
+  "visual_review_completed": true,
+  "visual_review_pages": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15
+  ],
+  "visual_findings": "All pages reviewed; target pages checked individually. No new paragraph/caption splits, clipping or overlap observed."
+}

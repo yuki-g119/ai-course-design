@@ -1,0 +1,31 @@
+{
+  "figures": [
+    "results\\task04_segmentation\\final\\figures\\automatic_0000382.png",
+    "results\\task04_segmentation\\final\\figures\\automatic_0000631.png",
+    "results\\task04_segmentation\\final\\figures\\automatic_0101434.png",
+    "results\\task04_segmentation\\final\\figures\\automatic_5000126.png",
+    "results\\task04_segmentation\\final\\figures\\comparison_0000382.png",
+    "results\\task04_segmentation\\final\\figures\\comparison_0000631.png",
+    "results\\task04_segmentation\\final\\figures\\comparison_0101434.png",
+    "results\\task04_segmentation\\final\\figures\\comparison_5000126.png",
+    "results\\task04_segmentation\\final\\figures\\confusion_D1.png",
+    "results\\task04_segmentation\\final\\figures\\confusion_D2.png",
+    "results\\task04_segmentation\\final\\figures\\confusion_SAM_box.png",
+    "results\\task04_segmentation\\final\\figures\\confusion_SAM_point.png",
+    "results\\task04_segmentation\\final\\figures\\confusion_U1.png",
+    "results\\task04_segmentation\\final\\figures\\confusion_U2.png",
+    "results\\task04_segmentation\\final\\figures\\encoder_pca_D1.png",
+    "results\\task04_segmentation\\final\\figures\\encoder_pca_U2.png",
+    "results\\task04_segmentation\\final\\figures\\per_class_iou.png"
+  ],
+  "models": [
+    "U1",
+    "D1",
+    "U2",
+    "D2",
+    "SAM_box",
+    "SAM_point"
+  ],
+  "test_images": 143,
+  "report": "report/task04_segmentation/STAGE05_RESULTS.md"
+}
