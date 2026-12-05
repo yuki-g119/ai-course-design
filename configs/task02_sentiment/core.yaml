@@ -1,0 +1,14 @@
+seed: 2026
+epochs: 3
+micro_batch: 4
+accumulation: 4
+warmup_ratio: 0.1
+weight_decay: 0.01
+max_grad_norm: 1.0
+precision: bf16
+gradient_checkpointing: true
+experiments:
+  - {id: sst2_bert, dataset: sst2, model: bert, max_length: 128, learning_rate: 0.00002}
+  - {id: sst2_gpt2, dataset: sst2, model: gpt2, max_length: 128, learning_rate: 0.00001}
+  - {id: imdb_bert, dataset: imdb, model: bert, max_length: 256, learning_rate: 0.00002}
+  - {id: imdb_gpt2, dataset: imdb, model: gpt2, max_length: 256, learning_rate: 0.00001}

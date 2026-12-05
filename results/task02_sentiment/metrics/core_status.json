@@ -1,0 +1,12 @@
+{
+  "completed": [
+    "sst2_bert",
+    "sst2_gpt2",
+    "imdb_bert",
+    "imdb_gpt2"
+  ],
+  "failed": {},
+  "progress": {},
+  "all_complete": true,
+  "final_evaluation_performed": false
+}

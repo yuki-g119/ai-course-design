@@ -1,0 +1,25 @@
+{
+  "scope": "internal_validation_only",
+  "groups": {
+    "threshold256_truncatedFalse": {
+      "n": 1469,
+      "accuracy": 0.9319264805990469,
+      "macro_f1": 0.9319097890454948
+    },
+    "threshold256_truncatedTrue": {
+      "n": 1009,
+      "accuracy": 0.9345887016848364,
+      "macro_f1": 0.9345834970530452
+    },
+    "threshold512_truncatedFalse": {
+      "n": 2175,
+      "accuracy": 0.9337931034482758,
+      "macro_f1": 0.9337929774896123
+    },
+    "threshold512_truncatedTrue": {
+      "n": 303,
+      "accuracy": 0.9273927392739274,
+      "macro_f1": 0.9271634615384616
+    }
+  }
+}

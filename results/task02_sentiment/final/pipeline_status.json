@@ -1,0 +1,12 @@
+{
+  "completed": [
+    "freeze",
+    "evaluate",
+    "benchmark",
+    "final_plots",
+    "explain"
+  ],
+  "current": null,
+  "all_complete": true,
+  "updated_utc": "2026-12-04T15:24:04.533657+00:00"
+}

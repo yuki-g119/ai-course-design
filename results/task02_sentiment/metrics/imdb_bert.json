@@ -1,0 +1,224 @@
+{
+  "experiment": "imdb_bert",
+  "config": {
+    "seed": 2026,
+    "epochs": 3,
+    "micro_batch": 4,
+    "accumulation": 4,
+    "warmup_ratio": 0.1,
+    "weight_decay": 0.01,
+    "max_grad_norm": 1.0,
+    "precision": "bf16",
+    "gradient_checkpointing": true,
+    "experiments": [
+      {
+        "id": "sst2_bert",
+        "dataset": "sst2",
+        "model": "bert",
+        "max_length": 128,
+        "learning_rate": 2e-05
+      },
+      {
+        "id": "sst2_gpt2",
+        "dataset": "sst2",
+        "model": "gpt2",
+        "max_length": 128,
+        "learning_rate": 1e-05
+      },
+      {
+        "id": "imdb_bert",
+        "dataset": "imdb",
+        "model": "bert",
+        "max_length": 256,
+        "learning_rate": 2e-05
+      },
+      {
+        "id": "imdb_gpt2",
+        "dataset": "imdb",
+        "model": "gpt2",
+        "max_length": 256,
+        "learning_rate": 1e-05
+      }
+    ],
+    "id": "imdb_bert",
+    "dataset": "imdb",
+    "model": "bert",
+    "max_length": 256,
+    "learning_rate": 2e-05,
+    "initialization": "original_pretrained_not_smoke",
+    "selection": "internal_validation_macro_f1",
+    "lr_rationale": "prespecified conservative starting point; no search performed"
+  },
+  "runtime": {
+    "micro_batch": 16,
+    "accumulation": 1,
+    "attention": "sdpa",
+    "checkpointing": false,
+    "fused_adamw": true
+  },
+  "history": [
+    {
+      "epoch": 1,
+      "train_loss": 0.3206973709839245,
+      "validation": {
+        "accuracy": 0.9160613397901534,
+        "macro_f1": 0.9160506213658648,
+        "per_class": {
+          "0": {
+            "precision": 0.921875,
+            "recall": 0.9084278768233387,
+            "f1-score": 0.9151020408163265,
+            "support": 1234.0
+          },
+          "1": {
+            "precision": 0.910459587955626,
+            "recall": 0.9236334405144695,
+            "f1-score": 0.9169992019154031,
+            "support": 1244.0
+          },
+          "accuracy": 0.9160613397901534,
+          "macro avg": {
+            "precision": 0.9161672939778129,
+            "recall": 0.9160306586689041,
+            "f1-score": 0.9160506213658648,
+            "support": 2478.0
+          },
+          "weighted avg": {
+            "precision": 0.9161442604587565,
+            "recall": 0.9160613397901534,
+            "f1-score": 0.9160544493745392,
+            "support": 2478.0
+          }
+        }
+      },
+      "runtime": {
+        "micro_batch": 16,
+        "accumulation": 1,
+        "attention": "sdpa",
+        "checkpointing": false,
+        "fused_adamw": true
+      }
+    },
+    {
+      "epoch": 2,
+      "train_loss": 0.18170983521618986,
+      "validation": {
+        "accuracy": 0.9116222760290557,
+        "macro_f1": 0.9114381135545632,
+        "per_class": {
+          "0": {
+            "precision": 0.9487179487179487,
+            "recall": 0.8695299837925445,
+            "f1-score": 0.907399577167019,
+            "support": 1234.0
+          },
+          "1": {
+            "precision": 0.8804751299183371,
+            "recall": 0.9533762057877814,
+            "f1-score": 0.9154766499421073,
+            "support": 1244.0
+          },
+          "accuracy": 0.9116222760290557,
+          "macro avg": {
+            "precision": 0.9145965393181429,
+            "recall": 0.9114530947901629,
+            "f1-score": 0.9114381135545632,
+            "support": 2478.0
+          },
+          "weighted avg": {
+            "precision": 0.9144588419436481,
+            "recall": 0.9116222760290557,
+            "f1-score": 0.9114544111186775,
+            "support": 2478.0
+          }
+        }
+      },
+      "runtime": {
+        "micro_batch": 16,
+        "accumulation": 1,
+        "attention": "sdpa",
+        "checkpointing": false,
+        "fused_adamw": true
+      }
+    },
+    {
+      "epoch": 3,
+      "train_loss": 0.09988592028174186,
+      "validation": {
+        "accuracy": 0.927360774818402,
+        "macro_f1": 0.9273486593283449,
+        "per_class": {
+          "0": {
+            "precision": 0.9348184818481848,
+            "recall": 0.9181523500810372,
+            "f1-score": 0.9264104660670482,
+            "support": 1234.0
+          },
+          "1": {
+            "precision": 0.9202211690363349,
+            "recall": 0.9364951768488746,
+            "f1-score": 0.9282868525896414,
+            "support": 1244.0
+          },
+          "accuracy": 0.927360774818402,
+          "macro avg": {
+            "precision": 0.9275198254422599,
+            "recall": 0.9273237634649559,
+            "f1-score": 0.9273486593283449,
+            "support": 2478.0
+          },
+          "weighted avg": {
+            "precision": 0.9274903716230269,
+            "recall": 0.927360774818402,
+            "f1-score": 0.9273524454189875,
+            "support": 2478.0
+          }
+        }
+      },
+      "runtime": {
+        "micro_batch": 16,
+        "accumulation": 1,
+        "attention": "sdpa",
+        "checkpointing": false,
+        "fused_adamw": true
+      }
+    }
+  ],
+  "best_epoch": 3,
+  "best_validation": {
+    "accuracy": 0.927360774818402,
+    "macro_f1": 0.9273486593283449,
+    "per_class": {
+      "0": {
+        "precision": 0.9348184818481848,
+        "recall": 0.9181523500810372,
+        "f1-score": 0.9264104660670482,
+        "support": 1234.0
+      },
+      "1": {
+        "precision": 0.9202211690363349,
+        "recall": 0.9364951768488746,
+        "f1-score": 0.9282868525896414,
+        "support": 1244.0
+      },
+      "accuracy": 0.927360774818402,
+      "macro avg": {
+        "precision": 0.9275198254422599,
+        "recall": 0.9273237634649559,
+        "f1-score": 0.9273486593283449,
+        "support": 2478.0
+      },
+      "weighted avg": {
+        "precision": 0.9274903716230269,
+        "recall": 0.927360774818402,
+        "f1-score": 0.9273524454189875,
+        "support": 2478.0
+      }
+    }
+  },
+  "seconds": 860.5761819000181,
+  "peak_allocated_mib": 3098.0751953125,
+  "peak_reserved_mib": 3242.0,
+  "timing_scope": "training, validation and checkpoint I/O; excludes tokenization and initial model load",
+  "final_evaluation_performed": false
+}

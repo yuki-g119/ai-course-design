@@ -1,0 +1,5 @@
+seed: 2026
+validation_fraction: 0.1
+cleaning_version: sentiment-clean-v1
+sst2_limits: [64, 128]
+imdb_limits: [256, 512]

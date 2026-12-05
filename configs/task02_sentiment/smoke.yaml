@@ -1,0 +1,9 @@
+seed: 2026
+sample_limit: 32
+lengths: [128, 256, 512]
+micro_batches: [1, 2, 4]
+effective_batch_candidate: 16
+precision: bf16
+gradient_checkpointing: true
+steps_per_probe: 2
+purpose: engineering_only_not_formal_experiment

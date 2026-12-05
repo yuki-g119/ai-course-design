@@ -1,0 +1,6 @@
+{
+  "collation_ms_per_batch16": 0.8089281000138726,
+  "triton_installed": false,
+  "torch_compile_available": true,
+  "note": "CPU-only probe while training active; not a GPU performance comparison"
+}

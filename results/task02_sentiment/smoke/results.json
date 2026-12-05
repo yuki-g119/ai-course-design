@@ -1,0 +1,363 @@
+{
+  "purpose": "engineering_only_not_formal_experiment",
+  "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
+  "total_memory_mib": 8187.5,
+  "config": {
+    "seed": 2026,
+    "sample_limit": 32,
+    "lengths": [
+      128,
+      256,
+      512
+    ],
+    "micro_batches": [
+      1,
+      2,
+      4
+    ],
+    "effective_batch_candidate": 16,
+    "precision": "bf16",
+    "gradient_checkpointing": true,
+    "steps_per_probe": 2,
+    "purpose": "engineering_only_not_formal_experiment"
+  },
+  "models": {
+    "bert": {
+      "checks": {
+        "pooled_padding_max_abs_delta": 3.5762786865234375e-07,
+        "save_reload": true
+      },
+      "probes": [
+        {
+          "dataset": "sst2",
+          "length": 128,
+          "micro_batch": 1,
+          "precision": "bf16",
+          "checkpointing": true,
+          "stress_full_length": true,
+          "status": "passed",
+          "seconds": 1.0320725000055972,
+          "allocated_mib": 2110.90185546875,
+          "reserved_mib": 2370.0
+        },
+        {
+          "dataset": "sst2",
+          "length": 128,
+          "micro_batch": 2,
+          "precision": "bf16",
+          "checkpointing": true,
+          "stress_full_length": true,
+          "status": "passed",
+          "seconds": 0.5678740000003017,
+          "allocated_mib": 2110.9052734375,
+          "reserved_mib": 2378.0
+        },
+        {
+          "dataset": "sst2",
+          "length": 128,
+          "micro_batch": 4,
+          "precision": "bf16",
+          "checkpointing": true,
+          "stress_full_length": true,
+          "status": "passed",
+          "seconds": 0.3497583999997005,
+          "allocated_mib": 2118.4111328125,
+          "reserved_mib": 2390.0
+        },
+        {
+          "dataset": "imdb",
+          "length": 256,
+          "micro_batch": 1,
+          "precision": "bf16",
+          "checkpointing": true,
+          "stress_full_length": true,
+          "status": "passed",
+          "seconds": 0.4803343999956269,
+          "allocated_mib": 2117.6552734375,
+          "reserved_mib": 2376.0
+        },
+        {
+          "dataset": "imdb",
+          "length": 256,
+          "micro_batch": 2,
+          "precision": "bf16",
+          "checkpointing": true,
+          "stress_full_length": true,
+          "status": "passed",
+          "seconds": 0.35364709998248145,
+          "allocated_mib": 2114.0361328125,
+          "reserved_mib": 2388.0
+        },
+        {
+          "dataset": "imdb",
+          "length": 256,
+          "micro_batch": 4,
+          "precision": "bf16",
+          "checkpointing": true,
+          "stress_full_length": true,
+          "status": "passed",
+          "seconds": 0.3889570999890566,
+          "allocated_mib": 2133.6728515625,
+          "reserved_mib": 2368.0
+        },
+        {
+          "dataset": "imdb",
+          "length": 512,
+          "micro_batch": 1,
+          "precision": "bf16",
+          "checkpointing": true,
+          "stress_full_length": true,
+          "status": "passed",
+          "seconds": 0.5234126000141259,
+          "allocated_mib": 2127.9111328125,
+          "reserved_mib": 2358.0
+        },
+        {
+          "dataset": "imdb",
+          "length": 512,
+          "micro_batch": 2,
+          "precision": "bf16",
+          "checkpointing": true,
+          "stress_full_length": true,
+          "status": "passed",
+          "seconds": 0.4489432999980636,
+          "allocated_mib": 2122.1728515625,
+          "reserved_mib": 2276.0
+        },
+        {
+          "dataset": "imdb",
+          "length": 512,
+          "micro_batch": 4,
+          "precision": "bf16",
+          "checkpointing": true,
+          "stress_full_length": true,
+          "status": "passed",
+          "seconds": 0.7058906999882311,
+          "allocated_mib": 2145.9462890625,
+          "reserved_mib": 2278.0
+        }
+      ],
+      "real_text_updates": [
+        {
+          "dataset": "sst2",
+          "micro_batch": 4,
+          "accumulation": 4,
+          "effective_batch": 16,
+          "status": "passed",
+          "sample_ids": [
+            "sst2:train.tsv:4601",
+            "sst2:train.tsv:2179",
+            "sst2:train.tsv:49155",
+            "sst2:train.tsv:59182",
+            "sst2:train.tsv:54880",
+            "sst2:train.tsv:67198",
+            "sst2:train.tsv:28638",
+            "sst2:train.tsv:30279",
+            "sst2:train.tsv:10596",
+            "sst2:train.tsv:15062",
+            "sst2:train.tsv:25882",
+            "sst2:train.tsv:65198",
+            "sst2:train.tsv:40260",
+            "sst2:train.tsv:39536",
+            "sst2:train.tsv:28712",
+            "sst2:train.tsv:9357"
+          ]
+        },
+        {
+          "dataset": "imdb",
+          "micro_batch": 4,
+          "accumulation": 4,
+          "effective_batch": 16,
+          "status": "passed",
+          "sample_ids": [
+            "imdb:train/neg/859_1.txt",
+            "imdb:train/pos/10128_9.txt",
+            "imdb:train/pos/3941_9.txt",
+            "imdb:train/neg/8136_1.txt",
+            "imdb:train/pos/9376_10.txt",
+            "imdb:train/pos/11938_7.txt",
+            "imdb:train/neg/150_1.txt",
+            "imdb:train/neg/12311_1.txt",
+            "imdb:train/neg/6353_1.txt",
+            "imdb:train/neg/1847_3.txt",
+            "imdb:train/pos/6438_10.txt",
+            "imdb:train/pos/5877_8.txt",
+            "imdb:train/pos/4539_9.txt",
+            "imdb:train/neg/6565_2.txt",
+            "imdb:train/pos/8244_9.txt",
+            "imdb:train/pos/7295_10.txt"
+          ]
+        }
+      ]
+    },
+    "gpt2": {
+      "checks": {
+        "last_padding_max_abs_delta": 7.152557373046875e-07,
+        "mean_padding_max_abs_delta": 1.1920928955078125e-06,
+        "save_reload": true
+      },
+      "probes": [
+        {
+          "dataset": "sst2",
+          "length": 128,
+          "micro_batch": 1,
+          "precision": "bf16",
+          "checkpointing": true,
+          "stress_full_length": true,
+          "status": "passed",
+          "seconds": 0.5417206999845803,
+          "allocated_mib": 2816.4580078125,
+          "reserved_mib": 3152.0
+        },
+        {
+          "dataset": "sst2",
+          "length": 128,
+          "micro_batch": 2,
+          "precision": "bf16",
+          "checkpointing": true,
+          "stress_full_length": true,
+          "status": "passed",
+          "seconds": 0.43886120000388473,
+          "allocated_mib": 2395.59912109375,
+          "reserved_mib": 2728.0
+        },
+        {
+          "dataset": "sst2",
+          "length": 128,
+          "micro_batch": 4,
+          "precision": "bf16",
+          "checkpointing": true,
+          "stress_full_length": true,
+          "status": "passed",
+          "seconds": 0.6363200999912806,
+          "allocated_mib": 2400.10302734375,
+          "reserved_mib": 2722.0
+        },
+        {
+          "dataset": "imdb",
+          "length": 256,
+          "micro_batch": 1,
+          "precision": "bf16",
+          "checkpointing": true,
+          "stress_full_length": true,
+          "status": "passed",
+          "seconds": 0.607978699990781,
+          "allocated_mib": 2399.09912109375,
+          "reserved_mib": 2708.0
+        },
+        {
+          "dataset": "imdb",
+          "length": 256,
+          "micro_batch": 2,
+          "precision": "bf16",
+          "checkpointing": true,
+          "stress_full_length": true,
+          "status": "passed",
+          "seconds": 0.5997528999869246,
+          "allocated_mib": 2400.85302734375,
+          "reserved_mib": 2722.0
+        },
+        {
+          "dataset": "imdb",
+          "length": 256,
+          "micro_batch": 4,
+          "precision": "bf16",
+          "checkpointing": true,
+          "stress_full_length": true,
+          "status": "passed",
+          "seconds": 0.7669654000201263,
+          "allocated_mib": 2413.61083984375,
+          "reserved_mib": 2736.0
+        },
+        {
+          "dataset": "imdb",
+          "length": 512,
+          "micro_batch": 1,
+          "precision": "bf16",
+          "checkpointing": true,
+          "stress_full_length": true,
+          "status": "passed",
+          "seconds": 0.4235808000084944,
+          "allocated_mib": 2411.35302734375,
+          "reserved_mib": 2754.0
+        },
+        {
+          "dataset": "imdb",
+          "length": 512,
+          "micro_batch": 2,
+          "precision": "bf16",
+          "checkpointing": true,
+          "stress_full_length": true,
+          "status": "passed",
+          "seconds": 0.6772362000192516,
+          "allocated_mib": 2407.98583984375,
+          "reserved_mib": 2718.0
+        },
+        {
+          "dataset": "imdb",
+          "length": 512,
+          "micro_batch": 4,
+          "precision": "bf16",
+          "checkpointing": true,
+          "stress_full_length": true,
+          "status": "passed",
+          "seconds": 1.0164980000117794,
+          "allocated_mib": 2406.12646484375,
+          "reserved_mib": 2684.0
+        }
+      ],
+      "real_text_updates": [
+        {
+          "dataset": "sst2",
+          "micro_batch": 4,
+          "accumulation": 4,
+          "effective_batch": 16,
+          "status": "passed",
+          "sample_ids": [
+            "sst2:train.tsv:4601",
+            "sst2:train.tsv:2179",
+            "sst2:train.tsv:49155",
+            "sst2:train.tsv:59182",
+            "sst2:train.tsv:54880",
+            "sst2:train.tsv:67198",
+            "sst2:train.tsv:28638",
+            "sst2:train.tsv:30279",
+            "sst2:train.tsv:10596",
+            "sst2:train.tsv:15062",
+            "sst2:train.tsv:25882",
+            "sst2:train.tsv:65198",
+            "sst2:train.tsv:40260",
+            "sst2:train.tsv:39536",
+            "sst2:train.tsv:28712",
+            "sst2:train.tsv:9357"
+          ]
+        },
+        {
+          "dataset": "imdb",
+          "micro_batch": 4,
+          "accumulation": 4,
+          "effective_batch": 16,
+          "status": "passed",
+          "sample_ids": [
+            "imdb:train/neg/859_1.txt",
+            "imdb:train/pos/10128_9.txt",
+            "imdb:train/pos/3941_9.txt",
+            "imdb:train/neg/8136_1.txt",
+            "imdb:train/pos/9376_10.txt",
+            "imdb:train/pos/11938_7.txt",
+            "imdb:train/neg/150_1.txt",
+            "imdb:train/neg/12311_1.txt",
+            "imdb:train/neg/6353_1.txt",
+            "imdb:train/neg/1847_3.txt",
+            "imdb:train/pos/6438_10.txt",
+            "imdb:train/pos/5877_8.txt",
+            "imdb:train/pos/4539_9.txt",
+            "imdb:train/neg/6565_2.txt",
+            "imdb:train/pos/8244_9.txt",
+            "imdb:train/pos/7295_10.txt"
+          ]
+        }
+      ]
+    }
+  }
+}

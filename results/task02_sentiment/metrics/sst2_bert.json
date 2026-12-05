@@ -1,0 +1,217 @@
+{
+  "experiment": "sst2_bert",
+  "config": {
+    "seed": 2026,
+    "epochs": 3,
+    "micro_batch": 4,
+    "accumulation": 4,
+    "warmup_ratio": 0.1,
+    "weight_decay": 0.01,
+    "max_grad_norm": 1.0,
+    "precision": "bf16",
+    "gradient_checkpointing": true,
+    "experiments": [
+      {
+        "id": "sst2_bert",
+        "dataset": "sst2",
+        "model": "bert",
+        "max_length": 128,
+        "learning_rate": 2e-05
+      },
+      {
+        "id": "sst2_gpt2",
+        "dataset": "sst2",
+        "model": "gpt2",
+        "max_length": 128,
+        "learning_rate": 1e-05
+      },
+      {
+        "id": "imdb_bert",
+        "dataset": "imdb",
+        "model": "bert",
+        "max_length": 256,
+        "learning_rate": 2e-05
+      },
+      {
+        "id": "imdb_gpt2",
+        "dataset": "imdb",
+        "model": "gpt2",
+        "max_length": 256,
+        "learning_rate": 1e-05
+      }
+    ],
+    "id": "sst2_bert",
+    "dataset": "sst2",
+    "model": "bert",
+    "max_length": 128,
+    "learning_rate": 2e-05,
+    "initialization": "original_pretrained_not_smoke",
+    "selection": "internal_validation_macro_f1",
+    "lr_rationale": "prespecified conservative starting point; no search performed"
+  },
+  "runtime": {
+    "micro_batch": 16,
+    "accumulation": 1,
+    "attention": "sdpa",
+    "checkpointing": false,
+    "fused_adamw": true
+  },
+  "history": [
+    {
+      "epoch": 1,
+      "train_loss": 0.2650027419619837,
+      "validation": {
+        "accuracy": 0.9449089280382204,
+        "macro_f1": 0.9440560760673415,
+        "per_class": {
+          "0": {
+            "precision": 0.946662078458362,
+            "recall": 0.9278246205733558,
+            "f1-score": 0.9371486969851814,
+            "support": 2965.0
+          },
+          "1": {
+            "precision": 0.9435654008438819,
+            "recall": 0.9584784355746049,
+            "f1-score": 0.9509634551495016,
+            "support": 3733.0
+          },
+          "accuracy": 0.9449089280382204,
+          "macro avg": {
+            "precision": 0.945113739651122,
+            "recall": 0.9431515280739804,
+            "f1-score": 0.9440560760673415,
+            "support": 6698.0
+          },
+          "weighted avg": {
+            "precision": 0.9449362054313607,
+            "recall": 0.9449089280382204,
+            "f1-score": 0.9448480837017248,
+            "support": 6698.0
+          }
+        }
+      }
+    },
+    {
+      "epoch": 2,
+      "train_loss": 0.13463142562733305,
+      "validation": {
+        "accuracy": 0.9534189310241863,
+        "macro_f1": 0.9528496187449218,
+        "per_class": {
+          "0": {
+            "precision": 0.9426092759426092,
+            "recall": 0.9527824620573356,
+            "f1-score": 0.9476685675947668,
+            "support": 2965.0
+          },
+          "1": {
+            "precision": 0.9621723858416644,
+            "recall": 0.9539244575408519,
+            "f1-score": 0.9580306698950767,
+            "support": 3733.0
+          },
+          "accuracy": 0.9534189310241863,
+          "macro avg": {
+            "precision": 0.9523908308921368,
+            "recall": 0.9533534597990938,
+            "f1-score": 0.9528496187449218,
+            "support": 6698.0
+          },
+          "weighted avg": {
+            "precision": 0.9535123946725544,
+            "recall": 0.9534189310241863,
+            "f1-score": 0.9534436837319804,
+            "support": 6698.0
+          }
+        }
+      },
+      "runtime": {
+        "micro_batch": 16,
+        "accumulation": 1,
+        "attention": "sdpa",
+        "checkpointing": false,
+        "fused_adamw": true
+      }
+    },
+    {
+      "epoch": 3,
+      "train_loss": 0.08005149736883035,
+      "validation": {
+        "accuracy": 0.9529710361301881,
+        "macro_f1": 0.952372280828619,
+        "per_class": {
+          "0": {
+            "precision": 0.9443326626425218,
+            "recall": 0.9497470489038786,
+            "f1-score": 0.9470321170337985,
+            "support": 2965.0
+          },
+          "1": {
+            "precision": 0.959903121636168,
+            "recall": 0.9555317439057058,
+            "f1-score": 0.9577124446234394,
+            "support": 3733.0
+          },
+          "accuracy": 0.9529710361301881,
+          "macro avg": {
+            "precision": 0.952117892139345,
+            "recall": 0.9526393964047922,
+            "f1-score": 0.952372280828619,
+            "support": 6698.0
+          },
+          "weighted avg": {
+            "precision": 0.9530105550616441,
+            "recall": 0.9529710361301881,
+            "f1-score": 0.9529845898454032,
+            "support": 6698.0
+          }
+        }
+      },
+      "runtime": {
+        "micro_batch": 16,
+        "accumulation": 1,
+        "attention": "sdpa",
+        "checkpointing": false,
+        "fused_adamw": true
+      }
+    }
+  ],
+  "best_epoch": 2,
+  "best_validation": {
+    "accuracy": 0.9534189310241863,
+    "macro_f1": 0.9528496187449218,
+    "per_class": {
+      "0": {
+        "precision": 0.9426092759426092,
+        "recall": 0.9527824620573356,
+        "f1-score": 0.9476685675947668,
+        "support": 2965.0
+      },
+      "1": {
+        "precision": 0.9621723858416644,
+        "recall": 0.9539244575408519,
+        "f1-score": 0.9580306698950767,
+        "support": 3733.0
+      },
+      "accuracy": 0.9534189310241863,
+      "macro avg": {
+        "precision": 0.9523908308921368,
+        "recall": 0.9533534597990938,
+        "f1-score": 0.9528496187449218,
+        "support": 6698.0
+      },
+      "weighted avg": {
+        "precision": 0.9535123946725544,
+        "recall": 0.9534189310241863,
+        "f1-score": 0.9534436837319804,
+        "support": 6698.0
+      }
+    }
+  },
+  "seconds": 2796.7635144000233,
+  "peak_allocated_mib": 2108.93896484375,
+  "peak_reserved_mib": 2316.0,
+  "timing_scope": "training, validation and checkpoint I/O; excludes tokenization and initial model load",
+  "final_evaluation_performed": false
+}

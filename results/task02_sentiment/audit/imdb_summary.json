@@ -1,0 +1,29 @@
+{
+  "original": {
+    "development": 25000,
+    "final": 25000
+  },
+  "cleaning_version": "sentiment-clean-v1",
+  "changed": 29381,
+  "empty": 0,
+  "replacement_characters": 0,
+  "excluded": {
+    "duplicate": 98,
+    "final_overlap": 123
+  },
+  "splits": {
+    "train": {
+      "0": 11102,
+      "1": 11199
+    },
+    "validation": {
+      "0": 1234,
+      "1": 1244
+    },
+    "final": {
+      "1": 12500,
+      "0": 12500
+    },
+    "prediction": {}
+  }
+}

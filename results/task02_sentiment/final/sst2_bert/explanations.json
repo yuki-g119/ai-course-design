@@ -1,0 +1,81 @@
+[
+  {
+    "id": "sst2:dev.tsv:0",
+    "truth": 1,
+    "prediction": 1,
+    "positive_probability": 0.99979168176651,
+    "words": [
+      "it",
+      "'s",
+      "a",
+      "charming",
+      "and",
+      "often",
+      "affecting",
+      "journey",
+      "."
+    ],
+    "positive_probability_drop": [
+      -8.344650268554688e-07,
+      -7.987022399902344e-06,
+      -4.887580871582031e-06,
+      3.5643577575683594e-05,
+      -2.6226043701171875e-06,
+      2.6226043701171875e-06,
+      -4.76837158203125e-06,
+      -8.344650268554688e-07,
+      -4.0531158447265625e-06
+    ],
+    "attention_positions": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "selection": "first correct and first error in lexicographic ID order",
+    "occlusion_scope": "up to 24 evenly spaced whitespace-word spans in visible input; remove whole word then retokenize",
+    "limitations": "word removal shifts positions and truncation boundaries and creates distribution shift; attention is not causal explanation; selected attention submatrix is not renormalized"
+  },
+  {
+    "id": "sst2:dev.tsv:112",
+    "truth": 1,
+    "prediction": 0,
+    "positive_probability": 0.032755862921476364,
+    "words": [
+      "hilariously",
+      "inept",
+      "and",
+      "ridiculous",
+      "."
+    ],
+    "positive_probability_drop": [
+      0.0319034440908581,
+      -0.9629487283527851,
+      0.023904056288301945,
+      -0.6750627048313618,
+      -0.006954282522201538
+    ],
+    "attention_positions": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "selection": "first correct and first error in lexicographic ID order",
+    "occlusion_scope": "up to 24 evenly spaced whitespace-word spans in visible input; remove whole word then retokenize",
+    "limitations": "word removal shifts positions and truncation boundaries and creates distribution shift; attention is not causal explanation; selected attention submatrix is not renormalized"
+  }
+]

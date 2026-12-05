@@ -1,0 +1,18 @@
+{
+  "sst2": {
+    "passed": true,
+    "records": 69666,
+    "unique_ids": true,
+    "train_validation_overlap": 0,
+    "development_final_overlap": 0,
+    "unsup_records": 0
+  },
+  "imdb": {
+    "passed": true,
+    "records": 49779,
+    "unique_ids": true,
+    "train_validation_overlap": 0,
+    "development_final_overlap": 0,
+    "unsup_records": 0
+  }
+}

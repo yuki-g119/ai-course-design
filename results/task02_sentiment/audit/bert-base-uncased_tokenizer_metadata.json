@@ -1,0 +1,34 @@
+{
+  "name": "google-bert/bert-base-uncased",
+  "class": "BertTokenizer",
+  "special_tokens": {
+    "unk_token": "[UNK]",
+    "sep_token": "[SEP]",
+    "pad_token": "[PAD]",
+    "cls_token": "[CLS]",
+    "mask_token": "[MASK]"
+  },
+  "empty_input_with_special_tokens": [
+    101,
+    102
+  ],
+  "init_kwargs": {
+    "do_lower_case": "True",
+    "unk_token": "[UNK]",
+    "sep_token": "[SEP]",
+    "pad_token": "[PAD]",
+    "cls_token": "[CLS]",
+    "mask_token": "[MASK]",
+    "tokenize_chinese_chars": "True",
+    "strip_accents": "None",
+    "model_max_length": "512",
+    "vocab_file": "F:\\学习\\大三\\人工智能\\weights\\huggingface\\models--google-bert--bert-base-uncased\\snapshots\\86b5e0934494bd15c9632b12f734a8a67f723594\\vocab.txt",
+    "name_or_path": "google-bert/bert-base-uncased",
+    "is_local": "False",
+    "local_files_only": "True",
+    "added_tokens_decoder": "{0: AddedToken(\"[PAD]\", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True), 100: AddedToken(\"[UNK]\", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True), 101: AddedToken(\"[CLS]\", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True), 102: AddedToken(\"[SEP]\", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True), 103: AddedToken(\"[MASK]\", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True)}",
+    "backend": "tokenizers"
+  },
+  "padding_simulation": "random batches of 16, seed 2026, pad to longest; no multiple-of rounding",
+  "length_policy": "clean text; add_special_tokens=True; GPT2 no manually appended EOS"
+}

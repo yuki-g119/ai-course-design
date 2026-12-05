@@ -1,0 +1,8 @@
+{
+  "sampling": "seed 2026, at most 2000 final examples",
+  "explained_variance_ratio": [
+    0.9566868543624878,
+    0.019977806136012077
+  ],
+  "note": "descriptive projection; no proof of high-dimensional separability"
+}

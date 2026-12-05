@@ -1,0 +1,25 @@
+stage: ablations
+seed: 2026
+epochs: 3
+micro_batch: 16
+accumulation: 1
+warmup_ratio: 0.1
+weight_decay: 0.01
+max_grad_norm: 1.0
+precision: bf16
+gradient_checkpointing: false
+experiments:
+  - {id: imdb_bert_512, dataset: imdb, model: bert, max_length: 512, learning_rate: 0.00002, baseline: imdb_bert}
+  - id: imdb_gpt2_512
+    dataset: imdb
+    model: gpt2
+    max_length: 512
+    learning_rate: 0.00001
+    baseline: imdb_gpt2
+    runtime: {micro_batch: 8, accumulation: 2}
+  - {id: imdb_bert_headtail256, dataset: imdb, model: bert, max_length: 256, strategy: head_tail, learning_rate: 0.00002, baseline: imdb_bert}
+  - {id: imdb_gpt2_headtail256, dataset: imdb, model: gpt2, max_length: 256, strategy: head_tail, learning_rate: 0.00001, baseline: imdb_gpt2}
+  - {id: sst2_gpt2_mean128, dataset: sst2, model: gpt2, max_length: 128, pooling: mean, learning_rate: 0.00001, baseline: sst2_gpt2}
+  - {id: imdb_gpt2_mean256, dataset: imdb, model: gpt2, max_length: 256, pooling: mean, learning_rate: 0.00001, baseline: imdb_gpt2}
+  - {id: sst2_bert_64, dataset: sst2, model: bert, max_length: 64, learning_rate: 0.00002, baseline: sst2_bert}
+  - {id: sst2_gpt2_64, dataset: sst2, model: gpt2, max_length: 64, learning_rate: 0.00001, baseline: sst2_gpt2}

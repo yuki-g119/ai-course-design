@@ -1,0 +1,886 @@
+[
+  {
+    "id": "imdb:train/pos/10178_10.txt",
+    "reason": "duplicate"
+  },
+  {
+    "id": "imdb:train/pos/10643_8.txt",
+    "reason": "final_overlap"
+  },
+  {
+    "id": "imdb:train/pos/11470_10.txt",
+    "reason": "duplicate"
+  },
+  {
+    "id": "imdb:train/pos/11923_10.txt",
+    "reason": "duplicate"
+  },
+  {
+    "id": "imdb:train/pos/6769_9.txt",
+    "reason": "duplicate"
+  },
+  {
+    "id": "imdb:train/pos/1309_10.txt",
+    "reason": "duplicate"
+  },
+  {
+    "id": "imdb:train/pos/1330_9.txt",
+    "reason": "duplicate"
+  },
+  {
+    "id": "imdb:train/pos/1558_10.txt",
+    "reason": "duplicate"
+  },
+  {
+    "id": "imdb:train/pos/2403_10.txt",
+    "reason": "final_overlap"
+  },
+  {
+    "id": "imdb:train/pos/2404_8.txt",
+    "reason": "final_overlap"
+  },
+  {
+    "id": "imdb:train/pos/2405_10.txt",
+    "reason": "final_overlap"
+  },
+  {
+    "id": "imdb:train/pos/308_8.txt",
+    "reason": "final_overlap"
+  },
+  {
+    "id": "imdb:train/pos/309_9.txt",
+    "reason": "final_overlap"
+  },
+  {
+    "id": "imdb:train/pos/310_7.txt",
+    "reason": "final_overlap"
+  },
+  {
+    "id": "imdb:train/pos/311_9.txt",
+    "reason": "final_overlap"
+  },
+  {
+    "id": "imdb:train/pos/3135_9.txt",
+    "reason": "duplicate"
+  },
+  {
+    "id": "imdb:train/pos/9661_8.txt",
+    "reason": "duplicate"
+  },
+  {
+    "id": "imdb:train/pos/9662_10.txt",
+    "reason": "duplicate"
+  },
+  {
+    "id": "imdb:train/pos/9663_10.txt",
+    "reason": "duplicate"
+  },
+  {
+    "id": "imdb:train/pos/9664_10.txt",
+    "reason": "duplicate"
+  },
+  {
+    "id": "imdb:train/pos/9665_10.txt",
+    "reason": "duplicate"
+  },
+  {
+    "id": "imdb:train/pos/9666_10.txt",
+    "reason": "duplicate"
+  },
+  {
+    "id": "imdb:train/pos/4255_9.txt",
+    "reason": "duplicate"
+  },
+  {
+    "id": "imdb:train/pos/4267_8.txt",
+    "reason": "duplicate"
+  },
+  {
+    "id": "imdb:train/pos/5737_7.txt",
+    "reason": "duplicate"
+  },
+  {
+    "id": "imdb:train/pos/6036_10.txt",
+    "reason": "duplicate"
+  },
+  {
+    "id": "imdb:train/pos/9318_9.txt",
+    "reason": "duplicate"
+  },
+  {
+    "id": "imdb:train/pos/9319_8.txt",
+    "reason": "duplicate"
+  },
+  {
+    "id": "imdb:train/pos/6368_7.txt",
+    "reason": "duplicate"
+  },
+  {
+    "id": "imdb:train/pos/646_9.txt",
+    "reason": "duplicate"
+  },
+  {
+    "id": "imdb:train/pos/6833_10.txt",
+    "reason": "duplicate"
+  },
+  {
+    "id": "imdb:train/pos/7225_10.txt",
+    "reason": "final_overlap"
+  },
+  {
+    "id": "imdb:train/pos/7226_8.txt",
+    "reason": "final_overlap"
+  },
+  {
+    "id": "imdb:train/pos/7227_7.txt",
+    "reason": "final_overlap"
+  },
+  {
+    "id": "imdb:train/pos/7228_9.txt",
+    "reason": "final_overlap"
+  },
+  {
+    "id": "imdb:train/pos/7729_7.txt",
+    "reason": "duplicate"
+  },
+  {
+    "id": "imdb:train/pos/8278_10.txt",
+    "reason": "duplicate"
+  },
+  {
+    "id": "imdb:train/pos/8371_10.txt",
+    "reason": "duplicate"
+  },
+  {
+    "id": "imdb:train/pos/8434_9.txt",
+    "reason": "final_overlap"
+  },
+  {
+    "id": "imdb:train/pos/8435_10.txt",
+    "reason": "final_overlap"
+  },
+  {
+    "id": "imdb:train/pos/8436_10.txt",
+    "reason": "final_overlap"
+  },
+  {
+    "id": "imdb:train/pos/8437_10.txt",
+    "reason": "final_overlap"
+  },
+  {
+    "id": "imdb:train/pos/8438_10.txt",
+    "reason": "final_overlap"
+  },
+  {
+    "id": "imdb:train/pos/8439_10.txt",
+    "reason": "final_overlap"
+  },
+  {
+    "id": "imdb:train/pos/8440_8.txt",
+    "reason": "final_overlap"
+  },
+  {
+    "id": "imdb:train/pos/8441_10.txt",
+    "reason": "final_overlap"
+  },
+  {
+    "id": "imdb:train/pos/8442_9.txt",
+    "reason": "final_overlap"
+  },
+  {
+    "id": "imdb:train/pos/8443_9.txt",
+    "reason": "final_overlap"
+  },
+  {
+    "id": "imdb:train/pos/8444_10.txt",
+    "reason": "final_overlap"
+  },
+  {
+    "id": "imdb:train/pos/8445_10.txt",
+    "reason": "final_overlap"
+  },
+  {
+    "id": "imdb:train/pos/8446_10.txt",
+    "reason": "final_overlap"
+  },
+  {
+    "id": "imdb:train/pos/8447_8.txt",
+    "reason": "final_overlap"
+  },
+  {
+    "id": "imdb:train/pos/8448_10.txt",
+    "reason": "final_overlap"
+  },
+  {
+    "id": "imdb:train/pos/8449_9.txt",
+    "reason": "final_overlap"
+  },
+  {
+    "id": "imdb:train/pos/8657_9.txt",
+    "reason": "duplicate"
+  },
+  {
+    "id": "imdb:train/pos/973_9.txt",
+    "reason": "duplicate"
+  },
+  {
+    "id": "imdb:train/pos/996_9.txt",
+    "reason": "duplicate"
+  },
+  {
+    "id": "imdb:train/neg/10108_1.txt",
+    "reason": "duplicate"
+  },
+  {
+    "id": "imdb:train/neg/10180_1.txt",
+    "reason": "duplicate"
+  },
+  {
+    "id": "imdb:train/neg/10198_4.txt",
+    "reason": "final_overlap"
+  },
+  {
+    "id": "imdb:train/neg/10199_4.txt",
+    "reason": "final_overlap"
+  },
+  {
+    "id": "imdb:train/neg/10200_4.txt",
+    "reason": "final_overlap"
+  },
+  {
+    "id": "imdb:train/neg/10201_3.txt",
+    "reason": "final_overlap"
+  },
+  {
+    "id": "imdb:train/neg/10202_3.txt",
+    "reason": "final_overlap"
+  },
+  {
+    "id": "imdb:train/neg/10203_2.txt",
+    "reason": "final_overlap"
+  },
+  {
+    "id": "imdb:train/neg/10204_2.txt",
+    "reason": "final_overlap"
+  },
+  {
+    "id": "imdb:train/neg/10205_2.txt",
+    "reason": "final_overlap"
+  },
+  {
+    "id": "imdb:train/neg/10206_3.txt",
+    "reason": "final_overlap"
+  },
+  {
+    "id": "imdb:train/neg/10207_2.txt",
+    "reason": "final_overlap"
+  },
+  {
+    "id": "imdb:train/neg/10208_3.txt",
+    "reason": "final_overlap"
+  },
+  {
+    "id": "imdb:train/neg/10209_3.txt",
+    "reason": "final_overlap"
+  },
+  {
+    "id": "imdb:train/neg/10210_3.txt",
+    "reason": "final_overlap"
+  },
+  {
+    "id": "imdb:train/neg/278_1.txt",
+    "reason": "duplicate"
+  },
+  {
+    "id": "imdb:train/neg/279_1.txt",
+    "reason": "duplicate"
+  },
+  {
+    "id": "imdb:train/neg/280_2.txt",
+    "reason": "duplicate"
+  },
+  {
+    "id": "imdb:train/neg/281_1.txt",
+    "reason": "duplicate"
+  },
+  {
+    "id": "imdb:train/neg/282_1.txt",
+    "reason": "duplicate"
+  },
+  {
+    "id": "imdb:train/neg/10393_4.txt",
+    "reason": "final_overlap"
+  },
+  {
+    "id": "imdb:train/neg/10394_3.txt",
+    "reason": "final_overlap"
+  },
+  {
+    "id": "imdb:train/neg/10395_2.txt",
+    "reason": "final_overlap"
+  },
+  {
+    "id": "imdb:train/neg/10750_3.txt",
+    "reason": "final_overlap"
+  },
+  {
+    "id": "imdb:train/neg/11815_3.txt",
+    "reason": "duplicate"
+  },
+  {
+    "id": "imdb:train/neg/5226_2.txt",
+    "reason": "duplicate"
+  },
+  {
+    "id": "imdb:train/neg/2155_3.txt",
+    "reason": "duplicate"
+  },
+  {
+    "id": "imdb:train/neg/2156_1.txt",
+    "reason": "duplicate"
+  },
+  {
+    "id": "imdb:train/neg/552_1.txt",
+    "reason": "duplicate"
+  },
+  {
+    "id": "imdb:train/neg/5550_4.txt",
+    "reason": "duplicate"
+  },
+  {
+    "id": "imdb:train/neg/5952_4.txt",
+    "reason": "duplicate"
+  },
+  {
+    "id": "imdb:train/neg/5551_1.txt",
+    "reason": "duplicate"
+  },
+  {
+    "id": "imdb:train/neg/5953_1.txt",
+    "reason": "duplicate"
+  },
+  {
+    "id": "imdb:train/neg/5552_1.txt",
+    "reason": "duplicate"
+  },
+  {
+    "id": "imdb:train/neg/5954_1.txt",
+    "reason": "duplicate"
+  },
+  {
+    "id": "imdb:train/neg/12088_2.txt",
+    "reason": "final_overlap"
+  },
+  {
+    "id": "imdb:train/neg/12089_4.txt",
+    "reason": "final_overlap"
+  },
+  {
+    "id": "imdb:train/neg/12090_3.txt",
+    "reason": "final_overlap"
+  },
+  {
+    "id": "imdb:train/neg/12091_3.txt",
+    "reason": "final_overlap"
+  },
+  {
+    "id": "imdb:train/neg/12092_3.txt",
+    "reason": "final_overlap"
+  },
+  {
+    "id": "imdb:train/neg/12093_3.txt",
+    "reason": "final_overlap"
+  },
+  {
+    "id": "imdb:train/neg/12094_3.txt",
+    "reason": "final_overlap"
+  },
+  {
+    "id": "imdb:train/neg/12095_3.txt",
+    "reason": "final_overlap"
+  },
+  {
+    "id": "imdb:train/neg/120_1.txt",
+    "reason": "final_overlap"
+  },
+  {
+    "id": "imdb:train/neg/121_4.txt",
+    "reason": "final_overlap"
+  },
+  {
+    "id": "imdb:train/neg/7355_4.txt",
+    "reason": "duplicate"
+  },
+  {
+    "id": "imdb:train/neg/12289_1.txt",
+    "reason": "final_overlap"
+  },
+  {
+    "id": "imdb:train/neg/12290_1.txt",
+    "reason": "final_overlap"
+  },
+  {
+    "id": "imdb:train/neg/12291_2.txt",
+    "reason": "final_overlap"
+  },
+  {
+    "id": "imdb:train/neg/12292_1.txt",
+    "reason": "final_overlap"
+  },
+  {
+    "id": "imdb:train/neg/12293_3.txt",
+    "reason": "final_overlap"
+  },
+  {
+    "id": "imdb:train/neg/12294_2.txt",
+    "reason": "final_overlap"
+  },
+  {
+    "id": "imdb:train/neg/12295_3.txt",
+    "reason": "final_overlap"
+  },
+  {
+    "id": "imdb:train/neg/12296_3.txt",
+    "reason": "final_overlap"
+  },
+  {
+    "id": "imdb:train/neg/12297_1.txt",
+    "reason": "final_overlap"
+  },
+  {
+    "id": "imdb:train/neg/12298_4.txt",
+    "reason": "final_overlap"
+  },
+  {
+    "id": "imdb:train/neg/12299_1.txt",
+    "reason": "final_overlap"
+  },
+  {
+    "id": "imdb:train/neg/12300_4.txt",
+    "reason": "final_overlap"
+  },
+  {
+    "id": "imdb:train/neg/12301_4.txt",
+    "reason": "final_overlap"
+  },
+  {
+    "id": "imdb:train/neg/12302_4.txt",
+    "reason": "final_overlap"
+  },
+  {
+    "id": "imdb:train/neg/7345_1.txt",
+    "reason": "duplicate"
+  },
+  {
+    "id": "imdb:train/neg/7346_1.txt",
+    "reason": "duplicate"
+  },
+  {
+    "id": "imdb:train/neg/7347_1.txt",
+    "reason": "duplicate"
+  },
+  {
+    "id": "imdb:train/neg/12394_4.txt",
+    "reason": "duplicate"
+  },
+  {
+    "id": "imdb:train/neg/12395_4.txt",
+    "reason": "duplicate"
+  },
+  {
+    "id": "imdb:train/neg/12449_3.txt",
+    "reason": "duplicate"
+  },
+  {
+    "id": "imdb:train/neg/1655_2.txt",
+    "reason": "final_overlap"
+  },
+  {
+    "id": "imdb:train/neg/1656_4.txt",
+    "reason": "final_overlap"
+  },
+  {
+    "id": "imdb:train/neg/1870_1.txt",
+    "reason": "final_overlap"
+  },
+  {
+    "id": "imdb:train/neg/216_4.txt",
+    "reason": "duplicate"
+  },
+  {
+    "id": "imdb:train/neg/2164_2.txt",
+    "reason": "final_overlap"
+  },
+  {
+    "id": "imdb:train/neg/2165_4.txt",
+    "reason": "final_overlap"
+  },
+  {
+    "id": "imdb:train/neg/2166_4.txt",
+    "reason": "final_overlap"
+  },
+  {
+    "id": "imdb:train/neg/2534_3.txt",
+    "reason": "final_overlap"
+  },
+  {
+    "id": "imdb:train/neg/5577_1.txt",
+    "reason": "duplicate"
+  },
+  {
+    "id": "imdb:train/neg/5578_1.txt",
+    "reason": "duplicate"
+  },
+  {
+    "id": "imdb:train/neg/5579_2.txt",
+    "reason": "duplicate"
+  },
+  {
+    "id": "imdb:train/neg/5580_2.txt",
+    "reason": "duplicate"
+  },
+  {
+    "id": "imdb:train/neg/5581_4.txt",
+    "reason": "duplicate"
+  },
+  {
+    "id": "imdb:train/neg/5582_3.txt",
+    "reason": "duplicate"
+  },
+  {
+    "id": "imdb:train/neg/5583_4.txt",
+    "reason": "duplicate"
+  },
+  {
+    "id": "imdb:train/neg/5584_1.txt",
+    "reason": "duplicate"
+  },
+  {
+    "id": "imdb:train/neg/2950_1.txt",
+    "reason": "duplicate"
+  },
+  {
+    "id": "imdb:train/neg/3412_1.txt",
+    "reason": "final_overlap"
+  },
+  {
+    "id": "imdb:train/neg/3413_4.txt",
+    "reason": "final_overlap"
+  },
+  {
+    "id": "imdb:train/neg/3705_3.txt",
+    "reason": "duplicate"
+  },
+  {
+    "id": "imdb:train/neg/985_4.txt",
+    "reason": "duplicate"
+  },
+  {
+    "id": "imdb:train/neg/986_2.txt",
+    "reason": "duplicate"
+  },
+  {
+    "id": "imdb:train/neg/987_4.txt",
+    "reason": "duplicate"
+  },
+  {
+    "id": "imdb:train/neg/4518_2.txt",
+    "reason": "final_overlap"
+  },
+  {
+    "id": "imdb:train/neg/9423_4.txt",
+    "reason": "duplicate"
+  },
+  {
+    "id": "imdb:train/neg/7869_2.txt",
+    "reason": "duplicate"
+  },
+  {
+    "id": "imdb:train/neg/7870_1.txt",
+    "reason": "duplicate"
+  },
+  {
+    "id": "imdb:train/neg/7871_2.txt",
+    "reason": "duplicate"
+  },
+  {
+    "id": "imdb:train/neg/7872_2.txt",
+    "reason": "duplicate"
+  },
+  {
+    "id": "imdb:train/neg/7873_1.txt",
+    "reason": "duplicate"
+  },
+  {
+    "id": "imdb:train/neg/7874_2.txt",
+    "reason": "duplicate"
+  },
+  {
+    "id": "imdb:train/neg/7875_3.txt",
+    "reason": "duplicate"
+  },
+  {
+    "id": "imdb:train/neg/5008_1.txt",
+    "reason": "duplicate"
+  },
+  {
+    "id": "imdb:train/neg/6639_1.txt",
+    "reason": "duplicate"
+  },
+  {
+    "id": "imdb:train/neg/6640_1.txt",
+    "reason": "duplicate"
+  },
+  {
+    "id": "imdb:train/neg/6641_1.txt",
+    "reason": "duplicate"
+  },
+  {
+    "id": "imdb:train/neg/6642_1.txt",
+    "reason": "duplicate"
+  },
+  {
+    "id": "imdb:train/neg/6643_4.txt",
+    "reason": "duplicate"
+  },
+  {
+    "id": "imdb:train/neg/6644_1.txt",
+    "reason": "duplicate"
+  },
+  {
+    "id": "imdb:train/neg/6645_1.txt",
+    "reason": "duplicate"
+  },
+  {
+    "id": "imdb:train/neg/6646_1.txt",
+    "reason": "duplicate"
+  },
+  {
+    "id": "imdb:train/neg/5440_2.txt",
+    "reason": "final_overlap"
+  },
+  {
+    "id": "imdb:train/neg/5441_1.txt",
+    "reason": "final_overlap"
+  },
+  {
+    "id": "imdb:train/neg/5442_3.txt",
+    "reason": "final_overlap"
+  },
+  {
+    "id": "imdb:train/neg/5443_1.txt",
+    "reason": "final_overlap"
+  },
+  {
+    "id": "imdb:train/neg/5459_2.txt",
+    "reason": "final_overlap"
+  },
+  {
+    "id": "imdb:train/neg/5984_4.txt",
+    "reason": "duplicate"
+  },
+  {
+    "id": "imdb:train/neg/6260_1.txt",
+    "reason": "final_overlap"
+  },
+  {
+    "id": "imdb:train/neg/6261_2.txt",
+    "reason": "final_overlap"
+  },
+  {
+    "id": "imdb:train/neg/6320_1.txt",
+    "reason": "duplicate"
+  },
+  {
+    "id": "imdb:train/neg/6796_1.txt",
+    "reason": "final_overlap"
+  },
+  {
+    "id": "imdb:train/neg/6797_1.txt",
+    "reason": "final_overlap"
+  },
+  {
+    "id": "imdb:train/neg/6819_3.txt",
+    "reason": "duplicate"
+  },
+  {
+    "id": "imdb:train/neg/7643_4.txt",
+    "reason": "duplicate"
+  },
+  {
+    "id": "imdb:train/neg/7644_2.txt",
+    "reason": "duplicate"
+  },
+  {
+    "id": "imdb:train/neg/7645_4.txt",
+    "reason": "duplicate"
+  },
+  {
+    "id": "imdb:train/neg/7646_2.txt",
+    "reason": "duplicate"
+  },
+  {
+    "id": "imdb:train/neg/6975_3.txt",
+    "reason": "duplicate"
+  },
+  {
+    "id": "imdb:train/neg/708_4.txt",
+    "reason": "duplicate"
+  },
+  {
+    "id": "imdb:train/neg/7091_1.txt",
+    "reason": "duplicate"
+  },
+  {
+    "id": "imdb:train/neg/7287_2.txt",
+    "reason": "duplicate"
+  },
+  {
+    "id": "imdb:train/neg/744_1.txt",
+    "reason": "duplicate"
+  },
+  {
+    "id": "imdb:train/neg/770_3.txt",
+    "reason": "final_overlap"
+  },
+  {
+    "id": "imdb:train/neg/8090_3.txt",
+    "reason": "final_overlap"
+  },
+  {
+    "id": "imdb:train/neg/8091_4.txt",
+    "reason": "final_overlap"
+  },
+  {
+    "id": "imdb:train/neg/8538_4.txt",
+    "reason": "duplicate"
+  },
+  {
+    "id": "imdb:train/neg/9398_4.txt",
+    "reason": "final_overlap"
+  },
+  {
+    "id": "imdb:train/neg/9399_4.txt",
+    "reason": "final_overlap"
+  },
+  {
+    "id": "imdb:train/neg/9444_3.txt",
+    "reason": "final_overlap"
+  },
+  {
+    "id": "imdb:train/neg/9445_1.txt",
+    "reason": "final_overlap"
+  },
+  {
+    "id": "imdb:train/neg/9446_1.txt",
+    "reason": "final_overlap"
+  },
+  {
+    "id": "imdb:train/neg/9447_1.txt",
+    "reason": "final_overlap"
+  },
+  {
+    "id": "imdb:train/neg/9448_1.txt",
+    "reason": "final_overlap"
+  },
+  {
+    "id": "imdb:train/neg/9449_3.txt",
+    "reason": "final_overlap"
+  },
+  {
+    "id": "imdb:train/neg/9450_1.txt",
+    "reason": "final_overlap"
+  },
+  {
+    "id": "imdb:train/neg/9451_1.txt",
+    "reason": "final_overlap"
+  },
+  {
+    "id": "imdb:train/neg/9452_1.txt",
+    "reason": "final_overlap"
+  },
+  {
+    "id": "imdb:train/neg/9453_1.txt",
+    "reason": "final_overlap"
+  },
+  {
+    "id": "imdb:train/neg/9454_1.txt",
+    "reason": "final_overlap"
+  },
+  {
+    "id": "imdb:train/neg/9455_1.txt",
+    "reason": "final_overlap"
+  },
+  {
+    "id": "imdb:train/neg/9456_1.txt",
+    "reason": "final_overlap"
+  },
+  {
+    "id": "imdb:train/neg/9457_1.txt",
+    "reason": "final_overlap"
+  },
+  {
+    "id": "imdb:train/neg/9458_1.txt",
+    "reason": "final_overlap"
+  },
+  {
+    "id": "imdb:train/neg/9459_1.txt",
+    "reason": "final_overlap"
+  },
+  {
+    "id": "imdb:train/neg/9460_1.txt",
+    "reason": "final_overlap"
+  },
+  {
+    "id": "imdb:train/neg/9461_1.txt",
+    "reason": "final_overlap"
+  },
+  {
+    "id": "imdb:train/neg/9462_1.txt",
+    "reason": "final_overlap"
+  },
+  {
+    "id": "imdb:train/neg/9463_1.txt",
+    "reason": "final_overlap"
+  },
+  {
+    "id": "imdb:train/neg/9464_1.txt",
+    "reason": "final_overlap"
+  },
+  {
+    "id": "imdb:train/neg/9465_1.txt",
+    "reason": "final_overlap"
+  },
+  {
+    "id": "imdb:train/neg/9466_2.txt",
+    "reason": "final_overlap"
+  },
+  {
+    "id": "imdb:train/neg/9467_1.txt",
+    "reason": "final_overlap"
+  },
+  {
+    "id": "imdb:train/neg/9468_1.txt",
+    "reason": "final_overlap"
+  },
+  {
+    "id": "imdb:train/neg/9469_1.txt",
+    "reason": "final_overlap"
+  },
+  {
+    "id": "imdb:train/neg/9470_1.txt",
+    "reason": "final_overlap"
+  },
+  {
+    "id": "imdb:train/neg/9471_1.txt",
+    "reason": "final_overlap"
+  },
+  {
+    "id": "imdb:train/neg/9472_1.txt",
+    "reason": "final_overlap"
+  },
+  {
+    "id": "imdb:train/neg/9537_1.txt",
+    "reason": "final_overlap"
+  }
+]

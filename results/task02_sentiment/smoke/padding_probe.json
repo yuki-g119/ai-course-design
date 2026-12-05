@@ -1,0 +1,50 @@
+[
+  {
+    "model": "gpt2",
+    "dataset": "sst2",
+    "pad_to_multiple_of": null,
+    "seconds": 1.1612333999946713,
+    "samples_per_second": 220.4552504269811,
+    "scope": "single short train-only trial; no quality conclusion; batches preloaded on GPU"
+  },
+  {
+    "model": "gpt2",
+    "dataset": "sst2",
+    "pad_to_multiple_of": 8,
+    "seconds": 1.298920100001851,
+    "samples_per_second": 197.08679540768918,
+    "scope": "single short train-only trial; no quality conclusion; batches preloaded on GPU"
+  },
+  {
+    "model": "gpt2",
+    "dataset": "imdb",
+    "pad_to_multiple_of": null,
+    "seconds": 4.526129700010642,
+    "samples_per_second": 56.56046489330566,
+    "scope": "single short train-only trial; no quality conclusion; batches preloaded on GPU"
+  },
+  {
+    "model": "gpt2",
+    "dataset": "imdb",
+    "pad_to_multiple_of": 8,
+    "seconds": 4.599197300005471,
+    "samples_per_second": 55.66188691224346,
+    "scope": "single short train-only trial; no quality conclusion; batches preloaded on GPU"
+  },
+  {
+    "model": "bert",
+    "dataset": "imdb",
+    "pad_to_multiple_of": null,
+    "seconds": 2.649222000007285,
+    "samples_per_second": 96.63214332332136,
+    "scope": "single short train-only trial; no quality conclusion; batches preloaded on GPU"
+  },
+  {
+    "model": "bert",
+    "dataset": "imdb",
+    "pad_to_multiple_of": 8,
+    "seconds": 2.639788000000408,
+    "samples_per_second": 96.97748455556297,
+    "scope": "single short train-only trial; no quality conclusion; batches preloaded on GPU"
+  }
+]

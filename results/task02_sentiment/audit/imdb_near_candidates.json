@@ -1,0 +1,87 @@
+{
+  "scope": "500 deterministic sampled queries, top 5 other candidates, cosine >= 0.8; NOT exhaustive",
+  "automatic_removal": false,
+  "candidates": [
+    {
+      "id_a": "imdb:train/pos/12456_10.txt",
+      "id_b": "imdb:train/pos/12459_10.txt",
+      "role_a": "train",
+      "role_b": "train",
+      "similarity": 0.9467857770059842,
+      "containment": false,
+      "label_conflict": false
+    },
+    {
+      "id_a": "imdb:test/pos/8446_10.txt",
+      "id_b": "imdb:train/neg/10863_1.txt",
+      "role_a": "final",
+      "role_b": "train",
+      "similarity": 0.9074846455796952,
+      "containment": false,
+      "label_conflict": true
+    },
+    {
+      "id_a": "imdb:test/pos/8446_10.txt",
+      "id_b": "imdb:test/neg/4448_1.txt",
+      "role_a": "final",
+      "role_b": "final",
+      "similarity": 0.8861701706997382,
+      "containment": false,
+      "label_conflict": true
+    },
+    {
+      "id_a": "imdb:test/pos/8446_10.txt",
+      "id_b": "imdb:test/pos/2057_10.txt",
+      "role_a": "final",
+      "role_b": "final",
+      "similarity": 0.8836366131203504,
+      "containment": false,
+      "label_conflict": false
+    },
+    {
+      "id_a": "imdb:test/pos/8446_10.txt",
+      "id_b": "imdb:train/neg/9573_1.txt",
+      "role_a": "final",
+      "role_b": "train",
+      "similarity": 0.8602914538606968,
+      "containment": false,
+      "label_conflict": true
+    },
+    {
+      "id_a": "imdb:test/pos/8446_10.txt",
+      "id_b": "imdb:test/pos/6247_10.txt",
+      "role_a": "final",
+      "role_b": "final",
+      "similarity": 0.8463574236087786,
+      "containment": false,
+      "label_conflict": false
+    },
+    {
+      "id_a": "imdb:test/pos/11550_10.txt",
+      "id_b": "imdb:test/pos/12290_10.txt",
+      "role_a": "final",
+      "role_b": "final",
+      "similarity": 0.9999999999999898,
+      "containment": true,
+      "label_conflict": false
+    },
+    {
+      "id_a": "imdb:test/neg/2066_1.txt",
+      "id_b": "imdb:test/neg/2067_2.txt",
+      "role_a": "final",
+      "role_b": "final",
+      "similarity": 0.9273786618297414,
+      "containment": true,
+      "label_conflict": false
+    },
+    {
+      "id_a": "imdb:test/neg/3126_3.txt",
+      "id_b": "imdb:test/neg/3345_3.txt",
+      "role_a": "final",
+      "role_b": "final",
+      "similarity": 1.0000000000000138,
+      "containment": true,
+      "label_conflict": false
+    }
+  ]
+}

@@ -1,0 +1,206 @@
+{
+  "imdb_bert": {
+    "0-128": {
+      "n": 3146,
+      "accuracy": 0.9345200254291164
+    },
+    "129-256": {
+      "n": 11827,
+      "accuracy": 0.9439418280206308
+    },
+    "257-512": {
+      "n": 6941,
+      "accuracy": 0.9083705517936896
+    },
+    "513+": {
+      "n": 3086,
+      "accuracy": 0.8561244329228775
+    },
+    "threshold256_truncatedFalse": {
+      "n": 14973,
+      "accuracy": 0.9419621986241902
+    },
+    "threshold256_truncatedTrue": {
+      "n": 10027,
+      "accuracy": 0.8922908148000399
+    },
+    "threshold512_truncatedFalse": {
+      "n": 21914,
+      "accuracy": 0.9313224422743451
+    },
+    "threshold512_truncatedTrue": {
+      "n": 3086,
+      "accuracy": 0.8561244329228775
+    }
+  },
+  "imdb_gpt2": {
+    "0-128": {
+      "n": 3442,
+      "accuracy": 0.9320162696106915
+    },
+    "129-256": {
+      "n": 11956,
+      "accuracy": 0.9370190699230512
+    },
+    "257-512": {
+      "n": 6689,
+      "accuracy": 0.9023770369262969
+    },
+    "513+": {
+      "n": 2913,
+      "accuracy": 0.8383110195674562
+    },
+    "threshold256_truncatedFalse": {
+      "n": 15398,
+      "accuracy": 0.93590076633329
+    },
+    "threshold256_truncatedTrue": {
+      "n": 9602,
+      "accuracy": 0.8829410539470943
+    },
+    "threshold512_truncatedFalse": {
+      "n": 22087,
+      "accuracy": 0.9257481776610677
+    },
+    "threshold512_truncatedTrue": {
+      "n": 2913,
+      "accuracy": 0.8383110195674562
+    }
+  },
+  "imdb_bert_512": {
+    "0-128": {
+      "n": 3146,
+      "accuracy": 0.9345200254291164
+    },
+    "129-256": {
+      "n": 11827,
+      "accuracy": 0.9469857106620445
+    },
+    "257-512": {
+      "n": 6941,
+      "accuracy": 0.9446765595735485
+    },
+    "513+": {
+      "n": 3086,
+      "accuracy": 0.9089436163318211
+    },
+    "threshold256_truncatedFalse": {
+      "n": 14973,
+      "accuracy": 0.9443665264142123
+    },
+    "threshold256_truncatedTrue": {
+      "n": 10027,
+      "accuracy": 0.9336790665203949
+    },
+    "threshold512_truncatedFalse": {
+      "n": 21914,
+      "accuracy": 0.9444647257460984
+    },
+    "threshold512_truncatedTrue": {
+      "n": 3086,
+      "accuracy": 0.9089436163318211
+    }
+  },
+  "imdb_gpt2_512": {
+    "0-128": {
+      "n": 3442,
+      "accuracy": 0.937245787332946
+    },
+    "129-256": {
+      "n": 11956,
+      "accuracy": 0.9424556707929074
+    },
+    "257-512": {
+      "n": 6689,
+      "accuracy": 0.9403498280759456
+    },
+    "513+": {
+      "n": 2913,
+      "accuracy": 0.9104016477857878
+    },
+    "threshold256_truncatedFalse": {
+      "n": 15398,
+      "accuracy": 0.941291076763216
+    },
+    "threshold256_truncatedTrue": {
+      "n": 9602,
+      "accuracy": 0.9312643199333472
+    },
+    "threshold512_truncatedFalse": {
+      "n": 22087,
+      "accuracy": 0.9410060216416897
+    },
+    "threshold512_truncatedTrue": {
+      "n": 2913,
+      "accuracy": 0.9104016477857878
+    }
+  },
+  "imdb_bert_headtail256": {
+    "0-128": {
+      "n": 3146,
+      "accuracy": 0.9370629370629371
+    },
+    "129-256": {
+      "n": 11827,
+      "accuracy": 0.9480848905047772
+    },
+    "257-512": {
+      "n": 6941,
+      "accuracy": 0.9350237717908082
+    },
+    "513+": {
+      "n": 3086,
+      "accuracy": 0.9089436163318211
+    },
+    "threshold256_truncatedFalse": {
+      "n": 14973,
+      "accuracy": 0.9457690509583918
+    },
+    "threshold256_truncatedTrue": {
+      "n": 10027,
+      "accuracy": 0.926997107808916
+    },
+    "threshold512_truncatedFalse": {
+      "n": 21914,
+      "accuracy": 0.9423656110249156
+    },
+    "threshold512_truncatedTrue": {
+      "n": 3086,
+      "accuracy": 0.9089436163318211
+    }
+  },
+  "imdb_gpt2_headtail256": {
+    "0-128": {
+      "n": 3442,
+      "accuracy": 0.9398605461940732
+    },
+    "129-256": {
+      "n": 11956,
+      "accuracy": 0.9446303111408498
+    },
+    "257-512": {
+      "n": 6689,
+      "accuracy": 0.9309313798774107
+    },
+    "513+": {
+      "n": 2913,
+      "accuracy": 0.9052523171987642
+    },
+    "threshold256_truncatedFalse": {
+      "n": 15398,
+      "accuracy": 0.9435640992336667
+    },
+    "threshold256_truncatedTrue": {
+      "n": 9602,
+      "accuracy": 0.9231410122891064
+    },
+    "threshold512_truncatedFalse": {
+      "n": 22087,
+      "accuracy": 0.9397383076017567
+    },
+    "threshold512_truncatedTrue": {
+      "n": 2913,
+      "accuracy": 0.9052523171987642
+    }
+  }
+}

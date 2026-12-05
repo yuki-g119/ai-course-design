@@ -1,0 +1,342 @@
+{
+  "selection": "all error-union IDs sorted lexicographically; first 12 for display",
+  "total_errors": 2131,
+  "examples": [
+    {
+      "id": "imdb:test/neg/10005_2.txt",
+      "label": 0,
+      "text": "This German horror film has to be one of the weirdest I have seen. I was not aware of any connection between child abuse and vampirism, but this is supposed based upon a true character. Our hero is deaf and mute as a result of repeated beatings at the hands of his father. he also has a doll fetish, but I cannot figure out where that came from. His co-workers find out and tease him terribly. During the day a mild-manner accountant, and at night he breaks into cemeteries and funeral homes and drinks the blood of dead girls. They are all attractive, of course, else we wouldn't care about the fact that he usually tears their clothing down to the waist. He graduates eventually to actually killing, and that is what gets him caught. Like I said, a very strange movie that is dark and very slow as Werner Pochath never talks and just spends his time drinking blood.",
+      "models": {
+        "imdb_bert_512": {
+          "id": "imdb:test/neg/10005_2.txt",
+          "true_label": "0",
+          "pred_label": "1",
+          "positive_probability": "0.6624244451522827",
+          "length": "191",
+          "truncated": "0"
+        },
+        "imdb_gpt2_512": {
+          "id": "imdb:test/neg/10005_2.txt",
+          "true_label": "0",
+          "pred_label": "0",
+          "positive_probability": "0.022361423820257187",
+          "length": "192",
+          "truncated": "0"
+        }
+      },
+      "lexical_flags": {
+        "negation": true,
+        "contrast": true
+      },
+      "interpretation": "lexical flags are screening cues; irony/mixed sentiment requires human judgement"
+    },
+    {
+      "id": "imdb:test/neg/10008_4.txt",
+      "label": 0,
+      "text": "Wealthy horse ranchers in Buenos Aires have a long-standing no-trading policy with the Crawfords of Manhattan, but what happens when the mustachioed Latin son falls for a certain Crawford with bright eyes, blonde hair, and some perky moves on the dance floor? 20th Century-Fox musical has a glossy veneer yet seems a bit tatty around the edges. It is very heavy on the frenetic, gymnastic-like dancing, exceedingly thin on story. Betty Grable (an eleventh hour replacement for Alice Faye) gives it a boost, even though she's paired with leaden Don Ameche (in tan make-up and slick hair). Also good: Charlotte Greenwood as Betty's pithy aunt, a limousine driver who's constantly asleep on the job, and Carmen Miranda playing herself (who else?). The stock shots of Argentina far outclass the action filmed on the Fox backlot, and some of the supporting performances are quite awful. By the time of the big horserace finale, most viewers will have had enough. *1/2 from ****",
+      "models": {
+        "imdb_bert_512": {
+          "id": "imdb:test/neg/10008_4.txt",
+          "true_label": "0",
+          "pred_label": "1",
+          "positive_probability": "0.9880838990211487",
+          "length": "228",
+          "truncated": "0"
+        },
+        "imdb_gpt2_512": {
+          "id": "imdb:test/neg/10008_4.txt",
+          "true_label": "0",
+          "pred_label": "0",
+          "positive_probability": "0.0008702956838533282",
+          "length": "230",
+          "truncated": "0"
+        }
+      },
+      "lexical_flags": {
+        "negation": true,
+        "contrast": true
+      },
+      "interpretation": "lexical flags are screening cues; irony/mixed sentiment requires human judgement"
+    },
+    {
+      "id": "imdb:test/neg/10015_4.txt",
+      "label": 0,
+      "text": "Earth has been destroyed in a nuclear holocaust. Well, parts of the Earth, because somewhere in Italy, a band of purebred survivors--those without radioactive contamination--are holed up in a massive mansion surrounded by lush grounds, waiting for the next opportunity to go hunting for those with polluted blood. The Final Executioner is the story of one of their would be victims, Alan (William Mang, who looks, not surprisingly, a lot like Kurt Russell), and his efforts to take down the legally sanctioned hunters, who are led by Edra (Marina Costa) and Erasmus (Harrison Muller Jr. ). Alan has been trained to kill by former NYPD cop Sam (Woody Strode) who mostly hangs around giving his pupil moral support and mooching for tinned meat. Strode is by far the best thing about the film, though he doesn't look at all well and only appears for about a third of the running time. As for the story, it's a blending of elements from better films and stories, including Ten Little Indians, The Most Dangerous Game, and Escape From New York. The Final Executioner moves along at a fair pace and provides reasonable entertainment for less discriminate action fans.",
+      "models": {
+        "imdb_bert_512": {
+          "id": "imdb:test/neg/10015_4.txt",
+          "true_label": "0",
+          "pred_label": "1",
+          "positive_probability": "0.9686118960380554",
+          "length": "252",
+          "truncated": "0"
+        },
+        "imdb_gpt2_512": {
+          "id": "imdb:test/neg/10015_4.txt",
+          "true_label": "0",
+          "pred_label": "1",
+          "positive_probability": "0.9965567588806152",
+          "length": "246",
+          "truncated": "0"
+        }
+      },
+      "lexical_flags": {
+        "negation": true,
+        "contrast": false
+      },
+      "interpretation": "lexical flags are screening cues; irony/mixed sentiment requires human judgement"
+    },
+    {
+      "id": "imdb:test/neg/10023_4.txt",
+      "label": 0,
+      "text": "Everything everyone has said already pretty much rings true when it comes to 'The Prey'. Endless nature footage, bad acting - Aside from these elements, this is a watchable film for slasher fans that in some cases, is considered a cult classic. Jackson Bostwick and Jackie Coogan play pretty well off each other. There's also a three minute banjo solo that shows off Bostwick's skill behind the instrument. Not too bad if I do say so myself. The last ten minutes of the 'film' are its saving grace. The ending still haunts me to this day. This can also sport a short lived plus in that an early John Carl Bucheler does the special effects. Some may know him from films like 'Troll' and 'Friday the 13th part 7 - He directed both these films) All in all, this isn't a movie everyone will find something redeeming in. In fact, on a Hollywood level, this can rank right up there with one of the businesses most amateurish efforts, but for that handful (yet very loyal) of slasher movie fans in the world, even the bad acting and atrocious nature footage can be forgiven.",
+      "models": {
+        "imdb_bert_512": {
+          "id": "imdb:test/neg/10023_4.txt",
+          "true_label": "0",
+          "pred_label": "0",
+          "positive_probability": "0.007920009084045887",
+          "length": "245",
+          "truncated": "0"
+        },
+        "imdb_gpt2_512": {
+          "id": "imdb:test/neg/10023_4.txt",
+          "true_label": "0",
+          "pred_label": "1",
+          "positive_probability": "0.9784577488899231",
+          "length": "241",
+          "truncated": "0"
+        }
+      },
+      "lexical_flags": {
+        "negation": true,
+        "contrast": true
+      },
+      "interpretation": "lexical flags are screening cues; irony/mixed sentiment requires human judgement"
+    },
+    {
+      "id": "imdb:test/neg/1003_4.txt",
+      "label": 0,
+      "text": "This tale of the upper-classes getting their come-uppance and wallowing in their high-class misery is like a contemporary Mid-Sommerish version of an old Joan Crawford movie in which she suffered in mink. Here, people behave in a frightfully civilized manner in the face of adversity. A well-heeled London solicitor, (Tom Wilkinson), discovers that not only is his wife having an affair with the local gentry but that she has also killed their housekeeper's husband in a hit-and-run accident. He throws up, but otherwise his stiff-upper-lip hardly quavers. Written and directed by Julian Fellowes, who won an Oscar for writing \"Gosford Park\", (this is his directorial debut), from a novel by Nigel Balchin, it's quite comical although I am not sure how much of the comedy is intended. It's like a throw-back to British films of the forties where characters all behaved like characters in books or plays rather than like people might in real life. However, it's not all bad. Wilkinson is terrific, even if you never believe in him as a person while Emily Watson, (the adulterous wife), and Rupert Everett, (the highly amoral high-class totty), are both very good at covering the cracks in the material. Tony Pierce-Roberts' cinematography ensures that no matter how hard it is on the ear it's always good on the eye.",
+      "models": {
+        "imdb_bert_512": {
+          "id": "imdb:test/neg/1003_4.txt",
+          "true_label": "0",
+          "pred_label": "1",
+          "positive_probability": "0.9964779019355774",
+          "length": "307",
+          "truncated": "0"
+        },
+        "imdb_gpt2_512": {
+          "id": "imdb:test/neg/1003_4.txt",
+          "true_label": "0",
+          "pred_label": "1",
+          "positive_probability": "0.9983622431755066",
+          "length": "299",
+          "truncated": "0"
+        }
+      },
+      "lexical_flags": {
+        "negation": true,
+        "contrast": true
+      },
+      "interpretation": "lexical flags are screening cues; irony/mixed sentiment requires human judgement"
+    },
+    {
+      "id": "imdb:test/neg/10050_4.txt",
+      "label": 0,
+      "text": "From time to time it's very advisable for the aristocracy to watch some silent film about the harsh life of the common people in order to remind themselves of the privileges and the comfortable life that they have enjoyed since the beginning of mankind or even before in comparison with the complicated and hard work that common people have to endure everyday since the aristocrats rule the world. And that's what happens in \"The Love Light\", the first film directed by Dame France Marion who will be famous afterwards in the silent and talkie world thanks overall to her work as a screenwriter; better for her, certainly, because her career as a film director doesn't impress this German count. The film tells the story of Dame Angela Carlotti ( Dame Mary Pickford ) a merry Italian girl who lives surrounded by a \"picturesque squalor\" ( an important difference of opinion between upper and low classes; aristocrats prefers to live surrounded by \"picturesque luxury\" ); she has two brothers and a secret admirer but all she gives him in return is indifference. Destiny begins to work hard and pretty soon war is declared and Dame Angela's two brothers enlist and in the next reel both are dead. But destiny is even crueller and Dame Angela meanwhile falls in love with a German!! And to make things worse, she doesn't know that her Teutonic sweetie is a spy and that the light signals that she sends to him every night from the lighthouse she maintains thinking that is a love signal, don't mean \"Ich Liebe Dich\" but \"Sink Any Damn Italian Boat At Sea\" Fortunately for Dame Angela, pretty soon her sweetie German spy will be found by the neighbours in her house in which she was hiding him ( a not strange fact, indeed, because it is not an easy task for a German to go unnoticed ) but the German spy will prefer to die before being captured by those Italians. From that German love, a half-Teutonic baby will born ( the wicked Destiny at full speed ) but a greedy neighbour who has a particular idea of motherhood will carry away her son with the consent of a Catholic nun who has taken the Council of Trent to extremes a fact that will put Dame Angela at the verge of insanity. But meanwhile Dame Angela's secret admirer has returned from the war and you can think that finally Dame Angela's sorrowful life will improve; a tremendous mistake because Destiny has in store for her that the returned soldier is blind. But as they say in Germany, it may be a blessing in disguise and finally Dame Angela will recover her son and will start a new life with her blind sweetie in a poor Italian village in what it is supposed to be a happy ending for the common people. As this German count said before, it was much better for Dame Frances Marion that she continued her career as a screenwriter, because as can be seen in \"The Love Light\", she had a lot of imagination to invent incredible stories, ja wohl! but a completely different subject is to direct films and her silent debut lacks emotion and rhythm in spite of the effort of Dame Pickford to involve the audience with her many disgraces. The nonexistent film narrative causes indifference in the spectator making this the kind of film where only Dame Pickford herself provides the interest and not her circumstances. And now, if you'll allow me, I must temporarily take my leave because this German Count must send Morse signals from the Schloss north tower to one of his Teutonic rich heiress.",
+      "models": {
+        "imdb_bert_512": {
+          "id": "imdb:test/neg/10050_4.txt",
+          "true_label": "0",
+          "pred_label": "0",
+          "positive_probability": "0.04292496666312218",
+          "length": "718",
+          "truncated": "1"
+        },
+        "imdb_gpt2_512": {
+          "id": "imdb:test/neg/10050_4.txt",
+          "true_label": "0",
+          "pred_label": "1",
+          "positive_probability": "0.99324631690979",
+          "length": "707",
+          "truncated": "1"
+        }
+      },
+      "lexical_flags": {
+        "negation": true,
+        "contrast": true
+      },
+      "interpretation": "lexical flags are screening cues; irony/mixed sentiment requires human judgement"
+    },
+    {
+      "id": "imdb:test/neg/10053_4.txt",
+      "label": 0,
+      "text": "CAUTION SPOILER: At the end of the movie it is announced that the bridge collapsed just a few days after it was captured. The impression is that the attack was all for nothing. In reality, taking the bridge at Remagen was the last important victory for the Western Allies. It was the crossing of the Rhine that the Allies had been trying to achieve for six months. Because the Remagen Bridge was taken, the war ended in just a few weeks. The bridge only need to last for a day after it was captured. This was enough time for the Americans to send combat engineers and a large protective force to the other side, and they could then start building a series of pontoon bridges. The taking of the bridge was a complete success, and meant the that the end of the war was near, and would not last through the summer. Contrary to the cynical nature of the film, the victory was heralded with elation by the troops who did it. They knew how vital the battle was. This film has little to do with real history. It was more a reflection of the cynical nature of the time in which it was produced.",
+      "models": {
+        "imdb_bert_512": {
+          "id": "imdb:test/neg/10053_4.txt",
+          "true_label": "0",
+          "pred_label": "1",
+          "positive_probability": "0.9949978590011597",
+          "length": "234",
+          "truncated": "0"
+        },
+        "imdb_gpt2_512": {
+          "id": "imdb:test/neg/10053_4.txt",
+          "true_label": "0",
+          "pred_label": "1",
+          "positive_probability": "0.7051491141319275",
+          "length": "233",
+          "truncated": "0"
+        }
+      },
+      "lexical_flags": {
+        "negation": true,
+        "contrast": false
+      },
+      "interpretation": "lexical flags are screening cues; irony/mixed sentiment requires human judgement"
+    },
+    {
+      "id": "imdb:test/neg/10064_2.txt",
+      "label": 0,
+      "text": "Aya! If you are looking for special effects that are 10-20 years before its time, this is it. The glowing lightning bolts, fireballs, etc. look like they came from a cheesy 70's sci-fi flick. And yes, Hercules really grows; he's not being pushed on a cart closer to the camera!",
+      "models": {
+        "imdb_bert_512": {
+          "id": "imdb:test/neg/10064_2.txt",
+          "true_label": "0",
+          "pred_label": "1",
+          "positive_probability": "0.7167103886604309",
+          "length": "74",
+          "truncated": "0"
+        },
+        "imdb_gpt2_512": {
+          "id": "imdb:test/neg/10064_2.txt",
+          "true_label": "0",
+          "pred_label": "1",
+          "positive_probability": "0.6020035147666931",
+          "length": "68",
+          "truncated": "0"
+        }
+      },
+      "lexical_flags": {
+        "negation": true,
+        "contrast": false
+      },
+      "interpretation": "lexical flags are screening cues; irony/mixed sentiment requires human judgement"
+    },
+    {
+      "id": "imdb:test/neg/10074_3.txt",
+      "label": 0,
+      "text": "Number 1 was really great summer popcorn fun. It was the modern Jaws. Number 2 is best summed up by Jeff Goldblum in the movie about being the stupidest idea in the history of stupid ideas (or something like that). Number 3 is the obituary notice...JP has achieved all it ever will. Once they realized they had no fresh ideas they should have just let sleeping dinos lie. That said. Movie is ok if you don't mind knowing you already have seen it before.",
+      "models": {
+        "imdb_bert_512": {
+          "id": "imdb:test/neg/10074_3.txt",
+          "true_label": "0",
+          "pred_label": "1",
+          "positive_probability": "0.9893564581871033",
+          "length": "106",
+          "truncated": "0"
+        },
+        "imdb_gpt2_512": {
+          "id": "imdb:test/neg/10074_3.txt",
+          "true_label": "0",
+          "pred_label": "1",
+          "positive_probability": "0.9195448756217957",
+          "length": "102",
+          "truncated": "0"
+        }
+      },
+      "lexical_flags": {
+        "negation": true,
+        "contrast": false
+      },
+      "interpretation": "lexical flags are screening cues; irony/mixed sentiment requires human judgement"
+    },
+    {
+      "id": "imdb:test/neg/10084_3.txt",
+      "label": 0,
+      "text": "Tyra & the rest of the modeling world needs to know that real women like myself and my daughter don't care to see all the ridiculous modeling to sell something. Weird locations, too much makeup & too much skin is not necessary. Sex does not always sell when you are selling to women. The same goes for the horse stomping runway walk that looks unnatural. People come in all shapes & sizes & they need to have that on the show. My daughter has a 36\" inseam, is tall & slender & a size 5, I am more average at a size 12. We would like to see both- I can not picture how something would look on me when a size 2 is wearing it, it will not fit the same way on me. I do not buy magazines anymore because they are one sided on this matter. We would really love the show to consider women of all sizes. Thank you.",
+      "models": {
+        "imdb_bert_512": {
+          "id": "imdb:test/neg/10084_3.txt",
+          "true_label": "0",
+          "pred_label": "1",
+          "positive_probability": "0.7705722451210022",
+          "length": "188",
+          "truncated": "0"
+        },
+        "imdb_gpt2_512": {
+          "id": "imdb:test/neg/10084_3.txt",
+          "true_label": "0",
+          "pred_label": "1",
+          "positive_probability": "0.8020414710044861",
+          "length": "184",
+          "truncated": "0"
+        }
+      },
+      "lexical_flags": {
+        "negation": true,
+        "contrast": false
+      },
+      "interpretation": "lexical flags are screening cues; irony/mixed sentiment requires human judgement"
+    },
+    {
+      "id": "imdb:test/neg/10086_1.txt",
+      "label": 0,
+      "text": "Tyra Banks needs to teach these girls that it's not all about being beautiful on the outside. The inside counts for something too. A lot of the past winners have looked semi decent but are horribly cruel and starting trouble for the other girls. I see Tyra less involved with the girls in every season. About the only thing worth watching Top Model for is Mr. Jay Manuel. Recently, Tyra had a contestant who was a pre-op transsexual. I felt that she should have done more to encourage her. It was obvious that she had insecurities about her original anatomy showing through her feminine look. Tyra should have given her tips or perhaps she could have sent resident Trannie Ms. Jay to help the girl out. Instead, the contestant was met with harsh criticism and not enough positive criticism. It's a shame because I truly enjoyed the first 3 seasons. There's a reason why Project Runway has all 4 seasons out on DVD and Top Model only has 1 season on DVD. It's called taste. Top Model seriously needs a lot of revamping an some more humanity.",
+      "models": {
+        "imdb_bert_512": {
+          "id": "imdb:test/neg/10086_1.txt",
+          "true_label": "0",
+          "pred_label": "0",
+          "positive_probability": "0.004583048168569803",
+          "length": "229",
+          "truncated": "0"
+        },
+        "imdb_gpt2_512": {
+          "id": "imdb:test/neg/10086_1.txt",
+          "true_label": "0",
+          "pred_label": "1",
+          "positive_probability": "0.6454136371612549",
+          "length": "220",
+          "truncated": "0"
+        }
+      },
+      "lexical_flags": {
+        "negation": true,
+        "contrast": true
+      },
+      "interpretation": "lexical flags are screening cues; irony/mixed sentiment requires human judgement"
+    },
+    {
+      "id": "imdb:test/neg/100_4.txt",
+      "label": 0,
+      "text": "I was looking forward to this movie. Trustworthy actors, interesting plot. Great atmosphere then ????? IF you are going to attempt something that is meant to encapsulate the meaning of life. First. Know it. OK I did not expect the directors or writers to actually know the meaning but I thought they may have offered crumbs to peck at and treats to add fuel to the fire-Which! they almost did. Things I didn't get. A woman wandering around in dark places and lonely car parks alone-oblivious to the consequences. Great riddles that fell by the wayside. The promise of the knowledge therein contained by the original so-called criminal. I had no problem with the budget and enjoyed the suspense. I understood and can wax lyrical about the fool and found Adrian Pauls role crucial and penetrating and then ????? Basically the story line and the script where good up to a point and that point was the last 10 minutes or so. What? Run out of ideas! Such a pity that this movie had to let us down so badly. It may not comprehend the meaning and I really did not expect the writers to understand it but I was hoping for an intellectual, if not spiritual ride and got a bump in the road",
+      "models": {
+        "imdb_bert_512": {
+          "id": "imdb:test/neg/100_4.txt",
+          "true_label": "0",
+          "pred_label": "1",
+          "positive_probability": "0.9539137482643127",
+          "length": "261",
+          "truncated": "0"
+        },
+        "imdb_gpt2_512": {
+          "id": "imdb:test/neg/100_4.txt",
+          "true_label": "0",
+          "pred_label": "0",
+          "positive_probability": "0.2992391586303711",
+          "length": "251",
+          "truncated": "0"
+        }
+      },
+      "lexical_flags": {
+        "negation": true,
+        "contrast": true
+      },
+      "interpretation": "lexical flags are screening cues; irony/mixed sentiment requires human judgement"
+    }
+  ]
+}

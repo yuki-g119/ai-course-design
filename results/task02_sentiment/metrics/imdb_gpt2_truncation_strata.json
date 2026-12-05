@@ -1,0 +1,15 @@
+{
+  "scope": "internal_validation_only",
+  "groups": {
+    "threshold256_truncatedFalse": {
+      "n": 1469,
+      "accuracy": 0.9298842750170184,
+      "macro_f1": 0.9298779060741091
+    },
+    "threshold256_truncatedTrue": {
+      "n": 1009,
+      "accuracy": 0.8919722497522299,
+      "macro_f1": 0.8919654583371397
+    }
+  }
+}

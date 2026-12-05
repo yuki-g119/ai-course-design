@@ -1,0 +1,342 @@
+{
+  "selection": "all error-union IDs sorted lexicographically; first 12 for display",
+  "total_errors": 103,
+  "examples": [
+    {
+      "id": "sst2:dev.tsv:102",
+      "label": 1,
+      "text": "does paint some memorable images ... , but makhmalbaf keeps her distance from the characters",
+      "models": {
+        "sst2_bert": {
+          "id": "sst2:dev.tsv:102",
+          "true_label": "1",
+          "pred_label": "1",
+          "positive_probability": "0.9634900689125061",
+          "length": "23",
+          "truncated": "0"
+        },
+        "sst2_gpt2": {
+          "id": "sst2:dev.tsv:102",
+          "true_label": "1",
+          "pred_label": "0",
+          "positive_probability": "0.08447730541229248",
+          "length": "19",
+          "truncated": "0"
+        }
+      },
+      "lexical_flags": {
+        "negation": false,
+        "contrast": true
+      },
+      "interpretation": "lexical flags are screening cues; irony/mixed sentiment requires human judgement"
+    },
+    {
+      "id": "sst2:dev.tsv:112",
+      "label": 1,
+      "text": "hilariously inept and ridiculous .",
+      "models": {
+        "sst2_bert": {
+          "id": "sst2:dev.tsv:112",
+          "true_label": "1",
+          "pred_label": "0",
+          "positive_probability": "0.03275560215115547",
+          "length": "9",
+          "truncated": "0"
+        },
+        "sst2_gpt2": {
+          "id": "sst2:dev.tsv:112",
+          "true_label": "1",
+          "pred_label": "0",
+          "positive_probability": "0.0027484989259392023",
+          "length": "7",
+          "truncated": "0"
+        }
+      },
+      "lexical_flags": {
+        "negation": false,
+        "contrast": false
+      },
+      "interpretation": "lexical flags are screening cues; irony/mixed sentiment requires human judgement"
+    },
+    {
+      "id": "sst2:dev.tsv:115",
+      "label": 0,
+      "text": "sam mendes has become valedictorian at the school for soft landings and easy ways out .",
+      "models": {
+        "sst2_bert": {
+          "id": "sst2:dev.tsv:115",
+          "true_label": "0",
+          "pred_label": "1",
+          "positive_probability": "0.9857318997383118",
+          "length": "21",
+          "truncated": "0"
+        },
+        "sst2_gpt2": {
+          "id": "sst2:dev.tsv:115",
+          "true_label": "0",
+          "pred_label": "0",
+          "positive_probability": "0.34605005383491516",
+          "length": "21",
+          "truncated": "0"
+        }
+      },
+      "lexical_flags": {
+        "negation": false,
+        "contrast": false
+      },
+      "interpretation": "lexical flags are screening cues; irony/mixed sentiment requires human judgement"
+    },
+    {
+      "id": "sst2:dev.tsv:118",
+      "label": 0,
+      "text": "every nanosecond of the the new guy reminds you that you could be doing something else far more pleasurable .",
+      "models": {
+        "sst2_bert": {
+          "id": "sst2:dev.tsv:118",
+          "true_label": "0",
+          "pred_label": "1",
+          "positive_probability": "0.9925863146781921",
+          "length": "26",
+          "truncated": "0"
+        },
+        "sst2_gpt2": {
+          "id": "sst2:dev.tsv:118",
+          "true_label": "0",
+          "pred_label": "1",
+          "positive_probability": "0.8392040133476257",
+          "length": "23",
+          "truncated": "0"
+        }
+      },
+      "lexical_flags": {
+        "negation": false,
+        "contrast": false
+      },
+      "interpretation": "lexical flags are screening cues; irony/mixed sentiment requires human judgement"
+    },
+    {
+      "id": "sst2:dev.tsv:121",
+      "label": 0,
+      "text": "it seems to me the film is about the art of ripping people off without ever letting them consciously know you have done so",
+      "models": {
+        "sst2_bert": {
+          "id": "sst2:dev.tsv:121",
+          "true_label": "0",
+          "pred_label": "1",
+          "positive_probability": "0.9640468955039978",
+          "length": "26",
+          "truncated": "0"
+        },
+        "sst2_gpt2": {
+          "id": "sst2:dev.tsv:121",
+          "true_label": "0",
+          "pred_label": "1",
+          "positive_probability": "0.9808651804924011",
+          "length": "24",
+          "truncated": "0"
+        }
+      },
+      "lexical_flags": {
+        "negation": false,
+        "contrast": false
+      },
+      "interpretation": "lexical flags are screening cues; irony/mixed sentiment requires human judgement"
+    },
+    {
+      "id": "sst2:dev.tsv:123",
+      "label": 1,
+      "text": "turns potentially forgettable formula into something strangely diverting .",
+      "models": {
+        "sst2_bert": {
+          "id": "sst2:dev.tsv:123",
+          "true_label": "1",
+          "pred_label": "1",
+          "positive_probability": "0.9968428611755371",
+          "length": "13",
+          "truncated": "0"
+        },
+        "sst2_gpt2": {
+          "id": "sst2:dev.tsv:123",
+          "true_label": "1",
+          "pred_label": "0",
+          "positive_probability": "0.004660358186811209",
+          "length": "12",
+          "truncated": "0"
+        }
+      },
+      "lexical_flags": {
+        "negation": false,
+        "contrast": false
+      },
+      "interpretation": "lexical flags are screening cues; irony/mixed sentiment requires human judgement"
+    },
+    {
+      "id": "sst2:dev.tsv:135",
+      "label": 0,
+      "text": "pumpkin means to be an outrageous dark satire on fraternity life , but its ambitions far exceed the abilities of writer adam larson broder and his co-director , tony r. abrams , in their feature debut .",
+      "models": {
+        "sst2_bert": {
+          "id": "sst2:dev.tsv:135",
+          "true_label": "0",
+          "pred_label": "0",
+          "positive_probability": "0.056070875376462936",
+          "length": "43",
+          "truncated": "0"
+        },
+        "sst2_gpt2": {
+          "id": "sst2:dev.tsv:135",
+          "true_label": "0",
+          "pred_label": "1",
+          "positive_probability": "0.813016951084137",
+          "length": "46",
+          "truncated": "0"
+        }
+      },
+      "lexical_flags": {
+        "negation": false,
+        "contrast": true
+      },
+      "interpretation": "lexical flags are screening cues; irony/mixed sentiment requires human judgement"
+    },
+    {
+      "id": "sst2:dev.tsv:142",
+      "label": 1,
+      "text": "what better message than ` love thyself ' could young women of any size receive ?",
+      "models": {
+        "sst2_bert": {
+          "id": "sst2:dev.tsv:142",
+          "true_label": "1",
+          "pred_label": "0",
+          "positive_probability": "0.01745663583278656",
+          "length": "20",
+          "truncated": "0"
+        },
+        "sst2_gpt2": {
+          "id": "sst2:dev.tsv:142",
+          "true_label": "1",
+          "pred_label": "1",
+          "positive_probability": "0.9593810439109802",
+          "length": "17",
+          "truncated": "0"
+        }
+      },
+      "lexical_flags": {
+        "negation": false,
+        "contrast": false
+      },
+      "interpretation": "lexical flags are screening cues; irony/mixed sentiment requires human judgement"
+    },
+    {
+      "id": "sst2:dev.tsv:143",
+      "label": 1,
+      "text": "a solid film ... but more conscientious than it is truly stirring .",
+      "models": {
+        "sst2_bert": {
+          "id": "sst2:dev.tsv:143",
+          "true_label": "1",
+          "pred_label": "0",
+          "positive_probability": "0.23558278381824493",
+          "length": "20",
+          "truncated": "0"
+        },
+        "sst2_gpt2": {
+          "id": "sst2:dev.tsv:143",
+          "true_label": "1",
+          "pred_label": "1",
+          "positive_probability": "0.9981430768966675",
+          "length": "13",
+          "truncated": "0"
+        }
+      },
+      "lexical_flags": {
+        "negation": false,
+        "contrast": true
+      },
+      "interpretation": "lexical flags are screening cues; irony/mixed sentiment requires human judgement"
+    },
+    {
+      "id": "sst2:dev.tsv:145",
+      "label": 0,
+      "text": "the best that can be said about the work here of scottish director ritchie ... is that he obviously does n't have his heart in it .",
+      "models": {
+        "sst2_bert": {
+          "id": "sst2:dev.tsv:145",
+          "true_label": "0",
+          "pred_label": "0",
+          "positive_probability": "0.0036111222580075264",
+          "length": "33",
+          "truncated": "0"
+        },
+        "sst2_gpt2": {
+          "id": "sst2:dev.tsv:145",
+          "true_label": "0",
+          "pred_label": "1",
+          "positive_probability": "0.9589947462081909",
+          "length": "31",
+          "truncated": "0"
+        }
+      },
+      "lexical_flags": {
+        "negation": true,
+        "contrast": false
+      },
+      "interpretation": "lexical flags are screening cues; irony/mixed sentiment requires human judgement"
+    },
+    {
+      "id": "sst2:dev.tsv:147",
+      "label": 0,
+      "text": "the talented and clever robert rodriguez perhaps put a little too much heart into his first film and did n't reserve enough for his second .",
+      "models": {
+        "sst2_bert": {
+          "id": "sst2:dev.tsv:147",
+          "true_label": "0",
+          "pred_label": "1",
+          "positive_probability": "0.9370244145393372",
+          "length": "30",
+          "truncated": "0"
+        },
+        "sst2_gpt2": {
+          "id": "sst2:dev.tsv:147",
+          "true_label": "0",
+          "pred_label": "0",
+          "positive_probability": "0.15246114134788513",
+          "length": "30",
+          "truncated": "0"
+        }
+      },
+      "lexical_flags": {
+        "negation": true,
+        "contrast": false
+      },
+      "interpretation": "lexical flags are screening cues; irony/mixed sentiment requires human judgement"
+    },
+    {
+      "id": "sst2:dev.tsv:172",
+      "label": 1,
+      "text": "it seems like i have been waiting my whole life for this movie and now i ca n't wait for the sequel .",
+      "models": {
+        "sst2_bert": {
+          "id": "sst2:dev.tsv:172",
+          "true_label": "1",
+          "pred_label": "0",
+          "positive_probability": "0.10672879219055176",
+          "length": "27",
+          "truncated": "0"
+        },
+        "sst2_gpt2": {
+          "id": "sst2:dev.tsv:172",
+          "true_label": "1",
+          "pred_label": "1",
+          "positive_probability": "0.7735427021980286",
+          "length": "24",
+          "truncated": "0"
+        }
+      },
+      "lexical_flags": {
+        "negation": true,
+        "contrast": false
+      },
+      "interpretation": "lexical flags are screening cues; irony/mixed sentiment requires human judgement"
+    }
+  ]
+}

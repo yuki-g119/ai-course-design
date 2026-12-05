@@ -1,0 +1,17 @@
+{
+  "completed": [
+    "imdb_bert_512",
+    "imdb_gpt2_512",
+    "imdb_bert_headtail256",
+    "imdb_gpt2_headtail256",
+    "sst2_gpt2_mean128",
+    "imdb_gpt2_mean256",
+    "sst2_bert_64",
+    "sst2_gpt2_64"
+  ],
+  "current": null,
+  "failed": {},
+  "all_complete": true,
+  "final_evaluation_performed": false,
+  "updated_utc": "2026-12-04T14:22:01.387109+00:00"
+}

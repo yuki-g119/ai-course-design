@@ -1,0 +1,28 @@
+{
+  "name": "openai-community/gpt2",
+  "class": "GPT2Tokenizer",
+  "special_tokens": {
+    "bos_token": "<|endoftext|>",
+    "eos_token": "<|endoftext|>",
+    "unk_token": "<|endoftext|>"
+  },
+  "empty_input_with_special_tokens": [],
+  "init_kwargs": {
+    "errors": "replace",
+    "unk_token": "<|endoftext|>",
+    "bos_token": "<|endoftext|>",
+    "eos_token": "<|endoftext|>",
+    "pad_token": "None",
+    "add_prefix_space": "False",
+    "model_max_length": "1024",
+    "vocab_file": "F:\\学习\\大三\\人工智能\\weights\\huggingface\\models--openai-community--gpt2\\snapshots\\607a30d783dfa663caf39e06633721c8d4cfcd7e\\vocab.json",
+    "merges_file": "F:\\学习\\大三\\人工智能\\weights\\huggingface\\models--openai-community--gpt2\\snapshots\\607a30d783dfa663caf39e06633721c8d4cfcd7e\\merges.txt",
+    "name_or_path": "openai-community/gpt2",
+    "is_local": "False",
+    "local_files_only": "True",
+    "added_tokens_decoder": "{50256: AddedToken(\"<|endoftext|>\", rstrip=False, lstrip=False, single_word=False, normalized=True, special=True)}",
+    "backend": "tokenizers"
+  },
+  "padding_simulation": "random batches of 16, seed 2026, pad to longest; no multiple-of rounding",
+  "length_policy": "clean text; add_special_tokens=True; GPT2 no manually appended EOS"
+}
