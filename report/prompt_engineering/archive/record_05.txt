@@ -1,0 +1,228 @@
+The user wants me to plan a trip. Let me review what I have from the search results and build a complete itinerary.
+
+Key facts from search:
+Train prices (上海→杭州): 二等座 range ¥47-¥106 depending on station and train type. From 上海虹桥 to 杭州东, G trains around ¥57-87, D trains ¥64-71. From 上海南 to 杭州东 ¥73-86. Fastest ~45min-1h. Note: tickets only bookable within 2026-12-22 to 2027-02-19 window — so May 2027 tickets NOT yet available for booking. This is important to flag.
+Museums:
+   西湖博物馆（杭州西湖博物馆总馆）: 西博馆区 9:00-17:00 (16:30停止入场); 官窑馆区 8:30-16:30; 周二闭馆，遇法定节假日正常开放。Date check: 2027-05-14 is a Friday, 05-15 Saturday, 05-16 Sunday. So no Tuesday closure issue. Good.
+   中国丝绸博物馆: 周二至周日 9:00—17:00 (16:30停止入馆), 周一闭馆, 免费需预约. Address 玉皇山路73-1号.
+   浙江省博物馆之江馆: 周二至周日 9:00-17:00 (16:30停止入馆), 周一闭馆, 个人免预约.
+   杭州博物馆: 9:00-16:30 (16:00停止入馆), 周二闭馆.
+   浙江美术馆: 南山路138号, 周二至周日 9:00-17:00, 周一闭馆.
+   南宋德寿宫遗址博物馆: 周二至周日 9:30-17:00, 周一闭馆, 个人已免预约 (2026年8月21日起).
+Hotels: 湖滨/南山路工作日 600-900, weekend 800-1200. 武林/凤起路 450-700. 滨江/钱江新城 300-450. Note May is peak season (三月下旬到五月初 is旺季) — but 5月14-16 is mid-May, past the 五月初 peak, though Friday/Saturday nights will be higher. Also note 梅雨期 (mid-June-ish) cheaper. Actually 五月 in Hangzhou can be pre-rainy season.
+Budget math: Total 2400 RMB for 2 adults, 2 nights, including round-trip transport, hotel, local transport, tickets, meals.
+
+Let me compute:
+Round trip train: 2 people × 2 directions × ~¥73-87 = roughly ¥290-350. Let's say ¥320 (using 虹桥↔杭州东 G/D 二等座 ~¥73-80 avg). Actually cheapest options: D trains from 上海南 ¥47-60. But schedule matters. Realistic budget: ¥300-350.
+Hotel 2 nights: need ≤ ¥1000 to stay in budget. Options: 三环 滨江/钱江新城 300-450/night → 600-900 for 2 nights. Or 武林 450-700 → but Friday+Saturday nights are weekend-priced, higher. Mid-May Fri/Sat could push 武林 to 600-800/night. Better pick 三环 or economy chain like 汉庭优佳断桥店 / 全季黄龙店. Estimate ¥700-900 for 2 nights.
+Local transport (地铁+公交): ¥100-150 for 3 days for 2 people.
+Tickets: West Lake free, museums free. Possible paid: 雷峰塔 ¥40, 游船 ¥55-70. Keep minimal → ¥0-150.
+Meals: 3 days × 2 people. Budget eating ~¥100-150/day for two → ¥300-450.
+
+Total estimate: 320 + 800 + 120 + 100 + 400 = ¥1740. Comfortably under 2400. Good — there's headroom. Even at upper bounds: 350 + 1000 + 150 + 200 + 500 = ¥2200. Still fits.
+
+Day structure:
+Day 1 (Fri 5/14): Depart Shanghai morning, arrive Hangzhou ~10:00-11:00. Check-in/drop bags. Afternoon: 西湖博物馆 (南山路89号) + 浙江美术馆 nearby + 南山路 walk. Evening: 湖滨步行街, 音乐喷泉.
+Day 2 (Sat 5/15): Full day West Lake walking: 断桥→白堤→孤山→苏堤→花港观鱼→雷峰塔(optional)→夕影亭/长桥公园. Afternoon/evening: 中国丝绸博物馆 (玉皇山路73-1号, near 长桥/雷峰塔) — but closes 17:00, so do silk museum late afternoon before lake sunset? Better: morning 河坊街+南宋御街+德寿宫 (上城区, near 西湖东南), afternoon 西湖步行 south section, evening 武林夜市 or 湖滨.
+
+Let me reorganize geographically:
+西湖博物馆总馆 is at 南山路89号 (west/south side of lake, near 柳浪闻莺).
+中国丝绸博物馆 玉皇山路73-1号 (southeast, near 长桥公园, ~1km from 雷峰塔).
+杭州博物馆 粮道山18号 (吴山脚下, 河坊街旁).
+德寿宫 望江路228号 (near 河坊街, 胡雪岩故居旁).
+浙博之江馆 转塘 (far southwest, needs metro 6号线, ~1h from 西湖) — probably too far/time-consuming; mention as alternative.
+
+Plan:
+Day 1 (Fri): 上海→杭州东/杭州站. Metro to 龙翔桥/定安路. Lunch. 14:00-16:30 西湖博物馆总馆(西博馆区+官窑馆区) — note 官窑馆区 16:00停止入场. Then 南山路 walk, 柳浪闻莺, 湖滨. Dinner 湖滨.
+Actually arrival time: if take 07:00 G205 上海虹桥→07:45 杭州东, then metro 1号线 to 龙翔桥 ~25min, arrive hotel 08:45. Could start earlier with 杭州博物馆+德寿宫+河坊街 on day 1 afternoon, since 杭州博物馆 16:00停止入馆 and it's open Fri. Hmm, but that's a lot.
+
+Let me make a clean geographic split:
+Day 1 (Fri): 吴山/河坊片区 — 杭州博物馆(粮道山18号, 9:00-16:30, 16:00停止入馆, 周二闭馆, 周五开) → 德寿宫(望江路228号, 9:30-17:00) → 河坊街/南宋御街 → 晚上 鼓楼/十五奎巷 小吃. All within 上城区 walking distance. Hotel base near 定安路/龙翔桥 metro.
+Day 2 (Sat): 西湖步行全线 — 断桥残雪→白堤→平湖秋月→孤山(西泠印社)→曲院风荷→苏堤→花港观鱼→(午餐)→雷峰塔(可选门票)→长桥公园→中国丝绸博物馆(玉皇山路73-1号, 9:00-17:00, 16:30停止入馆, 周六开) → 柳浪闻莺 → 湖滨音乐喷泉. That's a long walk (~10km+) plus museum. Maybe split: morning full 北线+苏堤, afternoon 丝绸博物馆 (close 17:00), evening 湖滨. Feasible but tight. Alternatively move 西湖博物馆 to day 2 and 丝绸博物馆 to day 3 morning.
+Day 3 (Sun): must be back in Shanghai by 18:00. Train from 杭州东 takes 45-60min, so depart ~16:30-17:00 latest. Need buffer. Morning: 西湖博物馆总馆 (南山路89号, 9:00-17:00, 16:30停止入场, 周日开) + 浙江美术馆(南山路138号) walk along 南山路. Lunch 南山路/湖滨. 14:00 checkout... wait checkout is morning. 
+
+Better: checkout Sun morning, store luggage at hotel or station. Do 南山路 museums 9:00-13:00, lunch, metro to 杭州东 by 15:00, catch 15:30-16:00 train, arrive Shanghai 16:30-17:00. ✓
+
+So revised:
+Day 1 Fri: 吴山·河坊街·德寿宫·杭州博物馆 + 晚上湖滨/武林夜市
+Day 2 Sat: 西湖大环线步行 (断桥→白堤→孤山→苏堤→花港→雷峰塔→长桥) + 中国丝绸博物馆(傍晚前) + 夜游湖滨
+Day 3 Sun: 西湖博物馆总馆(含南宋官窑馆区) + 浙江美术馆 + 南山路 → 返沪
+
+This matches preferences (West Lake walking + museums) well.
+
+Now verification flags:
+2027年5月的火车票尚未开售 (可售窗口仅到2027-02-19 per source ) → 价格与车次为当前(2026-12)参考，需在12306预售期(通常提前15天)后核验.
+酒店价格为区间估算，非2027-05-14/15实时报价，且5月中旬是否属旺季周末上浮需以平台实时房态核验.
+各馆开放时间来自2026年资料，需行前在官方公众号核验；特别是 西湖博物馆"周二闭馆"与其他馆"周一闭馆"差异，本行程日期为周五-周日，无冲突.
+天气：未获取2027-05预报，无法核验；临近时在气象渠道查询，西湖步行日需备雨具.
+门票：西湖景区、上述博物馆均免费；雷峰塔等收费项目票价本次检索未获官方确认，标注待核验.
+市内交通：地铁单程票价及西湖区间电瓶车/游船价格本次未检索到官方数据，按估算列入.
+
+I should present this cleanly with tables, budget breakdown, verification list, alternatives. No more tools.
+
+Let me write the final answer in Chinese, well organized. Include 口径 summary first.
+
+Budget numbers — let me be careful and label estimates vs verified.
+
+Verified-ish (from search, current-date reference):
+高铁/动车二等座单程：上海虹桥↔杭州东 ¥57–87；上海南↔杭州东 ¥73–86；D字头最低 ¥47–60（）
+住宿区间：湖滨/南山路工作日600–900、周末800–1200；武林/凤起路450–700；滨江/钱江新城300–450（）
+博物馆免费、开放时间（）
+
+Estimates: 市内交通、餐饮、雷峰塔等.
+
+Budget table (2人合计):
+项目   低   高   状态
+
+往返火车二等座   190 (D字头47×2×2=188)   350 (G 87×2×2=348)   参考现价，未开售
+
+住宿2晚(1间)   600 (三环300×2)   1000 (武林周末档)   估算区间
+
+市内交通(地铁/公交)   80   150   估算
+
+门票   0   160 (雷峰塔2人+游船)   西湖及博物馆免费已核验
+
+餐饮(6正餐+简餐)   360   600   估算
+
+合计   1310   2260   低于2400上限
+
+Good, leaves buffer.
+
+Recommend 住 武林/凤起路 or 定安路附近经济型连锁 to balance price and walking access. Actually for West Lake walking, 定安路/龙翔桥 (湖滨) is ideal but pricey on Fri/Sat. Suggest 凤起路/武林 450-700 weekday but Fri/Sat is weekend → maybe 600-800. Alternative: 城站/近江西路 area near 杭州站, cheaper. I'll recommend 地铁1号线沿线（凤起路/定安路外围）or 城站片区, 2晚约 600–900.
+
+Transfers: 杭州东站 → 龙翔桥 地铁1号线 ~25-30min; 杭州站(城站) → 定安路 地铁1号线 1站 ~5min. Since 杭州博物馆/河坊街 near 定安路, arriving at 杭州站 may be better (C403/D trains stop at 杭州). Mention both.
+
+Time buffers noted.
+
+Also note 16日 return constraint: 杭州东末班前往上海方向 plenty; target departure 15:30–16:30.
+
+Add 待确认事项 and 备选 (雨天方案: 浙博之江馆/浙江自然博物院; 若想看运河: 京杭大运河博物馆+拱宸桥 but off-route).
+
+Write it now. Use markdown tables. Reasonably detailed but not bloated.
+
+杭州三日行程（草案 · 条件式交付）
+
+一、口径确认
+项目   内容
+日期   2027-05-14（周五）— 05-16（周日），2 晚 3 天
+
+人数   2 位成人
+
+预算   2400 元总额，含往返大交通＋住宿＋市内交通＋门票＋餐饮
+
+硬约束   16 日 18:00 前回到上海
+
+偏好   西湖步行、博物馆
+
+关键结论   预算可行。测算合计 1310–2260 元，留有缓冲；但存在两项前置风险（见第五节）
+
+⚠️ 首要提示：本次检索到的火车票可售窗口为 2026-12-22 至 2027-02-19，2027 年 5 月 14/16 日的车次与票价目前尚未开售。下文所有交通价格均为当前（2026-12-22 查询）参考价，用于预算框架，不等于届时实价。
+
+二、分日行程表
+
+Day 1｜5月14日（周五）：吴山·河坊街区（全部步行可达）
+时段   地点／活动   转场   费用（2人）   核验状态
+07:00–08:00   上海出发。优选上海虹桥→杭州东 G 字头（如 G205 07:00→07:45）或上海南→杭州 C/D 字头   地铁至车站，预留 40 分钟安检候车   57–87 元/人   参考现价，待开售核验
+
+08:00–09:00   抵杭，地铁 1 号线 杭州东→龙翔桥／定安路（约 25–30 分钟）；酒店寄存行李   地铁   约 4–6 元   票价为估算，待核验
+
+09:30–12:00   杭州博物馆（上城区粮道山 18 号）   定安路站步行约 10 分钟   免费   时间已核验：9:00–16:30，16:00 停止入馆，周二闭馆（周五开放）✅
+
+12:00–13:30   十五奎巷／河坊街午餐   步行 5–8 分钟   约 100–140 元   估算
+
+13:30–15:30   南宋德寿宫遗址博物馆（望江路 228 号）＋胡雪岩故居外观   步行约 12 分钟   免费   时间已核验：周二至周日 9:30–17:00，16:30 停止入馆；2026-08-21 起个人免预约 ✅
+
+15:30–17:30   河坊街—南宋御街漫步，回酒店办理入住   步行   —   —
+
+18:00–20:30   晚餐＋湖滨步行街夜景（可选音乐喷泉）   地铁 1 号线定安路→龙翔桥 1 站，或步行 20 分钟   晚餐 120–180 元   喷泉场次待核验
+
+Day 2｜5月15日（周六）：西湖步行大环线＋丝绸博物馆
+时段   地点／活动   转场   费用（2人）   核验状态
+08:00–08:30   龙翔桥→断桥起点   步行 15 分钟   0   西湖景区免门票 ✅
+
+08:30–11:30   断桥残雪→白堤→平湖秋月→孤山（西泠印社外部）→曲院风荷，约 4–5 km   全程步行   0   —
+
+11:30–12:30   北山街／岳湖一带简餐   步行   90–130 元   估算
+
+12:30–14:30   苏堤春晓→花港观鱼，约 3 km   步行   0   —
+
+14:30–15:00   南屏山／夕照方向步行至长桥   步行约 25 分钟；或换电瓶车   电瓶车票价待核验   —
+
+15:00–16:30   中国丝绸博物馆（玉皇山路 73-1 号）⏰ 务必 16:30 前入馆   长桥公园步行约 10 分钟   免费（需预约）   时间已核验：周二至周日 9:00–17:00，16:30 停止入馆，周一闭馆（周六开放）✅；预约通道以官方公众号为准
+
+17:00–18:00   柳浪闻莺→南山路北行回湖滨   步行 20 分钟   0   —
+
+18:30–20:30   晚餐＋夜游湖滨／武林夜市   步行／地铁 1 站   120–180 元   估算
+
+本日步行量约 12–14 km。若希望减量，可将上午北线改为「断桥→白堤」折返，下午直接打车/公交至丝绸博物馆（转场费待核验）。
+
+Day 3｜5月16日（周日）：南山路博物馆带 → 返沪（18:00 前抵沪）
+时段   地点／活动   转场   费用（2人）   核验状态
+08:30–09:30   退房、行李寄存前台（或携至地铁站寄存柜）   步行   寄存费待核验   —
+
+09:30–12:00   杭州西湖博物馆总馆（南山路 89 号）：西博馆区＋南宋官窑馆区   龙翔桥→南山路步行约 20 分钟   免费   时间已核验（官网 2026-12-12）：西博馆区 9:00–17:00（16:30 停止入场）、官窑馆区 8:30–16:30（16:00 停止入场），周二闭馆（周日开放）✅
+
+12:00–13:00   浙江美术馆（南山路 138 号，同一条街步行 5 分钟）＋午餐   步行   免费／餐 90–130 元   开放时间已核验：周二至周日 9:00–17:00，16:30 停止入馆，凭有效证件入馆，特展可能需预约 ✅
+
+13:30–14:30   取行李，地铁 1 号线 龙翔桥→杭州东（约 25–30 分钟）＋安检   地铁   约 4–5 元   票价估算
+
+15:00–16:00   建议购买 15:30–16:30 区间发车车次，杭州东→上海虹桥（最快 45 分钟，多数 50–65 分钟）   —   57–87 元/人   车次时刻待开售核验
+
+17:00–17:45   抵达上海，早于 18:00 硬约束，留 15–60 分钟余量   地铁   —   —
+
+返程安全垫说明：若坚持更晚班次，17:00 后发车的车次的到达时间普遍落在 17:45–18:30，存在超时风险，不建议作为首选。
+
+三、预算分项与合计
+分项   下限（元）   上限（元）   依据与查询时间
+往返火车（2人×2程，二等座）   190   350   检索于 2026-12-22：上海虹桥↔杭州东 57–87 元；上海南↔杭州东 73–86 元；D 字头低至 47–60 元。2027-05 未开售
+
+住宿（1 间双床／大床 × 2 晚）   600   1000   检索于 2026-12-22 分区行情：滨江/钱江新城 300–450/晚；武林/凤起路 450–700/晚（周五周六上浮三成）；湖滨/南山路 600–900 工作日、800–1200 周末
+
+市内交通（地铁/公交为主）   80   150   估算，单程票价未获官方核验
+
+门票   0   160   西湖景区及所列 5 座场馆均免费（已核验）；上限为加入雷峰塔/游船等付费项的预留，具体票价本次未检索到官方数据
+
+餐饮（3 天，2 人）   360   600   估算，人均每餐 30–50 元档位
+
+合计   1310   2260   均在 2400 元以内
+
+住宿选址建议（控预算关键）：优先地铁 1 号线凤起路／定安路外围或城站（杭州站）片区的经济型连锁（如汉庭优佳断桥店、全季黄龙店一类），2 晚目标 600–900 元；避开湖滨核心与南山路一线，可省 400–600 元，代价是每天多走 15–25 分钟——与你「西湖步行」偏好并不冲突。
+
+四、需要核验的开放时间与价格清单
+
+A. 已由本次检索取得证据、可直接采用的部分
+西湖博物馆总馆各馆区开放时间与「周二闭馆」规则 —— 来源：杭州西湖博物馆官网页面（更新 2026-12-12）。
+中国丝绸博物馆 9:00–17:00、16:30 停止入馆、周一闭馆、免费实名预约 —— 来源：馆方介绍类资料（2026-07-08）及场馆汇总（2026-11-06）。
+杭州博物馆 9:00–16:30、16:00 停止入馆、周二闭馆；浙江美术馆、德寿宫同类规则 —— 来源：2026-11-06 场馆汇总（自述核至 2026 年 11 月）。
+本行程三天为周五、周六、周日，不触发任何一座场馆的周一/周二闭馆日，这是排期的核心依据。
+上海—杭州铁路票价区间与车程 —— 来源：携程/去哪儿票务页（抓取 2026-12-18 至 12-22）。
+
+B. 目前无法核验、必须行前确认的事项
+事项   为何无法确认   核验途径
+2027-05-14 / 05-16 实际车次、余票、票价   铁路预售期外，检索显示可售范围仅至 2027-02-19   预计 2027-04 月下旬起在 12306 核验；返程 16:00 前后车次为重点
+
+2027-05-14/15 两晚房价与房态   现有为分区行情区间，非该日期实时报价；5 月中旬周末是否上浮未知   OTA 平台按日期查询，优先选可免费取消价，行前 3 天复查
+
+各馆是否需要预约、预约放号时间   丝绸博物馆明确「需预约」，西湖博物馆总馆预约要求未在材料中确认   出发前 3–7 天查各馆官方微信公众号/小程序
+
+雷峰塔、西湖游船、景区电瓶车票价   本次检索未获得官方价格   西湖景区官方渠道核验
+
+5 月 14–16 日杭州天气   距今约 5 个月，无可用预报   行前 7 天内查气象部门预报；两个步行日均需备雨具方案
+
+地铁单程票价、行李寄存费、音乐喷泉场次   未纳入本次检索   杭州地铁官方 App／现场公示
+
+五、风险与备选方案
+
+预算风险点集中在住宿。若 5 月中旬仍处春季旺季尾段，湖滨核心周末价（800–1200/晚）会把 2 晚推至 1600–2400 元，单独吃满预算。此时二选一：① 改住凤起路以西或城站片区；② 把 15 日一晚挪到周日晚以外的低价日期（但你已锁定日期，故推荐 ①）。
+雨天替换（Day 2 西湖步行受阻）：改为 浙江省博物馆之江馆（周二至周日 9:00–17:00，16:30 停止入馆，个人免预约，周一闭馆）＋浙江自然博物院杭州馆（9:00–16:00 入馆，需实名预约、可提前 5 天）。注意之江馆位于转塘，从市区乘地铁 6 号线约需 40–60 分钟，会压缩当日时长。
+想增加运河题材：可把 Day 3 上午换成中国京杭大运河博物馆（拱墅区，周二至周日 9:00–16:30，16:00 停止入馆）＋拱宸桥，但该片区偏北，返程去杭州东的转场时间变长，18:00 前抵沪的余量会被吃掉，需谨慎。
+体力分配：Day 2 步行量最大且含博物馆 16:30 入馆截止，若上午走得慢，果断砍掉苏堤南段，直接从北山街公交/打车至长桥，保住丝绸博物馆。
+
+六、待你确认的三项选择
+
+住宿档次取向：A. 控制在 600–900 元/2 晚（位置稍偏，靠地铁） ／ B. 允许到 1200–1600 元（湖滨步行即达，总预算逼近上限）？
+是否加入付费景点（雷峰塔、游船），还是维持全程免费场馆？
+返程是否接受 15:30–16:30 发车（稳妥）？若希望玩到更晚，我可以按 17:00 后车次重排 Day 3，但需承担 18:00 抵沪的风险。
+
+选定后我会把对应时段的转场和餐饮再细化一版。
+

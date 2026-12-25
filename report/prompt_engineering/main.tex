@@ -1,0 +1,113 @@
+\documentclass[UTF8,a4paper,11pt,fontset=fandol,heading=true]{ctexart}
+\usepackage[top=20mm,bottom=20mm,left=22mm,right=22mm]{geometry}
+\usepackage{graphicx,booktabs,tabularx,array,longtable,caption,needspace}
+\usepackage{fvextra,tcolorbox}
+\tcbuselibrary{breakable}
+\usepackage{placeins,fancyhdr,xurl}
+\usepackage[hidelinks]{hyperref}
+\setmonofont{Consolas}[Ligatures=NoCommon,RawFeature={-liga,-clig,-calt}]
+\setCJKmonofont{Microsoft YaHei}
+\definecolor{ink}{HTML}{243948}
+\definecolor{accent}{HTML}{416884}
+\definecolor{soft}{HTML}{F4F7F9}
+\definecolor{linegray}{HTML}{C6D2DB}
+\widowpenalty=10000
+\clubpenalty=10000
+\displaywidowpenalty=10000
+\raggedbottom
+\setlength{\parskip}{.33em}
+\setlength{\parindent}{2em}
+\setlength{\emergencystretch}{2em}
+\setlength{\headheight}{15pt}
+\setlength{\LTpre}{5pt}
+\setlength{\LTpost}{6pt}
+\renewcommand{\arraystretch}{1.13}
+\setcounter{tocdepth}{1}
+\captionsetup{font=small,labelfont=bf,labelsep=quad,skip=5pt}
+\captionsetup[table]{position=above}
+\captionsetup[figure]{position=below}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{accent}人工智能课程设计}
+\fancyhead[R]{\small\color{accent}提示词工程与智能体开发}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\ctexset{section={format=\Large\bfseries\color{ink},beforeskip=1.3ex,afterskip=1ex},
+subsection={format=\large\bfseries\color{ink},beforeskip=1.2ex,afterskip=.6ex}}
+\newcommand{\ReportHead}[1]{\Needspace{4\baselineskip}\subsubsection*{#1}}
+\newcommand{\RecordHead}[1]{\Needspace{5\baselineskip}\subsubsection*{#1}}
+\newcommand{\ReportFigure}[3]{\par\medskip\noindent\begin{minipage}{\linewidth}\centering
+\includegraphics[width=.98\linewidth,height=#3\textheight,keepaspectratio]{#1}
+\captionof{figure}{#2}\end{minipage}\par\medskip}
+\tcbset{reportbox/.style={breakable,colback=soft,colframe=linegray,boxrule=.35pt,
+arc=1mm,left=2mm,right=2mm,top=1mm,bottom=1mm,before skip=4pt,after skip=6pt}}
+\newcommand{\Screenshot}[2]{\begingroup\setlength{\fboxrule}{0.5pt}\setlength{\fboxsep}{0pt}%
+\fcolorbox{linegray}{white}{\includegraphics[width=\dimexpr\linewidth-2\fboxrule\relax,height=#2\textheight,keepaspectratio]{#1}}\endgroup}
+\newcommand{\EvidencePair}[2]{\par\medskip\noindent\begin{minipage}{\linewidth}\centering
+\begin{minipage}[t]{.485\linewidth}\vspace{0pt}\centering
+\Screenshot{#1}{.25}\par\smallskip{\small (a) TP-1.0 优化前：首段外露英文规划草稿}
+\end{minipage}\hfill
+\begin{minipage}[t]{.485\linewidth}\vspace{0pt}\centering
+\Screenshot{#2}{.25}\par\smallskip{\small (b) TP-1.1 优化后：直接输出中文行程草案}
+\end{minipage}
+\captionsetup{type=figure}\caption*{截图 2　T01 同一输入的可见回复开头。界面资料计数无法替代工具调用日志。}
+\end{minipage}\par\medskip}
+\newcommand{\EvidenceFigure}[3]{\par\medskip\noindent\begin{minipage}{\linewidth}\centering
+\Screenshot{#1}{#3}
+\captionsetup{type=figure}\caption*{#2}\end{minipage}\par\medskip}
+\newcommand{\PromptBox}[1]{\begin{tcolorbox}[reportbox]
+\VerbatimInput[fontsize=\small,breaklines,breakanywhere,breakanywheresymbolpre={},breaksymbolleft={},breaksymbolright={},tabsize=4]{#1}
+\end{tcolorbox}}
+\newfontfamily\ArchiveSymbols{Segoe UI Symbol}
+\newcommand{\RawBox}[1]{\begin{tcolorbox}[reportbox]
+\VerbatimInput[formatcom=\ArchiveSymbols,fontsize=\footnotesize,baselinestretch=1.02,breaklines,breakanywhere,breakanywheresymbolpre={},breaksymbolleft={},breaksymbolright={},tabsize=4]{#1}
+\end{tcolorbox}}
+\hypersetup{pdftitle={人工智能课程设计：大语言模型时代的提示词工程与智能体开发},pdfauthor={2452983 谷俐}}
+\begin{document}
+\thispagestyle{empty}
+\vspace*{18mm}
+{\noindent\large\bfseries\color{accent}人工智能课程设计\par}
+\vspace{4mm}
+{\color{accent}\noindent\rule{\linewidth}{.8pt}}
+\vspace{9mm}
+{\noindent\LARGE\bfseries\color{ink}大语言模型时代的\\[2mm]提示词工程与智能体开发\par}
+\vspace{6mm}
+{\noindent\large 基础提示词优化、旅游规划智能体同集回归\\[1mm]与企业销售职责分工\par}
+\vspace{8mm}
+{\noindent\large 2452983 谷俐\par}
+\vspace{15mm}
+{\noindent\large\bfseries 摘要\par}
+本报告完成三项实践：比较“介绍人工智能”的三版基础提示词，设计并测试只读旅游规划智能体，划分企业销售数据查询中的模型、工具、程序与人工职责。基础提示词从简短请求递进到六要素结构，实测显示加入受众和完成标准可使交付内容更便于逐项核查，同时保留格式及证据方面的细微不足。
+
+在千问网页版快速模式下，使用 Qwen3.8-Flash 对五个固定旅游用例进行两轮测试。TP-1.0 通过 3/5、部分通过 2/5，TP-1.1 通过 1/5、部分通过 4/5。回归捕获了正常行程的草稿外露修复和预算复算改善，也发现缺参追问、异常降级、预算完整性及输出格式的退化。网页搜索不可控，缺少独立工具调用日志，三次独立重复的稳定性验证尚未进行。报告据此提出工具隔离、预算复算和输出 Schema 校验。
+
+\vspace{5mm}
+\noindent\textbf{关键词}\quad 提示词工程；智能体；同集回归；预算复算；权限边界
+\vspace{4mm}
+\begin{tcolorbox}[reportbox,colback=black!3]
+\noindent\small\textbf{网页端实验与解释边界}\quad 平台可能触发隐式检索，缺少逐次工具调用日志。两轮各用例均为单次观察，三次独立重复的稳定性验证待复测。
+\end{tcolorbox}
+
+\clearpage
+{\small\setlength{\parskip}{0pt}\tableofcontents}
+\vspace{1mm}
+\ReportHead{阅读与评分索引}
+\input{reading_index.tex}
+\clearpage
+\input{body.tex}
+
+\FloatBarrier
+\section*{参考文献与本地证据来源}
+\addcontentsline{toc}{section}{参考文献与本地证据来源}
+\begin{enumerate}\small
+\item 《大语言模型时代的提示词工程与智能体开发——从基础提示词设计到智能体系统指令设计》，本科教学讲义。第 2–7 部分及第 10.2–10.5 节为设计、评估和评分依据。
+\item 本地事实底稿：《提示词工程与智能体开发\_课后实践一二三\_定稿》。原始测录对应 \textnormal{实测记录.txt} 与 \nolinkurl{tp_1_1.md}，两轮模型输出完整转存于附录 A。
+\item 本地网页截图：千问环境、TP-1.1 T02 完整回复、TP-1.0 T01 开头、TP-1.1 T01 开头。原图随本报告保存在 \nolinkurl{figures/}。
+\end{enumerate}
+
+\clearpage
+\appendix
+\section{原始实测环境与模型输出存档}
+本附录记录可见原始文本。提示词输出中的事实断言、预算及来源均属于模型答复，正文判定给出其证据与限制。第二轮环境字段 \texttt{top\_p} 的 Markdown 转义已移除。PDF 同时附带 15 份 UTF-8 文本存档，保留所有原始字符和空格。
+\input{appendix.tex}
+\end{document}
