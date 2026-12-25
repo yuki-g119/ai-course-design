@@ -1,0 +1,11 @@
+# 构造对话消息并检查在线调用权限与计费上界
+turns = self.prepare(row,q,examples)
+cfg = self.cfg
+if self.transport is post and not cfg['live']:
+    raise PermissionError('Offline')
+cap = point_cap(cfg)
+# 组装 API 请求体并计算规范 JSON 摘要，用于幂等去重与事后核验
+body = dict(**cfg['parameters'], model=cfg['model'], messages=turns)
+meta = dict(id=row['id'], model=cfg['model'], prompt=q, config_sha=sha(canonical(cfg)),
+            request_sha=sha(canonical(body)))
+key = sha(canonical(meta))

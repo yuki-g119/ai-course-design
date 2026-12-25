@@ -1,0 +1,16 @@
+{
+  "model": "Qwen4-35B-A3B",
+  "choices": [
+    {
+      "message": {
+        "content": "{\"label\":0}"
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 460,
+    "completion_tokens": 6,
+    "total_tokens": 466
+  }
+}

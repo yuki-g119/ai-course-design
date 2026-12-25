@@ -1,0 +1,15 @@
+user   {"review": "This is a movie that is bad in every imaginable way. Sure we like to know what happened 12 years from the last movie, and it works on some level. But the new characters are just not interesting. Baby Melody is hideously horrible! Alas, while the logic that humans can't stay underwater forever is maintained, other basic physical logic are ignored. It's chilly if you don't have cold weather garments if you're in the Arctic. I don't know why most comments here Return of Jafar rates worse, I thought this one is more horrible."}
+
+assistant   0
+
+user   {"review": "Quite possibly the worst movie that I have ever seen. When has Hollywood ever made a successful movie that attacked Republicans? Why don't they learn. The Dixie chicks haven't. These Lefties live in their own elite bubble interacting among themselves; oblivious to the fact that most of America is much further right than they are. The best Hollywood productions are not partisan and are rarely political at all. Dan Akroyd's imitation of Cheney was bad. I would have thought Cussack could have landed better movies. It wasn't funny."}
+
+assistant   0
+
+user   {"review": "I remember this show as it became a regular viewing on a Saturday evening. Sabrina is a young girl who moves in with her aunts who as it turns out are witches and she is one to. So Sabrina must learn how to control hr powers and use them effectively. She also must deal with school a vicious rival named Libby, her ditsy best friend and boyfriend Harvey Kinkle... The show was funny and entertaining. It kept Saturday evenings entertaining for a 10 year old boy..and made him laugh out loud...And flirt with 'Libby'...."}
+
+assistant   1
+
+user   {"review": "Thank the Lord for Martin Scorsese, and his love of the movies. This is the perfect introduction into the mind of the most talented American artist working in cinema today, and I couldn't recommend it more. I was enthralled through the whole thing and you will be too. Just relax and let him take you on a ride through his world, you'll love it."}
+
+assistant   1

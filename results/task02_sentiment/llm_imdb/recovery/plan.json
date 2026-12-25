@@ -1,0 +1,49 @@
+{
+  "created": "2026-12-25T18:24:04.331690",
+  "seal": "5518c7dce7909c728b6833dde108a80198c2696f8b449884c78b48bbc6360ecb",
+  "cfg": {
+    "endpoint": "https://agi.tongji.edu.cn/v1/chat/completions",
+    "model": "Qwen4-35B-A3B",
+    "parameters": {
+      "temperature": 0,
+      "stream": false,
+      "reasoning_effort": "none",
+      "max_tokens": 32
+    },
+    "timeout_s": 90,
+    "rpm": 480,
+    "concurrency": 1,
+    "retries": 0,
+    "live": true,
+    "max_requests": 4,
+    "max_points": 0,
+    "input_points_per_million": 0,
+    "output_points_per_million": 0,
+    "max_billed_input_tokens": 1048576,
+    "max_billed_output_tokens": 32,
+    "version": "imdb-en-v2"
+  },
+  "requests": [
+    [
+      1,
+      "Q2",
+      "e9886ac46e42c909ef8f44cae6041af2a6e60652ba0f4110de7dd936cf9f52f9"
+    ],
+    [
+      92,
+      "Q2",
+      "53f09a021adb4c93eb6c522de5affd02c9ca9b7fc8d50aa2e5ea7525237fd3ca"
+    ],
+    [
+      131,
+      "Q1",
+      "500a2bc94f20604788a272165ae40031950595cdf9705f255b19d926701b7111"
+    ],
+    [
+      162,
+      "Q2",
+      "54f92e36e892dda419febdc53d67a82ad5c703dd3f014963b7b15965671222c8"
+    ]
+  ],
+  "rule": "One replay per missing label; accept strict valid output regardless of correctness"
+}

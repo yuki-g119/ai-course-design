@@ -1,0 +1,62 @@
+{
+  "api_calls": 0,
+  "config_sha256": {
+    "prompts/base.txt": "ded87d41654efdddfbeb43cae59644d080714910b26ad26288b67946e85643b3",
+    "prompts/formats.json": "3d347c6a4504efc7602e396f7d8603237aa1b9cc583e01f9a8aeed4d102ea693",
+    "prompts/structured.txt": "11f5c215c58ceb0708fb6916a10d3fca2b865f666eb8b93f51a90da225c39a3b",
+    "protocol.yaml": "aca11048484268503985ef788bac77991954bdbe1c1835b80fb214a13122b819",
+    "providers.yaml": "c7801f57c5cafc2bea36d3e64608dd0c1fd4a9fd97f9846270a19626cccd3e11"
+  },
+  "corpus_sha256": "14a1a1362b9ed9e3a2a0c095447523d1c714b91b50bbb52ebc3ec9f375501290",
+  "development": 10,
+  "example_words": [
+    94,
+    88,
+    94,
+    64
+  ],
+  "examples_counts": {
+    "0": 2,
+    "1": 2
+  },
+  "files_sha256": {
+    "Q1": "217762c7eb07d74c22208eeaf4335dca54690afb5adcc99fce7dd286f0820fed",
+    "Q2": "c0b4f48de7bd932ec443d7e439dab866f663a387e79169446f94b5923bdbdd76",
+    "Q3": "a6a590d5469b9be41dd38b21f3bdca8173df2430f06e29e836e1997181347273",
+    "Q4": "47532c708c97aeb35758e132e8cedcdc85ea15735f3a12211c1adb438608c58b",
+    "development": "636e0ba51dbd3a028f0bf84b3aae7d57b05185daa1d5349f032d10ced412c41a",
+    "evaluation": "345543135521f34cb35a674a8a913edbadb779e252230f82948775ff49dd2d8e",
+    "examples": "5375137b2d744bfc4427993b3fb9e42c1febe3b2ffa32fe01a736f4b80553391"
+  },
+  "population": {
+    "count": 25000,
+    "max_words": 2235,
+    "mean_words": 226.25,
+    "over512": 1741,
+    "p50_p90_p95_p99": [
+      170.0,
+      439.0,
+      576.0,
+      889.0199999999968
+    ]
+  },
+  "sample": {
+    "count": 1000,
+    "max_words": 998,
+    "mean_words": 224.88,
+    "over512": 61,
+    "p50_p90_p95_p99": [
+      171.5,
+      430.1,
+      559.05,
+      844.7599999999993
+    ]
+  },
+  "sample_counts": {
+    "0": 500,
+    "1": 500
+  },
+  "sample_unique_texts": 999,
+  "seed": 2026,
+  "split_overlap": 0
+}

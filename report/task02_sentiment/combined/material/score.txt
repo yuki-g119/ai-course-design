@@ -1,0 +1,17 @@
+from sklearn.metrics import classification_report, confusion_matrix
+
+
+def score(truth, predictions):
+    # 校验样本 ID 集合，防止键缺失或跨集污染
+    if not truth or not set(predictions).issubset(truth):
+        raise ValueError('Unexpected IDs')
+    # 仅保留合规标签 0/1；端到端准确率始终以全量计划样本数为分母
+    valid = [(y,predictions[k]) for k,y in truth.items() if predictions.get(k) in (0,1)]
+    result = dict(planned=len(truth), valid=len(valid), coverage=len(valid)/len(truth),
+                  end_to_end_accuracy=sum(y==p for y,p in valid)/len(truth))
+    if valid:
+        # 有效集上计算逐类指标与混淆矩阵
+        y,p = zip(*valid)
+        result['valid_report'] = classification_report(y,p,labels=[0,1],output_dict=True,zero_division=0)
+        result['valid_confusion'] = confusion_matrix(y,p,labels=[0,1]).tolist()
+    return result

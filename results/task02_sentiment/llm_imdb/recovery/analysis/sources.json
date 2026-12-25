@@ -1,0 +1,32 @@
+{
+  "baselines": {
+    "imdb_tfidf_lr": "1e31062788b930ab464b69c317fc5aba50b2f1421db42c3691ec3e7d3d5b03fc",
+    "imdb_bert_512": "958b654d5c696b6c9581a3bc1d2eac32a459ef4b14263abe12360b3f70572e16",
+    "imdb_gpt2_512": "7f29bfff49c3871fe57a758c9aa2f9700e77db3b3d7cd9865ef134a8969a5d87"
+  },
+  "collection": {
+    "files": {
+      "Q1": "4c24c5cb200a4882147b9dd78352d173701e528e4e8f0c19af14ef7d76b623e2",
+      "Q2": "d53baaca96be3f5de81ae456fa47d5bb61e7122b82a42a08d2719588bcc0d393",
+      "Q3": "cd9aeee953e34fcf8a07ec6000546ecf48047e7d4b146e65612db29b5d3c3836",
+      "Q4": "0ad2e1f046bec15876e59e295439649c877020969a0aee32ecb0302493e10b61"
+    },
+    "seal": "5518c7dce7909c728b6833dde108a80198c2696f8b449884c78b48bbc6360ecb",
+    "totals": {
+      "input_tokens": 2131872,
+      "missing_usage": 1,
+      "output_tokens": 16088,
+      "requests": 4000,
+      "reserved_points": "0"
+    }
+  },
+  "bootstrap": 10000,
+  "seed": 2026,
+  "rules": {
+    "negation": "\\b(?:not|never|no|neither)\\b|n't\\b",
+    "contrast": "\\b(?:but|however|although|yet)\\b",
+    "irony_hint": "\\b(?:sarcasm|sarcastic|ironic|ironically|yeah right)\\b",
+    "mixed_hint": "^(?=.*\\b(?:good|great|excellent|love)\\b)(?=.*\\b(?:bad|poor|awful|terrible|hate)\\b)",
+    "late_contrast": "\\b(?:but|however|yet|ultimately|in the end)\\b"
+  }
+}

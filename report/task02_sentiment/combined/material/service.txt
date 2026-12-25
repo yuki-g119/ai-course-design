@@ -1,0 +1,27 @@
+class Engine:
+    """双模型常驻 GPU 推理引擎（FP32 + SDPA + 右侧动态填充 + 互斥锁串行访问）。"""
+    def __init__(self):
+        self.lock=Lock()
+        self.models={}
+        for name,e in verified().items():
+            path=ROOT/e['checkpoint']
+            tok=AutoTokenizer.from_pretrained(str(path),local_files_only=True)
+            # 统一右侧填充与右侧截断，与训练/最终评价口径一致
+            tok.padding_side='right'
+            tok.truncation_side='right'
+            if name=='gpt2':
+                # GPT-2 无原生 pad_token，显式复用 EOS 并靠 attention_mask 定位末有效 token
+                tok.pad_token=tok.eos_token
+            net=build(name,tok,offline=True,checkpoint=path,pooling=e['pooling'],
+                      attention='sdpa').float().cuda().eval()
+            self.models[name]=(tok,net)
+
+    @torch.inference_mode()
+    def predict(self,name,texts):
+        """线程安全推理：返回模型名、二分类标签（0/1）及正面类别概率。"""
+        with self.lock:
+            tok,net=self.models[name]
+            tokens=tok(texts,padding=True,truncation=True,max_length=512,return_tensors='pt')
+            logits=net(**tokens.to('cuda')).logits
+            probs=logits.softmax(-1)[:,1].cpu().tolist()
+            return [dict(model=name,label=int(p>=.5),positive_probability=p) for p in probs]

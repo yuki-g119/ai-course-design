@@ -1,0 +1,9 @@
+def revised(q, text, shots):
+    # 生成基础消息轮次；对 JSON 方案追加裸对象约束以消除 Markdown 围栏
+    turns = messages(q,text,shots)
+    if q in ('Q3','Q4'):
+        turns[0]['content'] += (
+            '\nYour entire response must be exactly one of these two raw strings: '
+            '{"label":0} or {"label":1}. Start with { and end with }. '
+            'Never use backticks, Markdown code fences, or a language tag.')
+    return turns

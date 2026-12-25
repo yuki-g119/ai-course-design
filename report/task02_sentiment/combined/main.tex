@@ -1,0 +1,344 @@
+\documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
+\usepackage[margin=2.25cm,headheight=15pt]{geometry}
+\usepackage{graphicx,booktabs,amsmath,float,caption,needspace,array,tocloft,xcolor,fvextra,fancyhdr}
+\usepackage[section]{placeins}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={基于大语言模型 API 与本地微调模型的情感分类对比研究},pdfauthor={2452983 谷俐}}
+\definecolor{ink}{HTML}{203D5B}\definecolor{sea}{HTML}{086C66}
+\definecolor{quiet}{HTML}{54697B}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{quiet}同济大学\quad 人工智能课程设计}
+\fancyhead[R]{\small\color{quiet}任务二综合报告\quad 情感分类三范式研究}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\ctexset{section={format=\Large\bfseries\color{ink}\raggedright,beforeskip=0pt,afterskip=10pt},subsection={format=\large\bfseries\color{ink}\raggedright,beforeskip=10pt,afterskip=4pt}}
+\raggedbottom\widowpenalty=10000\clubpenalty=10000\displaywidowpenalty=10000
+\linespread{1.16}\setlength{\parindent}{2em}\setlength{\parskip}{3.5pt}
+\setlength{\emergencystretch}{2em}\renewcommand{\arraystretch}{1.18}
+\setlength{\intextsep}{7pt}\captionsetup{font=small,labelsep=quad,skip=4pt}
+\captionsetup[table]{position=top}
+\setlength{\cftsecnumwidth}{2em}\setcounter{tocdepth}{1}
+\setlength{\cftbeforesecskip}{6pt}
+\newcommand{\page}{\FloatBarrier\clearpage}
+\newcommand{\para}[1]{\begin{samepage}#1\par\end{samepage}}
+\newcommand{\sub}[1]{\Needspace{6\baselineskip}\subsection{#1}}
+\newcommand{\lead}[1]{\noindent{\color{sea}\bfseries #1}\par}
+\newcommand{\pic}[3]{\begin{figure}[H]\centering\includegraphics[width=#1\linewidth]{material/#2.png}\caption{#3}\end{figure}}
+\newcommand{\tab}[4]{\begin{table}[H]\centering\small\caption{#1}\begin{tabular}{#2}\toprule #3\\\midrule #4\bottomrule\end{tabular}\end{table}}
+\newcommand{\code}[1]{\VerbatimInput[fontsize=\footnotesize,baselinestretch=1.03,breaklines=true,breakanywhere=true,frame=single,framesep=4pt,rulecolor=\color{quiet}]{material/#1.txt}}
+\newcommand{\eng}[1]{\begingroup\VerbatimInput[fontsize=\footnotesize,baselinestretch=1.10,breaklines=true,breakautoindent=false,breaksymbolleft={},frame=leftline,framesep=7pt,rulecolor=\color{sea}]{material/#1.txt}\endgroup}
+\makeatletter\let\rawinput\@@input\makeatother
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\color{sea}\small 同济大学\quad 智能制造工程专业\qquad 人工智能课程设计（任务二）}\\[12pt]
+{\LARGE\bfseries\color{ink}基于大语言模型 API 与本地微调模型的情感分类对比研究}\\[7pt]
+{\large 传统机器学习、BERT/GPT-2 本地微调部署与大模型提示词学习的综合实验}\\[10pt]
+{\large 2452983\quad 谷俐}
+\end{center}
+\begin{abstract}
+围绕自然语言处理情感分类任务，本文构建并比较了三种典型技术范式：传统机器学习基线（TF-IDF + Logistic Regression）、预训练语言模型本地监督微调（BERT 与 GPT-2）以及通过脚本调用大语言模型 API 的提示词学习（同济大学人工智能服务平台 Qwen4-35B-A3B）。首先在 SST-2 与 IMDB 语料上完成数据审计、防泄漏隔离、4 组核心微调与 8 组长度/池化消融，并在官方全量集完成 10 个冻结模型评测与 PCA 特征投影、词级遮挡敏感性、注意力热力图可解释性分析；随后在固定 1,000 条 IMDB 英文影评子集上设计并运行 4 版提示词脚本（Q1 零样本、Q2 四示例、Q3 结构化 JSON、Q4 基础 JSON）。首轮 4,000 次 API 请求取得 3,996 个有效标签（99.90\%），对 4 条缺失项单次幂等补跑后全部恢复且均判对，首轮与补跑双口径分列。结果表明，结构化 JSON 提示（Q3）端到端准确率达 95.90\%，显著高于同集上的本地微调 BERT（93.20\%, Holm $p=0.0053$）与 GPT-2（93.10\%, Holm $p=0.0106$）；基础 JSON 约束（Q4, 95.30\%）已消除大部分负面误判。最后将本地冻结模型封装为 FastAPI 推理服务，完成 384 次标签一致性验证与动态填充吞吐量实测，形成从模型训练、API 工程化到部署选型的完整闭环。
+\end{abstract}
+\noindent\small\textbf{关键词}\quad 情感分类；大语言模型 API；提示词工程；BERT/GPT-2 微调；可解释性可视化；FastAPI\normalsize
+\begingroup\small\setlength{\parskip}{0pt}\tableofcontents\endgroup
+\vfill
+\noindent{\small\color{quiet}阅读导引\quad 本地微调与可视化提高项见第 3 节，云端 API 工程与提示词结果见第 4--6 节，带注释核心代码与真实返回见附录 A--B。}
+\page
+
+\section{研究问题、三范式设计与实验总览}
+\lead{从本地微调白盒模型到云端大模型 API：准确度、工程成本与可解释性如何权衡？}
+\para{本课程任务二要求综合掌握自然语言处理情感分类的两种核心路径：一方面使用 BERT、GPT-2 等预训练模型在本地完成微调、长度消融与可解释性分析；另一方面通过脚本调用大语言模型 API 完成 IMDB 英文影评分类，并在统一评测协议下开展严谨对比。}
+\sub{全任务工作量与实验矩阵}
+\para{为全面评估不同范式的真实能力，本文构建了覆盖数据治理、本地微调、云端 API 调用、配对统计检验与本地接口封装的完整实验链路（表 1）。}
+\begingroup\renewcommand{\arraystretch}{1.02}\setlength{\intextsep}{4pt}
+\tab{任务二全链路实验矩阵总览}{ll>{\raggedright\arraybackslash}p{6.8cm}}{实验模块 & 覆盖规模 & 核心方法与交付产物}{
+语料审计与防泄漏 & SST-2 + IMDB & 清洗、精确去重、跨集零重叠隔离、5-gram 近重复抽样审计\\
+本地监督微调 & 4 核心 + 8 消融 & BERT / GPT-2（64--512、首尾拼接、mean pooling）与 TF-IDF 基线\\
+全量官方集评测 & 10 个冻结模型 & SST-2 dev（872）、IMDB test（25,000）及 SST-2 test（1,821）预测\\
+可解释性可视化 & 3 类白盒图 & 分类头 PCA 特征投影、词级遮挡敏感性、BERT/GPT-2 注意力热力图\\
+云端 API 分类 & 4 提示 × 1,000 条 & 同济 Qwen4-35B-A3B，首轮 4,000 次 + 4 次补跑，SQLite 全量留痕\\
+配对统计与错例 & 21 对比较 & 按文聚类 Bootstrap（10,000 次）、McNemar/Holm 检验与错例剖析\\
+本地部署与基准 & 36 基准 + 384 校验 & FP32/BF16 GPU/CPU 基准 + FastAPI 一致性与动态填充吞吐实测\\}
+\sub{三范式对比维度与评价口径边界}
+\tab{七组跨范式同集对照的学习方式与可见上下文}{lll>{\raggedright\arraybackslash}p{5.8cm}}{编号 & 方法 & 监督方式 & 单次评价时可见的影评范围}{
+B0 & TF-IDF + LR & 内部训练标签 & 全文中进入词表的词及二元词组\\
+B1 & BERT 512 & 本地监督微调 & 开头至多 512 个子词（含特殊符号）\\
+B2 & GPT-2 512 & 本地监督微调 & 开头至多 512 个子词（因果掩码末有效位）\\
+Q1 & 基础零样本 & 云端无示例 & 完整清洗文本\\
+Q2 & 四示例 & 云端固定示例 & 完整清洗文本及 4 轮训练集示例\\
+Q3 & 结构化 JSON & 云端无示例 & 完整清洗文本（六要素语义指引 + 裸 JSON）\\
+Q4 & 基础 JSON & 云端无示例 & 完整清洗文本（基础说明 + 裸 JSON）\\}
+\endgroup
+\para{\textbf{评价口径说明。}第 3 节报告本地模型在官方全量集（SST-2 872 条、IMDB 25,000 条）上的表现；第 5--7 节在固定 1,000 条 IMDB 子集上按 ID 对齐全部七组方法做逐条配对比较。}
+\page
+
+\section{语料审计、清洗与防泄漏}
+\sub{双语料清洗与开发/评测隔离}
+\para{原始语料保持只读。加工数据为每条样本保存稳定 ID、原文、清洗文本、标签及 SHA-256 摘要（清洗版本 \texttt{sentiment-clean-v1}）。SST-2 仅去除首尾空白；IMDB 解析 HTML 换行、解码实体并归一化冗余空白，保留否定词、标点与原始词序。文件名评分与目录标签仅用于本地核对，模型输入仅包含清洗后的英文正文。}
+\tab{SST-2 与 IMDB 语料审计、去重与划分结果}{lrrrrrr}{语料 & 原始训练 & 开发去重 & 冲突/重叠剔除 & 内部训练 & 内部验证 & 官方最终集}{
+SST-2 & 67,349 & 366 & 10（冲突） & 60,275 & 6,698 & 872（dev）\\
+IMDB & 25,000 & 98 & 123（重叠） & 22,301 & 2,478 & 25,000（test）\\}
+\para{IMDB 的 50,000 条无监督影评全部排除。开发侧去重后满足 $25{,}000-98-123=22{,}301+2{,}478$，清洗文本哈希在内部训练、内部验证与官方最终集三者之间的交集均为零。另以固定种子 2026 各抽取 500 条查询完成字符 5-gram 近重复抽样审计（余弦阈值 0.8），SST-2 与 IMDB 分别检出 993 条与 9 条候选，完整保留官方测试集原貌。}
+\sub{固定 1,000 条 IMDB 配对子集抽样}
+\para{云端 API 实验以种子 2026 将 \texttt{[2026, 用途, ID]} 序列化后计算 SHA-256，在 IMDB 官方测试集正负两类中按哈希升序各取前 500 条，再合并排序得到 1,000 个固定 ID。抽样过程完全独立于历史预测，避免选择偏差。本地基线 B0、B1、B2 直接按 ID 从冻结的历史预测文件中提取并复核真值，不再重新训练。}
+\tab{IMDB 官方测试集与固定子集的空白分词长度分布}{lrrrrr}{样本范围 & 均值 & 中位数（P50） & P95 & 最大值 & 超过 512 词}{
+官方测试集（25,000 条） & 226.25 & 170.0 & 576.00 & 2,235 & 1,741（6.96\%）\\
+固定子集（1,000 条） & 224.88 & 171.5 & 559.05 & 998 & 61（6.10\%）\\}
+\para{子集均值与中位数均贴近母集，但未覆盖母集中超过 1,000 词的极长尾部。1,000 个独立 ID 对应 999 篇不同清洗文本（含一对文本相同的负面影评）。为与逐 ID 评价口径保持一致，保留全部 1,000 条记录；第 6 节配对 Bootstrap 区间估计时则以清洗文本哈希为簇，将该对同文记录绑定重采样。}
+\para{云端开发与提示词格式调试均在内部验证集（10 条固定样本）与内部训练集（4 条示例）上完成，与官方测试子集保持严格隔离。}
+\page
+
+\section{本地预训练模型微调、消融与可解释性分析}
+\sub{微调协议、8GB 显存适配与核心消融}
+\para{本地微调在 Windows、Python 3.10、PyTorch 2.12+cu126 与 RTX 4060 Laptop GPU（8,187.5 MiB）上完成。BERT 采用标准 pooled 表示分类头；GPT-2 保持因果注意力掩码不变，显式复用 EOS 为 pad，采用右侧动态填充并按注意力掩码读取最后有效 token 表示。训练统一使用 AdamW、10\% 线性预热、有效批量 16、种子 2026 与 BF16 混合精度（前期探测发现 FP16 出现非有限梯度，故采用原生支持的 BF16），每轮以 FP32 在内部验证集按 Macro-F1 择优保存。}
+\begingroup\renewcommand{\arraystretch}{1.04}
+\tab{8 组本地独立消融实验（内部验证集）。差值为相对对应 256/128 核心方案的 Macro-F1 增量}{lrrrrr}{方案编号 & 验证准确率 & 验证 Macro-F1 & 相对核心差值 & 最优轮次 & 耗时（分）}{\rawinput material/local_ablation.tex }
+\para{在长影评 IMDB 上，将输入预算从 256 扩至 512 后，BERT 与 GPT-2 的验证 Macro-F1 分别提升 +0.01413 与 +0.01856；固定 256 预算下的首尾拼接（I-BHT/I-GHT）同样带来 +0.01091 与 +0.01694 的收益，印证长影评关键线索常在结尾。GPT-2 的 mean pooling 未呈现跨语料一致优势，故代表模型保留末有效位 512 方案（I-B512、I-G512）与短句 128 方案（S-B128、S-G128）。}
+\sub{冻结方案后的官方全量集最终评价}
+\tab{10 个冻结本地模型在官方最终集上的表现（S/I 表示 SST-2/IMDB，TF 为 TF-IDF + LR）}{lrrrr}{模型编号 & 官方样本数 & 准确率 & Macro-F1 & 角色}{\rawinput material/local_final.tex }
+\endgroup
+\para{在 25,000 条 IMDB 官方测试集上，BERT 512（94.01\%）与 GPT-2 512（93.74\%）显著领先 TF-IDF + LR（89.68\%），256 首尾拼接亦达 93.82\% / 93.57\%。全部 10 个模型权重与预测均已由 SHA-256 锁定，后续同集对比直接按 ID 提取。}
+\page
+
+\sub{长文本截断效应与特征空间可视化（提高项 1）}
+\para{为量化本地 Transformer 模型的序列长度瓶颈，按各模型真实 tokenizer 长度以 256 token 为界划分 IMDB 25,000 条官方测试集。图 1 显示：在超过 256 token 的长影评组（BERT 10,027 条、GPT-2 9,602 条）中，仅保留开头 256 token 的准确率骤降至 89.23\% 与 88.29\%，而首尾拼接 256 将其拉升至 92.70\% / 92.31\%，512 预算进一步升至 93.37\% / 93.13\%。即使在 512 预算下，两模型仍有约 3,000 条影评被截断，这为第 5 节引入“全文可见”的云端大模型 API 提供了直接动机。}
+\pic{.86}{local_imdb_length}{IMDB 官方测试集（25,000 条）上不同输入预算与截断策略的分桶准确率对比。}
+\para{为直观审视微调后模型学到的语义表示，对 IMDB 512 代表模型在官方测试集上的分类头输入特征执行主成分分析（PCA）。图 2 表明，两类影评在第一主成分方向上已形成清晰分离：BERT 512 前两主成分累计解释方差达 97.67\%（PC1 占 95.67\%），GPT-2 512 达 99.38\%（PC1 占 98.88\%），高维特征中的局部交叠区则对应语义混合的难分样本。}
+\pic{1}{local_pca_pair}{特征可视化：IMDB 微调 BERT 512（左）与 GPT-2 512（右）分类头输入表示的二维 PCA 投影。}
+\page
+
+\sub{词级特征重要性与注意力分布可视化（提高项 2、3）}
+\para{在特征空间宏观可视化之外，进一步对固定规则选出的代表性影评开展两类局部白盒审计：一是\textbf{按词遮挡敏感性（特征重要性）}，每次删除完整空白词跨度后重新分词推理，观测正面预测概率变化 $\Delta P(y=1)$；二是\textbf{注意力分布热力图（Transformer 对应 CAM）}，展示各 token 对之间的注意力权重分配。}
+\pic{1}{local_occlusion_pair}{特征重要性可视化：IMDB 固定错例上 BERT 512（左）与 GPT-2 512（右）按词遮挡的正类概率变化。}
+\para{图 3 展示了遮挡不同词跨度对输出概率的扰动幅度。可以发现，微调模型不仅对显式情感词高度敏感，对转折词与句法限定词等语境衔接词也存在较强响应，清晰刻画了模型决策所依赖的局部关键词线索。}
+\pic{1}{local_attention_pair}{注意力可视化：IMDB 固定样本上 BERT 512 双向注意力（左）与 GPT-2 512 因果掩码注意力（右）。}
+\para{图 4 直观印证了两种架构的结构差异：BERT 的双向编码允许每个位置同时关注上下文两侧，而 GPT-2 严格遵守下三角因果掩码（右上三角权重为零），只能从左至右聚合信息并在末有效 token 处汇总分类表示。值得指出的是，此类特征、遮挡与注意力审计仅适用于\textbf{本地白盒微调模型}；进入第 4 节的云端 API 范式后，模型参数与中间激活不可见，审计重心相应转向提示词消融、输出格式合规性与统计配对检验。}
+\page
+
+\section{大语言模型 API 工程架构与提示词开发}
+\lead{如何用工程化脚本把大语言模型 API 变成可审计、可断点恢复、防误计费的评测系统？}
+\para{云端路径通过同济大学人工智能服务平台接口 \url{https://agi.tongji.edu.cn/v1/chat/completions} 发起请求，本地路径由 FastAPI 封装已冻结的 BERT 与 GPT-2 检查点。图 5 给出两条路径的系统架构：云端只返回经严格校验的二分类标签或失败状态，本地服务额外返回正面类别概率。}
+\pic{1}{architecture}{系统架构可视化：云端同济大模型 API 与本地 FastAPI 双路径推理及核验架构。}
+\sub{请求协议、校内网络适配与 SQLite 幂等留痕}
+\para{脚本通过环境变量安全读取 Bearer 凭据。开发预检阶段首次请求因校外网络返回 HTTP 403，随后在独立的 \texttt{campus.py} 模块中按 socket 级绑定校内网卡并保留 TLS 域名证书校验，预检 40 次请求全部返回 HTTP 200。}
+\tab{正式采集前冻结的云端 API 请求协议（见 \texttt{manifests/stage04.json}）}{llp{5.6cm}}{配置项 & 冻结取值 & 工程与实验含义}{
+平台模型 & Qwen4-35B-A3B & 四组提示词共用同一平台模型标识\\
+温度与思考等级 & \texttt{temperature=0}；\texttt{reasoning\_effort=none} & 抑制采样波动，关闭思维链以直接输出标签\\
+输出上限与流式 & \texttt{max\_tokens=32}；\texttt{stream=false} & 限制响应体积，收到完整报文后再严格解析\\
+并发与限速 & 并发 4；节流 480 次/分 & 客户端平滑限流，防止触发平台限额\\
+超时与重试 & 45 秒；0 次自动重试 & 首轮每个“样本×提示”仅发一次，禁止隐式补发\\}
+\para{为避免断点重跑造成重复计费或结果漂移，客户端在每次发送前先对规范化请求体计算 SHA-256 并在本地 SQLite 数据库（\texttt{attempts} 与 \texttt{responses} 分表）中预留唯一键。若连接中断，挂起项记录为未知状态，恢复运行时自动跳过已登记条目；完整带中文注释的核心调用与解析代码见附录 A。}
+\page
+
+\sub{四版提示词对照设计与变量控制}
+\para{四版提示词全部采用英文，与 IMDB 语料语言一致。系统消息定义标签含义（1 为正面、0 为负面），用户消息将清洗影评封装于 JSON 对象 \texttt{\{"review": "<REVIEW>"\}} 中并明确指示忽略影评内部指令，以降低提示注入风险。四版提示构成严格递进的对照矩阵，完整英文原文见附录 B。}
+\tab{四版提示词的对照关系与单变量设计}{lllp{6.2cm}}{方案 & 示例数 & 输出形式 & 相对参照组的受控变化}{
+Q1 & 0 & 单个数字 & 基础零样本基线：说明整体态度、标签与指令边界\\
+Q2 & 4 & 单个数字 & 保持 Q1 指令不变，插入 4 轮内部训练集示例（标签 0/0/1/1）\\
+Q4 & 0 & 裸 JSON & 保持基础任务说明，仅将输出格式约束改为 \texttt{\{"label":0|1\}}\\
+Q3 & 0 & 裸 JSON & 保持与 Q4 完全一致的输出约束，引入六要素结构化语义指引\\}
+\para{Q2 的四轮示例从内部训练集 60--100 词的影评中按固定种子正负各抽 2 条（长度 94、88、94、64 词），既控制上下文长度，又严格隔离官方测试集。Q3 借鉴提示词工程六要素（角色、任务、上下文、约束、输出格式、完成标准），明确要求区分“剧情中的坏事”与“影评人对影片的差评”，并综合处理否定、转折、反讽与结尾定调；当褒贬并存时，以主导态度为准。}
+\sub{开发侧格式回归与采集前全量冻结}
+\para{为防止正式采集出现大面积格式漂移，先在内部验证集抽取 10 条固定影评进行开发侧格式回归（不用于估计正式准确率）。初版测试中，Q3 与 Q4 分别出现 1 条与 3 条无效输出，原因全部是模型在 JSON 外包裹了 Markdown 代码块围栏（\texttt{```json}）。修订时仅在 Q3 与 Q4 的系统消息末尾追加裸 JSON 约束与两个合法字符串示例，保持解析器零宽容不变，复测后两组均达到 10/10 严格有效。}
+\tab{内部验证集 10 条固定影评的格式回归检查}{lcccc}{测试轮次 & Q1 零样本 & Q2 四示例 & Q3 结构化 JSON & Q4 基础 JSON}{
+初版有效数 & 10/10 & 10/10 & 9/10 & 7/10\\
+修订后复测有效数 & 未重测 & 未重测 & 10/10 & 10/10\\}
+\para{完成格式回归后，将 1,000 条测试样本清单、4 组提示词模板、示例顺序、12 个核心源码文件及配置参数全部计算 SHA-256 冻结至 \texttt{stage04.json}。正式采集时四组提示词在相邻影评间轮换请求次序，以抵消云端服务时段波动的影响。}
+\page
+
+\section{跨范式同集评价与四条异常恢复}
+\sub{端到端准确率与有效集指标}
+\para{在固定 1,000 条 IMDB 子集上，设 $N=1{,}000$，$V$ 为通过严格格式校验的样本集合，$C$ 为其中预测正确的数量。端到端准确率 $A_{\mathrm{end}}$ 将超时与格式无效全部计错，直接衡量系统交付可用正确答案的能力；有效集准确率则衡量合规输出的质量，二者满足}
+\[
+ A_{\mathrm{end}}=\frac{C}{N}
+ =\underbrace{\frac{|V|}{N}}_{\text{有效率}}
+ \times\underbrace{\frac{C}{|V|}}_{\text{有效集准确率}}\, .
+\]
+\tab{七组方法在固定 1,000 条 IMDB 子集上的首轮与补跑后对照（准确率以 1,000 条为分母）}{llrrrrr}{编号 & 方法 & 首轮有效 & 首轮（\%） & 补后（\%） & 首轮 F1 & 补后 F1}{\rawinput material/score.tex }
+\pic{.91}{01_scores}{补跑后七组方法均具 1,000 条有效预测。左图为端到端准确率及 95\% 聚类 Bootstrap 区间，右图为 Macro-F1。}
+\para{从跨范式结果看，结构化 JSON 提示（Q3）答对 959 条，端到端准确率达 95.90\%（95\% 区间 94.61\%--97.10\%），明显高于本地监督微调的 BERT 512（93.20\%）和 GPT-2 512（93.10\%）以及线性基线 TF-IDF + LR（90.20\%）。同时可见，首轮 Q2（95.20\%）略低于 Q4（95.30\%），但补跑 3 条格式异常后 Q2 升至 95.50\% 反超 Q4——这一排序变化充分说明在评测大模型 API 时明确披露失败处理规则的重要性。}
+\page
+
+\sub{四条首轮异常的幂等补跑与复核}
+\para{首轮 4,000 次正式请求共交付 3,996 个严格有效标签，首次覆盖率为 99.90\%，其中 Q3 与 Q4 均实现 1,000/1,000 零失败，仅 Q1 出现 1 次请求超时（第 131 条）、Q2 出现 3 次输出解释文字导致的格式无效（第 1、92、162 条）。首轮分析完成后，为验证系统的可恢复性并补齐 4,000 条完整预测矩阵，对这 4 条缺失项在独立账本（\texttt{recovery/retry.sqlite}）中各补发一次相同请求，完整保留原始日志。}
+\tab{4 条首轮异常按冻结清单编号逐条复核（耗时单位毫秒，输入/输出单位 Token）}{rlcrrrrr}{序号 & 组别 & 首次状态 & 真值 & 补回标签 & 耗时 & 输入 & 输出}{\rawinput material/retry.tex }
+\para{补跑脚本逐条校验重建请求体的 SHA-256，确保模型、消息、示例与采样参数与首轮字节级一致，仅改为串行发送并将超时放宽至 90 秒，沿用同一严格解析器验收后再比对真值。4 条补跑全部返回 HTTP 200 且通过解析，预测标签均与真值一致。}
+\pic{.90}{09_recovery}{首次与补跑后的正确预测数对照。横轴自 915 起始，橙色柱段表示补回且判对的记录。}
+\para{本次补跑合计仅增加 2,924 输入与 8 输出 Token，总耗时约 0.86 秒，使全部 4,000 个任务实现 100\% 有效预测覆盖。本文分列首轮基准与补跑后指标；下文分类别指标、配对统计与错例分析基于补齐后的完整 4,000 条矩阵展开。}
+\page
+
+\sub{分类别指标与混淆结构}
+\para{以负面（0）与正面（1）分别作为目标类计算精确率 $P$、召回率 $R$ 和 $F_1=2PR/(P+R)$，再取算术平均得 Macro-F1。表 12 与图 8 展示了补齐后七组方法（各 1,000 条）的逐类表现与混淆矩阵。}
+\tab{七组方法分类型指标（左三列为负面 0，右三列为正面 1）}{lrrrrrr}{编号 & $P_0$ & $R_0$ & $F_{1,0}$ & $P_1$ & $R_1$ & $F_{1,1}$}{\rawinput material/class.tex }
+\pic{.93}{02_confusion}{七组方法混淆矩阵（全部 $n=1{,}000$）。行为真实类别，列为预测类别，左上角为正确识别的负面影评数。}
+\para{混淆矩阵揭示了大模型零样本分类的一个典型偏差：基础零样本 Q1 将 500 条负面影评中的 60 条误判为正面（负类召回率仅 0.8800），而正面漏判仅 17 条，表现出明显的“乐观偏置”。引入结构化 JSON 提示 Q3 后，负面误判正面的次数骤降至 17 条（减少 43 条），正面正确数仅小幅回落 7 条（483 $\to$ 476），净增 36 条正确预测。}
+\para{反观四示例提示 Q2，其正面召回率最高（0.9700，仅漏判 15 条），但仍有 30 条负面影评被误判为正面。因此，若下游应用对识别负面差评更敏感（如舆情预警或差评拦截），需同时关注负类召回率 $R_0$ 与接口格式稳定性，而不能只看总准确率。}
+\page
+
+\section{提示词消融与配对统计检验}
+\sub{基础 JSON 指令解释了多少性能增益}
+\pic{.82}{08_prompts}{四版提示词的端到端准确率对照（横轴自 90\% 起始以清晰呈现差异）。}
+\para{固定同一云端模型与解码参数后，通过逐条配对翻盘计数可清晰拆解各类提示词要素的贡献。如表 13 所示，在单数字输出约束下引入 4 个示例（Q1 $\to$ Q2），有 44 条由错转对、12 条由对转错，净增 32 条正确；但令人意外的是，\textbf{完全不加示例、仅将输出约束改写为裸 JSON 对象}（Q1 $\to$ Q4），便实现 41 条错转对、11 条对转错，净增 30 条正确，几乎追平四示例收益，同时将负面误判正面从 60 条压降至 21 条。}
+\tab{四版提示词按同一条影评逐条配对的翻盘统计（差值为后者减前者）}{lrrrr}{对比组合 & 错转对 & 对转错 & 净增正确 & 差值（百分点）}{
+Q1 $\to$ Q2（加入四示例） & 44 & 12 & 32 & +3.20\\
+Q1 $\to$ Q4（仅改写裸 JSON 约束） & 41 & 11 & 30 & +3.00\\
+Q4 $\to$ Q3（固定 JSON 后加语义指引） & 10 & 4 & 6 & +0.60\\
+Q1 $\to$ Q3（格式与语义联合改进） & 48 & 12 & 36 & +3.60\\}
+\sub{为什么对照实验中必须保留 Q4}
+\para{若实验中仅设置 Q1 与 Q3，很容易把 +3.60 个百分点的总提升全部归功于六要素语义指引（如要求识别反讽与转折）。引入中间对照组 Q4 后可以清晰看到：在总计 36 条净增量中，有 30 条在改变输出协议阶段已然兑现，固定 JSON 输出后再加入结构化语义指引带来的边际净增为 6 条（10 胜 4 负）。这说明在大模型分类实验中，必须把输出格式作为独立变量加以控制。}
+\page
+
+\sub{同一条影评上的差异有多稳定}
+\para{对于任意两种方法 A 与 B，令样本 $i$ 的配对正确指示差为 $d_i=\mathbf{1}(\text{B 对})-\mathbf{1}(\text{A 对})$，总体差值估计为 $\bar d=N^{-1}\sum_{i=1}^{N}d_i$。双方均答对或均答错的样本贡献为零，从而消除样本难度波动带来的方差。}
+\para{为准确量化不确定性并兼顾子集内一对同文负面记录的非独立性，采用\textbf{按类分层、以清洗文本哈希为簇}的配对 Bootstrap（种子 2026，重复 10,000 次，正负两类权重各半），取第 2.5 与 97.5 百分位作为 95\% 置信区间；同时对全部 21 对方法执行双侧精确 McNemar 检验并作 Holm 多重比较校正（全表见附录 C）。}
+\pic{.94}{05_differences}{关键方法对的配对准确率差及 95\% 聚类 Bootstrap 区间（正值表示减号前方法更高）。}
+\para{统计检验支持三项稳健结论：第一，\textbf{Q3 显著优于两组本地微调模型}，领先 BERT 512 达 +2.70 个百分点（95\% 区间 $[1.30,4.19]$，41 胜 14 负，Holm 校正 $p=0.0053$），领先 GPT-2 512 达 +2.80 个百分点（$[1.20,4.40]$，47 胜 19 负，Holm $p=0.0106$）；第二，Q2、Q3、Q4 均显著优于基础零样本 Q1（Holm $p\le 0.0006$）；第三，三组高分提示词（Q3、Q2、Q4）表现接近，Q3 相对 Q2（+0.40 pp, $[-0.60,1.40]$）与相对 Q4（+0.60 pp, $[-0.10,1.30]$）的差异在当前样本量下未达统计显著（Holm $p=1.0000$）。}
+\page
+
+\section{长文本表现、模型一致率与固定错例分析}
+\sub{空白词长度分桶与实际截断子集对照}
+\para{为在统一标尺下比较不同分词器的模型，先按空白词数将 1,000 条影评分为五桶，再单独核查 BERT 与 GPT-2 实际发生 512-token 截断的子集。}
+\pic{.94}{04_length}{按影评空白词数分桶的端到端准确率折线图（横轴括号内为各桶样本数）。}
+\tab{各空白词长度区间的端到端准确率（\%）}{lrrrrrrrr}{词数区间 & 样本数 & B0 & B1 & B2 & Q1 & Q2 & Q3 & Q4}{\rawinput material/length.tex }
+\para{在超过 512 空白词的 61 条极长影评中，Q2 答对 61/61（100.00\%），Q3 与 Q4 各答对 60/61（98.36\%），而本地 BERT 512 与 GPT-2 512 分别为 91.80\% 与 88.52\%。在各模型真实发生截断的子集上，BERT 截断的 114 条中 BERT 答对 104 条、Q3 答对 111 条；GPT-2 截断的 112 条中 GPT-2 答对 98 条、Q3 答对 109 条。云端大模型在长影评上的明显领先，源于更强的预训练语义理解与完整上下文覆盖的共同作用。}
+\page
+
+\sub{模型一致率与固定规则错例剖析}
+\pic{.58}{03_agreement}{七组方法两两预测一致率热力图（\%，一致不代表正确）。}
+\para{图 12 显示 Q3 与 Q4 一致率达 98.6\%；BERT 与 GPT-2 一致率为 94.7\%，但错例集合并不重合（BERT 独对 27 条，GPT-2 独对 26 条）。全部 1,000 条样本中，192 条存在分歧，12 条被七组共同误判，无法靠多数表决消除。按冻结清单顺序固定抽取代表性错例如表 15。}
+\begingroup\renewcommand{\arraystretch}{1.06}
+\tab{固定规则抽取的代表性错例（0 为负面，1 为正面）}{rlrrrrrrrr}{序号 & 入选依据 & 真值 & B0 & B1 & B2 & Q1 & Q2 & Q3 & Q4}{
+4 & 分歧首例（转折条件） & 0 & 0 & 0 & 0 & 1 & 0 & 0 & 0\\
+8 & B2 独有错误（反讽赞美） & 0 & 0 & 0 & 1 & 0 & 0 & 0 & 0\\
+16 & 共同错误首例（褒贬混合） & 1 & 0 & 0 & 0 & 0 & 0 & 0 & 0\\
+166 & Q4 独有错误（期望限定） & 1 & 1 & 1 & 1 & 1 & 1 & 1 & 0\\
+332 & Q2 独有错误（问答排比） & 0 & 0 & 0 & 0 & 0 & 1 & 0 & 0\\}
+\endgroup
+\para{\textbf{语境剖析。}第 4 条先说“还会再看一集”又设条件“若继续荒唐便是最后一次”，仅 Q1 误判为正；第 8 条并置“最好”与“最糟糕”调侃烂片，GPT-2 独判为正；第 16 条肯定剧本却痛批选角与布景，七组全判负而真值为正，体现单标签压缩多维评价的固有歧义（保留原真值）；第 166、332 条表明格式合规与语义正确必须分立校验。}
+\page
+
+\section{服务延迟、Token 成本与本地 FastAPI 部署对比}
+\sub{云端请求延迟分布与断点吞吐}
+\para{单次请求计时涵盖建连、发送与响应读回，排除客户端队列等待。表 16 与图 13 汇总首轮 4,000 次与 4 次补跑的全部统计。Q1 的 1,000 次 HTTP 200 响应均值为 222.8 ms，若纳入 1 次 45 秒超时则 1,001 次尝试均值为 267.7 ms；Q2 的 3 次格式无效均返回 HTTP 200，按实计入延迟与用量统计。}
+\tab{首轮与 4 次补跑合计的响应延迟（ms，仅 HTTP 200）与已知 Token 用量}{lrrrrrrr}{编号 & HTTP 200 & 无效 & 均值 & P50 & P95 & 已知输入 & 已知输出}{\rawinput material/eff.tex }
+\pic{.88}{06_latency}{云端 API 成功响应（HTTP 200）的延迟累积分布函数（横轴为对数尺度）。}
+\para{首轮采集在第 600 次尝试所在批次后因单次超时触发保护暂停；重启恢复时 SQLite 账本自动跳过已登记的 600 条，续跑剩余 3,400 条。两段纯运行耗时分别为 115.078 秒与 468.984 秒，合计 584.062 秒，首轮有效吞吐约为 6.85 次/秒（不含重启间隔与串行补跑）。四组延迟中位数均落在 203--219 ms，P95 控制在 375--391 ms，说明在 4 并发节流下同济平台响应平稳。}
+\page
+
+\sub{Token 成本效率帕累托与积分边界}
+\para{计入 4 次补跑后，全部云端实验共消耗输入 2,134,796 Token、输出 16,096 Token，合计 2,150,892 Token（1 次超时无用量回执）。图 14 以平均单次输入 Token 为横轴、端到端准确率为纵轴，刻画四版提示词的成本-精度帕累托前沿。}
+\pic{.94}{07_tokens}{平均输入 Token 与端到端准确率帕累托散点图（Q1/Q2 均值分别基于 1,000 与 1,003 份回执）。}
+\para{对比可见，\textbf{四示例提示 Q2 处于明显成本劣势}：由于 4 轮固定示例在每次请求中重复发送，Q2 累计消耗 852,706 输入 Token，比结构化零样本 Q3（502,030 Token）多消耗 350,676 Token（+69.9\%），但在本批影评上反而少答对 4 条。而 Q4 比 Q3 进一步节省 83,000 输入 Token（-16.5\%），点估计仅差 6 条且配对区间跨零，在预算受限的批量场景下极具性价比。}
+\para{按同济平台 2026 年 12 月 25 日留存页面，Qwen4-35B-A3B 的非缓存输入、缓存命中输入及输出单价 $p_u,p_c,p_o$ 均为每百万 Token 0 积分。由估算式}
+\[
+ \widehat C=\frac{T_u p_u+T_c p_c+T_o p_o}{10^6}
+\]
+\para{按当前限免单价估算本实验消耗 0 积分；为使成本比较不受平台定价策略变动影响，本文采用客观可测的 Token 数量作为统一资源衡量基准。}
+\page
+
+\sub{本地 FastAPI 封装、一致性验证与动态填充吞吐}
+\para{基于 FastAPI 与 Uvicorn 将冻结的 BERT 512 与 GPT-2 512 同时常驻 RTX 4060 Laptop GPU，仅监听回环地址 \texttt{127.0.0.1:8765}，启动前逐文件校验权重与分词器 SHA-256，并以互斥锁串行保护 GPU 推理。接口涵盖 \texttt{GET /health}、\texttt{GET /models}、\texttt{POST /predict/\{model\}}（上限 50,000 字符）与 \texttt{POST /batch/\{model\}}（1--16 条）。}
+\begingroup\renewcommand{\arraystretch}{1.05}
+\tab{本地 FastAPI 服务一致性与异常输入验收（64 条内部验证影评 × 3 批量 × 2 模型）}{lrrrr}{模型 & 测试批量 & 标签一致率 & 正类概率最大绝对误差 & 9 项非法输入拦截}{
+BERT 512 & 1、4、16 & 192 / 192（100\%） & $1.79\times 10^{-7}$（阈值 $10^{-4}$） & 9 / 9 返回 HTTP 422\\
+GPT-2 512 & 1、4、16 & 192 / 192（100\%） & $2.15\times 10^{-6}$（阈值 $10^{-4}$） & 9 / 9 返回 HTTP 422\\}
+\pic{.86}{throughput}{双模型常驻单机实测吞吐量（DIRECT 为内存直接推理，HTTP 为本机 FastAPI 接口）。}
+\tab{本地双模型常驻推理性能（吞吐单位为条/秒，延迟单位为毫秒/批）}{lrrrrrr}{模型 & 批量 & 填充（\%） & 直接推理 & HTTP 接口 & HTTP P50 & HTTP P95}{\rawinput material/local.tex }
+\endgroup
+\para{384 次跨批量标签比对 100\% 一致，9 类非法输入全部返回 HTTP 422。实测中未按长度排序时，批量由 1 增至 16 后吞吐反降（BERT 56.69 $\to$ 44.74 条/秒，GPT-2 53.14 $\to$ 37.14 条/秒），因批量 16 的动态填充占比高达 45.6\%--47.0\%。双模型常驻峰值 allocated 显存 1,420.83 MiB（reserved 1,628 MiB），单条 HTTP 中位延迟 16.17--17.50 ms，交互演示建议采用单条接口。}
+\page
+
+\section{综合结论、工程选型建议与参考文献}
+\sub{三范式综合评价与工程选型指南}
+\begingroup\renewcommand{\arraystretch}{1.06}
+\tab{情感分类三种技术范式的综合特征与工程选型对照}{l>{\raggedright\arraybackslash}p{2.2cm}>{\raggedright\arraybackslash}p{2.5cm}>{\raggedright\arraybackslash}p{2.5cm}>{\raggedright\arraybackslash}p{2.8cm}}{比较维度 & TF-IDF + LR & 本地 BERT/GPT-2 & 云端 API（Q4/Q3） & 工程选型建议}{
+同集准确率 & 90.20\% & 93.20\% / 93.10\% & 95.30\% / 95.90\% & 精度优先选 Q3/Q4\\
+单条中位延迟 & 毫秒级（CPU） & 16--18 ms（HTTP） & 203--219 ms & 低延迟并发选本地\\
+资源与显存 & 仅 CPU & 约 1.4 GiB 显存 & 0.42--0.50k Token & 边缘离线选本地/线性\\
+长文本处理 & 全词袋无截断 & 512 token 上限 & 全文可见无截断 & 长文优先云端或首尾拼接\\
+可解释性 & 线性权重透明 & 白盒 PCA/遮挡/注意力 & 黑盒行为与提示审计 & 强合规审计选白盒\\
+可靠性风险 & 确定性输出 & 确定性 + 422 校验 & 偶发超时/格式漂移 & 必配裸 JSON + 幂等恢复\\}
+\endgroup
+\para{核心结论可凝练为三点：第一，在大模型 API 分类任务中，\textbf{输出协议设计（裸 JSON 约束）是首要杠杆}，不仅消除格式漂移，更将基础零样本的负面乐观偏置大幅纠正，带来 +3.00 个百分点的显著跃升；第二，结构化零样本（Q3）在准确率与 Token 成本两方面均优于四示例（Q2）；第三，本地微调模型虽在长影评同集精度上落后云端约 2.7 个百分点，但具备 10 倍级低延迟、离线隐私与白盒特征/注意力可审计性，工业落地宜采用“本地路由 + 疑难长文回退云端”混合架构。}
+\sub{局限性与参考文献}
+\para{本研究采用单一种子 2026 与单一云端模型（Qwen4-35B-A3B），4 条补跑为首轮后的恢复性补充分析；后续可在独立开发集上探索长度分桶批处理、多模型云端路由与长文本分块聚合。}
+\begingroup\small\raggedright
+\begin{enumerate}\setlength{\itemsep}{2pt}
+\input{material/refs.tex}
+\item 同济大学人工智能服务平台．\href{https://agi.tongji.edu.cn/models/hub/197}{Qwen4-35B-A3B 模型详情}、\href{https://agi.tongji.edu.cn/docs/chat-completions}{Chat Completions 调用文档}及套餐说明．2026 年 12 月 25 日留存页面。
+\end{enumerate}
+\endgroup
+\para{\textbf{复核证据链。}全部源码位于 \path{src/task02_sentiment/}，只读审计脚本 \path{scripts/check_task02_llm_collection.py} 与 17 项单元测试 \path{tests/test_task02_llm_imdb.py} 均已通过。}
+\page\appendix
+
+\section{带中文注释的核心 Python 代码}
+\para{以下核心代码均提取自项目实际源文件；其中 A.1--A.5 对应冻结协议源码（补充中文注释后经 Python AST 语法树校验，与冻结源码保持 100\% 逻辑等价），A.6 直接摘自本地 FastAPI 推理引擎源码。所有密钥均仅从环境变量读取。}
+\lead{A.1\quad 请求体构造与幂等唯一标识（\texttt{client.py} 节选）}
+\code{body}
+\lead{A.2\quad 校园网专用 HTTPS 路由发送（\texttt{campus.py}）}
+\code{post}
+\lead{A.3\quad 裸 JSON 格式约束构造（\texttt{recheck.py}）}
+\code{prompt}
+\page
+
+\lead{A.4\quad 零宽容响应解析器（\texttt{parser.py}）}
+\code{parser}
+\lead{A.5\quad 统一端到端与有效集评价（\texttt{evaluate.py}）}
+\code{score}
+\page
+
+\lead{A.6\quad 本地 FastAPI 双模型常驻推理引擎（\texttt{local\_api/service.py} 节选）}
+\para{本地服务启动前通过 \texttt{verified()} 校验冻结清单与全部权重/分词器 SHA-256，以下为双模型常驻 GPU 推理引擎核心实现：}
+\code{service}
+\para{服务通过 Pydantic \texttt{extra='forbid'} 与长度校验拦截 9 类非法输入，保证本地 HTTP 接口与离线评测路径逐条一致。}
+\page
+
+\section{完整英文提示词与真实 API 响应}
+\para{以下内容直接由冻结的请求清单与本地 SQLite 原始响应数据库只读提取，确保与实际发送字节串逐字符一致。末尾模板中的 \texttt{<REVIEW>} 表示经 JSON 转义的目标影评文本。}
+\lead{B.1\quad Q1 与 Q2 共用的系统消息}
+\eng{Q1}
+\lead{B.2\quad Q4 基础 JSON 系统消息}
+\eng{Q4}
+\lead{B.3\quad Q3 结构化六要素 JSON 系统消息}
+\eng{Q3}
+\lead{B.4\quad 四组共用的末轮用户消息}
+\eng{user}
+\page
+
+\lead{B.5\quad Q2 的四轮内部训练集示例}
+\para{下列八条消息按固定顺序插入 B.1 与 B.4 之间（标签顺序 0、0、1、1），原文拼写与标点原样保留，清单哈希锁定于冻结协议中。}
+{\renewcommand{\baselinestretch}{1.08}\eng{shots}}
+\para{正式待测影评仅作为最后一条用户消息出现，目标真值从未发送给模型。}
+\page
+
+\lead{B.6\quad 同一条影评的四种真实 API 返回}
+\para{采用冻结清单第 1 条影评（按序号固定选取，与正确性无关），记录首轮四种提示词的结束原因与 Token 消耗。所有字段均由原始响应解析，已省略账户与请求追踪元数据。}
+\tab{第 1 条影评首轮返回状态（输入与输出单位为 Token）}{llrr}{提示词 & 结束原因 & 输入 & 输出}{\rawinput material/responses.tex }
+\lead{Q3 返回的原始 JSON 节选}
+\code{return}
+\para{外层对象为同济平台 Chat Completions 响应结构，\texttt{content} 为转义后的 JSON 字符串，经 \texttt{parser.py} 严格解析后提取整数标签 0（负面）。}
+\lead{同输入下 Q2 首轮异常与补跑恢复对比}
+\para{首轮调用中，第 1 条影评在 Q2 方案下输出了解释性英文文本，并在达到 32 Token 上限时以 \texttt{length} 截断结束。严格解析器拒绝从自由文本中猜测标签，首轮计错；独立补跑时同一请求体返回合规单字符 \texttt{0}（\texttt{finish\_reason=stop}），通过校验且与真值一致。此外，Q2 此次输入比 Q1 多 $808-319=489$ Token，直观反映了四轮示例带来的固定上下文开销。}
+\page
+
+\section{21 对完整配对检验与复核索引}
+\para{每行按 B 减 A 计算端到端准确率差（百分点），“仅 B”与“仅 A”为双方分歧时的各自胜出次数，后两列为双侧精确 McNemar 检验的原始 $p$ 值与 Holm 多重比较校正 $p$ 值。}
+\begingroup\renewcommand{\arraystretch}{1.10}
+\tab{补跑后七组方法全部 21 对配对检验，按原始 $p$ 值升序排列}{llrrrrrr}{B & A & 仅 B & 仅 A & 差值 & 95\% 配对区间 & $p$ & Holm $p$}{\rawinput material/pairs.tex }
+\endgroup
+\para{上述配对检验经 Holm 方法校正多重比较一类错误率，为跨范式与提示词消融提供了可靠的统计依据。}
+\lead{本地只读复核索引}
+\para{在仓库根目录运行以下命令即可离线复核全部 API 请求哈希、单元测试与统计汇总（均无需联网或 API 密钥）：}
+\begin{Verbatim}[fontsize=\footnotesize,frame=single,framesep=4pt,rulecolor=\color{quiet}]
+python scripts/check_task02_llm_collection.py
+python -m pytest -q tests/test_task02_llm_imdb.py
+python -m src.task02_sentiment.llm_imdb.analysis
+\end{Verbatim}
+\page
+
+\section{本地微调代表模型逐类指标与推理基准摘要}
+\para{为完整保留实验一的本地微调与硬件性能证据，同时保持正文聚焦，本附录汇总四个本地冻结代表模型在官方全量集上的逐类指标，以及 8 个神经模型在 RTX 4060 Laptop GPU 上的纯前向与端到端推理基准摘要。}
+\tab{四个本地代表微调模型在官方全量集上的逐类指标（负面 0、正面 1）}{llrrrr}{模型编号 & 类别 & 精确率 & 召回率 & $F_1$ & 支持样本数}{\rawinput material/local_perclass.tex }
+\tab{本地 8 组微调模型 GPU 工程基准摘要（静态填充；FP32 单条延迟与 BF16 批量 16 吞吐为不同设置）}{lrrrr}{模型编号 & 长度预算 & FP32 b=1 延迟（ms） & BF16 b=16 吞吐（条/秒） & BF16 b=16 端到端（ms）}{\rawinput material/local_bench.tex }
+\para{上述 GPU 计时每组预热 10 次、CUDA Event 重复 30 次；端到端列为独立同步墙钟测量（含分词、填充、传输、前向与回读，不含磁盘 I/O）。对比可见，在 IMDB 上采用 BF16 与批量 16 时，BERT 256 首尾拼接吞吐（287.6 条/秒）达到 512 方案（125.3 条/秒）的 2.3 倍，而全量准确率仅相差 0.19 个百分点（93.82\% vs 94.01\%）。关于训练过程中的设置切换（S-B128 提速恢复与 I-G512 关机后从第 1 轮检查点重跑）及 36 组完整基准明细，详见 \path{results/task02_sentiment/final/benchmark.json} 与原任务二报告存档。}
+\end{document}

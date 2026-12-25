@@ -1,0 +1,7 @@
+seed: 2026
+per_class: 500
+example_words: [60, 100]
+prompts: [Q1, Q2, Q3, Q4]
+version: imdb-en-v1
+primary: end_to_end_accuracy
+secondary: valid_macro_f1

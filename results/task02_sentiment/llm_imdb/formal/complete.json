@@ -1,0 +1,16 @@
+{
+  "files": {
+    "Q1": "4c24c5cb200a4882147b9dd78352d173701e528e4e8f0c19af14ef7d76b623e2",
+    "Q2": "d53baaca96be3f5de81ae456fa47d5bb61e7122b82a42a08d2719588bcc0d393",
+    "Q3": "cd9aeee953e34fcf8a07ec6000546ecf48047e7d4b146e65612db29b5d3c3836",
+    "Q4": "0ad2e1f046bec15876e59e295439649c877020969a0aee32ecb0302493e10b61"
+  },
+  "seal": "5518c7dce7909c728b6833dde108a80198c2696f8b449884c78b48bbc6360ecb",
+  "totals": {
+    "input_tokens": 2131872,
+    "missing_usage": 1,
+    "output_tokens": 16088,
+    "requests": 4000,
+    "reserved_points": "0"
+  }
+}

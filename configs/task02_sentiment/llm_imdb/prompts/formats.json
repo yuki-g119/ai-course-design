@@ -1,0 +1,1 @@
+{"plain":"Return only the single digit 0 or 1.","json":"Return only a JSON object with one key, \"label\", whose value is the integer 0 or 1."}

@@ -1,0 +1,9 @@
+turns = self.prepare(row,q,examples)
+cfg = self.cfg
+if self.transport is post and not cfg['live']:
+    raise PermissionError('Offline')
+cap = point_cap(cfg)
+body = dict(**cfg['parameters'], model=cfg['model'], messages=turns)
+meta = dict(id=row['id'], model=cfg['model'], prompt=q, config_sha=sha(canonical(cfg)),
+            request_sha=sha(canonical(body)))
+key = sha(canonical(meta))

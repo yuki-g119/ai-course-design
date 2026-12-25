@@ -1,0 +1,54 @@
+{
+  "created": "2026-12-25T17:27:44.656910",
+  "protocol": {
+    "config": {
+      "concurrency": 4,
+      "endpoint": "https://agi.tongji.edu.cn/v1/chat/completions",
+      "input_points_per_million": 0,
+      "live": true,
+      "max_billed_input_tokens": 1048576,
+      "max_billed_output_tokens": 32,
+      "max_points": 0,
+      "max_requests": 4000,
+      "model": "Qwen4-35B-A3B",
+      "output_points_per_million": 0,
+      "parameters": {
+        "max_tokens": 32,
+        "reasoning_effort": "none",
+        "stream": false,
+        "temperature": 0
+      },
+      "retries": 0,
+      "rpm": 480,
+      "timeout_s": 45,
+      "version": "imdb-en-v2"
+    },
+    "corpus": "14a1a1362b9ed9e3a2a0c095447523d1c714b91b50bbb52ebc3ec9f375501290",
+    "invalid": "retain as failure",
+    "order_sha256": "dddd86ebdd748820ceea718de3e6b874e334a9a46277f1b7f04d1e80b85c3239",
+    "primary": "end_to_end_accuracy",
+    "prompt_sha256": {
+      "Q1": "7f0d1586f2d994dc598781bb215ec63b3e51c4b92546dc6ab42262e78a2b577d",
+      "Q2": "b2d3fd6b475b0c12fd9d5936f73747ad2b850a820574d8085e550bd9b0b6b330",
+      "Q3": "5cf943f742351931cf056513566fa758e051fa6f2a768209d905f068b8fb48d0",
+      "Q4": "9b46961e604b28eb19a68c7fabe661a15ec3dde020d52c2a73e67ebb1a4419b5"
+    },
+    "sample_sha256": "345543135521f34cb35a674a8a913edbadb779e252230f82948775ff49dd2d8e",
+    "secondary": "valid_macro_f1",
+    "source": {
+      "__init__.py": "128a2b1f84345768df509eb5d192123fdce776f82135161cada1003a2306308f",
+      "campus.py": "612f8b0ed3c0201c4f8f4734bae651812dda5e896ed8f1c98f566ada7f77c0e4",
+      "client.py": "64595ba873fd138a27b60a61606eeca20185049d2d3e8d47f44b187332738a85",
+      "data.py": "2396205955535c5e131d10a7bf625d8b5eff12082f510ed1c2f51686ee0fa226",
+      "evaluate.py": "d6901a8f1030296d8f68c7473d28c3e9044af11b11261705b4f74f97024cc3e4",
+      "formal.py": "0816c483f2a307a8aef766120e27fedb8caba85569bf5a74691476d5e5099aa9",
+      "parser.py": "116f095b4433b7006c81cb3e2c0f83ca994833e59b6ff1e7e4552bf98e003221",
+      "prompts.py": "88620f50fe21d1ec99db34077dc890278a374fd7d31b05959e17330cc925bedb",
+      "recheck.py": "cd1c0b12eb350c580065116cb97c602d9b3b29a0b779f16d9831fa7d9518e20a",
+      "sampling.py": "c055e6f134dccaa79ec3b8ce591011dd3ad32262fc93441aab5d36cf00824708",
+      "smoke.py": "74d05175094e5ddacc5cc94d4b952fce98c95ae419cda101560c40acdbf87218",
+      "storage.py": "e6d2b363d03a7efa9060debfcb1c14e5629fa3561a942cd0934e6f0a40bbb120"
+    },
+    "stage02": "fb69956d8f392c029e40a2cbba05048696ee21094ae5b115f0efd00210e1fb7a"
+  }
+}

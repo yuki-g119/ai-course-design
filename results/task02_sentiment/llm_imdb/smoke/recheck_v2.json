@@ -1,0 +1,21 @@
+{
+  "requests": 20,
+  "missing_usage": 0,
+  "input_tokens": 9378,
+  "output_tokens": 120,
+  "reserved_points": "0",
+  "counts": [
+    [
+      "Q3",
+      200,
+      "valid",
+      10
+    ],
+    [
+      "Q4",
+      200,
+      "valid",
+      10
+    ]
+  ]
+}

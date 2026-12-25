@@ -1,0 +1,22 @@
+import json
+
+
+def parse(q, content):
+    # 严格解析模型返回文本，拒绝任何解释性废话或非法类型
+    if not isinstance(content, str):
+        raise ValueError('Not text')
+    if q in ('Q1','Q2'):
+        # 单数字方案仅接受去空白后的 '0' 或 '1'
+        if content.strip() in ('0','1'):
+            return int(content.strip())
+    elif q in ('Q3','Q4'):
+        # JSON 方案通过 object_pairs_hook 拒绝重复键或多余字段
+        def unique(pairs):
+            if len(pairs) != 1:
+                raise ValueError('Expected exactly one field')
+            return dict(pairs)
+        obj = json.loads(content, object_pairs_hook=unique)
+        # 显式使用 type(...) is int，防止 Python 中 bool 被视作 0/1
+        if isinstance(obj, dict) and type(obj.get('label')) is int and obj['label'] in (0,1):
+            return obj['label']
+    raise ValueError('Invalid label format')

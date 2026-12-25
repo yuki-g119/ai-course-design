@@ -1,0 +1,77 @@
+{
+  "timestamp": "2026-12-25T17:25:15.196819",
+  "concurrency": 1,
+  "wall_s": 2.344000000040978,
+  "states": [
+    "valid",
+    "valid",
+    "invalid"
+  ],
+  "cumulative": {
+    "requests": 4,
+    "missing_usage": 0,
+    "input_tokens": 1592,
+    "output_tokens": 23,
+    "reserved_points": "0"
+  },
+  "attempts": [
+    {
+      "prompt": "Q2",
+      "status": 200,
+      "seconds": 0.3440000000409782,
+      "model": "Qwen4-35B-A3B",
+      "reasoning_content_present": false,
+      "usage": {
+        "prompt_tokens": 738,
+        "total_tokens": 740,
+        "completion_tokens": 2,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "reasoning_tokens": 0,
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "prompt": "Q3",
+      "status": 200,
+      "seconds": 0.28100000007543713,
+      "model": "Qwen4-35B-A3B",
+      "reasoning_content_present": false,
+      "usage": {
+        "prompt_tokens": 344,
+        "total_tokens": 351,
+        "completion_tokens": 7,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "reasoning_tokens": 0,
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "prompt": "Q4",
+      "status": 200,
+      "seconds": 0.21799999999348074,
+      "model": "Qwen4-35B-A3B",
+      "reasoning_content_present": null,
+      "usage": {
+        "prompt_tokens": 261,
+        "total_tokens": 273,
+        "completion_tokens": 12,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "reasoning_tokens": 0,
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      }
+    }
+  ],
+  "passed": false
+}

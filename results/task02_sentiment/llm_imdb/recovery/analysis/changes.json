@@ -1,0 +1,86 @@
+[
+  {
+    "index": 1,
+    "prompt": "Q2",
+    "old": "invalid",
+    "response_sha256": "189ed5f8ed7ac13e7f7746629ffc61e910aff37f309bdcb7747c3d7cf6345194",
+    "label": 0,
+    "truth": 0,
+    "ms": 313.0,
+    "usage": {
+      "prompt_tokens": 808,
+      "total_tokens": 810,
+      "completion_tokens": 2,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "reasoning_tokens": 0,
+      "completion_tokens_details": {
+        "reasoning_tokens": 0
+      }
+    }
+  },
+  {
+    "index": 92,
+    "prompt": "Q2",
+    "old": "invalid",
+    "response_sha256": "eb717b41082f9219c2a27e24c9dd84fd24380641da20052bca76030a24ad3b35",
+    "label": 0,
+    "truth": 0,
+    "ms": 188.0,
+    "usage": {
+      "prompt_tokens": 662,
+      "total_tokens": 664,
+      "completion_tokens": 2,
+      "prompt_tokens_details": {
+        "cached_tokens": 512
+      },
+      "reasoning_tokens": 0,
+      "completion_tokens_details": {
+        "reasoning_tokens": 0
+      }
+    }
+  },
+  {
+    "index": 131,
+    "prompt": "Q1",
+    "old": "unknown:TimeoutError",
+    "response_sha256": "5e485ee32e8560f36b725b7a6c1348eaa5aaf777fb93ae2c709846cdbb79e0fc",
+    "label": 1,
+    "truth": 1,
+    "ms": 188.0,
+    "usage": {
+      "prompt_tokens": 248,
+      "total_tokens": 250,
+      "completion_tokens": 2,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "reasoning_tokens": 0,
+      "completion_tokens_details": {
+        "reasoning_tokens": 0
+      }
+    }
+  },
+  {
+    "index": 162,
+    "prompt": "Q2",
+    "old": "invalid",
+    "response_sha256": "5b687ea36d838aab5ef5229cfe36f4972afd2485e5940c95096f3229ce6474a6",
+    "label": 1,
+    "truth": 1,
+    "ms": 171.0,
+    "usage": {
+      "prompt_tokens": 1206,
+      "total_tokens": 1208,
+      "completion_tokens": 2,
+      "prompt_tokens_details": {
+        "cached_tokens": 512
+      },
+      "reasoning_tokens": 0,
+      "completion_tokens_details": {
+        "reasoning_tokens": 0
+      }
+    }
+  }
+]

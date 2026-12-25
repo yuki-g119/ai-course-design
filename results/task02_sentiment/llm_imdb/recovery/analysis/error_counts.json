@@ -1,0 +1,16 @@
+{
+  "negation": 181,
+  "contrast": 170,
+  "irony_hint": 2,
+  "mixed_hint": 49,
+  "late_contrast": 29,
+  "disagreement": 192,
+  "all_wrong": 12,
+  "B0_only": 47,
+  "B1_only": 13,
+  "B2_only": 18,
+  "Q1_only": 36,
+  "Q2_only": 4,
+  "Q3_only": 0,
+  "Q4_only": 2
+}

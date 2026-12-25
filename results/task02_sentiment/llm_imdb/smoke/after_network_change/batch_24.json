@@ -1,0 +1,257 @@
+{
+  "timestamp": "2026-12-25T17:25:39.168665",
+  "concurrency": 4,
+  "wall_s": 0.9849999999860302,
+  "states": [
+    "valid",
+    "valid",
+    "valid",
+    "valid",
+    "valid",
+    "valid",
+    "valid",
+    "valid",
+    "valid",
+    "valid",
+    "valid",
+    "valid"
+  ],
+  "cumulative": {
+    "requests": 24,
+    "missing_usage": 0,
+    "input_tokens": 11924,
+    "output_tokens": 113,
+    "reserved_points": "0"
+  },
+  "attempts": [
+    {
+      "prompt": "Q1",
+      "status": 200,
+      "seconds": 0.3119999999180436,
+      "model": "Qwen4-35B-A3B",
+      "reasoning_content_present": false,
+      "usage": {
+        "prompt_tokens": 316,
+        "total_tokens": 318,
+        "completion_tokens": 2,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "reasoning_tokens": 0,
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "prompt": "Q2",
+      "status": 200,
+      "seconds": 0.18799999996554106,
+      "model": "Qwen4-35B-A3B",
+      "reasoning_content_present": false,
+      "usage": {
+        "prompt_tokens": 805,
+        "total_tokens": 807,
+        "completion_tokens": 2,
+        "prompt_tokens_details": {
+          "cached_tokens": 512
+        },
+        "reasoning_tokens": 0,
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "prompt": "Q3",
+      "status": 200,
+      "seconds": 0.25,
+      "model": "Qwen4-35B-A3B",
+      "reasoning_content_present": false,
+      "usage": {
+        "prompt_tokens": 411,
+        "total_tokens": 418,
+        "completion_tokens": 7,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "reasoning_tokens": 0,
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "prompt": "Q4",
+      "status": 200,
+      "seconds": 0.2809999999590218,
+      "model": "Qwen4-35B-A3B",
+      "reasoning_content_present": false,
+      "usage": {
+        "prompt_tokens": 328,
+        "total_tokens": 335,
+        "completion_tokens": 7,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "reasoning_tokens": 0,
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "prompt": "Q1",
+      "status": 200,
+      "seconds": 0.18700000003445894,
+      "model": "Qwen4-35B-A3B",
+      "reasoning_content_present": false,
+      "usage": {
+        "prompt_tokens": 268,
+        "total_tokens": 270,
+        "completion_tokens": 2,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "reasoning_tokens": 0,
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "prompt": "Q2",
+      "status": 200,
+      "seconds": 0.28200000000651926,
+      "model": "Qwen4-35B-A3B",
+      "reasoning_content_present": false,
+      "usage": {
+        "prompt_tokens": 757,
+        "total_tokens": 759,
+        "completion_tokens": 2,
+        "prompt_tokens_details": {
+          "cached_tokens": 512
+        },
+        "reasoning_tokens": 0,
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "prompt": "Q3",
+      "status": 200,
+      "seconds": 0.3279999999795109,
+      "model": "Qwen4-35B-A3B",
+      "reasoning_content_present": false,
+      "usage": {
+        "prompt_tokens": 363,
+        "total_tokens": 370,
+        "completion_tokens": 7,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "reasoning_tokens": 0,
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "prompt": "Q4",
+      "status": 200,
+      "seconds": 0.20400000002700835,
+      "model": "Qwen4-35B-A3B",
+      "reasoning_content_present": false,
+      "usage": {
+        "prompt_tokens": 280,
+        "total_tokens": 287,
+        "completion_tokens": 7,
+        "prompt_tokens_details": {
+          "cached_tokens": 64
+        },
+        "reasoning_tokens": 0,
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "prompt": "Q1",
+      "status": 200,
+      "seconds": 0.21899999992456287,
+      "model": "Qwen4-35B-A3B",
+      "reasoning_content_present": false,
+      "usage": {
+        "prompt_tokens": 510,
+        "total_tokens": 512,
+        "completion_tokens": 2,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "reasoning_tokens": 0,
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "prompt": "Q2",
+      "status": 200,
+      "seconds": 0.2029999999795109,
+      "model": "Qwen4-35B-A3B",
+      "reasoning_content_present": false,
+      "usage": {
+        "prompt_tokens": 999,
+        "total_tokens": 1001,
+        "completion_tokens": 2,
+        "prompt_tokens_details": {
+          "cached_tokens": 512
+        },
+        "reasoning_tokens": 0,
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "prompt": "Q3",
+      "status": 200,
+      "seconds": 0.23400000005494803,
+      "model": "Qwen4-35B-A3B",
+      "reasoning_content_present": false,
+      "usage": {
+        "prompt_tokens": 605,
+        "total_tokens": 612,
+        "completion_tokens": 7,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "reasoning_tokens": 0,
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "prompt": "Q4",
+      "status": 200,
+      "seconds": 0.26599999994505197,
+      "model": "Qwen4-35B-A3B",
+      "reasoning_content_present": false,
+      "usage": {
+        "prompt_tokens": 522,
+        "total_tokens": 529,
+        "completion_tokens": 7,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "reasoning_tokens": 0,
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      }
+    }
+  ],
+  "passed": true
+}

@@ -1,0 +1,12 @@
+def send_on_wifi(body, timeout):
+    # 通过指定校内网卡建立 HTTPS 连接，保留 TLS 域名证书校验
+    conn = CampusHTTPS('agi.tongji.edu.cn', timeout=timeout)
+    try:
+        # 凭据仅从进程环境变量读取，不落盘写入代码或配置
+        conn.request('POST', '/v1/chat/completions', json.dumps(body).encode(),
+                     {'Content-Type': 'application/json',
+                      'Authorization': 'Bearer ' + os.environ['TONGJI_API_KEY']})
+        response = conn.getresponse()
+        return response.status, response.read()
+    finally:
+        conn.close()

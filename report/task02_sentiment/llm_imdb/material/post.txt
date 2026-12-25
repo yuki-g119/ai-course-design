@@ -1,0 +1,10 @@
+def send_on_wifi(body, timeout):
+    conn = CampusHTTPS('agi.tongji.edu.cn', timeout=timeout)
+    try:
+        conn.request('POST', '/v1/chat/completions', json.dumps(body).encode(),
+                     {'Content-Type': 'application/json',
+                      'Authorization': 'Bearer ' + os.environ['TONGJI_API_KEY']})
+        response = conn.getresponse()
+        return response.status, response.read()
+    finally:
+        conn.close()
