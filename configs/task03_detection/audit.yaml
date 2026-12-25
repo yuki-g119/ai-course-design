@@ -1,0 +1,6 @@
+dataset_root: 数据/public/african-wildlife
+output_root: results/task03_detection/audit
+reference_imgsz: 640
+small_relative_area: 0.01
+coordinate_tolerance: 0.000001
+workers: 8

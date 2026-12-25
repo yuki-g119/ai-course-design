@@ -1,0 +1,1226 @@
+{
+  "policy_version": "frozen_v1",
+  "names": [
+    "buffalo",
+    "elephant",
+    "rhino",
+    "zebra"
+  ],
+  "splits": {
+    "train": {
+      "images": 1017,
+      "instances": 1873,
+      "class_instances": {
+        "buffalo": 387,
+        "elephant": 551,
+        "rhino": 382,
+        "zebra": 553
+      }
+    },
+    "val": {
+      "images": 222,
+      "instances": 376,
+      "class_instances": {
+        "buffalo": 88,
+        "elephant": 91,
+        "rhino": 83,
+        "zebra": 114
+      }
+    },
+    "test": {
+      "images": 227,
+      "instances": 375,
+      "class_instances": {
+        "buffalo": 66,
+        "elephant": 99,
+        "rhino": 75,
+        "zebra": 135
+      }
+    }
+  },
+  "removed": [
+    {
+      "split": "train",
+      "image": "images/train/1 (124).jpg",
+      "label": "labels/train/1 (124).txt",
+      "sha256": "41df39bfc658a2251bf042ea3a8b8eda1b68d136cc9426c35b6e571b7655b572",
+      "width": 658,
+      "height": 450,
+      "missing_label": false,
+      "empty_label": false,
+      "duplicate_annotation_lines": 0,
+      "label_sha256": "694f0eac991a278638d5734034384db9c40625a2611bd2e93a547025bf0394c1",
+      "boxes": [
+        {
+          "class": 0,
+          "cx": 0.49772,
+          "cy": 0.535556,
+          "w": 0.806991,
+          "h": 0.897778,
+          "relative_area": 0.724498765998,
+          "aspect_ratio": 1.3143563033771528,
+          "projected_area": 202947.73943579238
+        }
+      ],
+      "errors": []
+    },
+    {
+      "split": "train",
+      "image": "images/train/1 (151).jpg",
+      "label": "labels/train/1 (151).txt",
+      "sha256": "8b746c4a4f1d72e57786ba6cd010e8108d24b9d455e7a14fe759bed8a92ab250",
+      "width": 600,
+      "height": 500,
+      "missing_label": false,
+      "empty_label": false,
+      "duplicate_annotation_lines": 0,
+      "label_sha256": "acf31e2e0848ee2d4ae5cfab57606d1266f22fd3a56fdd18ae3ec257559cb5eb",
+      "boxes": [
+        {
+          "class": 0,
+          "cx": 0.509167,
+          "cy": 0.521,
+          "w": 0.915,
+          "h": 0.786,
+          "relative_area": 0.7191900000000001,
+          "aspect_ratio": 1.3969465648854962,
+          "projected_area": 245483.52
+        }
+      ],
+      "errors": []
+    },
+    {
+      "split": "train",
+      "image": "images/train/1 (229).jpg",
+      "label": "labels/train/1 (229).txt",
+      "sha256": "ed65685d547dab40061f58dc46f0e8741c55b4905776ee837fc21c9f6ea25423",
+      "width": 259,
+      "height": 194,
+      "missing_label": false,
+      "empty_label": false,
+      "duplicate_annotation_lines": 0,
+      "label_sha256": "ac222df22db3f61cdda086475d4f8a9a3f1ea6c8a94ebabe5eb4518eb8d90a8e",
+      "boxes": [
+        {
+          "class": 0,
+          "cx": 0.565625,
+          "cy": 0.499324,
+          "w": 0.51875,
+          "h": 0.639189,
+          "relative_area": 0.33157929375000006,
+          "aspect_ratio": 1.083494850022015,
+          "projected_area": 101730.0635972201
+        }
+      ],
+      "errors": []
+    },
+    {
+      "split": "train",
+      "image": "images/train/1 (67).jpg",
+      "label": "labels/train/1 (67).txt",
+      "sha256": "380ec123ec827874e8571534b755dbebed4bc8439eea5dc90e1a2981d119af81",
+      "width": 746,
+      "height": 968,
+      "missing_label": false,
+      "empty_label": false,
+      "duplicate_annotation_lines": 0,
+      "label_sha256": "523affb4175d819d1081520605698ce2badf4e75a86da7ea961a231d3ec5a4d8",
+      "boxes": [
+        {
+          "class": 0,
+          "cx": 0.497319,
+          "cy": 0.52531,
+          "w": 0.906166,
+          "h": 0.856405,
+          "relative_area": 0.77604509323,
+          "aspect_ratio": 0.8154400523309988,
+          "projected_area": 244968.57475155787
+        }
+      ],
+      "errors": []
+    },
+    {
+      "split": "train",
+      "image": "images/train/1 (322).jpg",
+      "label": "labels/train/1 (322).txt",
+      "sha256": "64c330c35f2495d27e4fe48ef7589f4b9190ab84bf8034b97eff9fba73ae3f44",
+      "width": 800,
+      "height": 518,
+      "missing_label": false,
+      "empty_label": false,
+      "duplicate_annotation_lines": 0,
+      "label_sha256": "a3c9abb4c2ec490fa81f8e207c8338a041ffd16eaf32fb4f496767cc68aca27d",
+      "boxes": [
+        {
+          "class": 0,
+          "cx": 0.479297,
+          "cy": 0.504054,
+          "w": 0.847656,
+          "h": 0.656757,
+          "relative_area": 0.556704011592,
+          "aspect_ratio": 1.9933114310486761,
+          "projected_area": 147646.8111383839
+        }
+      ],
+      "errors": []
+    },
+    {
+      "split": "train",
+      "image": "images/train/1 (339).jpg",
+      "label": "labels/train/1 (339).txt",
+      "sha256": "2e48cf85b5979395a2fc1a6764376e8ac71fd46965671d689fcd95cc8e6b378f",
+      "width": 1920,
+      "height": 1200,
+      "missing_label": false,
+      "empty_label": false,
+      "duplicate_annotation_lines": 0,
+      "label_sha256": "254c5d2afe2df37f0c85d00d372545072d2c41a4194d963ab4357b55d5811693",
+      "boxes": [
+        {
+          "class": 0,
+          "cx": 0.628906,
+          "cy": 0.497973,
+          "w": 0.73125,
+          "h": 0.982432,
+          "relative_area": 0.7184033999999999,
+          "aspect_ratio": 1.1909221198006579,
+          "projected_area": 183911.27039999998
+        }
+      ],
+      "errors": []
+    },
+    {
+      "split": "train",
+      "image": "images/train/1 (84).jpg",
+      "label": "labels/train/1 (84).txt",
+      "sha256": "ee192b212b9293bb2bd647681cc1f5e515d1e343eae58761e2f0d0bc24b371a3",
+      "width": 1280,
+      "height": 720,
+      "missing_label": false,
+      "empty_label": false,
+      "duplicate_annotation_lines": 0,
+      "label_sha256": "445c314ab3a07ebcf20d05d468322851677be201fb6d8218af428e48739c4457",
+      "boxes": [
+        {
+          "class": 0,
+          "cx": 0.889453,
+          "cy": 0.528472,
+          "w": 0.147656,
+          "h": 0.379167,
+          "relative_area": 0.055986282552,
+          "aspect_ratio": 0.6923059115259387,
+          "projected_area": 12899.2394999808
+        },
+        {
+          "class": 0,
+          "cx": 0.644922,
+          "cy": 0.55,
+          "w": 0.350781,
+          "h": 0.391667,
+          "relative_area": 0.137389341927,
+          "aspect_ratio": 1.5921960917480074,
+          "projected_area": 31654.5043799808
+        },
+        {
+          "class": 0,
+          "cx": 0.164062,
+          "cy": 0.585417,
+          "w": 0.173437,
+          "h": 0.340278,
+          "relative_area": 0.05901679548600001,
+          "aspect_ratio": 0.9061192449833503,
+          "projected_area": 13597.469679974402
+        },
+        {
+          "class": 0,
+          "cx": 0.322266,
+          "cy": 0.584028,
+          "w": 0.260156,
+          "h": 0.3125,
+          "relative_area": 0.08129875,
+          "aspect_ratio": 1.4799985777777778,
+          "projected_area": 18731.232
+        }
+      ],
+      "errors": []
+    },
+    {
+      "split": "train",
+      "image": "images/train/1 (371).jpg",
+      "label": "labels/train/1 (371).txt",
+      "sha256": "5dffcefaba07261a23914d706d4b392c6649a70eee6fd9d3c68a6a01a9d6deef",
+      "width": 550,
+      "height": 417,
+      "missing_label": false,
+      "empty_label": false,
+      "duplicate_annotation_lines": 0,
+      "label_sha256": "460582cdbb6bc34f3bb357a6cf7a9a4065d2749d00924f94ea625dc84b60d190",
+      "boxes": [
+        {
+          "class": 0,
+          "cx": 0.577734,
+          "cy": 0.568919,
+          "w": 0.786719,
+          "h": 0.702703,
+          "relative_area": 0.5528298014569999,
+          "aspect_ratio": 1.4766394462880335,
+          "projected_area": 171681.99844403684
+        }
+      ],
+      "errors": []
+    },
+    {
+      "split": "train",
+      "image": "images/train/1 (98).jpg",
+      "label": "labels/train/1 (98).txt",
+      "sha256": "424163fcf8e6665d874bf6bb09d63678753490be2cbf4d4c0dec765c22669306",
+      "width": 1920,
+      "height": 1440,
+      "missing_label": false,
+      "empty_label": false,
+      "duplicate_annotation_lines": 0,
+      "label_sha256": "1be2c69a6708f3ef68132df0bb12042a8195abe3d43eb93a575e5f85c074dc4f",
+      "boxes": [
+        {
+          "class": 0,
+          "cx": 0.406524,
+          "cy": 0.537829,
+          "w": 0.639254,
+          "h": 0.924342,
+          "relative_area": 0.590889320868,
+          "aspect_ratio": 0.9221031465265742,
+          "projected_area": 181521.19937064959
+        }
+      ],
+      "errors": []
+    },
+    {
+      "split": "train",
+      "image": "images/train/2 (237).jpg",
+      "label": "labels/train/2 (237).txt",
+      "sha256": "c04b86583b08f6d3faaab9105947c30442b2cefd1a80fa1d64b3f612a6fcc040",
+      "width": 800,
+      "height": 449,
+      "missing_label": false,
+      "empty_label": false,
+      "duplicate_annotation_lines": 0,
+      "label_sha256": "443c20db62231761c5e7b2d00e9167f94d3f8010715f38ec4d58a5da47b987ad",
+      "boxes": [
+        {
+          "class": 1,
+          "cx": 0.187891,
+          "cy": 0.577027,
+          "w": 0.311719,
+          "h": 0.686486,
+          "relative_area": 0.21399072943400002,
+          "aspect_ratio": 0.8090497640197984,
+          "projected_area": 49193.900808123406
+        },
+        {
+          "class": 1,
+          "cx": 0.382813,
+          "cy": 0.7,
+          "w": 0.164063,
+          "h": 0.4,
+          "relative_area": 0.0656252,
+          "aspect_ratio": 0.7307928730512248,
+          "projected_area": 15086.4459776
+        },
+        {
+          "class": 1,
+          "cx": 0.698047,
+          "cy": 0.512838,
+          "w": 0.324219,
+          "h": 0.725676,
+          "relative_area": 0.23527794704399999,
+          "aspect_ratio": 0.7960481691897545,
+          "projected_area": 54087.57669005108
+        },
+        {
+          "class": 1,
+          "cx": 0.827734,
+          "cy": 0.648649,
+          "w": 0.138281,
+          "h": 0.367568,
+          "relative_area": 0.050827670607999996,
+          "aspect_ratio": 0.6702988314838848,
+          "projected_area": 11684.671540731906
+        }
+      ],
+      "errors": []
+    },
+    {
+      "split": "train",
+      "image": "images/train/2 (242).jpg",
+      "label": "labels/train/2 (242).txt",
+      "sha256": "1556ec22072b0d13d2dfde1d740c3213394dcff69d7ec89f30b27568feaf77dd",
+      "width": 660,
+      "height": 495,
+      "missing_label": false,
+      "empty_label": false,
+      "duplicate_annotation_lines": 0,
+      "label_sha256": "878acec88d65853ba3d1d32740e1ce38dbbdfd36abdf74349f2c49146c3b11d2",
+      "boxes": [
+        {
+          "class": 1,
+          "cx": 0.182812,
+          "cy": 0.510811,
+          "w": 0.360938,
+          "h": 0.645946,
+          "relative_area": 0.233146457348,
+          "aspect_ratio": 0.7450323504854379,
+          "projected_area": 71622.59169730562
+        },
+        {
+          "class": 1,
+          "cx": 0.567578,
+          "cy": 0.540541,
+          "w": 0.483594,
+          "h": 0.740541,
+          "relative_area": 0.35812118435400003,
+          "aspect_ratio": 0.8707039853296442,
+          "projected_area": 110014.82783354881
+        }
+      ],
+      "errors": []
+    },
+    {
+      "split": "train",
+      "image": "images/train/2 (373).jpg",
+      "label": "labels/train/2 (373).txt",
+      "sha256": "a2fa3e6766cdf9bc5ebac5bc3885ae12bb216ab757307dc5fb88bc7fa2050848",
+      "width": 400,
+      "height": 300,
+      "missing_label": false,
+      "empty_label": false,
+      "duplicate_annotation_lines": 0,
+      "label_sha256": "5c0a8aee716ef0ee9d8d257361f2a0ec3e9d23ac4c9edbcaac5b06113a9c43e4",
+      "boxes": [
+        {
+          "class": 1,
+          "cx": 0.44375,
+          "cy": 0.45473,
+          "w": 0.609375,
+          "h": 0.517568,
+          "relative_area": 0.31539300000000003,
+          "aspect_ratio": 1.5698420304191913,
+          "projected_area": 96888.72960000002
+        }
+      ],
+      "errors": []
+    },
+    {
+      "split": "train",
+      "image": "images/train/3 (289).jpg",
+      "label": "labels/train/3 (289).txt",
+      "sha256": "bd133c933dddfad17e3203597f34c6d8599b42699bb393d43ed800e716189366",
+      "width": 816,
+      "height": 459,
+      "missing_label": false,
+      "empty_label": false,
+      "duplicate_annotation_lines": 0,
+      "label_sha256": "cfce40c360699ff6bfec30365af97e97497bcc9a62348cddfe66fc5429161e7e",
+      "boxes": [
+        {
+          "class": 2,
+          "cx": 0.478516,
+          "cy": 0.537162,
+          "w": 0.372656,
+          "h": 0.898649,
+          "relative_area": 0.334886941744,
+          "aspect_ratio": 0.7372172623077036,
+          "projected_area": 77157.95137781759
+        },
+        {
+          "class": 2,
+          "cx": 0.712109,
+          "cy": 0.739189,
+          "w": 0.185156,
+          "h": 0.5,
+          "relative_area": 0.092578,
+          "aspect_ratio": 0.6583324444444444,
+          "projected_area": 21329.971199999993
+        }
+      ],
+      "errors": []
+    },
+    {
+      "split": "train",
+      "image": "images/train/3 (316).jpg",
+      "label": "labels/train/3 (316).txt",
+      "sha256": "b1e99a8e580d8543fdaf8bed85a0d6d0630ee51ab4af5988cfe102cb503c3a93",
+      "width": 626,
+      "height": 373,
+      "missing_label": false,
+      "empty_label": false,
+      "duplicate_annotation_lines": 0,
+      "label_sha256": "8aa4d30d3a26a4aee75f895e8f84468656bc5f834c7760561a515a0ff76aba76",
+      "boxes": [
+        {
+          "class": 2,
+          "cx": 0.323047,
+          "cy": 0.500676,
+          "w": 0.341406,
+          "h": 0.817568,
+          "relative_area": 0.27912262060799997,
+          "aspect_ratio": 0.7008301322265988,
+          "projected_area": 68122.32791467528
+        },
+        {
+          "class": 2,
+          "cx": 0.684766,
+          "cy": 0.519595,
+          "w": 0.238281,
+          "h": 0.612162,
+          "relative_area": 0.145866573522,
+          "aspect_ratio": 0.6532637328745787,
+          "projected_area": 35600.01884337057
+        }
+      ],
+      "errors": []
+    },
+    {
+      "split": "train",
+      "image": "images/train/3 (332).jpg",
+      "label": "labels/train/3 (332).txt",
+      "sha256": "618471d72edfc65372a8929a877acb1d12d8db3c2d4d08993dbceb17669a065e",
+      "width": 1500,
+      "height": 1000,
+      "missing_label": false,
+      "empty_label": false,
+      "duplicate_annotation_lines": 0,
+      "label_sha256": "f31f7bbd9854b93b05e93d908a18fbdb763af971f6b86a9c43677a86f267c366",
+      "boxes": [
+        {
+          "class": 2,
+          "cx": 0.434766,
+          "cy": 0.584459,
+          "w": 0.767969,
+          "h": 0.574324,
+          "relative_area": 0.44106302795599994,
+          "aspect_ratio": 2.005755462073673,
+          "projected_area": 120439.61083385175
+        }
+      ],
+      "errors": []
+    },
+    {
+      "split": "train",
+      "image": "images/train/3 (216).jpg",
+      "label": "labels/train/3 (216).txt",
+      "sha256": "84627e56546b1bf5ba7b402935b100d02ab097858f886e0a5e3a19f1feee0e6a",
+      "width": 750,
+      "height": 480,
+      "missing_label": false,
+      "empty_label": false,
+      "duplicate_annotation_lines": 0,
+      "label_sha256": "8045970e4bd9f96e5abbe980b1d5b29c101c954a3b8e7acb7381032bcb0e30ad",
+      "boxes": [
+        {
+          "class": 2,
+          "cx": 0.509766,
+          "cy": 0.472297,
+          "w": 0.825781,
+          "h": 0.701351,
+          "relative_area": 0.5791623301309999,
+          "aspect_ratio": 1.839710519411821,
+          "projected_area": 151823.92986986088
+        },
+        {
+          "class": 2,
+          "cx": 0.621484,
+          "cy": 0.550676,
+          "w": 0.747656,
+          "h": 0.552703,
+          "relative_area": 0.41323171416800003,
+          "aspect_ratio": 2.113635171149785,
+          "projected_area": 108326.21447885621
+        }
+      ],
+      "errors": []
+    },
+    {
+      "split": "train",
+      "image": "images/train/3 (365).jpg",
+      "label": "labels/train/3 (365).txt",
+      "sha256": "8263d4596289ee3375c8582683f45ce9f4aa38a38f005b74982b7882cb9f1105",
+      "width": 1920,
+      "height": 596,
+      "missing_label": false,
+      "empty_label": false,
+      "duplicate_annotation_lines": 0,
+      "label_sha256": "1f1252e8d4aa620aed7fc953e2f7820347533f0f98f640a03ffc4e197edc344b",
+      "boxes": [
+        {
+          "class": 2,
+          "cx": 0.230078,
+          "cy": 0.531757,
+          "w": 0.363281,
+          "h": 0.585135,
+          "relative_area": 0.212568427935,
+          "aspect_ratio": 2.000053334792298,
+          "projected_area": 27027.367050508798
+        },
+        {
+          "class": 2,
+          "cx": 0.561719,
+          "cy": 0.452703,
+          "w": 0.425,
+          "h": 0.6,
+          "relative_area": 0.255,
+          "aspect_ratio": 2.2818791946308727,
+          "projected_area": 32422.399999999994
+        }
+      ],
+      "errors": []
+    },
+    {
+      "split": "train",
+      "image": "images/train/3 (333).jpg",
+      "label": "labels/train/3 (333).txt",
+      "sha256": "3e1066fb2a49462f702eab5f89d4ac137fd69ca1d7e9a64ee37decd828402108",
+      "width": 1920,
+      "height": 1440,
+      "missing_label": false,
+      "empty_label": false,
+      "duplicate_annotation_lines": 0,
+      "label_sha256": "dae66411d9f43b04be4ad3c310e1a9c65e8262cf67c34b84f8a6f543b15590ea",
+      "boxes": [
+        {
+          "class": 2,
+          "cx": 0.501172,
+          "cy": 0.542568,
+          "w": 0.988281,
+          "h": 0.544595,
+          "relative_area": 0.538212891195,
+          "aspect_ratio": 2.4196109035154563,
+          "projected_area": 165339.000175104
+        }
+      ],
+      "errors": []
+    },
+    {
+      "split": "train",
+      "image": "images/train/3 (288).jpg",
+      "label": "labels/train/3 (288).txt",
+      "sha256": "18613be809d4a74b5f30a2ae308c504fabfdb3c6bdab8a37c50342c61188c9b2",
+      "width": 1000,
+      "height": 665,
+      "missing_label": false,
+      "empty_label": false,
+      "duplicate_annotation_lines": 0,
+      "label_sha256": "e82188907fd8625b34c65272c40f7a1dc98cfe8b63e255f9ab7f91a06ad15cc8",
+      "boxes": [
+        {
+          "class": 2,
+          "cx": 0.372266,
+          "cy": 0.430405,
+          "w": 0.738281,
+          "h": 0.841892,
+          "relative_area": 0.6215528676519999,
+          "aspect_ratio": 1.3186928875451995,
+          "projected_area": 169301.05630252237
+        }
+      ],
+      "errors": []
+    },
+    {
+      "split": "train",
+      "image": "images/train/3 (230).jpg",
+      "label": "labels/train/3 (230).txt",
+      "sha256": "ca2e6934e437b493618ba6d024e27783e45c6f772d32d4d74c1119e5dde5bf7c",
+      "width": 510,
+      "height": 340,
+      "missing_label": false,
+      "empty_label": false,
+      "duplicate_annotation_lines": 0,
+      "label_sha256": "c845377bed1be358fe52c63ff281c0d02139f476d0838b1ab2bd750a8ff1720b",
+      "boxes": [
+        {
+          "class": 2,
+          "cx": 0.564453,
+          "cy": 0.561486,
+          "w": 0.391406,
+          "h": 0.701351,
+          "relative_area": 0.27451298950599995,
+          "aspect_ratio": 0.8371115176281206,
+          "projected_area": 74960.34700110505
+        }
+      ],
+      "errors": []
+    },
+    {
+      "split": "train",
+      "image": "images/train/3 (235).jpg",
+      "label": "labels/train/3 (235).txt",
+      "sha256": "5049dde9d116e5f742a433f5e5c48714f00fd29e79744eb2719bcc4b85956b37",
+      "width": 992,
+      "height": 558,
+      "missing_label": false,
+      "empty_label": false,
+      "duplicate_annotation_lines": 0,
+      "label_sha256": "d4ecd3107b0e42076bfffce027658a6353ce29da9538f6ad700e9df3a8a4bcef",
+      "boxes": [
+        {
+          "class": 2,
+          "cx": 0.488672,
+          "cy": 0.491216,
+          "w": 0.397656,
+          "h": 0.493243,
+          "relative_area": 0.196141038408,
+          "aspect_ratio": 1.4332570355788121,
+          "projected_area": 45190.8952492032
+        },
+        {
+          "class": 2,
+          "cx": 0.846484,
+          "cy": 0.500676,
+          "w": 0.257031,
+          "h": 0.471622,
+          "relative_area": 0.121221474282,
+          "aspect_ratio": 0.9688776180924555,
+          "projected_area": 27929.427674572802
+        }
+      ],
+      "errors": []
+    },
+    {
+      "split": "train",
+      "image": "images/train/3 (321).jpg",
+      "label": "labels/train/3 (321).txt",
+      "sha256": "4412536800ded33301e82e9242fb224ab689de02469962bb993184014889cb67",
+      "width": 800,
+      "height": 600,
+      "missing_label": false,
+      "empty_label": false,
+      "duplicate_annotation_lines": 0,
+      "label_sha256": "bcff4a37157f4bd1d10ce223a4f3a186cca89c393b2f261e222961b9164cbc54",
+      "boxes": [
+        {
+          "class": 2,
+          "cx": 0.466406,
+          "cy": 0.482432,
+          "w": 0.853125,
+          "h": 0.535135,
+          "relative_area": 0.456537046875,
+          "aspect_ratio": 2.1256318499070326,
+          "projected_area": 140248.18080000003
+        }
+      ],
+      "errors": []
+    },
+    {
+      "split": "train",
+      "image": "images/train/3 (342).jpg",
+      "label": "labels/train/3 (342).txt",
+      "sha256": "89bb2c078800d43e9db98adfb6c703b51485180809af3f7bce8a492ebd7082b0",
+      "width": 1100,
+      "height": 575,
+      "missing_label": false,
+      "empty_label": false,
+      "duplicate_annotation_lines": 0,
+      "label_sha256": "1b0d846d9547ca60f7f7fd2a8c7535ff68175a6fce768ea10efb8864a4cf6d00",
+      "boxes": [
+        {
+          "class": 2,
+          "cx": 0.613672,
+          "cy": 0.414865,
+          "w": 0.461719,
+          "h": 0.710811,
+          "relative_area": 0.32819494410899996,
+          "aspect_ratio": 1.2426489203728284,
+          "projected_area": 70269.52112413789
+        }
+      ],
+      "errors": []
+    },
+    {
+      "split": "train",
+      "image": "images/train/3 (360).jpg",
+      "label": "labels/train/3 (360).txt",
+      "sha256": "4b6f50daf119ef57f7c7549d8482523c5603f71b02763119134e2698a9db0faf",
+      "width": 1500,
+      "height": 1000,
+      "missing_label": false,
+      "empty_label": false,
+      "duplicate_annotation_lines": 0,
+      "label_sha256": "d5e43a35529067b18b5961035f6e1c1e7e7cd404624eaead5438051f45623d0b",
+      "boxes": [
+        {
+          "class": 2,
+          "cx": 0.532422,
+          "cy": 0.558108,
+          "w": 0.538281,
+          "h": 0.610811,
+          "relative_area": 0.328787955891,
+          "aspect_ratio": 1.3218843472039632,
+          "projected_area": 89781.03115530242
+        }
+      ],
+      "errors": []
+    },
+    {
+      "split": "train",
+      "image": "images/train/4 (242).jpg",
+      "label": "labels/train/4 (242).txt",
+      "sha256": "d3bd22cfdd3c8ade23ed2da9ead809614c32f9b68793f8cf34c9f6f27e0d3c60",
+      "width": 1012,
+      "height": 937,
+      "missing_label": false,
+      "empty_label": false,
+      "duplicate_annotation_lines": 0,
+      "label_sha256": "d5a327f3b83c4546d7c7f943b557e9d259b465cb373f422c4f291057d8f813fb",
+      "boxes": [
+        {
+          "class": 3,
+          "cx": 0.480469,
+          "cy": 0.471622,
+          "w": 0.7875,
+          "h": 0.872973,
+          "relative_area": 0.6874662375,
+          "aspect_ratio": 0.9742954454829215,
+          "projected_area": 260717.63054798418
+        }
+      ],
+      "errors": []
+    },
+    {
+      "split": "train",
+      "image": "images/train/4 (356).jpg",
+      "label": "labels/train/4 (356).txt",
+      "sha256": "b9df0c4449d2c5a2050534a61efa178dd9c6dcdeac7977b57b66c921b53a8506",
+      "width": 1920,
+      "height": 1248,
+      "missing_label": false,
+      "empty_label": false,
+      "duplicate_annotation_lines": 0,
+      "label_sha256": "218b53506a123e9cb88fe6f44deffd6f309aa254c789b017ec549c5822a4cc2a",
+      "boxes": [
+        {
+          "class": 3,
+          "cx": 0.487891,
+          "cy": 0.479054,
+          "w": 0.810156,
+          "h": 0.75,
+          "relative_area": 0.607617,
+          "aspect_ratio": 1.6618584615384617,
+          "projected_area": 161771.95007999998
+        }
+      ],
+      "errors": []
+    },
+    {
+      "split": "train",
+      "image": "images/train/4 (236).jpg",
+      "label": "labels/train/4 (236).txt",
+      "sha256": "475f293f5e81956e3730a5e6c0f88129f50540285e95b0d78d8c35dd19404714",
+      "width": 900,
+      "height": 530,
+      "missing_label": false,
+      "empty_label": false,
+      "duplicate_annotation_lines": 0,
+      "label_sha256": "1cf26c71b9bbed6dd17c3c20ffbdbe76c0f43eac9d674edfa439f1061493498a",
+      "boxes": [
+        {
+          "class": 3,
+          "cx": 0.251953,
+          "cy": 0.672973,
+          "w": 0.252344,
+          "h": 0.289189,
+          "relative_area": 0.072975109016,
+          "aspect_ratio": 1.4817599536817896,
+          "projected_area": 17602.244962294895
+        },
+        {
+          "class": 3,
+          "cx": 0.528125,
+          "cy": 0.530405,
+          "w": 0.279688,
+          "h": 0.544595,
+          "relative_area": 0.15231668636,
+          "aspect_ratio": 0.8721010784022123,
+          "projected_area": 36740.13867613298
+        },
+        {
+          "class": 3,
+          "cx": 0.727344,
+          "cy": 0.522973,
+          "w": 0.414063,
+          "h": 0.589189,
+          "relative_area": 0.243961364907,
+          "aspect_ratio": 1.1933791178324846,
+          "projected_area": 58845.649761034234
+        }
+      ],
+      "errors": []
+    },
+    {
+      "split": "train",
+      "image": "images/train/4 (253).jpg",
+      "label": "labels/train/4 (253).txt",
+      "sha256": "e364f55729b5a8272f4c0a39b08aa1c67f0ad2d1fc3333e53e0480ec3ab28639",
+      "width": 800,
+      "height": 450,
+      "missing_label": false,
+      "empty_label": false,
+      "duplicate_annotation_lines": 0,
+      "label_sha256": "c2ac1cbb3665d11dfda32da23b4c07002d7cf33dbe7de92bd781729ab52854f3",
+      "boxes": [
+        {
+          "class": 3,
+          "cx": 0.388672,
+          "cy": 0.643919,
+          "w": 0.616406,
+          "h": 0.690541,
+          "relative_area": 0.42565361564599996,
+          "aspect_ratio": 1.5869193703037023,
+          "projected_area": 98070.5930448384
+        },
+        {
+          "class": 3,
+          "cx": 0.560547,
+          "cy": 0.685811,
+          "w": 0.442969,
+          "h": 0.62027,
+          "relative_area": 0.27476038163,
+          "aspect_ratio": 1.2696091128773672,
+          "projected_area": 63304.79192755201
+        },
+        {
+          "class": 3,
+          "cx": 0.144531,
+          "cy": 0.393243,
+          "w": 0.2875,
+          "h": 0.321622,
+          "relative_area": 0.092466325,
+          "aspect_ratio": 1.5891671313253166,
+          "projected_area": 21304.24128
+        }
+      ],
+      "errors": []
+    },
+    {
+      "split": "train",
+      "image": "images/train/4 (319).jpg",
+      "label": "labels/train/4 (319).txt",
+      "sha256": "4476f8cfe0640795ab41b1eb332b6053333a84ad655cd9950b9abbcb198b3e5f",
+      "width": 980,
+      "height": 1024,
+      "missing_label": false,
+      "empty_label": false,
+      "duplicate_annotation_lines": 0,
+      "label_sha256": "9c0bd52e269be8d7a3589572c5dd6f599c07cee7e08b804ffb16ce35a1b405ae",
+      "boxes": [
+        {
+          "class": 3,
+          "cx": 0.449219,
+          "cy": 0.493919,
+          "w": 0.525,
+          "h": 0.75,
+          "relative_area": 0.39375000000000004,
+          "aspect_ratio": 0.669921875,
+          "projected_area": 154350.0
+        }
+      ],
+      "errors": []
+    },
+    {
+      "split": "train",
+      "image": "images/train/4 (287).jpg",
+      "label": "labels/train/4 (287).txt",
+      "sha256": "3d928f424a2d23a8fc2a0d99c9983d9b611615fd3daaceacd364b8c63050b570",
+      "width": 550,
+      "height": 367,
+      "missing_label": false,
+      "empty_label": false,
+      "duplicate_annotation_lines": 0,
+      "label_sha256": "49541ae1ea01b4af2e2ee1ec9879df02a8bcad7651d2ce08f6ab41c1df00bfd0",
+      "boxes": [
+        {
+          "class": 3,
+          "cx": 0.192188,
+          "cy": 0.510811,
+          "w": 0.353125,
+          "h": 0.345946,
+          "relative_area": 0.12216218125,
+          "aspect_ratio": 1.5297370204302256,
+          "projected_area": 33388.7454626909
+        },
+        {
+          "class": 3,
+          "cx": 0.480078,
+          "cy": 0.506757,
+          "w": 0.255469,
+          "h": 0.278378,
+          "relative_area": 0.071116949282,
+          "aspect_ratio": 1.3753078533191583,
+          "projected_area": 19437.32252783262
+        },
+        {
+          "class": 3,
+          "cx": 0.747266,
+          "cy": 0.510135,
+          "w": 0.358594,
+          "h": 0.32027,
+          "relative_area": 0.11484690038,
+          "aspect_ratio": 1.6779668789336384,
+          "projected_area": 31389.370136732392
+        }
+      ],
+      "errors": []
+    },
+    {
+      "split": "train",
+      "image": "images/train/4 (286).jpg",
+      "label": "labels/train/4 (286).txt",
+      "sha256": "05a7bf27d47158fb57e5343031809c3d9e8b405c6873c5d900da848048e1cb89",
+      "width": 372,
+      "height": 186,
+      "missing_label": false,
+      "empty_label": false,
+      "duplicate_annotation_lines": 0,
+      "label_sha256": "e8083c341db1fda28a5ac65f65138ab4bdba19911c090b0156cf4bb16dcaa5c3",
+      "boxes": [
+        {
+          "class": 3,
+          "cx": 0.208594,
+          "cy": 0.753378,
+          "w": 0.289063,
+          "h": 0.436486,
+          "relative_area": 0.126171952618,
+          "aspect_ratio": 1.324500671270098,
+          "projected_area": 25840.015896166402
+        },
+        {
+          "class": 3,
+          "cx": 0.651172,
+          "cy": 0.671622,
+          "w": 0.275781,
+          "h": 0.57027,
+          "relative_area": 0.15726963087,
+          "aspect_ratio": 0.9671944868220316,
+          "projected_area": 32208.820402176007
+        }
+      ],
+      "errors": []
+    },
+    {
+      "split": "train",
+      "image": "images/train/4 (320).jpg",
+      "label": "labels/train/4 (320).txt",
+      "sha256": "dd4b54a043e27c77fefb0d5dbb716ab65c402abb4c42d489b90c2d4b966bf397",
+      "width": 800,
+      "height": 411,
+      "missing_label": false,
+      "empty_label": false,
+      "duplicate_annotation_lines": 0,
+      "label_sha256": "e8347335106911fbde6f6cad506132a6e84c27baf8371fd6572db233d4cab259",
+      "boxes": [
+        {
+          "class": 3,
+          "cx": 0.421875,
+          "cy": 0.624324,
+          "w": 0.176562,
+          "h": 0.510811,
+          "relative_area": 0.090189811782,
+          "aspect_ratio": 0.672798731234703,
+          "projected_area": 18978.822472909826
+        },
+        {
+          "class": 3,
+          "cx": 0.623047,
+          "cy": 0.680405,
+          "w": 0.191406,
+          "h": 0.455405,
+          "relative_area": 0.08716724943,
+          "aspect_ratio": 0.8180991059774578,
+          "projected_area": 18342.778632053763
+        },
+        {
+          "class": 3,
+          "cx": 0.251172,
+          "cy": 0.591216,
+          "w": 0.172656,
+          "h": 0.425676,
+          "relative_area": 0.073495515456,
+          "aspect_ratio": 0.7894973477309051,
+          "projected_area": 15465.808308436996
+        }
+      ],
+      "errors": []
+    },
+    {
+      "split": "train",
+      "image": "images/train/4 (342).jpg",
+      "label": "labels/train/4 (342).txt",
+      "sha256": "c3ab57677ae479979362b1150df30a8d1a8e3ac994686b873934882f074e88e4",
+      "width": 1140,
+      "height": 641,
+      "missing_label": false,
+      "empty_label": false,
+      "duplicate_annotation_lines": 0,
+      "label_sha256": "9f638cfd08d52ee912d3969dda01168cbe78b747c1e9bf082c7d3e7e808b4d17",
+      "boxes": [
+        {
+          "class": 3,
+          "cx": 0.432813,
+          "cy": 0.493919,
+          "w": 0.395312,
+          "h": 0.612162,
+          "relative_area": 0.24199498454399998,
+          "aspect_ratio": 1.1484721084276932,
+          "projected_area": 55733.90734558909
+        }
+      ],
+      "errors": []
+    },
+    {
+      "split": "train",
+      "image": "images/train/4 (365).jpg",
+      "label": "labels/train/4 (365).txt",
+      "sha256": "0566868e6ff0055f27b207f45b913dc59d60cdfd69ad066856ef18ff373ccd50",
+      "width": 1000,
+      "height": 750,
+      "missing_label": false,
+      "empty_label": false,
+      "duplicate_annotation_lines": 0,
+      "label_sha256": "ae61db8f26714378bf84d032d4f51cdc9819837317c366214bdd24f20ac15488",
+      "boxes": [
+        {
+          "class": 3,
+          "cx": 0.332813,
+          "cy": 0.545946,
+          "w": 0.446875,
+          "h": 0.481081,
+          "relative_area": 0.21498307187500001,
+          "aspect_ratio": 1.2385301712878567,
+          "projected_area": 66042.79968
+        },
+        {
+          "class": 3,
+          "cx": 0.625,
+          "cy": 0.510135,
+          "w": 0.39375,
+          "h": 0.552703,
+          "relative_area": 0.21762680625000003,
+          "aspect_ratio": 0.9498772396748343,
+          "projected_area": 66854.95488
+        }
+      ],
+      "errors": []
+    },
+    {
+      "split": "train",
+      "image": "images/train/4 (364).jpg",
+      "label": "labels/train/4 (364).txt",
+      "sha256": "f589f0b3e2fba5dd3604bf0bdc22bbba24a37d72323aaba687e8e93c5d05cd9f",
+      "width": 1920,
+      "height": 864,
+      "missing_label": false,
+      "empty_label": false,
+      "duplicate_annotation_lines": 0,
+      "label_sha256": "3e157f5a34499dc84d7eb5d8e26e453ca0ce339737182dafecb2bf5bca73fb01",
+      "boxes": [
+        {
+          "class": 3,
+          "cx": 0.398828,
+          "cy": 0.451351,
+          "w": 0.210156,
+          "h": 0.818919,
+          "relative_area": 0.172100741364,
+          "aspect_ratio": 0.5702802515674118,
+          "projected_area": 31721.60864821248
+        },
+        {
+          "class": 3,
+          "cx": 0.655469,
+          "cy": 0.614189,
+          "w": 0.273438,
+          "h": 0.668919,
+          "relative_area": 0.18290787352200003,
+          "aspect_ratio": 0.9083910010031111,
+          "projected_area": 33713.57924757504
+        }
+      ],
+      "errors": []
+    },
+    {
+      "split": "val",
+      "image": "images/val/1 (327).jpg",
+      "label": "labels/val/1 (327).txt",
+      "sha256": "fd1a5f8af521075712b0622dca9359498c8378e8cdc1c032d01af326b4630a21",
+      "width": 900,
+      "height": 600,
+      "missing_label": false,
+      "empty_label": false,
+      "duplicate_annotation_lines": 0,
+      "label_sha256": "05aad90b1e65462766e5987940f3fd28e2023664d931354bfe4b8cd554ec5608",
+      "boxes": [
+        {
+          "class": 0,
+          "cx": 0.473047,
+          "cy": 0.553378,
+          "w": 0.525781,
+          "h": 0.877027,
+          "relative_area": 0.46112413308700007,
+          "aspect_ratio": 0.8992556671573397,
+          "projected_area": 125917.6299416235
+        }
+      ],
+      "errors": []
+    },
+    {
+      "split": "val",
+      "image": "images/val/3 (269).jpg",
+      "label": "labels/val/3 (269).txt",
+      "sha256": "161a6e1c9347e95963a9daff3cda2d32be9b0f38583b615e071eb08bae042f7c",
+      "width": 1600,
+      "height": 1065,
+      "missing_label": false,
+      "empty_label": false,
+      "duplicate_annotation_lines": 0,
+      "label_sha256": "c83f6f88c5797f99cd8be9767cad458aa79d8a63cce7aa8b0f001c4d1a640c95",
+      "boxes": [
+        {
+          "class": 2,
+          "cx": 0.585547,
+          "cy": 0.528378,
+          "w": 0.689844,
+          "h": 0.802703,
+          "relative_area": 0.5537398483320001,
+          "aspect_ratio": 1.2911193207359086,
+          "projected_area": 150971.63224923654
+        }
+      ],
+      "errors": []
+    },
+    {
+      "split": "val",
+      "image": "images/val/3 (318).jpg",
+      "label": "labels/val/3 (318).txt",
+      "sha256": "161a6e1c9347e95963a9daff3cda2d32be9b0f38583b615e071eb08bae042f7c",
+      "width": 1600,
+      "height": 1065,
+      "missing_label": false,
+      "empty_label": false,
+      "duplicate_annotation_lines": 0,
+      "label_sha256": "1a881e5e90ad98bace86f8d5e6698d731d55845f1750a0b036a6dee334f7a076",
+      "boxes": [
+        {
+          "class": 2,
+          "cx": 0.585156,
+          "cy": 0.525,
+          "w": 0.692187,
+          "h": 0.785135,
+          "relative_area": 0.5434602402450001,
+          "aspect_ratio": 1.3244924148237895,
+          "projected_area": 148168.99990039683
+        }
+      ],
+      "errors": []
+    }
+  ],
+  "test_internal_duplicates_preserved": true,
+  "source_unchanged": true,
+  "cross_split_path_and_sha_overlap": 0
+}

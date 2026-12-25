@@ -1,0 +1,90 @@
+{
+  "model": "B0",
+  "split": "test",
+  "images": 227,
+  "instances": 375,
+  "class_support": {
+    "buffalo": 66,
+    "elephant": 99,
+    "rhino": 75,
+    "zebra": 135
+  },
+  "map50": 0.9616495512921784,
+  "map50_95": 0.8110711318323336,
+  "per_class": [
+    {
+      "name": "buffalo",
+      "ap50": 0.9470240845017667,
+      "ap50_95": 0.8224540467009515
+    },
+    {
+      "name": "elephant",
+      "ap50": 0.9738915651525528,
+      "ap50_95": 0.7803030539672691
+    },
+    {
+      "name": "rhino",
+      "ap50": 0.9766467208088285,
+      "ap50_95": 0.8814860443530727
+    },
+    {
+      "name": "zebra",
+      "ap50": 0.949035834705566,
+      "ap50_95": 0.7600413823080411
+    }
+  ],
+  "framework_curve_precision": 0.9578640918224985,
+  "framework_curve_recall": 0.9268757921243662,
+  "curve_precision_recall_note": "曲线摘要，不作为冻结阈值的部署 Precision/Recall",
+  "evaluation_settings": {
+    "conf": 0.001,
+    "nms_iou": 0.7,
+    "max_det": 300,
+    "half": true
+  },
+  "operating_point": {
+    "threshold": 0.5,
+    "iou_threshold": 0.5,
+    "matching_rule": "confidence-descending same-class greedy one-to-one",
+    "tp": 348,
+    "fp": 22,
+    "fn": 27,
+    "precision": 0.9405405405405406,
+    "recall": 0.928,
+    "f1": 0.9342281879194632,
+    "per_class": {
+      "buffalo": {
+        "tp": 62,
+        "fp": 2,
+        "fn": 4,
+        "precision": 0.96875,
+        "recall": 0.9393939393939394,
+        "f1": 0.9538461538461539
+      },
+      "elephant": {
+        "tp": 93,
+        "fp": 6,
+        "fn": 6,
+        "precision": 0.9393939393939394,
+        "recall": 0.9393939393939394,
+        "f1": 0.9393939393939394
+      },
+      "rhino": {
+        "tp": 70,
+        "fp": 1,
+        "fn": 5,
+        "precision": 0.9859154929577465,
+        "recall": 0.9333333333333333,
+        "f1": 0.9589041095890412
+      },
+      "zebra": {
+        "tp": 123,
+        "fp": 13,
+        "fn": 12,
+        "precision": 0.9044117647058824,
+        "recall": 0.9111111111111111,
+        "f1": 0.9077490774907748
+      }
+    }
+  }
+}

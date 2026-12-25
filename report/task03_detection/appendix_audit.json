@@ -1,0 +1,37 @@
+{
+  "checked_models": [
+    {
+      "experiment": "B0",
+      "best_epoch": 90,
+      "tp": 348,
+      "fp": 22,
+      "fn": 27,
+      "confidence": 0.5
+    },
+    {
+      "experiment": "B1",
+      "best_epoch": 90,
+      "tp": 352,
+      "fp": 20,
+      "fn": 23,
+      "confidence": 0.4
+    },
+    {
+      "experiment": "A1",
+      "best_epoch": 79,
+      "tp": 349,
+      "fp": 20,
+      "fn": 26,
+      "confidence": 0.5
+    },
+    {
+      "experiment": "R1",
+      "best_epoch": 88,
+      "tp": 356,
+      "fp": 18,
+      "fn": 19,
+      "confidence": 0.5
+    }
+  ],
+  "raw_source_unchanged": true
+}

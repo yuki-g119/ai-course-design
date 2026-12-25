@@ -1,0 +1,45 @@
+{
+  "model": "A1",
+  "split": "test",
+  "images": 227,
+  "instances": 375,
+  "class_support": {
+    "buffalo": 66,
+    "elephant": 99,
+    "rhino": 75,
+    "zebra": 135
+  },
+  "map50": 0.9632555443508586,
+  "map50_95": 0.8171499209330072,
+  "per_class": [
+    {
+      "name": "buffalo",
+      "ap50": 0.9487793373210179,
+      "ap50_95": 0.8351978444707756
+    },
+    {
+      "name": "elephant",
+      "ap50": 0.9744466390560603,
+      "ap50_95": 0.8006773931750475
+    },
+    {
+      "name": "rhino",
+      "ap50": 0.977993312268822,
+      "ap50_95": 0.8721506842278302
+    },
+    {
+      "name": "zebra",
+      "ap50": 0.9518028887575342,
+      "ap50_95": 0.7605737618583757
+    }
+  ],
+  "framework_curve_precision": 0.9559053063985339,
+  "framework_curve_recall": 0.9289807334610202,
+  "curve_precision_recall_note": "曲线摘要，不作为冻结阈值的部署 Precision/Recall",
+  "evaluation_settings": {
+    "conf": 0.001,
+    "nms_iou": 0.7,
+    "max_det": 300,
+    "half": true
+  }
+}

@@ -1,0 +1,308 @@
+{
+  "root": "F:\\学习\\大三\\人工智能\\数据\\public\\african-wildlife",
+  "formats": {
+    "yolo_txt": 1504,
+    "voc_xml": 0,
+    "json": 0
+  },
+  "names": {
+    "0": "buffalo",
+    "1": "elephant",
+    "2": "rhino",
+    "3": "zebra"
+  },
+  "splits": {
+    "train": {
+      "images": 1052,
+      "valid_instances": 1931,
+      "class_instances": {
+        "buffalo": 399,
+        "elephant": 558,
+        "rhino": 399,
+        "zebra": 575
+      },
+      "class_image_counts": {
+        "buffalo": 268,
+        "elephant": 272,
+        "rhino": 262,
+        "zebra": 264
+      },
+      "empty_labels": 0,
+      "missing_labels": 0,
+      "damaged_images": 0,
+      "error_records": 0,
+      "duplicate_annotation_lines": 0,
+      "relative_area": {
+        "n": 1931,
+        "mean": 0.26468425984329674,
+        "min": 0.002832,
+        "p50_p90_p95_p99": [
+          0.20947413015199998,
+          0.5986483097549999,
+          0.687203590435,
+          0.8643386620120008
+        ],
+        "max": 0.993749338285
+      },
+      "aspect_ratio": {
+        "n": 1931,
+        "mean": 1.1912386460612656,
+        "min": 0.22513179572871475,
+        "p50_p90_p95_p99": [
+          1.1484721084276932,
+          1.7824662305170054,
+          1.9932927748484783,
+          2.403314045670344
+        ],
+        "max": 3.5444229033706853
+      },
+      "normalized_width": {
+        "n": 1931,
+        "mean": 0.41982219161056444,
+        "min": 0.039062,
+        "p50_p90_p95_p99": [
+          0.382031,
+          0.767333,
+          0.8508914999999999,
+          0.9565419000000001
+        ],
+        "max": 0.998438
+      },
+      "normalized_height": {
+        "n": 1931,
+        "mean": 0.5331477037804248,
+        "min": 0.047917,
+        "p50_p90_p95_p99": [
+          0.538647,
+          0.8625,
+          0.9230750000000001,
+          0.9883852000000001
+        ],
+        "max": 0.998536
+      },
+      "relative_area_below_1pct": 51,
+      "small_after_letterbox640_area_below32sq": 4,
+      "image_width": {
+        "n": 1052,
+        "mean": 814.7243346007605,
+        "min": 99.0,
+        "p50_p90_p95_p99": [
+          640.0,
+          1500.0,
+          1920.0,
+          1920.0
+        ],
+        "max": 1920.0
+      },
+      "image_height": {
+        "n": 1052,
+        "mean": 557.4781368821293,
+        "min": 86.0,
+        "p50_p90_p95_p99": [
+          480.0,
+          960.0,
+          1223.8999999999985,
+          1440.0
+        ],
+        "max": 1920.0
+      }
+    },
+    "val": {
+      "images": 225,
+      "valid_instances": 379,
+      "class_instances": {
+        "buffalo": 89,
+        "elephant": 91,
+        "rhino": 85,
+        "zebra": 114
+      },
+      "class_image_counts": {
+        "buffalo": 62,
+        "elephant": 53,
+        "rhino": 55,
+        "zebra": 59
+      },
+      "empty_labels": 0,
+      "missing_labels": 0,
+      "damaged_images": 0,
+      "error_records": 0,
+      "duplicate_annotation_lines": 0,
+      "relative_area": {
+        "n": 379,
+        "mean": 0.2880727478615857,
+        "min": 0.0022656,
+        "p50_p90_p95_p99": [
+          0.227134153425,
+          0.6203243873406,
+          0.7257914837999998,
+          0.8863491512333589
+        ],
+        "max": 0.966681644922
+      },
+      "aspect_ratio": {
+        "n": 379,
+        "mean": 1.2315995652802694,
+        "min": 0.4193551363165483,
+        "p50_p90_p95_p99": [
+          1.2335029388029852,
+          1.813246482749781,
+          2.0628132770465104,
+          2.420138816642199
+        ],
+        "max": 2.574769775528804
+      },
+      "normalized_width": {
+        "n": 379,
+        "mean": 0.4487608073878628,
+        "min": 0.037582,
+        "p50_p90_p95_p99": [
+          0.409375,
+          0.7973147999999999,
+          0.8614760999999997,
+          0.9583407599999993
+        ],
+        "max": 0.985
+      },
+      "normalized_height": {
+        "n": 379,
+        "mean": 0.5410863403693931,
+        "min": 0.044444,
+        "p50_p90_p95_p99": [
+          0.559459,
+          0.8813456,
+          0.9271368,
+          0.98200914
+        ],
+        "max": 0.995294
+      },
+      "relative_area_below_1pct": 8,
+      "small_after_letterbox640_area_below32sq": 4,
+      "image_width": {
+        "n": 225,
+        "mean": 751.8355555555555,
+        "min": 130.0,
+        "p50_p90_p95_p99": [
+          640.0,
+          1200.0,
+          1600.0,
+          1920.0
+        ],
+        "max": 1920.0
+      },
+      "image_height": {
+        "n": 225,
+        "mean": 521.0888888888888,
+        "min": 86.0,
+        "p50_p90_p95_p99": [
+          480.0,
+          772.8,
+          1065.8,
+          1286.08
+        ],
+        "max": 1440.0
+      }
+    },
+    "test": {
+      "images": 227,
+      "valid_instances": 375,
+      "class_instances": {
+        "buffalo": 66,
+        "elephant": 99,
+        "rhino": 75,
+        "zebra": 135
+      },
+      "class_image_counts": {
+        "buffalo": 49,
+        "elephant": 58,
+        "rhino": 55,
+        "zebra": 66
+      },
+      "empty_labels": 0,
+      "missing_labels": 0,
+      "damaged_images": 0,
+      "error_records": 0,
+      "duplicate_annotation_lines": 0,
+      "relative_area": {
+        "n": 375,
+        "mean": 0.2848840361519173,
+        "min": 0.003300774479,
+        "p50_p90_p95_p99": [
+          0.220198645608,
+          0.6291506851870001,
+          0.7436647139906999,
+          0.8515064362803999
+        ],
+        "max": 0.9591894
+      },
+      "aspect_ratio": {
+        "n": 375,
+        "mean": 1.1873773396506877,
+        "min": 0.34482770907654,
+        "p50_p90_p95_p99": [
+          1.1560682949657388,
+          1.7653002771931494,
+          2.022082475752928,
+          2.430600154159852
+        ],
+        "max": 2.9803924724337127
+      },
+      "normalized_width": {
+        "n": 375,
+        "mean": 0.44244601866666666,
+        "min": 0.054167,
+        "p50_p90_p95_p99": [
+          0.396667,
+          0.8024376,
+          0.8723436,
+          0.9494140199999999
+        ],
+        "max": 0.99
+      },
+      "normalized_height": {
+        "n": 375,
+        "mean": 0.5466554880000001,
+        "min": 0.05625,
+        "p50_p90_p95_p99": [
+          0.552703,
+          0.8623648,
+          0.9185662,
+          0.9923464799999999
+        ],
+        "max": 0.997912
+      },
+      "relative_area_below_1pct": 8,
+      "small_after_letterbox640_area_below32sq": 1,
+      "image_width": {
+        "n": 227,
+        "mean": 819.0925110132158,
+        "min": 150.0,
+        "p50_p90_p95_p99": [
+          640.0,
+          1500.0,
+          1920.0,
+          1920.0
+        ],
+        "max": 1920.0
+      },
+      "image_height": {
+        "n": 227,
+        "mean": 577.7444933920705,
+        "min": 99.0,
+        "p50_p90_p95_p99": [
+          480.0,
+          1063.8,
+          1217.2999999999997,
+          1302.7600000000002
+        ],
+        "max": 1440.0
+      }
+    }
+  },
+  "duplicate_groups": 40,
+  "cross_split_duplicate_groups": 20,
+  "orphan_labels": [],
+  "stem_collisions": [],
+  "small_definition": "relative area <0.01; separately projected letterbox640 bbox area <32*32 pixels, not official COCO evaluation",
+  "protocol": "read-only audit; test statistics descriptive only, never used for tuning; no split modifications",
+  "validity": "invalid annotations excluded from descriptive box distributions, retained in error records"
+}

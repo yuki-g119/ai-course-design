@@ -1,0 +1,47 @@
+{
+  "model": "B0",
+  "cases": [
+    {
+      "image": "F:\\学习\\大三\\人工智能\\数据\\processed\\task03_detection\\frozen_v1\\images\\test\\1 (196).jpg",
+      "layer": 6,
+      "layer_type": "C2f",
+      "shape": [
+        128,
+        40,
+        40
+      ]
+    },
+    {
+      "image": "F:\\学习\\大三\\人工智能\\数据\\processed\\task03_detection\\frozen_v1\\images\\test\\1 (373).jpg",
+      "layer": 6,
+      "layer_type": "C2f",
+      "shape": [
+        128,
+        40,
+        40
+      ]
+    },
+    {
+      "image": "F:\\学习\\大三\\人工智能\\数据\\processed\\task03_detection\\frozen_v1\\images\\test\\1 (376).jpg",
+      "layer": 6,
+      "layer_type": "C2f",
+      "shape": [
+        128,
+        40,
+        40
+      ]
+    },
+    {
+      "image": "F:\\学习\\大三\\人工智能\\数据\\processed\\task03_detection\\frozen_v1\\images\\test\\1 (53).jpg",
+      "layer": 6,
+      "layer_type": "C2f",
+      "shape": [
+        128,
+        40,
+        40
+      ]
+    }
+  ],
+  "normalization": "per-image min-max for spatial overlay",
+  "interpretation": "非 Grad-CAM；中间层通道响应不证明因果贡献，也不能据此排除背景捷径。"
+}

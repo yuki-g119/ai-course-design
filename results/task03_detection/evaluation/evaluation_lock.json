@@ -1,0 +1,1485 @@
+{
+  "locked_utc": "2026-12-06T13:04:06.753094+00:00",
+  "checkpoint_sha256": {
+    "B0": "5711123fbc7d0127a63511ee86eddee983cca70a8270d16ebd0cf8c3ce760deb",
+    "B1": "ff9eea61e724dc37e1e6bec933006ac2915db522baed6292c3834a31d9d0b508",
+    "A1": "26e8a2417d31485fa3b3954b26ecde8d652fbf78db759535d3df57e17b87fda5",
+    "R1": "8edb1e36786d7fba130b2db9fbd80c41ce3c6a53c9cb0302f16afd79879f2718"
+  },
+  "confidence_policy": "val micro-F1 at IoU=.5; fixed grid; highest threshold on exact tie",
+  "thresholds": [
+    0.1,
+    0.15,
+    0.2,
+    0.25,
+    0.3,
+    0.4,
+    0.5
+  ],
+  "selections": {
+    "B0": {
+      "confidence": 0.5,
+      "validation": {
+        "threshold": 0.5,
+        "iou_threshold": 0.5,
+        "matching_rule": "confidence-descending same-class greedy one-to-one",
+        "tp": 342,
+        "fp": 19,
+        "fn": 34,
+        "precision": 0.9473684210526315,
+        "recall": 0.9095744680851063,
+        "f1": 0.9280868385345997,
+        "per_class": {
+          "buffalo": {
+            "tp": 80,
+            "fp": 2,
+            "fn": 8,
+            "precision": 0.975609756097561,
+            "recall": 0.9090909090909091,
+            "f1": 0.9411764705882352
+          },
+          "elephant": {
+            "tp": 81,
+            "fp": 9,
+            "fn": 10,
+            "precision": 0.9,
+            "recall": 0.8901098901098901,
+            "f1": 0.8950276243093923
+          },
+          "rhino": {
+            "tp": 80,
+            "fp": 3,
+            "fn": 3,
+            "precision": 0.963855421686747,
+            "recall": 0.963855421686747,
+            "f1": 0.963855421686747
+          },
+          "zebra": {
+            "tp": 101,
+            "fp": 5,
+            "fn": 13,
+            "precision": 0.9528301886792453,
+            "recall": 0.8859649122807017,
+            "f1": 0.9181818181818182
+          }
+        }
+      },
+      "grid": [
+        {
+          "threshold": 0.1,
+          "iou_threshold": 0.5,
+          "matching_rule": "confidence-descending same-class greedy one-to-one",
+          "tp": 353,
+          "fp": 69,
+          "fn": 23,
+          "precision": 0.8364928909952607,
+          "recall": 0.9388297872340425,
+          "f1": 0.8847117794486216,
+          "per_class": {
+            "buffalo": {
+              "tp": 84,
+              "fp": 13,
+              "fn": 4,
+              "precision": 0.865979381443299,
+              "recall": 0.9545454545454546,
+              "f1": 0.9081081081081082
+            },
+            "elephant": {
+              "tp": 83,
+              "fp": 28,
+              "fn": 8,
+              "precision": 0.7477477477477478,
+              "recall": 0.9120879120879121,
+              "f1": 0.8217821782178218
+            },
+            "rhino": {
+              "tp": 80,
+              "fp": 7,
+              "fn": 3,
+              "precision": 0.9195402298850575,
+              "recall": 0.963855421686747,
+              "f1": 0.9411764705882354
+            },
+            "zebra": {
+              "tp": 106,
+              "fp": 21,
+              "fn": 8,
+              "precision": 0.8346456692913385,
+              "recall": 0.9298245614035088,
+              "f1": 0.8796680497925311
+            }
+          }
+        },
+        {
+          "threshold": 0.15,
+          "iou_threshold": 0.5,
+          "matching_rule": "confidence-descending same-class greedy one-to-one",
+          "tp": 352,
+          "fp": 61,
+          "fn": 24,
+          "precision": 0.8523002421307506,
+          "recall": 0.9361702127659575,
+          "f1": 0.8922686945500633,
+          "per_class": {
+            "buffalo": {
+              "tp": 83,
+              "fp": 11,
+              "fn": 5,
+              "precision": 0.8829787234042553,
+              "recall": 0.9431818181818182,
+              "f1": 0.9120879120879122
+            },
+            "elephant": {
+              "tp": 83,
+              "fp": 24,
+              "fn": 8,
+              "precision": 0.7757009345794392,
+              "recall": 0.9120879120879121,
+              "f1": 0.8383838383838383
+            },
+            "rhino": {
+              "tp": 80,
+              "fp": 7,
+              "fn": 3,
+              "precision": 0.9195402298850575,
+              "recall": 0.963855421686747,
+              "f1": 0.9411764705882354
+            },
+            "zebra": {
+              "tp": 106,
+              "fp": 19,
+              "fn": 8,
+              "precision": 0.848,
+              "recall": 0.9298245614035088,
+              "f1": 0.8870292887029289
+            }
+          }
+        },
+        {
+          "threshold": 0.2,
+          "iou_threshold": 0.5,
+          "matching_rule": "confidence-descending same-class greedy one-to-one",
+          "tp": 349,
+          "fp": 47,
+          "fn": 27,
+          "precision": 0.8813131313131313,
+          "recall": 0.9281914893617021,
+          "f1": 0.9041450777202074,
+          "per_class": {
+            "buffalo": {
+              "tp": 82,
+              "fp": 7,
+              "fn": 6,
+              "precision": 0.9213483146067416,
+              "recall": 0.9318181818181818,
+              "f1": 0.9265536723163842
+            },
+            "elephant": {
+              "tp": 83,
+              "fp": 21,
+              "fn": 8,
+              "precision": 0.7980769230769231,
+              "recall": 0.9120879120879121,
+              "f1": 0.8512820512820513
+            },
+            "rhino": {
+              "tp": 80,
+              "fp": 4,
+              "fn": 3,
+              "precision": 0.9523809523809523,
+              "recall": 0.963855421686747,
+              "f1": 0.9580838323353292
+            },
+            "zebra": {
+              "tp": 104,
+              "fp": 15,
+              "fn": 10,
+              "precision": 0.8739495798319328,
+              "recall": 0.9122807017543859,
+              "f1": 0.8927038626609443
+            }
+          }
+        },
+        {
+          "threshold": 0.25,
+          "iou_threshold": 0.5,
+          "matching_rule": "confidence-descending same-class greedy one-to-one",
+          "tp": 348,
+          "fp": 37,
+          "fn": 28,
+          "precision": 0.9038961038961039,
+          "recall": 0.925531914893617,
+          "f1": 0.914586070959264,
+          "per_class": {
+            "buffalo": {
+              "tp": 82,
+              "fp": 6,
+              "fn": 6,
+              "precision": 0.9318181818181818,
+              "recall": 0.9318181818181818,
+              "f1": 0.9318181818181818
+            },
+            "elephant": {
+              "tp": 83,
+              "fp": 14,
+              "fn": 8,
+              "precision": 0.8556701030927835,
+              "recall": 0.9120879120879121,
+              "f1": 0.8829787234042552
+            },
+            "rhino": {
+              "tp": 80,
+              "fp": 4,
+              "fn": 3,
+              "precision": 0.9523809523809523,
+              "recall": 0.963855421686747,
+              "f1": 0.9580838323353292
+            },
+            "zebra": {
+              "tp": 103,
+              "fp": 13,
+              "fn": 11,
+              "precision": 0.8879310344827587,
+              "recall": 0.9035087719298246,
+              "f1": 0.8956521739130435
+            }
+          }
+        },
+        {
+          "threshold": 0.3,
+          "iou_threshold": 0.5,
+          "matching_rule": "confidence-descending same-class greedy one-to-one",
+          "tp": 347,
+          "fp": 32,
+          "fn": 29,
+          "precision": 0.9155672823218998,
+          "recall": 0.9228723404255319,
+          "f1": 0.9192052980132451,
+          "per_class": {
+            "buffalo": {
+              "tp": 82,
+              "fp": 4,
+              "fn": 6,
+              "precision": 0.9534883720930233,
+              "recall": 0.9318181818181818,
+              "f1": 0.942528735632184
+            },
+            "elephant": {
+              "tp": 83,
+              "fp": 13,
+              "fn": 8,
+              "precision": 0.8645833333333334,
+              "recall": 0.9120879120879121,
+              "f1": 0.8877005347593583
+            },
+            "rhino": {
+              "tp": 80,
+              "fp": 3,
+              "fn": 3,
+              "precision": 0.963855421686747,
+              "recall": 0.963855421686747,
+              "f1": 0.963855421686747
+            },
+            "zebra": {
+              "tp": 102,
+              "fp": 12,
+              "fn": 12,
+              "precision": 0.8947368421052632,
+              "recall": 0.8947368421052632,
+              "f1": 0.8947368421052632
+            }
+          }
+        },
+        {
+          "threshold": 0.4,
+          "iou_threshold": 0.5,
+          "matching_rule": "confidence-descending same-class greedy one-to-one",
+          "tp": 345,
+          "fp": 25,
+          "fn": 31,
+          "precision": 0.9324324324324325,
+          "recall": 0.9175531914893617,
+          "f1": 0.9249329758713137,
+          "per_class": {
+            "buffalo": {
+              "tp": 80,
+              "fp": 4,
+              "fn": 8,
+              "precision": 0.9523809523809523,
+              "recall": 0.9090909090909091,
+              "f1": 0.9302325581395349
+            },
+            "elephant": {
+              "tp": 83,
+              "fp": 11,
+              "fn": 8,
+              "precision": 0.8829787234042553,
+              "recall": 0.9120879120879121,
+              "f1": 0.8972972972972972
+            },
+            "rhino": {
+              "tp": 80,
+              "fp": 3,
+              "fn": 3,
+              "precision": 0.963855421686747,
+              "recall": 0.963855421686747,
+              "f1": 0.963855421686747
+            },
+            "zebra": {
+              "tp": 102,
+              "fp": 7,
+              "fn": 12,
+              "precision": 0.9357798165137615,
+              "recall": 0.8947368421052632,
+              "f1": 0.9147982062780269
+            }
+          }
+        },
+        {
+          "threshold": 0.5,
+          "iou_threshold": 0.5,
+          "matching_rule": "confidence-descending same-class greedy one-to-one",
+          "tp": 342,
+          "fp": 19,
+          "fn": 34,
+          "precision": 0.9473684210526315,
+          "recall": 0.9095744680851063,
+          "f1": 0.9280868385345997,
+          "per_class": {
+            "buffalo": {
+              "tp": 80,
+              "fp": 2,
+              "fn": 8,
+              "precision": 0.975609756097561,
+              "recall": 0.9090909090909091,
+              "f1": 0.9411764705882352
+            },
+            "elephant": {
+              "tp": 81,
+              "fp": 9,
+              "fn": 10,
+              "precision": 0.9,
+              "recall": 0.8901098901098901,
+              "f1": 0.8950276243093923
+            },
+            "rhino": {
+              "tp": 80,
+              "fp": 3,
+              "fn": 3,
+              "precision": 0.963855421686747,
+              "recall": 0.963855421686747,
+              "f1": 0.963855421686747
+            },
+            "zebra": {
+              "tp": 101,
+              "fp": 5,
+              "fn": 13,
+              "precision": 0.9528301886792453,
+              "recall": 0.8859649122807017,
+              "f1": 0.9181818181818182
+            }
+          }
+        }
+      ]
+    },
+    "B1": {
+      "confidence": 0.4,
+      "validation": {
+        "threshold": 0.4,
+        "iou_threshold": 0.5,
+        "matching_rule": "confidence-descending same-class greedy one-to-one",
+        "tp": 342,
+        "fp": 25,
+        "fn": 34,
+        "precision": 0.9318801089918256,
+        "recall": 0.9095744680851063,
+        "f1": 0.9205921938088829,
+        "per_class": {
+          "buffalo": {
+            "tp": 79,
+            "fp": 3,
+            "fn": 9,
+            "precision": 0.9634146341463414,
+            "recall": 0.8977272727272727,
+            "f1": 0.9294117647058824
+          },
+          "elephant": {
+            "tp": 81,
+            "fp": 8,
+            "fn": 10,
+            "precision": 0.9101123595505618,
+            "recall": 0.8901098901098901,
+            "f1": 0.8999999999999999
+          },
+          "rhino": {
+            "tp": 79,
+            "fp": 2,
+            "fn": 4,
+            "precision": 0.9753086419753086,
+            "recall": 0.9518072289156626,
+            "f1": 0.9634146341463414
+          },
+          "zebra": {
+            "tp": 103,
+            "fp": 12,
+            "fn": 11,
+            "precision": 0.8956521739130435,
+            "recall": 0.9035087719298246,
+            "f1": 0.8995633187772927
+          }
+        }
+      },
+      "grid": [
+        {
+          "threshold": 0.1,
+          "iou_threshold": 0.5,
+          "matching_rule": "confidence-descending same-class greedy one-to-one",
+          "tp": 354,
+          "fp": 59,
+          "fn": 22,
+          "precision": 0.8571428571428571,
+          "recall": 0.9414893617021277,
+          "f1": 0.8973384030418251,
+          "per_class": {
+            "buffalo": {
+              "tp": 83,
+              "fp": 5,
+              "fn": 5,
+              "precision": 0.9431818181818182,
+              "recall": 0.9431818181818182,
+              "f1": 0.9431818181818182
+            },
+            "elephant": {
+              "tp": 85,
+              "fp": 26,
+              "fn": 6,
+              "precision": 0.7657657657657657,
+              "recall": 0.9340659340659341,
+              "f1": 0.8415841584158416
+            },
+            "rhino": {
+              "tp": 81,
+              "fp": 4,
+              "fn": 2,
+              "precision": 0.9529411764705882,
+              "recall": 0.9759036144578314,
+              "f1": 0.9642857142857143
+            },
+            "zebra": {
+              "tp": 105,
+              "fp": 24,
+              "fn": 9,
+              "precision": 0.813953488372093,
+              "recall": 0.9210526315789473,
+              "f1": 0.8641975308641974
+            }
+          }
+        },
+        {
+          "threshold": 0.15,
+          "iou_threshold": 0.5,
+          "matching_rule": "confidence-descending same-class greedy one-to-one",
+          "tp": 352,
+          "fp": 50,
+          "fn": 24,
+          "precision": 0.8756218905472637,
+          "recall": 0.9361702127659575,
+          "f1": 0.9048843187660668,
+          "per_class": {
+            "buffalo": {
+              "tp": 82,
+              "fp": 4,
+              "fn": 6,
+              "precision": 0.9534883720930233,
+              "recall": 0.9318181818181818,
+              "f1": 0.942528735632184
+            },
+            "elephant": {
+              "tp": 85,
+              "fp": 20,
+              "fn": 6,
+              "precision": 0.8095238095238095,
+              "recall": 0.9340659340659341,
+              "f1": 0.8673469387755102
+            },
+            "rhino": {
+              "tp": 80,
+              "fp": 4,
+              "fn": 3,
+              "precision": 0.9523809523809523,
+              "recall": 0.963855421686747,
+              "f1": 0.9580838323353292
+            },
+            "zebra": {
+              "tp": 105,
+              "fp": 22,
+              "fn": 9,
+              "precision": 0.8267716535433071,
+              "recall": 0.9210526315789473,
+              "f1": 0.8713692946058091
+            }
+          }
+        },
+        {
+          "threshold": 0.2,
+          "iou_threshold": 0.5,
+          "matching_rule": "confidence-descending same-class greedy one-to-one",
+          "tp": 352,
+          "fp": 46,
+          "fn": 24,
+          "precision": 0.8844221105527639,
+          "recall": 0.9361702127659575,
+          "f1": 0.9095607235142119,
+          "per_class": {
+            "buffalo": {
+              "tp": 82,
+              "fp": 3,
+              "fn": 6,
+              "precision": 0.9647058823529412,
+              "recall": 0.9318181818181818,
+              "f1": 0.9479768786127167
+            },
+            "elephant": {
+              "tp": 85,
+              "fp": 17,
+              "fn": 6,
+              "precision": 0.8333333333333334,
+              "recall": 0.9340659340659341,
+              "f1": 0.8808290155440415
+            },
+            "rhino": {
+              "tp": 80,
+              "fp": 4,
+              "fn": 3,
+              "precision": 0.9523809523809523,
+              "recall": 0.963855421686747,
+              "f1": 0.9580838323353292
+            },
+            "zebra": {
+              "tp": 105,
+              "fp": 22,
+              "fn": 9,
+              "precision": 0.8267716535433071,
+              "recall": 0.9210526315789473,
+              "f1": 0.8713692946058091
+            }
+          }
+        },
+        {
+          "threshold": 0.25,
+          "iou_threshold": 0.5,
+          "matching_rule": "confidence-descending same-class greedy one-to-one",
+          "tp": 349,
+          "fp": 42,
+          "fn": 27,
+          "precision": 0.8925831202046036,
+          "recall": 0.9281914893617021,
+          "f1": 0.910039113428944,
+          "per_class": {
+            "buffalo": {
+              "tp": 81,
+              "fp": 3,
+              "fn": 7,
+              "precision": 0.9642857142857143,
+              "recall": 0.9204545454545454,
+              "f1": 0.941860465116279
+            },
+            "elephant": {
+              "tp": 83,
+              "fp": 14,
+              "fn": 8,
+              "precision": 0.8556701030927835,
+              "recall": 0.9120879120879121,
+              "f1": 0.8829787234042552
+            },
+            "rhino": {
+              "tp": 80,
+              "fp": 4,
+              "fn": 3,
+              "precision": 0.9523809523809523,
+              "recall": 0.963855421686747,
+              "f1": 0.9580838323353292
+            },
+            "zebra": {
+              "tp": 105,
+              "fp": 21,
+              "fn": 9,
+              "precision": 0.8333333333333334,
+              "recall": 0.9210526315789473,
+              "f1": 0.875
+            }
+          }
+        },
+        {
+          "threshold": 0.3,
+          "iou_threshold": 0.5,
+          "matching_rule": "confidence-descending same-class greedy one-to-one",
+          "tp": 349,
+          "fp": 35,
+          "fn": 27,
+          "precision": 0.9088541666666666,
+          "recall": 0.9281914893617021,
+          "f1": 0.9184210526315789,
+          "per_class": {
+            "buffalo": {
+              "tp": 81,
+              "fp": 3,
+              "fn": 7,
+              "precision": 0.9642857142857143,
+              "recall": 0.9204545454545454,
+              "f1": 0.941860465116279
+            },
+            "elephant": {
+              "tp": 83,
+              "fp": 11,
+              "fn": 8,
+              "precision": 0.8829787234042553,
+              "recall": 0.9120879120879121,
+              "f1": 0.8972972972972972
+            },
+            "rhino": {
+              "tp": 80,
+              "fp": 4,
+              "fn": 3,
+              "precision": 0.9523809523809523,
+              "recall": 0.963855421686747,
+              "f1": 0.9580838323353292
+            },
+            "zebra": {
+              "tp": 105,
+              "fp": 17,
+              "fn": 9,
+              "precision": 0.860655737704918,
+              "recall": 0.9210526315789473,
+              "f1": 0.8898305084745763
+            }
+          }
+        },
+        {
+          "threshold": 0.4,
+          "iou_threshold": 0.5,
+          "matching_rule": "confidence-descending same-class greedy one-to-one",
+          "tp": 342,
+          "fp": 25,
+          "fn": 34,
+          "precision": 0.9318801089918256,
+          "recall": 0.9095744680851063,
+          "f1": 0.9205921938088829,
+          "per_class": {
+            "buffalo": {
+              "tp": 79,
+              "fp": 3,
+              "fn": 9,
+              "precision": 0.9634146341463414,
+              "recall": 0.8977272727272727,
+              "f1": 0.9294117647058824
+            },
+            "elephant": {
+              "tp": 81,
+              "fp": 8,
+              "fn": 10,
+              "precision": 0.9101123595505618,
+              "recall": 0.8901098901098901,
+              "f1": 0.8999999999999999
+            },
+            "rhino": {
+              "tp": 79,
+              "fp": 2,
+              "fn": 4,
+              "precision": 0.9753086419753086,
+              "recall": 0.9518072289156626,
+              "f1": 0.9634146341463414
+            },
+            "zebra": {
+              "tp": 103,
+              "fp": 12,
+              "fn": 11,
+              "precision": 0.8956521739130435,
+              "recall": 0.9035087719298246,
+              "f1": 0.8995633187772927
+            }
+          }
+        },
+        {
+          "threshold": 0.5,
+          "iou_threshold": 0.5,
+          "matching_rule": "confidence-descending same-class greedy one-to-one",
+          "tp": 334,
+          "fp": 17,
+          "fn": 42,
+          "precision": 0.9515669515669516,
+          "recall": 0.8882978723404256,
+          "f1": 0.9188445667125172,
+          "per_class": {
+            "buffalo": {
+              "tp": 78,
+              "fp": 3,
+              "fn": 10,
+              "precision": 0.9629629629629629,
+              "recall": 0.8863636363636364,
+              "f1": 0.923076923076923
+            },
+            "elephant": {
+              "tp": 78,
+              "fp": 6,
+              "fn": 13,
+              "precision": 0.9285714285714286,
+              "recall": 0.8571428571428571,
+              "f1": 0.8914285714285715
+            },
+            "rhino": {
+              "tp": 77,
+              "fp": 2,
+              "fn": 6,
+              "precision": 0.9746835443037974,
+              "recall": 0.927710843373494,
+              "f1": 0.9506172839506173
+            },
+            "zebra": {
+              "tp": 101,
+              "fp": 6,
+              "fn": 13,
+              "precision": 0.9439252336448598,
+              "recall": 0.8859649122807017,
+              "f1": 0.9140271493212668
+            }
+          }
+        }
+      ]
+    },
+    "A1": {
+      "confidence": 0.5,
+      "validation": {
+        "threshold": 0.5,
+        "iou_threshold": 0.5,
+        "matching_rule": "confidence-descending same-class greedy one-to-one",
+        "tp": 336,
+        "fp": 22,
+        "fn": 40,
+        "precision": 0.9385474860335196,
+        "recall": 0.8936170212765957,
+        "f1": 0.9155313351498637,
+        "per_class": {
+          "buffalo": {
+            "tp": 76,
+            "fp": 1,
+            "fn": 12,
+            "precision": 0.987012987012987,
+            "recall": 0.8636363636363636,
+            "f1": 0.9212121212121213
+          },
+          "elephant": {
+            "tp": 77,
+            "fp": 8,
+            "fn": 14,
+            "precision": 0.9058823529411765,
+            "recall": 0.8461538461538461,
+            "f1": 0.8749999999999999
+          },
+          "rhino": {
+            "tp": 80,
+            "fp": 5,
+            "fn": 3,
+            "precision": 0.9411764705882353,
+            "recall": 0.963855421686747,
+            "f1": 0.9523809523809523
+          },
+          "zebra": {
+            "tp": 103,
+            "fp": 8,
+            "fn": 11,
+            "precision": 0.9279279279279279,
+            "recall": 0.9035087719298246,
+            "f1": 0.9155555555555556
+          }
+        }
+      },
+      "grid": [
+        {
+          "threshold": 0.1,
+          "iou_threshold": 0.5,
+          "matching_rule": "confidence-descending same-class greedy one-to-one",
+          "tp": 352,
+          "fp": 74,
+          "fn": 24,
+          "precision": 0.8262910798122066,
+          "recall": 0.9361702127659575,
+          "f1": 0.8778054862842894,
+          "per_class": {
+            "buffalo": {
+              "tp": 81,
+              "fp": 8,
+              "fn": 7,
+              "precision": 0.9101123595505618,
+              "recall": 0.9204545454545454,
+              "f1": 0.9152542372881356
+            },
+            "elephant": {
+              "tp": 83,
+              "fp": 29,
+              "fn": 8,
+              "precision": 0.7410714285714286,
+              "recall": 0.9120879120879121,
+              "f1": 0.8177339901477831
+            },
+            "rhino": {
+              "tp": 81,
+              "fp": 7,
+              "fn": 2,
+              "precision": 0.9204545454545454,
+              "recall": 0.9759036144578314,
+              "f1": 0.9473684210526315
+            },
+            "zebra": {
+              "tp": 107,
+              "fp": 30,
+              "fn": 7,
+              "precision": 0.781021897810219,
+              "recall": 0.9385964912280702,
+              "f1": 0.852589641434263
+            }
+          }
+        },
+        {
+          "threshold": 0.15,
+          "iou_threshold": 0.5,
+          "matching_rule": "confidence-descending same-class greedy one-to-one",
+          "tp": 351,
+          "fp": 59,
+          "fn": 25,
+          "precision": 0.8560975609756097,
+          "recall": 0.9335106382978723,
+          "f1": 0.8931297709923665,
+          "per_class": {
+            "buffalo": {
+              "tp": 81,
+              "fp": 7,
+              "fn": 7,
+              "precision": 0.9204545454545454,
+              "recall": 0.9204545454545454,
+              "f1": 0.9204545454545455
+            },
+            "elephant": {
+              "tp": 83,
+              "fp": 23,
+              "fn": 8,
+              "precision": 0.7830188679245284,
+              "recall": 0.9120879120879121,
+              "f1": 0.8426395939086294
+            },
+            "rhino": {
+              "tp": 81,
+              "fp": 7,
+              "fn": 2,
+              "precision": 0.9204545454545454,
+              "recall": 0.9759036144578314,
+              "f1": 0.9473684210526315
+            },
+            "zebra": {
+              "tp": 106,
+              "fp": 22,
+              "fn": 8,
+              "precision": 0.828125,
+              "recall": 0.9298245614035088,
+              "f1": 0.8760330578512396
+            }
+          }
+        },
+        {
+          "threshold": 0.2,
+          "iou_threshold": 0.5,
+          "matching_rule": "confidence-descending same-class greedy one-to-one",
+          "tp": 350,
+          "fp": 52,
+          "fn": 26,
+          "precision": 0.8706467661691543,
+          "recall": 0.9308510638297872,
+          "f1": 0.8997429305912596,
+          "per_class": {
+            "buffalo": {
+              "tp": 80,
+              "fp": 7,
+              "fn": 8,
+              "precision": 0.9195402298850575,
+              "recall": 0.9090909090909091,
+              "f1": 0.9142857142857144
+            },
+            "elephant": {
+              "tp": 83,
+              "fp": 20,
+              "fn": 8,
+              "precision": 0.8058252427184466,
+              "recall": 0.9120879120879121,
+              "f1": 0.8556701030927835
+            },
+            "rhino": {
+              "tp": 81,
+              "fp": 6,
+              "fn": 2,
+              "precision": 0.9310344827586207,
+              "recall": 0.9759036144578314,
+              "f1": 0.9529411764705883
+            },
+            "zebra": {
+              "tp": 106,
+              "fp": 19,
+              "fn": 8,
+              "precision": 0.848,
+              "recall": 0.9298245614035088,
+              "f1": 0.8870292887029289
+            }
+          }
+        },
+        {
+          "threshold": 0.25,
+          "iou_threshold": 0.5,
+          "matching_rule": "confidence-descending same-class greedy one-to-one",
+          "tp": 348,
+          "fp": 46,
+          "fn": 28,
+          "precision": 0.883248730964467,
+          "recall": 0.925531914893617,
+          "f1": 0.9038961038961039,
+          "per_class": {
+            "buffalo": {
+              "tp": 79,
+              "fp": 6,
+              "fn": 9,
+              "precision": 0.9294117647058824,
+              "recall": 0.8977272727272727,
+              "f1": 0.9132947976878613
+            },
+            "elephant": {
+              "tp": 82,
+              "fp": 18,
+              "fn": 9,
+              "precision": 0.82,
+              "recall": 0.9010989010989011,
+              "f1": 0.8586387434554974
+            },
+            "rhino": {
+              "tp": 81,
+              "fp": 6,
+              "fn": 2,
+              "precision": 0.9310344827586207,
+              "recall": 0.9759036144578314,
+              "f1": 0.9529411764705883
+            },
+            "zebra": {
+              "tp": 106,
+              "fp": 16,
+              "fn": 8,
+              "precision": 0.8688524590163934,
+              "recall": 0.9298245614035088,
+              "f1": 0.8983050847457625
+            }
+          }
+        },
+        {
+          "threshold": 0.3,
+          "iou_threshold": 0.5,
+          "matching_rule": "confidence-descending same-class greedy one-to-one",
+          "tp": 344,
+          "fp": 43,
+          "fn": 32,
+          "precision": 0.8888888888888888,
+          "recall": 0.9148936170212766,
+          "f1": 0.9017038007863696,
+          "per_class": {
+            "buffalo": {
+              "tp": 77,
+              "fp": 5,
+              "fn": 11,
+              "precision": 0.9390243902439024,
+              "recall": 0.875,
+              "f1": 0.9058823529411764
+            },
+            "elephant": {
+              "tp": 81,
+              "fp": 17,
+              "fn": 10,
+              "precision": 0.826530612244898,
+              "recall": 0.8901098901098901,
+              "f1": 0.8571428571428572
+            },
+            "rhino": {
+              "tp": 80,
+              "fp": 6,
+              "fn": 3,
+              "precision": 0.9302325581395349,
+              "recall": 0.963855421686747,
+              "f1": 0.9467455621301776
+            },
+            "zebra": {
+              "tp": 106,
+              "fp": 15,
+              "fn": 8,
+              "precision": 0.8760330578512396,
+              "recall": 0.9298245614035088,
+              "f1": 0.902127659574468
+            }
+          }
+        },
+        {
+          "threshold": 0.4,
+          "iou_threshold": 0.5,
+          "matching_rule": "confidence-descending same-class greedy one-to-one",
+          "tp": 342,
+          "fp": 32,
+          "fn": 34,
+          "precision": 0.9144385026737968,
+          "recall": 0.9095744680851063,
+          "f1": 0.9119999999999998,
+          "per_class": {
+            "buffalo": {
+              "tp": 77,
+              "fp": 3,
+              "fn": 11,
+              "precision": 0.9625,
+              "recall": 0.875,
+              "f1": 0.9166666666666667
+            },
+            "elephant": {
+              "tp": 80,
+              "fp": 14,
+              "fn": 11,
+              "precision": 0.851063829787234,
+              "recall": 0.8791208791208791,
+              "f1": 0.8648648648648649
+            },
+            "rhino": {
+              "tp": 80,
+              "fp": 5,
+              "fn": 3,
+              "precision": 0.9411764705882353,
+              "recall": 0.963855421686747,
+              "f1": 0.9523809523809523
+            },
+            "zebra": {
+              "tp": 105,
+              "fp": 10,
+              "fn": 9,
+              "precision": 0.9130434782608695,
+              "recall": 0.9210526315789473,
+              "f1": 0.9170305676855894
+            }
+          }
+        },
+        {
+          "threshold": 0.5,
+          "iou_threshold": 0.5,
+          "matching_rule": "confidence-descending same-class greedy one-to-one",
+          "tp": 336,
+          "fp": 22,
+          "fn": 40,
+          "precision": 0.9385474860335196,
+          "recall": 0.8936170212765957,
+          "f1": 0.9155313351498637,
+          "per_class": {
+            "buffalo": {
+              "tp": 76,
+              "fp": 1,
+              "fn": 12,
+              "precision": 0.987012987012987,
+              "recall": 0.8636363636363636,
+              "f1": 0.9212121212121213
+            },
+            "elephant": {
+              "tp": 77,
+              "fp": 8,
+              "fn": 14,
+              "precision": 0.9058823529411765,
+              "recall": 0.8461538461538461,
+              "f1": 0.8749999999999999
+            },
+            "rhino": {
+              "tp": 80,
+              "fp": 5,
+              "fn": 3,
+              "precision": 0.9411764705882353,
+              "recall": 0.963855421686747,
+              "f1": 0.9523809523809523
+            },
+            "zebra": {
+              "tp": 103,
+              "fp": 8,
+              "fn": 11,
+              "precision": 0.9279279279279279,
+              "recall": 0.9035087719298246,
+              "f1": 0.9155555555555556
+            }
+          }
+        }
+      ]
+    },
+    "R1": {
+      "confidence": 0.5,
+      "validation": {
+        "threshold": 0.5,
+        "iou_threshold": 0.5,
+        "matching_rule": "confidence-descending same-class greedy one-to-one",
+        "tp": 341,
+        "fp": 25,
+        "fn": 35,
+        "precision": 0.9316939890710383,
+        "recall": 0.9069148936170213,
+        "f1": 0.9191374663072776,
+        "per_class": {
+          "buffalo": {
+            "tp": 81,
+            "fp": 5,
+            "fn": 7,
+            "precision": 0.9418604651162791,
+            "recall": 0.9204545454545454,
+            "f1": 0.9310344827586208
+          },
+          "elephant": {
+            "tp": 81,
+            "fp": 8,
+            "fn": 10,
+            "precision": 0.9101123595505618,
+            "recall": 0.8901098901098901,
+            "f1": 0.8999999999999999
+          },
+          "rhino": {
+            "tp": 79,
+            "fp": 4,
+            "fn": 4,
+            "precision": 0.9518072289156626,
+            "recall": 0.9518072289156626,
+            "f1": 0.9518072289156626
+          },
+          "zebra": {
+            "tp": 100,
+            "fp": 8,
+            "fn": 14,
+            "precision": 0.9259259259259259,
+            "recall": 0.8771929824561403,
+            "f1": 0.9009009009009009
+          }
+        }
+      },
+      "grid": [
+        {
+          "threshold": 0.1,
+          "iou_threshold": 0.5,
+          "matching_rule": "confidence-descending same-class greedy one-to-one",
+          "tp": 348,
+          "fp": 70,
+          "fn": 28,
+          "precision": 0.8325358851674641,
+          "recall": 0.925531914893617,
+          "f1": 0.876574307304786,
+          "per_class": {
+            "buffalo": {
+              "tp": 83,
+              "fp": 14,
+              "fn": 5,
+              "precision": 0.8556701030927835,
+              "recall": 0.9431818181818182,
+              "f1": 0.8972972972972973
+            },
+            "elephant": {
+              "tp": 83,
+              "fp": 26,
+              "fn": 8,
+              "precision": 0.7614678899082569,
+              "recall": 0.9120879120879121,
+              "f1": 0.8300000000000001
+            },
+            "rhino": {
+              "tp": 80,
+              "fp": 10,
+              "fn": 3,
+              "precision": 0.8888888888888888,
+              "recall": 0.963855421686747,
+              "f1": 0.9248554913294798
+            },
+            "zebra": {
+              "tp": 102,
+              "fp": 20,
+              "fn": 12,
+              "precision": 0.8360655737704918,
+              "recall": 0.8947368421052632,
+              "f1": 0.864406779661017
+            }
+          }
+        },
+        {
+          "threshold": 0.15,
+          "iou_threshold": 0.5,
+          "matching_rule": "confidence-descending same-class greedy one-to-one",
+          "tp": 348,
+          "fp": 50,
+          "fn": 28,
+          "precision": 0.8743718592964824,
+          "recall": 0.925531914893617,
+          "f1": 0.8992248062015503,
+          "per_class": {
+            "buffalo": {
+              "tp": 83,
+              "fp": 14,
+              "fn": 5,
+              "precision": 0.8556701030927835,
+              "recall": 0.9431818181818182,
+              "f1": 0.8972972972972973
+            },
+            "elephant": {
+              "tp": 83,
+              "fp": 15,
+              "fn": 8,
+              "precision": 0.8469387755102041,
+              "recall": 0.9120879120879121,
+              "f1": 0.8783068783068784
+            },
+            "rhino": {
+              "tp": 80,
+              "fp": 9,
+              "fn": 3,
+              "precision": 0.898876404494382,
+              "recall": 0.963855421686747,
+              "f1": 0.9302325581395349
+            },
+            "zebra": {
+              "tp": 102,
+              "fp": 12,
+              "fn": 12,
+              "precision": 0.8947368421052632,
+              "recall": 0.8947368421052632,
+              "f1": 0.8947368421052632
+            }
+          }
+        },
+        {
+          "threshold": 0.2,
+          "iou_threshold": 0.5,
+          "matching_rule": "confidence-descending same-class greedy one-to-one",
+          "tp": 346,
+          "fp": 39,
+          "fn": 30,
+          "precision": 0.8987012987012987,
+          "recall": 0.9202127659574468,
+          "f1": 0.9093298291721419,
+          "per_class": {
+            "buffalo": {
+              "tp": 83,
+              "fp": 12,
+              "fn": 5,
+              "precision": 0.8736842105263158,
+              "recall": 0.9431818181818182,
+              "f1": 0.907103825136612
+            },
+            "elephant": {
+              "tp": 81,
+              "fp": 11,
+              "fn": 10,
+              "precision": 0.8804347826086957,
+              "recall": 0.8901098901098901,
+              "f1": 0.8852459016393442
+            },
+            "rhino": {
+              "tp": 80,
+              "fp": 7,
+              "fn": 3,
+              "precision": 0.9195402298850575,
+              "recall": 0.963855421686747,
+              "f1": 0.9411764705882354
+            },
+            "zebra": {
+              "tp": 102,
+              "fp": 9,
+              "fn": 12,
+              "precision": 0.918918918918919,
+              "recall": 0.8947368421052632,
+              "f1": 0.9066666666666667
+            }
+          }
+        },
+        {
+          "threshold": 0.25,
+          "iou_threshold": 0.5,
+          "matching_rule": "confidence-descending same-class greedy one-to-one",
+          "tp": 346,
+          "fp": 36,
+          "fn": 30,
+          "precision": 0.9057591623036649,
+          "recall": 0.9202127659574468,
+          "f1": 0.9129287598944592,
+          "per_class": {
+            "buffalo": {
+              "tp": 83,
+              "fp": 11,
+              "fn": 5,
+              "precision": 0.8829787234042553,
+              "recall": 0.9431818181818182,
+              "f1": 0.9120879120879122
+            },
+            "elephant": {
+              "tp": 81,
+              "fp": 10,
+              "fn": 10,
+              "precision": 0.8901098901098901,
+              "recall": 0.8901098901098901,
+              "f1": 0.8901098901098901
+            },
+            "rhino": {
+              "tp": 80,
+              "fp": 6,
+              "fn": 3,
+              "precision": 0.9302325581395349,
+              "recall": 0.963855421686747,
+              "f1": 0.9467455621301776
+            },
+            "zebra": {
+              "tp": 102,
+              "fp": 9,
+              "fn": 12,
+              "precision": 0.918918918918919,
+              "recall": 0.8947368421052632,
+              "f1": 0.9066666666666667
+            }
+          }
+        },
+        {
+          "threshold": 0.3,
+          "iou_threshold": 0.5,
+          "matching_rule": "confidence-descending same-class greedy one-to-one",
+          "tp": 344,
+          "fp": 32,
+          "fn": 32,
+          "precision": 0.9148936170212766,
+          "recall": 0.9148936170212766,
+          "f1": 0.9148936170212766,
+          "per_class": {
+            "buffalo": {
+              "tp": 83,
+              "fp": 9,
+              "fn": 5,
+              "precision": 0.9021739130434783,
+              "recall": 0.9431818181818182,
+              "f1": 0.9222222222222224
+            },
+            "elephant": {
+              "tp": 81,
+              "fp": 9,
+              "fn": 10,
+              "precision": 0.9,
+              "recall": 0.8901098901098901,
+              "f1": 0.8950276243093923
+            },
+            "rhino": {
+              "tp": 79,
+              "fp": 6,
+              "fn": 4,
+              "precision": 0.9294117647058824,
+              "recall": 0.9518072289156626,
+              "f1": 0.9404761904761904
+            },
+            "zebra": {
+              "tp": 101,
+              "fp": 8,
+              "fn": 13,
+              "precision": 0.926605504587156,
+              "recall": 0.8859649122807017,
+              "f1": 0.9058295964125561
+            }
+          }
+        },
+        {
+          "threshold": 0.4,
+          "iou_threshold": 0.5,
+          "matching_rule": "confidence-descending same-class greedy one-to-one",
+          "tp": 342,
+          "fp": 28,
+          "fn": 34,
+          "precision": 0.9243243243243243,
+          "recall": 0.9095744680851063,
+          "f1": 0.9168900804289544,
+          "per_class": {
+            "buffalo": {
+              "tp": 81,
+              "fp": 7,
+              "fn": 7,
+              "precision": 0.9204545454545454,
+              "recall": 0.9204545454545454,
+              "f1": 0.9204545454545455
+            },
+            "elephant": {
+              "tp": 81,
+              "fp": 8,
+              "fn": 10,
+              "precision": 0.9101123595505618,
+              "recall": 0.8901098901098901,
+              "f1": 0.8999999999999999
+            },
+            "rhino": {
+              "tp": 79,
+              "fp": 5,
+              "fn": 4,
+              "precision": 0.9404761904761905,
+              "recall": 0.9518072289156626,
+              "f1": 0.9461077844311376
+            },
+            "zebra": {
+              "tp": 101,
+              "fp": 8,
+              "fn": 13,
+              "precision": 0.926605504587156,
+              "recall": 0.8859649122807017,
+              "f1": 0.9058295964125561
+            }
+          }
+        },
+        {
+          "threshold": 0.5,
+          "iou_threshold": 0.5,
+          "matching_rule": "confidence-descending same-class greedy one-to-one",
+          "tp": 341,
+          "fp": 25,
+          "fn": 35,
+          "precision": 0.9316939890710383,
+          "recall": 0.9069148936170213,
+          "f1": 0.9191374663072776,
+          "per_class": {
+            "buffalo": {
+              "tp": 81,
+              "fp": 5,
+              "fn": 7,
+              "precision": 0.9418604651162791,
+              "recall": 0.9204545454545454,
+              "f1": 0.9310344827586208
+            },
+            "elephant": {
+              "tp": 81,
+              "fp": 8,
+              "fn": 10,
+              "precision": 0.9101123595505618,
+              "recall": 0.8901098901098901,
+              "f1": 0.8999999999999999
+            },
+            "rhino": {
+              "tp": 79,
+              "fp": 4,
+              "fn": 4,
+              "precision": 0.9518072289156626,
+              "recall": 0.9518072289156626,
+              "f1": 0.9518072289156626
+            },
+            "zebra": {
+              "tp": 100,
+              "fp": 8,
+              "fn": 14,
+              "precision": 0.9259259259259259,
+              "recall": 0.8771929824561403,
+              "f1": 0.9009009009009009
+            }
+          }
+        }
+      ]
+    }
+  },
+  "representative": "B0",
+  "representative_policy": "highest training val mAP50-95; B0/B1/A1/R1 order breaks ties",
+  "error_selection": "lexicographic test image path; first 8 images containing FP or FN",
+  "no_test_retuning": true
+}

@@ -1,0 +1,23 @@
+{
+  "groups_by_split": {
+    "train+val": 7,
+    "test+train": 12,
+    "train": 16,
+    "val": 1,
+    "test+val": 1,
+    "test": 3
+  },
+  "annotation_disagreement_groups": 40,
+  "policy": "proposal only: preserve all official test; test > val > train; lexicographic development representative; annotation coordinate review required; no data modified",
+  "candidate_removed_development_only": {
+    "train": 35,
+    "val": 3
+  },
+  "candidate_split_images": {
+    "train": 1017,
+    "val": 222,
+    "test": 227
+  },
+  "class_multiset_disagreement_groups": 0,
+  "box_count_disagreement_groups": 0
+}

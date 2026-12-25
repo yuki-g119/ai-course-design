@@ -1,0 +1,70 @@
+{
+  "configuration": {
+    "status": "FROZEN_USER_CONFIRMED",
+    "selection_basis": "仅资源与稳定性；lr0 为预先显式工程配置，未做验证指标调优",
+    "common": {
+      "epochs": 100,
+      "seed": 2026,
+      "optimizer": "AdamW",
+      "lr0": 0.001,
+      "lrf": 0.01,
+      "weight_decay": 0.0005,
+      "warmup_epochs": 3.0,
+      "nbs": 16,
+      "amp": true,
+      "deterministic": true,
+      "cache": false,
+      "patience": 100,
+      "cos_lr": false
+    },
+    "experiments": {
+      "B0": {
+        "model": "weights/task03_detection/yolov8n.pt",
+        "imgsz": 640,
+        "batch": 16,
+        "workers": 4,
+        "close_mosaic": 10,
+        "engineering_evidence": "workers4"
+      },
+      "B1": {
+        "model": "weights/task03_detection/yolov8s.pt",
+        "imgsz": 640,
+        "batch": 16,
+        "workers": 4,
+        "close_mosaic": 10,
+        "engineering_evidence": "s640_b16_w4"
+      },
+      "A1": {
+        "model": "weights/task03_detection/yolov8s.pt",
+        "imgsz": 640,
+        "batch": 16,
+        "workers": 4,
+        "close_mosaic": 20,
+        "engineering_evidence": "s640_b16_w4"
+      },
+      "R1": {
+        "model": "weights/task03_detection/yolov8s.pt",
+        "imgsz": 800,
+        "batch": 16,
+        "workers": 4,
+        "close_mosaic": 10,
+        "engineering_evidence": "s800_b16_w4"
+      }
+    }
+  },
+  "configuration_sha256": "4980544c698c26effee67afca96d147720e56adae9721855a34ba53daf8e5b34",
+  "manifest_sha256": "a45b068c705e21c784a0f6aaf3bc14478853035f5e170281c961e2af93539e4e",
+  "list_sha256": {
+    "train": "b8f9e6556463f890f1c88d7ad0756022a68244e4e31f6381a26ca4fce5fa4d73",
+    "val": "4f2ce5f6a25b8867dffeec8422f06f43318317e8efacc952338a76605396b12e",
+    "test": "7fc4e2d2fc22fca308770fb6c84d2881a5581b9696883762662dece18f74e3ff"
+  },
+  "pretrained_sha256": {
+    "B0": "f59b3d833e2ff32e194b5bb8e08d211dc7c5bdf144b90d2c8412c47ccfc83b36",
+    "B1": "1f47a78bf100391c2a140b7ac73a1caae18c32779be7d310658112f7ac9aa78a",
+    "A1": "1f47a78bf100391c2a140b7ac73a1caae18c32779be7d310658112f7ac9aa78a",
+    "R1": "1f47a78bf100391c2a140b7ac73a1caae18c32779be7d310658112f7ac9aa78a"
+  },
+  "checkpoint_selection": "maximum val mAP@0.5:0.95; last epoch on exact tie",
+  "test_access_during_training": false
+}

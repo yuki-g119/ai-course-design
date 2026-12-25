@@ -1,0 +1,29 @@
+{
+  "epochs_compared": 80,
+  "max_absolute_record_difference": 0.0,
+  "exact_record_matches": 80,
+  "note": "仅比较落盘的指标与损失，不据此声称参数逐位相同；A1 第81轮开始关闭 Mosaic。",
+  "post_intervention_validation": {
+    "B1": {
+      "81-90": {
+        "mean_map50_95": 0.786137,
+        "max_map50_95": 0.79757
+      },
+      "91-100": {
+        "mean_map50_95": 0.787258,
+        "max_map50_95": 0.79308
+      }
+    },
+    "A1": {
+      "81-90": {
+        "mean_map50_95": 0.7817769999999999,
+        "max_map50_95": 0.78758
+      },
+      "91-100": {
+        "mean_map50_95": 0.791033,
+        "max_map50_95": 0.79486
+      }
+    }
+  },
+  "A1_best_checkpoint_before_intervention": true
+}

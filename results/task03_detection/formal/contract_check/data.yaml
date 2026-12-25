@@ -1,0 +1,9 @@
+names:
+  0: buffalo
+  1: elephant
+  2: rhino
+  3: zebra
+train: "F:\\\u5B66\u4E60\\\u5927\u4E09\\\u4EBA\u5DE5\u667A\u80FD\\results\\task03_detection\\\
+  formal\\contract_check\\train_only.txt"
+val: "F:\\\u5B66\u4E60\\\u5927\u4E09\\\u4EBA\u5DE5\u667A\u80FD\\results\\task03_detection\\\
+  formal\\contract_check\\train_only.txt"

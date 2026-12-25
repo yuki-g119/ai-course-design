@@ -1,0 +1,533 @@
+{
+  "pages": 21,
+  "planned_pages": 21,
+  "source_files_verified": 40,
+  "pdf_sha256": "b6f5477a56dbb1291471d1af91253531a472f9f02631b6b8b87cdd5f3dbe7d8f",
+  "tex_sha256": "cf7cefe0872d97fa2269c6382d8aa66d45e137a301ffbf786c226408c61dbfdd",
+  "artifact_files_verified": 111,
+  "paragraphs_checked": 57,
+  "split_paragraphs": [],
+  "missing_destinations": [],
+  "image_overlap_pages": [],
+  "content_outside_page": [],
+  "overfull_warnings": 0,
+  "missing_glyph_warnings": 0,
+  "undefined_references": 0,
+  "replacement_characters": 0,
+  "table_count": 17,
+  "figure_count": 14,
+  "visual_review_completed": true,
+  "numeric_table_cells_verified": 304,
+  "mib_exponent_geometry_correct": true,
+  "appendix_operator_tokens": {
+    "MIB=2**20": true,
+    "batch_size*1000.0/mean_batch_ms": true,
+    "state[\"status\"]==\"completed\"": true,
+    "forstart,endinevents:": true,
+    "images_per_second=float(batch*1000/times.mean())": true
+  },
+  "python_syntax_checks_passed": true,
+  "page_review": [
+    {
+      "page": 1,
+      "module": "封面、摘要与一级目录",
+      "paragraphs": 1,
+      "images": 0,
+      "first_lines": [
+        "同济大学《人工智能》课程设计",
+        "任务三：非洲动物图片目标检测",
+        "冻结划分下的模型规模、增强时机与分辨率对照",
+        "2452983 谷俐",
+        "摘要"
+      ],
+      "last_lines": [
+        "A",
+        "核心代码与中文说明",
+        "19",
+        "1"
+      ],
+      "paragraph_split": false,
+      "image_overlap": false,
+      "visually_reviewed": true
+    },
+    {
+      "page": 2,
+      "module": "1 研究目标；2.1 原始审计",
+      "paragraphs": 5,
+      "images": 0,
+      "first_lines": [
+        "人工智能课程设计·任务三",
+        "2452983 谷俐",
+        "1",
+        "任务背景与研究目标",
+        "目标检测同时回答动物的类别与空间位置，评价重点包括分类、定位和漏检之间的权衡。本任"
+      ],
+      "last_lines": [
+        "原始训练图像宽度中位数640 像素、高度中位数480 像素，尺寸并不统一。原始训练目标中，相",
+        "对面积小于0.01 的有51/1,931 个；按640 等比例缩放后框面积小于322 像素的有4 个。两种小目标",
+        "定义不同，不能互换，也不将其称为官方COCO small AP。",
+        "2"
+      ],
+      "paragraph_split": false,
+      "image_overlap": false,
+      "visually_reviewed": true
+    },
+    {
+      "page": 3,
+      "module": "2.2 重复坐标复核与保留政策",
+      "paragraphs": 3,
+      "images": 1,
+      "first_lines": [
+        "人工智能课程设计·任务三",
+        "2452983 谷俐",
+        "2.2",
+        "重复组坐标偏差与叠图复核",
+        "SHA-256 检测得到40 个图像重复组，其中20 组跨划分、20 组位于同一划分。跨划分组包"
+      ],
+      "last_lines": [
+        "叠图显示差异主要体现为框的松紧和边界位置变化，而非新增或消失的实例。因此去重按图像",
+        "身份及划分优先级执行：保留全部官方test；开发侧优先保留val；同一开发划分按固定字典序取唯",
+        "一代表。完整保留代表副本的整份原始标签，不做坐标平均、融合或多数投票。",
+        "3"
+      ],
+      "paragraph_split": false,
+      "image_overlap": false,
+      "visually_reviewed": true
+    },
+    {
+      "page": 4,
+      "module": "2.3 冻结划分与输入处理",
+      "paragraphs": 3,
+      "images": 1,
+      "first_lines": [
+        "人工智能课程设计·任务三",
+        "2452983 谷俐",
+        "2.3",
+        "冻结结果、哈希边界与预处理",
+        "表3"
+      ],
+      "last_lines": [
+        "网络输入采用框架的等比例缩放与letterbox 处理，训练叠加预训练微调默认的几何和颜色增强。",
+        "正式训练为640 或800 方形预算，保持动物长宽比并填充边缘；验证按框架矩形批处理执行，不把",
+        "图像强制拉伸成正方形。Mosaic 属于运行时训练增强，不改变磁盘上的原始标签。",
+        "4"
+      ],
+      "paragraph_split": false,
+      "image_overlap": false,
+      "visually_reviewed": true
+    },
+    {
+      "page": 5,
+      "module": "3.1 单变量矩阵与统一超参数",
+      "paragraphs": 3,
+      "images": 0,
+      "first_lines": [
+        "人工智能课程设计·任务三",
+        "2452983 谷俐",
+        "3",
+        "方法设计、资源探测与评价协议",
+        "3.1"
+      ],
+      "last_lines": [
+        "batch=16,nbs=16 使实际梯度累积步数为1，名义有效批量对齐16。每轮末尾不足16 张的批次",
+        "仍保留，因此不声称每次更新恰好包含16 张。验证与best.pt 采用框架默认EMA 模型；四组按B0、",
+        "B1、A1、R1 顺序独立运行。",
+        "5"
+      ],
+      "paragraph_split": false,
+      "image_overlap": false,
+      "visually_reviewed": true
+    },
+    {
+      "page": 6,
+      "module": "3.2 资源探测与工程边界",
+      "paragraphs": 4,
+      "images": 0,
+      "first_lines": [
+        "人工智能课程设计·任务三",
+        "2452983 谷俐",
+        "3.2",
+        "RTX 4060 8GB 资源探测",
+        "环境为Windows、Python 3.10.8、PyTorch 2.12.0+cu126、Ultralytics 8.4.226 与RTX 4060 Laptop"
+      ],
+      "last_lines": [
+        "两轮冒烟完整检查128 个批次损失，AMP、前反向、权重保存及验证指标导出均通过。首次检",
+        "查脚本因损失接口由张量变为字典而中止，保留失败记录并修正后，从原始权重重新开始。该接口",
+        "失败不属于正式训练失败，冒烟指标也不进入正式模型比较。",
+        "6"
+      ],
+      "paragraph_split": false,
+      "image_overlap": false,
+      "visually_reviewed": true
+    },
+    {
+      "page": 7,
+      "module": "3.3 选模、阈值与检测指标",
+      "paragraphs": 5,
+      "images": 0,
+      "first_lines": [
+        "人工智能课程设计·任务三",
+        "2452983 谷俐",
+        "3.3",
+        "验证选模、冻结阈值与一次测试评价",
+        "训练只使用不含test 字段的派生配置。每轮验证后以val mAP@0.5:0.95保存最佳检查点，精确"
+      ],
+      "last_lines": [
+        "test 每组只执行一次统一推理评价，并在同次前向中保存未手工四舍五入的预测缓存。后续分组",
+        "统计与错例从缓存读取，不重复推理来调阈值。特征图的固定样本前向只用于描述性展示，不重新",
+        "选模。",
+        "7"
+      ],
+      "paragraph_split": false,
+      "image_overlap": false,
+      "visually_reviewed": true
+    },
+    {
+      "page": 8,
+      "module": "4.1 四组正式结果与冻结代表",
+      "paragraphs": 3,
+      "images": 0,
+      "first_lines": [
+        "人工智能课程设计·任务三",
+        "2452983 谷俐",
+        "4",
+        "实验结果与训练过程分析",
+        "4.1"
+      ],
+      "last_lines": [
+        "计时包含本进程内模型构造、训练、逐轮验证、保存及最终val，不含停机间隔。本次四组没有",
+        "中断恢复或失败重跑；显存是运行中的累计PyTorch 峰值，不与短探测、纯GPU 推理峰值混为同一",
+        "口径。正式训练均完成100 轮，未发生自动减小batch 或更换优化器。",
+        "8"
+      ],
+      "paragraph_split": false,
+      "image_overlap": false,
+      "visually_reviewed": true
+    },
+    {
+      "page": 9,
+      "module": "4.2 收敛过程与学习率",
+      "paragraphs": 2,
+      "images": 2,
+      "first_lines": [
+        "人工智能课程设计·任务三",
+        "2452983 谷俐",
+        "4.2",
+        "训练、验证与数值过程",
+        "图3"
+      ],
+      "last_lines": [
+        "损失与验证指标承担不同角色：训练损失下降不保证验证AP 单调提高。AMP 采用FP16 autocast",
+        "与GradScaler，逐轮保留缩放尺度；损失检查全部有限，不据此声称梯度从未溢出。正式脚本对非有",
+        "限模型/EMA 权重停止并记录错误，禁止静默修补权重。",
+        "9"
+      ],
+      "paragraph_split": false,
+      "image_overlap": false,
+      "visually_reviewed": true
+    },
+    {
+      "page": 10,
+      "module": "4.3 Mosaic消融与单变量解释",
+      "paragraphs": 3,
+      "images": 1,
+      "first_lines": [
+        "人工智能课程设计·任务三",
+        "2452983 谷俐",
+        "4.3",
+        "提前关闭Mosaic 的独立消融",
+        "B1 与A1 使用相同的YOLOv8s 原始权重、640 输入、种子、批量、优化器与划分，仅close_mosaic"
+      ],
+      "last_lines": [
+        "mAP@0.5:0.95，因此不能把A1 的最佳权重表现归功于提前关闭。81–90 轮A1 均值低于B1，而",
+        "91–100 轮均值高于B1，说明只看某一个后段或某一终点也会掩盖轨迹差异；本报告保留预定的全",
+        "程最佳val 选模规则。",
+        "10"
+      ],
+      "paragraph_split": false,
+      "image_overlap": false,
+      "visually_reviewed": true
+    },
+    {
+      "page": 11,
+      "module": "5.1 B0逐类指标与PR",
+      "paragraphs": 2,
+      "images": 1,
+      "first_lines": [
+        "人工智能课程设计·任务三",
+        "2452983 谷俐",
+        "5",
+        "代表模型（B0）逐类表现、误差解剖与特征可视化",
+        "5.1"
+      ],
+      "last_lines": [
+        "B0 合计348 TP、22 FP、27 FN，满足348 + 27 = 375 个真值目标。整体micro-𝑃= 0.9405、",
+        "micro-𝑅= 0.9280、micro-𝐹1 = 0.9342。这些数值与逐类AP 采用不同聚合方式，不将micro-P/R 误",
+        "写为四类AP 的均值。",
+        "11"
+      ],
+      "paragraph_split": false,
+      "image_overlap": false,
+      "visually_reviewed": true
+    },
+    {
+      "page": 12,
+      "module": "5.2 混淆矩阵与分组召回",
+      "paragraphs": 1,
+      "images": 2,
+      "first_lines": [
+        "人工智能课程设计·任务三",
+        "2452983 谷俐",
+        "5.2",
+        "混淆矩阵、尺度与场景分组",
+        "图7"
+      ],
+      "last_lines": [
+        "小目标仅8 个，其中漏检3 个、召回62.5%，样本量不足以支持稳定的泛化结论。单图至少4 个",
+        "目标的62 个实例中漏检11 个、召回82.26%，低于单目标场景的98.53%。每图实例数并不等同于遮",
+        "挡程度；宽高比小于0.5 的组也不能直接解释为特定姿态，分组差异不构成因果证据。",
+        "12"
+      ],
+      "paragraph_split": false,
+      "image_overlap": false,
+      "visually_reviewed": true
+    },
+    {
+      "page": 13,
+      "module": "5.3 固定编号错误案例",
+      "paragraphs": 2,
+      "images": 1,
+      "first_lines": [
+        "人工智能课程设计·任务三",
+        "2452983 谷俐",
+        "5.3",
+        "固定顺序错例与匹配边界",
+        "代表模型及阈值在test 前已固定。将test 按图像路径字典序编号，选前8 个含FP 或FN 的图像，"
+      ],
+      "last_lines": [
+        "编号016 中两只动物相互贴近，模型仅保留一个高置信度框。这幅图支持对重叠实例分离和定",
+        "位边界进行检查，但不能仅凭可视化判断问题一定来自NMS、数据不足或某一特征层。FP/FN 还依",
+        "赖所声明的IoU 与置信度边界，不能把所有未匹配框都视为完全没有发现动物。",
+        "13"
+      ],
+      "paragraph_split": false,
+      "image_overlap": false,
+      "visually_reviewed": true
+    },
+    {
+      "page": 14,
+      "module": "5.3 补充固定规则的小目标和密集错例",
+      "paragraphs": 2,
+      "images": 2,
+      "first_lines": [
+        "人工智能课程设计·任务三",
+        "2452983 谷俐",
+        "5.4",
+        "小目标与多实例补充复核",
+        "为使尺度与实例数分组对应到可见样本，本报告另从同一冻结预测缓存按固定编号顺序，分别"
+      ],
+      "last_lines": [
+        "这些例子与分组表共同表明，低相对面积和多实例图像值得重点复核。实例数、遮挡、背景纹",
+        "理及动物姿态可能同时变化，本次未提供遮挡属性标注或逐因素人工因果标签，因此只提出后续验",
+        "证方向，不给出缺乏证据的错误原因占比。",
+        "14"
+      ],
+      "paragraph_split": false,
+      "image_overlap": false,
+      "visually_reviewed": true
+    },
+    {
+      "page": 15,
+      "module": "5.4 特征图与空间响应",
+      "paragraphs": 2,
+      "images": 2,
+      "first_lines": [
+        "人工智能课程设计·任务三",
+        "2452983 谷俐",
+        "5.5",
+        "中间层特征与解释边界",
+        "在固定错例的前4 张图像上，对B0 第6 层C2f 输出注册前向hook，展示前8 个通道及通道绝"
+      ],
+      "last_lines": [
+        "响应可辅助观察模型对轮廓、纹理和背景的表示，但高亮不能直接证明该区域导致了某次预测，",
+        "低响应也不能证明区域没有贡献。样本来自固定错误案例而非全体测试图像，逐图归一化还阻止了",
+        "跨图绝对强度比较；本次没有据此宣称已排除背景捷径。",
+        "15"
+      ],
+      "paragraph_split": false,
+      "image_overlap": false,
+      "visually_reviewed": true
+    },
+    {
+      "page": 16,
+      "module": "6 GPU纯前向基准",
+      "paragraphs": 2,
+      "images": 1,
+      "first_lines": [
+        "人工智能课程设计·任务三",
+        "2452983 谷俐",
+        "6",
+        "GPU 推理性能基准与计时边界",
+        "对每个冻结best.pt 分别测量FP32 和FP16。使用融合后的模型、预分配NCHW 零张量与CUDA"
+      ],
+      "last_lines": [
+        "R1",
+        "11.137148",
+        "44.7633",
+        "16"
+      ],
+      "paragraph_split": false,
+      "image_overlap": false,
+      "visually_reviewed": true
+    },
+    {
+      "page": 17,
+      "module": "7 复现命令与交付",
+      "paragraphs": 4,
+      "images": 0,
+      "first_lines": [
+        "人工智能课程设计·任务三",
+        "2452983 谷俐",
+        "7",
+        "复现与交付",
+        "本项目以模块化脚本、YAML 冻结配置、逐轮JSON/CSV 和检查点哈希形成证据链。下列目录"
+      ],
+      "last_lines": [
+        "报告生成与编译是数据只读流程，不重新进行test 评价。生成器读取真实记录自动填表，保留",
+        "素材来源SHA-256；编译后检查缺字、溢出、引用、段落跨页及代码符号。逐页结构、自检结果和",
+        "渲染图保存在本报告目录，便于本机答辩追溯。",
+        "17"
+      ],
+      "paragraph_split": false,
+      "image_overlap": false,
+      "visually_reviewed": true
+    },
+    {
+      "page": 18,
+      "module": "8 总结、局限与证据来源",
+      "paragraphs": 5,
+      "images": 0,
+      "first_lines": [
+        "人工智能课程设计·任务三",
+        "2452983 谷俐",
+        "8",
+        "总结与后续改进",
+        "本任务在冻结去重边界下，完成4 组独立100 轮微调、一次统一test 评价、逐类指标、FP32/FP16"
+      ],
+      "last_lines": [
+        "史及消融核对；evaluation 目录中的评价锁、预测缓存、总指标与逐类表；benchmark 目录中的CUDA",
+        "Event 原始样本；errors 与features 目录中的固定样本、分组统计与响应元数据。报告来源清单区分",
+        "这些本地实验证据与上述方法背景文献。",
+        "18"
+      ],
+      "paragraph_split": false,
+      "image_overlap": false,
+      "visually_reviewed": true
+    },
+    {
+      "page": 19,
+      "module": "附录A 核心代码（1）：选模、单位与冻结检查",
+      "paragraphs": 2,
+      "images": 0,
+      "first_lines": [
+        "人工智能课程设计·任务三",
+        "2452983 谷俐",
+        "A",
+        "核心代码与中文说明",
+        "下列appendix_core.py 直接导入正式流程的操作点匹配与源文件校验函数。第一部分给出与"
+      ],
+      "last_lines": [
+        "第18–21 行按val AP 和轮次进行字典序最大化，与精确同分取较后轮次一致。第24–26 行的乘",
+        "号和除号直接来自可执行源文件；输入毫秒，输出images/s。源码与PDF 使用同一文件，避免手工",
+        "转写丢失赋值号、星号或逗号。",
+        "19"
+      ],
+      "paragraph_split": false,
+      "image_overlap": false,
+      "visually_reviewed": true
+    },
+    {
+      "page": 20,
+      "module": "附录A 核心代码（2）：缓存计数、原始样本与哈希",
+      "paragraphs": 1,
+      "images": 0,
+      "first_lines": [
+        "人工智能课程设计·任务三",
+        "2452983 谷俐",
+        "A.1 缓存指标与计时样本核验（续）",
+        "35",
+        "for key in ORDER:"
+      ],
+      "last_lines": [
+        "操作点计数调用analysis_core.operating_metrics 的同类一对一匹配，以极小数值容差与",
+        "冻结总表核对。吞吐量由保存的平均batch 毫秒重新计算，同时核对原始样本数和全体原始文件哈",
+        "希；这些检查不生成新的实验分数。",
+        "20"
+      ],
+      "paragraph_split": false,
+      "image_overlap": false,
+      "visually_reviewed": true
+    },
+    {
+      "page": 21,
+      "module": "附录A.2 实际CUDA Event计时函数",
+      "paragraphs": 2,
+      "images": 0,
+      "first_lines": [
+        "人工智能课程设计·任务三",
+        "2452983 谷俐",
+        "A.2 实际GPU 计时函数与边界说明",
+        "以下直接引用正式benchmark.py 中的完整measure 函数，不手工重写。同文件的模型加载、融",
+        "合及TF32 设置在函数外执行；所需numpy、torch 导入亦在原文件中。本页用于解释已执行的8 组"
+      ],
+      "last_lines": [
+        "该函数在事件外不进行NMS、读图或主机传输；吞吐由batch 数乘1000 后除以平均batch 毫秒",
+        "得到。CUDA Event 给出对应流上前向调用边界内的时间，不是完整应用时延，也不是对所有部署后",
+        "端的速度上限。实际调用次数、预热次数、精度、输入预算及原始样本均已保存。",
+        "21"
+      ],
+      "paragraph_split": false,
+      "image_overlap": false,
+      "visually_reviewed": true
+    }
+  ],
+  "appendix_ascii_line_checks": [
+    {
+      "file": "appendix_core.py",
+      "verified_lines": 56,
+      "mismatches": []
+    },
+    {
+      "file": "benchmark.py",
+      "verified_lines": 23,
+      "mismatches": []
+    }
+  ],
+  "all_figures_opaque_300dpi_png": true,
+  "text_over_figure_images": [],
+  "frozen_experiment_records_unchanged": true,
+  "visual_reviewed_pages": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21
+  ],
+  "automatic_checks_passed": true
+}

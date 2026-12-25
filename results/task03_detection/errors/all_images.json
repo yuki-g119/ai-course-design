@@ -1,0 +1,2905 @@
+[
+  {
+    "fixed_test_index": 1,
+    "image": "F:\\学习\\大三\\人工智能\\数据\\processed\\task03_detection\\frozen_v1\\images\\test\\1 (103).jpg",
+    "tp": 1,
+    "fp": 0,
+    "fn": 0,
+    "gt_instances": 1,
+    "min_relative_gt_area": 0.723359736,
+    "fp_predictions": [],
+    "fn_ground_truth": []
+  },
+  {
+    "fixed_test_index": 2,
+    "image": "F:\\学习\\大三\\人工智能\\数据\\processed\\task03_detection\\frozen_v1\\images\\test\\1 (121).jpg",
+    "tp": 1,
+    "fp": 0,
+    "fn": 0,
+    "gt_instances": 1,
+    "min_relative_gt_area": 0.268325756738,
+    "fp_predictions": [],
+    "fn_ground_truth": []
+  },
+  {
+    "fixed_test_index": 3,
+    "image": "F:\\学习\\大三\\人工智能\\数据\\processed\\task03_detection\\frozen_v1\\images\\test\\1 (128).jpg",
+    "tp": 1,
+    "fp": 0,
+    "fn": 0,
+    "gt_instances": 1,
+    "min_relative_gt_area": 0.5861489300000002,
+    "fp_predictions": [],
+    "fn_ground_truth": []
+  },
+  {
+    "fixed_test_index": 4,
+    "image": "F:\\学习\\大三\\人工智能\\数据\\processed\\task03_detection\\frozen_v1\\images\\test\\1 (130).jpg",
+    "tp": 1,
+    "fp": 0,
+    "fn": 0,
+    "gt_instances": 1,
+    "min_relative_gt_area": 0.6276304118320002,
+    "fp_predictions": [],
+    "fn_ground_truth": []
+  },
+  {
+    "fixed_test_index": 5,
+    "image": "F:\\学习\\大三\\人工智能\\数据\\processed\\task03_detection\\frozen_v1\\images\\test\\1 (131).jpg",
+    "tp": 1,
+    "fp": 0,
+    "fn": 0,
+    "gt_instances": 1,
+    "min_relative_gt_area": 0.52934,
+    "fp_predictions": [],
+    "fn_ground_truth": []
+  },
+  {
+    "fixed_test_index": 6,
+    "image": "F:\\学习\\大三\\人工智能\\数据\\processed\\task03_detection\\frozen_v1\\images\\test\\1 (137).jpg",
+    "tp": 1,
+    "fp": 0,
+    "fn": 0,
+    "gt_instances": 1,
+    "min_relative_gt_area": 0.39270033000000004,
+    "fp_predictions": [],
+    "fn_ground_truth": []
+  },
+  {
+    "fixed_test_index": 7,
+    "image": "F:\\学习\\大三\\人工智能\\数据\\processed\\task03_detection\\frozen_v1\\images\\test\\1 (144).jpg",
+    "tp": 1,
+    "fp": 0,
+    "fn": 0,
+    "gt_instances": 1,
+    "min_relative_gt_area": 0.47180330371300006,
+    "fp_predictions": [],
+    "fn_ground_truth": []
+  },
+  {
+    "fixed_test_index": 8,
+    "image": "F:\\学习\\大三\\人工智能\\数据\\processed\\task03_detection\\frozen_v1\\images\\test\\1 (154).jpg",
+    "tp": 1,
+    "fp": 0,
+    "fn": 0,
+    "gt_instances": 1,
+    "min_relative_gt_area": 0.5778377967520001,
+    "fp_predictions": [],
+    "fn_ground_truth": []
+  },
+  {
+    "fixed_test_index": 9,
+    "image": "F:\\学习\\大三\\人工智能\\数据\\processed\\task03_detection\\frozen_v1\\images\\test\\1 (168).jpg",
+    "tp": 1,
+    "fp": 0,
+    "fn": 0,
+    "gt_instances": 1,
+    "min_relative_gt_area": 0.39047762499999994,
+    "fp_predictions": [],
+    "fn_ground_truth": []
+  },
+  {
+    "fixed_test_index": 10,
+    "image": "F:\\学习\\大三\\人工智能\\数据\\processed\\task03_detection\\frozen_v1\\images\\test\\1 (171).jpg",
+    "tp": 1,
+    "fp": 0,
+    "fn": 0,
+    "gt_instances": 1,
+    "min_relative_gt_area": 0.5663830907520001,
+    "fp_predictions": [],
+    "fn_ground_truth": []
+  },
+  {
+    "fixed_test_index": 11,
+    "image": "F:\\学习\\大三\\人工智能\\数据\\processed\\task03_detection\\frozen_v1\\images\\test\\1 (178).jpg",
+    "tp": 1,
+    "fp": 0,
+    "fn": 0,
+    "gt_instances": 1,
+    "min_relative_gt_area": 0.6952640104879998,
+    "fp_predictions": [],
+    "fn_ground_truth": []
+  },
+  {
+    "fixed_test_index": 12,
+    "image": "F:\\学习\\大三\\人工智能\\数据\\processed\\task03_detection\\frozen_v1\\images\\test\\1 (179).jpg",
+    "tp": 1,
+    "fp": 0,
+    "fn": 0,
+    "gt_instances": 1,
+    "min_relative_gt_area": 0.5087076749999999,
+    "fp_predictions": [],
+    "fn_ground_truth": []
+  },
+  {
+    "fixed_test_index": 13,
+    "image": "F:\\学习\\大三\\人工智能\\数据\\processed\\task03_detection\\frozen_v1\\images\\test\\1 (18).jpg",
+    "tp": 1,
+    "fp": 0,
+    "fn": 0,
+    "gt_instances": 1,
+    "min_relative_gt_area": 0.6141819300000001,
+    "fp_predictions": [],
+    "fn_ground_truth": []
+  },
+  {
+    "fixed_test_index": 14,
+    "image": "F:\\学习\\大三\\人工智能\\数据\\processed\\task03_detection\\frozen_v1\\images\\test\\1 (183).jpg",
+    "tp": 2,
+    "fp": 0,
+    "fn": 0,
+    "gt_instances": 2,
+    "min_relative_gt_area": 0.21915851749999993,
+    "fp_predictions": [],
+    "fn_ground_truth": []
+  },
+  {
+    "fixed_test_index": 15,
+    "image": "F:\\学习\\大三\\人工智能\\数据\\processed\\task03_detection\\frozen_v1\\images\\test\\1 (192).jpg",
+    "tp": 3,
+    "fp": 0,
+    "fn": 0,
+    "gt_instances": 3,
+    "min_relative_gt_area": 0.163169951988,
+    "fp_predictions": [],
+    "fn_ground_truth": []
+  },
+  {
+    "fixed_test_index": 16,
+    "image": "F:\\学习\\大三\\人工智能\\数据\\processed\\task03_detection\\frozen_v1\\images\\test\\1 (196).jpg",
+    "tp": 1,
+    "fp": 0,
+    "fn": 1,
+    "gt_instances": 2,
+    "min_relative_gt_area": 0.06812420420599999,
+    "fp_predictions": [],
+    "fn_ground_truth": [
+      [
+        0.6475850000000001,
+        0.4293385,
+        0.938283,
+        0.6636855,
+        0
+      ]
+    ]
+  },
+  {
+    "fixed_test_index": 17,
+    "image": "F:\\学习\\大三\\人工智能\\数据\\processed\\task03_detection\\frozen_v1\\images\\test\\1 (198).jpg",
+    "tp": 1,
+    "fp": 0,
+    "fn": 0,
+    "gt_instances": 1,
+    "min_relative_gt_area": 0.483525731923,
+    "fp_predictions": [],
+    "fn_ground_truth": []
+  },
+  {
+    "fixed_test_index": 18,
+    "image": "F:\\学习\\大三\\人工智能\\数据\\processed\\task03_detection\\frozen_v1\\images\\test\\1 (199).jpg",
+    "tp": 1,
+    "fp": 0,
+    "fn": 0,
+    "gt_instances": 1,
+    "min_relative_gt_area": 0.6139124999999999,
+    "fp_predictions": [],
+    "fn_ground_truth": []
+  },
+  {
+    "fixed_test_index": 19,
+    "image": "F:\\学习\\大三\\人工智能\\数据\\processed\\task03_detection\\frozen_v1\\images\\test\\1 (201).jpg",
+    "tp": 2,
+    "fp": 0,
+    "fn": 0,
+    "gt_instances": 2,
+    "min_relative_gt_area": 0.22564070757199997,
+    "fp_predictions": [],
+    "fn_ground_truth": []
+  },
+  {
+    "fixed_test_index": 20,
+    "image": "F:\\学习\\大三\\人工智能\\数据\\processed\\task03_detection\\frozen_v1\\images\\test\\1 (207).jpg",
+    "tp": 1,
+    "fp": 0,
+    "fn": 0,
+    "gt_instances": 1,
+    "min_relative_gt_area": 0.230986439316,
+    "fp_predictions": [],
+    "fn_ground_truth": []
+  },
+  {
+    "fixed_test_index": 21,
+    "image": "F:\\学习\\大三\\人工智能\\数据\\processed\\task03_detection\\frozen_v1\\images\\test\\1 (219).jpg",
+    "tp": 1,
+    "fp": 0,
+    "fn": 0,
+    "gt_instances": 1,
+    "min_relative_gt_area": 0.5637671875,
+    "fp_predictions": [],
+    "fn_ground_truth": []
+  },
+  {
+    "fixed_test_index": 22,
+    "image": "F:\\学习\\大三\\人工智能\\数据\\processed\\task03_detection\\frozen_v1\\images\\test\\1 (221).jpg",
+    "tp": 1,
+    "fp": 0,
+    "fn": 0,
+    "gt_instances": 1,
+    "min_relative_gt_area": 0.77977969356,
+    "fp_predictions": [],
+    "fn_ground_truth": []
+  },
+  {
+    "fixed_test_index": 23,
+    "image": "F:\\学习\\大三\\人工智能\\数据\\processed\\task03_detection\\frozen_v1\\images\\test\\1 (222).jpg",
+    "tp": 2,
+    "fp": 0,
+    "fn": 0,
+    "gt_instances": 2,
+    "min_relative_gt_area": 0.280644239907,
+    "fp_predictions": [],
+    "fn_ground_truth": []
+  },
+  {
+    "fixed_test_index": 24,
+    "image": "F:\\学习\\大三\\人工智能\\数据\\processed\\task03_detection\\frozen_v1\\images\\test\\1 (225).jpg",
+    "tp": 1,
+    "fp": 0,
+    "fn": 0,
+    "gt_instances": 1,
+    "min_relative_gt_area": 0.391421966364,
+    "fp_predictions": [],
+    "fn_ground_truth": []
+  },
+  {
+    "fixed_test_index": 25,
+    "image": "F:\\学习\\大三\\人工智能\\数据\\processed\\task03_detection\\frozen_v1\\images\\test\\1 (231).jpg",
+    "tp": 1,
+    "fp": 0,
+    "fn": 0,
+    "gt_instances": 1,
+    "min_relative_gt_area": 0.5095197176519999,
+    "fp_predictions": [],
+    "fn_ground_truth": []
+  },
+  {
+    "fixed_test_index": 26,
+    "image": "F:\\学习\\大三\\人工智能\\数据\\processed\\task03_detection\\frozen_v1\\images\\test\\1 (243).jpg",
+    "tp": 1,
+    "fp": 0,
+    "fn": 0,
+    "gt_instances": 1,
+    "min_relative_gt_area": 0.8399170293920002,
+    "fp_predictions": [],
+    "fn_ground_truth": []
+  },
+  {
+    "fixed_test_index": 27,
+    "image": "F:\\学习\\大三\\人工智能\\数据\\processed\\task03_detection\\frozen_v1\\images\\test\\1 (247).jpg",
+    "tp": 1,
+    "fp": 0,
+    "fn": 0,
+    "gt_instances": 1,
+    "min_relative_gt_area": 0.438342209586,
+    "fp_predictions": [],
+    "fn_ground_truth": []
+  },
+  {
+    "fixed_test_index": 28,
+    "image": "F:\\学习\\大三\\人工智能\\数据\\processed\\task03_detection\\frozen_v1\\images\\test\\1 (257).jpg",
+    "tp": 1,
+    "fp": 0,
+    "fn": 0,
+    "gt_instances": 1,
+    "min_relative_gt_area": 0.7580234375,
+    "fp_predictions": [],
+    "fn_ground_truth": []
+  },
+  {
+    "fixed_test_index": 29,
+    "image": "F:\\学习\\大三\\人工智能\\数据\\processed\\task03_detection\\frozen_v1\\images\\test\\1 (289).jpg",
+    "tp": 1,
+    "fp": 0,
+    "fn": 0,
+    "gt_instances": 1,
+    "min_relative_gt_area": 0.9591894000000001,
+    "fp_predictions": [],
+    "fn_ground_truth": []
+  },
+  {
+    "fixed_test_index": 30,
+    "image": "F:\\学习\\大三\\人工智能\\数据\\processed\\task03_detection\\frozen_v1\\images\\test\\1 (292).jpg",
+    "tp": 2,
+    "fp": 0,
+    "fn": 0,
+    "gt_instances": 2,
+    "min_relative_gt_area": 0.14366546249999995,
+    "fp_predictions": [],
+    "fn_ground_truth": []
+  },
+  {
+    "fixed_test_index": 31,
+    "image": "F:\\学习\\大三\\人工智能\\数据\\processed\\task03_detection\\frozen_v1\\images\\test\\1 (30).jpg",
+    "tp": 1,
+    "fp": 0,
+    "fn": 0,
+    "gt_instances": 1,
+    "min_relative_gt_area": 0.677003829908,
+    "fp_predictions": [],
+    "fn_ground_truth": []
+  },
+  {
+    "fixed_test_index": 32,
+    "image": "F:\\学习\\大三\\人工智能\\数据\\processed\\task03_detection\\frozen_v1\\images\\test\\1 (308).jpg",
+    "tp": 1,
+    "fp": 0,
+    "fn": 0,
+    "gt_instances": 1,
+    "min_relative_gt_area": 0.5682322345439998,
+    "fp_predictions": [],
+    "fn_ground_truth": []
+  },
+  {
+    "fixed_test_index": 33,
+    "image": "F:\\学习\\大三\\人工智能\\数据\\processed\\task03_detection\\frozen_v1\\images\\test\\1 (317).jpg",
+    "tp": 1,
+    "fp": 0,
+    "fn": 0,
+    "gt_instances": 1,
+    "min_relative_gt_area": 0.20272809375000006,
+    "fp_predictions": [],
+    "fn_ground_truth": []
+  },
+  {
+    "fixed_test_index": 34,
+    "image": "F:\\学习\\大三\\人工智能\\数据\\processed\\task03_detection\\frozen_v1\\images\\test\\1 (34).jpg",
+    "tp": 1,
+    "fp": 0,
+    "fn": 0,
+    "gt_instances": 1,
+    "min_relative_gt_area": 0.31864567500000013,
+    "fp_predictions": [],
+    "fn_ground_truth": []
+  },
+  {
+    "fixed_test_index": 35,
+    "image": "F:\\学习\\大三\\人工智能\\数据\\processed\\task03_detection\\frozen_v1\\images\\test\\1 (35).jpg",
+    "tp": 1,
+    "fp": 0,
+    "fn": 0,
+    "gt_instances": 1,
+    "min_relative_gt_area": 0.8437663451100001,
+    "fp_predictions": [],
+    "fn_ground_truth": []
+  },
+  {
+    "fixed_test_index": 36,
+    "image": "F:\\学习\\大三\\人工智能\\数据\\processed\\task03_detection\\frozen_v1\\images\\test\\1 (356).jpg",
+    "tp": 1,
+    "fp": 0,
+    "fn": 0,
+    "gt_instances": 1,
+    "min_relative_gt_area": 0.5940994779560002,
+    "fp_predictions": [],
+    "fn_ground_truth": []
+  },
+  {
+    "fixed_test_index": 37,
+    "image": "F:\\学习\\大三\\人工智能\\数据\\processed\\task03_detection\\frozen_v1\\images\\test\\1 (365).jpg",
+    "tp": 1,
+    "fp": 0,
+    "fn": 0,
+    "gt_instances": 1,
+    "min_relative_gt_area": 0.26436180878400006,
+    "fp_predictions": [],
+    "fn_ground_truth": []
+  },
+  {
+    "fixed_test_index": 38,
+    "image": "F:\\学习\\大三\\人工智能\\数据\\processed\\task03_detection\\frozen_v1\\images\\test\\1 (372).jpg",
+    "tp": 1,
+    "fp": 0,
+    "fn": 0,
+    "gt_instances": 1,
+    "min_relative_gt_area": 0.22370782499999997,
+    "fp_predictions": [],
+    "fn_ground_truth": []
+  },
+  {
+    "fixed_test_index": 39,
+    "image": "F:\\学习\\大三\\人工智能\\数据\\processed\\task03_detection\\frozen_v1\\images\\test\\1 (373).jpg",
+    "tp": 3,
+    "fp": 0,
+    "fn": 1,
+    "gt_instances": 4,
+    "min_relative_gt_area": 0.142941678294,
+    "fp_predictions": [],
+    "fn_ground_truth": [
+      [
+        0.7273435,
+        0.12432400000000005,
+        0.9351565000000001,
+        0.812162,
+        0
+      ]
+    ]
+  },
+  {
+    "fixed_test_index": 40,
+    "image": "F:\\学习\\大三\\人工智能\\数据\\processed\\task03_detection\\frozen_v1\\images\\test\\1 (376).jpg",
+    "tp": 3,
+    "fp": 0,
+    "fn": 2,
+    "gt_instances": 5,
+    "min_relative_gt_area": 0.020056941215999997,
+    "fp_predictions": [],
+    "fn_ground_truth": [
+      [
+        0.2476565,
+        0.264865,
+        0.38437550000000004,
+        0.478379,
+        0
+      ],
+      [
+        0.1687505,
+        0.24054000000000003,
+        0.2609375,
+        0.458108,
+        0
+      ]
+    ]
+  },
+  {
+    "fixed_test_index": 41,
+    "image": "F:\\学习\\大三\\人工智能\\数据\\processed\\task03_detection\\frozen_v1\\images\\test\\1 (41).jpg",
+    "tp": 1,
+    "fp": 0,
+    "fn": 0,
+    "gt_instances": 1,
+    "min_relative_gt_area": 0.7618994240879999,
+    "fp_predictions": [],
+    "fn_ground_truth": []
+  },
+  {
+    "fixed_test_index": 42,
+    "image": "F:\\学习\\大三\\人工智能\\数据\\processed\\task03_detection\\frozen_v1\\images\\test\\1 (47).jpg",
+    "tp": 1,
+    "fp": 0,
+    "fn": 0,
+    "gt_instances": 1,
+    "min_relative_gt_area": 0.23098619999999992,
+    "fp_predictions": [],
+    "fn_ground_truth": []
+  },
+  {
+    "fixed_test_index": 43,
+    "image": "F:\\学习\\大三\\人工智能\\数据\\processed\\task03_detection\\frozen_v1\\images\\test\\1 (53).jpg",
+    "tp": 1,
+    "fp": 1,
+    "fn": 0,
+    "gt_instances": 1,
+    "min_relative_gt_area": 0.742245125,
+    "fp_predictions": [
+      [
+        0.3046875,
+        0.09236111111111112,
+        0.85,
+        0.9972222222222222,
+        0.7490234375,
+        0
+      ]
+    ],
+    "fn_ground_truth": []
+  },
+  {
+    "fixed_test_index": 44,
+    "image": "F:\\学习\\大三\\人工智能\\数据\\processed\\task03_detection\\frozen_v1\\images\\test\\1 (55).jpg",
+    "tp": 1,
+    "fp": 0,
+    "fn": 0,
+    "gt_instances": 1,
+    "min_relative_gt_area": 0.7666668,
+    "fp_predictions": [],
+    "fn_ground_truth": []
+  },
+  {
+    "fixed_test_index": 45,
+    "image": "F:\\学习\\大三\\人工智能\\数据\\processed\\task03_detection\\frozen_v1\\images\\test\\1 (66).jpg",
+    "tp": 2,
+    "fp": 0,
+    "fn": 0,
+    "gt_instances": 2,
+    "min_relative_gt_area": 0.125887059298,
+    "fp_predictions": [],
+    "fn_ground_truth": []
+  },
+  {
+    "fixed_test_index": 46,
+    "image": "F:\\学习\\大三\\人工智能\\数据\\processed\\task03_detection\\frozen_v1\\images\\test\\1 (74).jpg",
+    "tp": 3,
+    "fp": 0,
+    "fn": 0,
+    "gt_instances": 3,
+    "min_relative_gt_area": 0.153067425,
+    "fp_predictions": [],
+    "fn_ground_truth": []
+  },
+  {
+    "fixed_test_index": 47,
+    "image": "F:\\学习\\大三\\人工智能\\数据\\processed\\task03_detection\\frozen_v1\\images\\test\\1 (76).jpg",
+    "tp": 1,
+    "fp": 0,
+    "fn": 0,
+    "gt_instances": 1,
+    "min_relative_gt_area": 0.57866676,
+    "fp_predictions": [],
+    "fn_ground_truth": []
+  },
+  {
+    "fixed_test_index": 48,
+    "image": "F:\\学习\\大三\\人工智能\\数据\\processed\\task03_detection\\frozen_v1\\images\\test\\1 (83).jpg",
+    "tp": 1,
+    "fp": 0,
+    "fn": 0,
+    "gt_instances": 1,
+    "min_relative_gt_area": 0.6542441068519999,
+    "fp_predictions": [],
+    "fn_ground_truth": []
+  },
+  {
+    "fixed_test_index": 49,
+    "image": "F:\\学习\\大三\\人工智能\\数据\\processed\\task03_detection\\frozen_v1\\images\\test\\1 (94).jpg",
+    "tp": 1,
+    "fp": 0,
+    "fn": 0,
+    "gt_instances": 1,
+    "min_relative_gt_area": 0.8551581377309999,
+    "fp_predictions": [],
+    "fn_ground_truth": []
+  },
+  {
+    "fixed_test_index": 50,
+    "image": "F:\\学习\\大三\\人工智能\\数据\\processed\\task03_detection\\frozen_v1\\images\\test\\2 (100).jpg",
+    "tp": 2,
+    "fp": 0,
+    "fn": 0,
+    "gt_instances": 2,
+    "min_relative_gt_area": 0.33579548437500006,
+    "fp_predictions": [],
+    "fn_ground_truth": []
+  },
+  {
+    "fixed_test_index": 51,
+    "image": "F:\\学习\\大三\\人工智能\\数据\\processed\\task03_detection\\frozen_v1\\images\\test\\2 (113).jpg",
+    "tp": 2,
+    "fp": 0,
+    "fn": 0,
+    "gt_instances": 2,
+    "min_relative_gt_area": 0.08427996562500002,
+    "fp_predictions": [],
+    "fn_ground_truth": []
+  },
+  {
+    "fixed_test_index": 52,
+    "image": "F:\\学习\\大三\\人工智能\\数据\\processed\\task03_detection\\frozen_v1\\images\\test\\2 (114).jpg",
+    "tp": 1,
+    "fp": 0,
+    "fn": 0,
+    "gt_instances": 1,
+    "min_relative_gt_area": 0.3562501781250001,
+    "fp_predictions": [],
+    "fn_ground_truth": []
+  },
+  {
+    "fixed_test_index": 53,
+    "image": "F:\\学习\\大三\\人工智能\\数据\\processed\\task03_detection\\frozen_v1\\images\\test\\2 (115).jpg",
+    "tp": 1,
+    "fp": 1,
+    "fn": 0,
+    "gt_instances": 1,
+    "min_relative_gt_area": 0.42656249999999996,
+    "fp_predictions": [
+      [
+        0.0,
+        0.0018229166666666667,
+        0.618359375,
+        0.44296875,
+        0.59619140625,
+        1
+      ]
+    ],
+    "fn_ground_truth": []
+  },
+  {
+    "fixed_test_index": 54,
+    "image": "F:\\学习\\大三\\人工智能\\数据\\processed\\task03_detection\\frozen_v1\\images\\test\\2 (119).jpg",
+    "tp": 1,
+    "fp": 0,
+    "fn": 0,
+    "gt_instances": 1,
+    "min_relative_gt_area": 0.4958883500000001,
+    "fp_predictions": [],
+    "fn_ground_truth": []
+  },
+  {
+    "fixed_test_index": 55,
+    "image": "F:\\学习\\大三\\人工智能\\数据\\processed\\task03_detection\\frozen_v1\\images\\test\\2 (120).jpg",
+    "tp": 2,
+    "fp": 0,
+    "fn": 0,
+    "gt_instances": 2,
+    "min_relative_gt_area": 0.40292665647000003,
+    "fp_predictions": [],
+    "fn_ground_truth": []
+  },
+  {
+    "fixed_test_index": 56,
+    "image": "F:\\学习\\大三\\人工智能\\数据\\processed\\task03_detection\\frozen_v1\\images\\test\\2 (122).jpg",
+    "tp": 1,
+    "fp": 0,
+    "fn": 0,
+    "gt_instances": 1,
+    "min_relative_gt_area": 0.4565042374999999,
+    "fp_predictions": [],
+    "fn_ground_truth": []
+  },
+  {
+    "fixed_test_index": 57,
+    "image": "F:\\学习\\大三\\人工智能\\数据\\processed\\task03_detection\\frozen_v1\\images\\test\\2 (123).jpg",
+    "tp": 1,
+    "fp": 0,
+    "fn": 0,
+    "gt_instances": 1,
+    "min_relative_gt_area": 0.6006249999999999,
+    "fp_predictions": [],
+    "fn_ground_truth": []
+  },
+  {
+    "fixed_test_index": 58,
+    "image": "F:\\学习\\大三\\人工智能\\数据\\processed\\task03_detection\\frozen_v1\\images\\test\\2 (130).jpg",
+    "tp": 7,
+    "fp": 1,
+    "fn": 3,
+    "gt_instances": 10,
+    "min_relative_gt_area": 0.0033007744790000057,
+    "fp_predictions": [
+      [
+        0.884375,
+        0.61796875,
+        1.0,
+        0.69140625,
+        0.658203125,
+        1
+      ]
+    ],
+    "fn_ground_truth": [
+      [
+        0.670833,
+        0.7656245,
+        0.858333,
+        0.8562495,
+        1
+      ],
+      [
+        0.9375,
+        0.6234375000000001,
+        1.0,
+        0.6906245,
+        1
+      ],
+      [
+        0.8833335,
+        0.6156254999999999,
+        0.9375005000000001,
+        0.6765625,
+        1
+      ]
+    ]
+  },
+  {
+    "fixed_test_index": 59,
+    "image": "F:\\学习\\大三\\人工智能\\数据\\processed\\task03_detection\\frozen_v1\\images\\test\\2 (138).jpg",
+    "tp": 1,
+    "fp": 0,
+    "fn": 0,
+    "gt_instances": 1,
+    "min_relative_gt_area": 0.11704417812499998,
+    "fp_predictions": [],
+    "fn_ground_truth": []
+  },
+  {
+    "fixed_test_index": 60,
+    "image": "F:\\学习\\大三\\人工智能\\数据\\processed\\task03_detection\\frozen_v1\\images\\test\\2 (144).jpg",
+    "tp": 2,
+    "fp": 0,
+    "fn": 0,
+    "gt_instances": 2,
+    "min_relative_gt_area": 0.41548618125000014,
+    "fp_predictions": [],
+    "fn_ground_truth": []
+  },
+  {
+    "fixed_test_index": 61,
+    "image": "F:\\学习\\大三\\人工智能\\数据\\processed\\task03_detection\\frozen_v1\\images\\test\\2 (152).jpg",
+    "tp": 3,
+    "fp": 0,
+    "fn": 0,
+    "gt_instances": 3,
+    "min_relative_gt_area": 0.13369561875000002,
+    "fp_predictions": [],
+    "fn_ground_truth": []
+  },
+  {
+    "fixed_test_index": 62,
+    "image": "F:\\学习\\大三\\人工智能\\数据\\processed\\task03_detection\\frozen_v1\\images\\test\\2 (154).jpg",
+    "tp": 2,
+    "fp": 0,
+    "fn": 0,
+    "gt_instances": 2,
+    "min_relative_gt_area": 0.03626369999999998,
+    "fp_predictions": [],
+    "fn_ground_truth": []
+  },
+  {
+    "fixed_test_index": 63,
+    "image": "F:\\学习\\大三\\人工智能\\数据\\processed\\task03_detection\\frozen_v1\\images\\test\\2 (169).jpg",
+    "tp": 1,
+    "fp": 0,
+    "fn": 0,
+    "gt_instances": 1,
+    "min_relative_gt_area": 0.31794651250000006,
+    "fp_predictions": [],
+    "fn_ground_truth": []
+  },
+  {
+    "fixed_test_index": 64,
+    "image": "F:\\学习\\大三\\人工智能\\数据\\processed\\task03_detection\\frozen_v1\\images\\test\\2 (175).jpg",
+    "tp": 1,
+    "fp": 0,
+    "fn": 1,
+    "gt_instances": 2,
+    "min_relative_gt_area": 0.08595576562500001,
+    "fp_predictions": [],
+    "fn_ground_truth": [
+      [
+        0.8578125,
+        0.2716625,
+        0.9984375,
+        0.8829035000000001,
+        1
+      ]
+    ]
+  },
+  {
+    "fixed_test_index": 65,
+    "image": "F:\\学习\\大三\\人工智能\\数据\\processed\\task03_detection\\frozen_v1\\images\\test\\2 (182).jpg",
+    "tp": 1,
+    "fp": 0,
+    "fn": 0,
+    "gt_instances": 1,
+    "min_relative_gt_area": 0.3856471079999999,
+    "fp_predictions": [],
+    "fn_ground_truth": []
+  },
+  {
+    "fixed_test_index": 66,
+    "image": "F:\\学习\\大三\\人工智能\\数据\\processed\\task03_detection\\frozen_v1\\images\\test\\2 (197).jpg",
+    "tp": 1,
+    "fp": 0,
+    "fn": 0,
+    "gt_instances": 1,
+    "min_relative_gt_area": 0.683137395285,
+    "fp_predictions": [],
+    "fn_ground_truth": []
+  },
+  {
+    "fixed_test_index": 67,
+    "image": "F:\\学习\\大三\\人工智能\\数据\\processed\\task03_detection\\frozen_v1\\images\\test\\2 (208).jpg",
+    "tp": 1,
+    "fp": 0,
+    "fn": 0,
+    "gt_instances": 1,
+    "min_relative_gt_area": 0.58265625,
+    "fp_predictions": [],
+    "fn_ground_truth": []
+  },
+  {
+    "fixed_test_index": 68,
+    "image": "F:\\学习\\大三\\人工智能\\数据\\processed\\task03_detection\\frozen_v1\\images\\test\\2 (214).jpg",
+    "tp": 1,
+    "fp": 0,
+    "fn": 0,
+    "gt_instances": 1,
+    "min_relative_gt_area": 0.9535213852140001,
+    "fp_predictions": [],
+    "fn_ground_truth": []
+  },
+  {
+    "fixed_test_index": 69,
+    "image": "F:\\学习\\大三\\人工智能\\数据\\processed\\task03_detection\\frozen_v1\\images\\test\\2 (226).jpg",
+    "tp": 1,
+    "fp": 0,
+    "fn": 0,
+    "gt_instances": 1,
+    "min_relative_gt_area": 0.18828046321799996,
+    "fp_predictions": [],
+    "fn_ground_truth": []
+  },
+  {
+    "fixed_test_index": 70,
+    "image": "F:\\学习\\大三\\人工智能\\数据\\processed\\task03_detection\\frozen_v1\\images\\test\\2 (227).jpg",
+    "tp": 4,
+    "fp": 0,
+    "fn": 1,
+    "gt_instances": 5,
+    "min_relative_gt_area": 0.01361912060800001,
+    "fp_predictions": [],
+    "fn_ground_truth": [
+      [
+        0.6148445,
+        0.42837849999999994,
+        0.8695314999999999,
+        0.6891894999999999,
+        1
+      ]
+    ]
+  },
+  {
+    "fixed_test_index": 71,
+    "image": "F:\\学习\\大三\\人工智能\\数据\\processed\\task03_detection\\frozen_v1\\images\\test\\2 (234).jpg",
+    "tp": 1,
+    "fp": 0,
+    "fn": 0,
+    "gt_instances": 1,
+    "min_relative_gt_area": 0.2636088970439999,
+    "fp_predictions": [],
+    "fn_ground_truth": []
+  },
+  {
+    "fixed_test_index": 72,
+    "image": "F:\\学习\\大三\\人工智能\\数据\\processed\\task03_detection\\frozen_v1\\images\\test\\2 (243).jpg",
+    "tp": 1,
+    "fp": 0,
+    "fn": 0,
+    "gt_instances": 1,
+    "min_relative_gt_area": 0.40531707280400003,
+    "fp_predictions": [],
+    "fn_ground_truth": []
+  },
+  {
+    "fixed_test_index": 73,
+    "image": "F:\\学习\\大三\\人工智能\\数据\\processed\\task03_detection\\frozen_v1\\images\\test\\2 (246).jpg",
+    "tp": 2,
+    "fp": 0,
+    "fn": 0,
+    "gt_instances": 2,
+    "min_relative_gt_area": 0.036306980342,
+    "fp_predictions": [],
+    "fn_ground_truth": []
+  },
+  {
+    "fixed_test_index": 74,
+    "image": "F:\\学习\\大三\\人工智能\\数据\\processed\\task03_detection\\frozen_v1\\images\\test\\2 (249).jpg",
+    "tp": 1,
+    "fp": 0,
+    "fn": 0,
+    "gt_instances": 1,
+    "min_relative_gt_area": 0.58785653731,
+    "fp_predictions": [],
+    "fn_ground_truth": []
+  },
+  {
+    "fixed_test_index": 75,
+    "image": "F:\\学习\\大三\\人工智能\\数据\\processed\\task03_detection\\frozen_v1\\images\\test\\2 (268).jpg",
+    "tp": 2,
+    "fp": 0,
+    "fn": 0,
+    "gt_instances": 2,
+    "min_relative_gt_area": 0.039678922804,
+    "fp_predictions": [],
+    "fn_ground_truth": []
+  },
+  {
+    "fixed_test_index": 76,
+    "image": "F:\\学习\\大三\\人工智能\\数据\\processed\\task03_detection\\frozen_v1\\images\\test\\2 (269).jpg",
+    "tp": 1,
+    "fp": 0,
+    "fn": 0,
+    "gt_instances": 1,
+    "min_relative_gt_area": 0.33425655,
+    "fp_predictions": [],
+    "fn_ground_truth": []
+  },
+  {
+    "fixed_test_index": 77,
+    "image": "F:\\学习\\大三\\人工智能\\数据\\processed\\task03_detection\\frozen_v1\\images\\test\\2 (270).jpg",
+    "tp": 2,
+    "fp": 0,
+    "fn": 0,
+    "gt_instances": 2,
+    "min_relative_gt_area": 0.23257780000000006,
+    "fp_predictions": [],
+    "fn_ground_truth": []
+  },
+  {
+    "fixed_test_index": 78,
+    "image": "F:\\学习\\大三\\人工智能\\数据\\processed\\task03_detection\\frozen_v1\\images\\test\\2 (286).jpg",
+    "tp": 3,
+    "fp": 0,
+    "fn": 0,
+    "gt_instances": 3,
+    "min_relative_gt_area": 0.039732990984000016,
+    "fp_predictions": [],
+    "fn_ground_truth": []
+  },
+  {
+    "fixed_test_index": 79,
+    "image": "F:\\学习\\大三\\人工智能\\数据\\processed\\task03_detection\\frozen_v1\\images\\test\\2 (290).jpg",
+    "tp": 3,
+    "fp": 1,
+    "fn": 0,
+    "gt_instances": 3,
+    "min_relative_gt_area": 0.13947080806599998,
+    "fp_predictions": [
+      [
+        0.88125,
+        0.5912499637258761,
+        0.99375,
+        0.7787500031542717,
+        0.65673828125,
+        3
+      ]
+    ],
+    "fn_ground_truth": []
+  },
+  {
+    "fixed_test_index": 80,
+    "image": "F:\\学习\\大三\\人工智能\\数据\\processed\\task03_detection\\frozen_v1\\images\\test\\2 (306).jpg",
+    "tp": 1,
+    "fp": 0,
+    "fn": 0,
+    "gt_instances": 1,
+    "min_relative_gt_area": 0.668429794848,
+    "fp_predictions": [],
+    "fn_ground_truth": []
+  },
+  {
+    "fixed_test_index": 81,
+    "image": "F:\\学习\\大三\\人工智能\\数据\\processed\\task03_detection\\frozen_v1\\images\\test\\2 (316).jpg",
+    "tp": 1,
+    "fp": 0,
+    "fn": 0,
+    "gt_instances": 1,
+    "min_relative_gt_area": 0.30268184100500006,
+    "fp_predictions": [],
+    "fn_ground_truth": []
+  },
+  {
+    "fixed_test_index": 82,
+    "image": "F:\\学习\\大三\\人工智能\\数据\\processed\\task03_detection\\frozen_v1\\images\\test\\2 (323).jpg",
+    "tp": 5,
+    "fp": 0,
+    "fn": 0,
+    "gt_instances": 5,
+    "min_relative_gt_area": 0.02078239446799999,
+    "fp_predictions": [],
+    "fn_ground_truth": []
+  },
+  {
+    "fixed_test_index": 83,
+    "image": "F:\\学习\\大三\\人工智能\\数据\\processed\\task03_detection\\frozen_v1\\images\\test\\2 (326).jpg",
+    "tp": 1,
+    "fp": 0,
+    "fn": 0,
+    "gt_instances": 1,
+    "min_relative_gt_area": 0.505173477956,
+    "fp_predictions": [],
+    "fn_ground_truth": []
+  },
+  {
+    "fixed_test_index": 84,
+    "image": "F:\\学习\\大三\\人工智能\\数据\\processed\\task03_detection\\frozen_v1\\images\\test\\2 (327).jpg",
+    "tp": 1,
+    "fp": 0,
+    "fn": 0,
+    "gt_instances": 1,
+    "min_relative_gt_area": 0.43865547259300003,
+    "fp_predictions": [],
+    "fn_ground_truth": []
+  },
+  {
+    "fixed_test_index": 85,
+    "image": "F:\\学习\\大三\\人工智能\\数据\\processed\\task03_detection\\frozen_v1\\images\\test\\2 (328).jpg",
+    "tp": 1,
+    "fp": 0,
+    "fn": 0,
+    "gt_instances": 1,
+    "min_relative_gt_area": 0.39611537056600005,
+    "fp_predictions": [],
+    "fn_ground_truth": []
+  },
+  {
+    "fixed_test_index": 86,
+    "image": "F:\\学习\\大三\\人工智能\\数据\\processed\\task03_detection\\frozen_v1\\images\\test\\2 (333).jpg",
+    "tp": 1,
+    "fp": 0,
+    "fn": 0,
+    "gt_instances": 1,
+    "min_relative_gt_area": 0.31038511102199995,
+    "fp_predictions": [],
+    "fn_ground_truth": []
+  },
+  {
+    "fixed_test_index": 87,
+    "image": "F:\\学习\\大三\\人工智能\\数据\\processed\\task03_detection\\frozen_v1\\images\\test\\2 (339).jpg",
+    "tp": 1,
+    "fp": 0,
+    "fn": 0,
+    "gt_instances": 1,
+    "min_relative_gt_area": 0.617362458657,
+    "fp_predictions": [],
+    "fn_ground_truth": []
+  },
+  {
+    "fixed_test_index": 88,
+    "image": "F:\\学习\\大三\\人工智能\\数据\\processed\\task03_detection\\frozen_v1\\images\\test\\2 (34).jpg",
+    "tp": 2,
+    "fp": 0,
+    "fn": 0,
+    "gt_instances": 2,
+    "min_relative_gt_area": 0.10458643540799999,
+    "fp_predictions": [],
+    "fn_ground_truth": []
+  },
+  {
+    "fixed_test_index": 89,
+    "image": "F:\\学习\\大三\\人工智能\\数据\\processed\\task03_detection\\frozen_v1\\images\\test\\2 (341).jpg",
+    "tp": 2,
+    "fp": 0,
+    "fn": 0,
+    "gt_instances": 2,
+    "min_relative_gt_area": 0.05621619999999998,
+    "fp_predictions": [],
+    "fn_ground_truth": []
+  },
+  {
+    "fixed_test_index": 90,
+    "image": "F:\\学习\\大三\\人工智能\\数据\\processed\\task03_detection\\frozen_v1\\images\\test\\2 (343).jpg",
+    "tp": 1,
+    "fp": 0,
+    "fn": 0,
+    "gt_instances": 1,
+    "min_relative_gt_area": 0.10975513437500001,
+    "fp_predictions": [],
+    "fn_ground_truth": []
+  },
+  {
+    "fixed_test_index": 91,
+    "image": "F:\\学习\\大三\\人工智能\\数据\\processed\\task03_detection\\frozen_v1\\images\\test\\2 (353).jpg",
+    "tp": 1,
+    "fp": 0,
+    "fn": 0,
+    "gt_instances": 1,
+    "min_relative_gt_area": 0.582446832728,
+    "fp_predictions": [],
+    "fn_ground_truth": []
+  },
+  {
+    "fixed_test_index": 92,
+    "image": "F:\\学习\\大三\\人工智能\\数据\\processed\\task03_detection\\frozen_v1\\images\\test\\2 (366).jpg",
+    "tp": 1,
+    "fp": 0,
+    "fn": 0,
+    "gt_instances": 1,
+    "min_relative_gt_area": 0.24164936030400003,
+    "fp_predictions": [],
+    "fn_ground_truth": []
+  },
+  {
+    "fixed_test_index": 93,
+    "image": "F:\\学习\\大三\\人工智能\\数据\\processed\\task03_detection\\frozen_v1\\images\\test\\2 (374).jpg",
+    "tp": 1,
+    "fp": 0,
+    "fn": 0,
+    "gt_instances": 1,
+    "min_relative_gt_area": 0.07223185426499999,
+    "fp_predictions": [],
+    "fn_ground_truth": []
+  },
+  {
+    "fixed_test_index": 94,
+    "image": "F:\\学习\\大三\\人工智能\\数据\\processed\\task03_detection\\frozen_v1\\images\\test\\2 (376).jpg",
+    "tp": 1,
+    "fp": 0,
+    "fn": 0,
+    "gt_instances": 1,
+    "min_relative_gt_area": 0.25074932538000005,
+    "fp_predictions": [],
+    "fn_ground_truth": []
+  },
+  {
+    "fixed_test_index": 95,
+    "image": "F:\\学习\\大三\\人工智能\\数据\\processed\\task03_detection\\frozen_v1\\images\\test\\2 (53).jpg",
+    "tp": 1,
+    "fp": 0,
+    "fn": 0,
+    "gt_instances": 1,
+    "min_relative_gt_area": 0.38485715625,
+    "fp_predictions": [],
+    "fn_ground_truth": []
+  },
+  {
+    "fixed_test_index": 96,
+    "image": "F:\\学习\\大三\\人工智能\\数据\\processed\\task03_detection\\frozen_v1\\images\\test\\2 (62).jpg",
+    "tp": 2,
+    "fp": 0,
+    "fn": 0,
+    "gt_instances": 2,
+    "min_relative_gt_area": 0.06042947500000002,
+    "fp_predictions": [],
+    "fn_ground_truth": []
+  },
+  {
+    "fixed_test_index": 97,
+    "image": "F:\\学习\\大三\\人工智能\\数据\\processed\\task03_detection\\frozen_v1\\images\\test\\2 (63).jpg",
+    "tp": 2,
+    "fp": 0,
+    "fn": 0,
+    "gt_instances": 2,
+    "min_relative_gt_area": 0.223756293684,
+    "fp_predictions": [],
+    "fn_ground_truth": []
+  },
+  {
+    "fixed_test_index": 98,
+    "image": "F:\\学习\\大三\\人工智能\\数据\\processed\\task03_detection\\frozen_v1\\images\\test\\2 (66).jpg",
+    "tp": 1,
+    "fp": 0,
+    "fn": 0,
+    "gt_instances": 1,
+    "min_relative_gt_area": 0.30214843750000003,
+    "fp_predictions": [],
+    "fn_ground_truth": []
+  },
+  {
+    "fixed_test_index": 99,
+    "image": "F:\\学习\\大三\\人工智能\\数据\\processed\\task03_detection\\frozen_v1\\images\\test\\2 (71).jpg",
+    "tp": 3,
+    "fp": 0,
+    "fn": 0,
+    "gt_instances": 3,
+    "min_relative_gt_area": 0.035900703088,
+    "fp_predictions": [],
+    "fn_ground_truth": []
+  },
+  {
+    "fixed_test_index": 100,
+    "image": "F:\\学习\\大三\\人工智能\\数据\\processed\\task03_detection\\frozen_v1\\images\\test\\2 (72).jpg",
+    "tp": 1,
+    "fp": 0,
+    "fn": 0,
+    "gt_instances": 1,
+    "min_relative_gt_area": 0.6878382875,
+    "fp_predictions": [],
+    "fn_ground_truth": []
+  },
+  {
+    "fixed_test_index": 101,
+    "image": "F:\\学习\\大三\\人工智能\\数据\\processed\\task03_detection\\frozen_v1\\images\\test\\2 (73).jpg",
+    "tp": 2,
+    "fp": 0,
+    "fn": 0,
+    "gt_instances": 2,
+    "min_relative_gt_area": 0.39143416327200004,
+    "fp_predictions": [],
+    "fn_ground_truth": []
+  },
+  {
+    "fixed_test_index": 102,
+    "image": "F:\\学习\\大三\\人工智能\\数据\\processed\\task03_detection\\frozen_v1\\images\\test\\2 (78).jpg",
+    "tp": 1,
+    "fp": 0,
+    "fn": 0,
+    "gt_instances": 1,
+    "min_relative_gt_area": 0.14575534947899998,
+    "fp_predictions": [],
+    "fn_ground_truth": []
+  },
+  {
+    "fixed_test_index": 103,
+    "image": "F:\\学习\\大三\\人工智能\\数据\\processed\\task03_detection\\frozen_v1\\images\\test\\2 (83).jpg",
+    "tp": 1,
+    "fp": 0,
+    "fn": 0,
+    "gt_instances": 1,
+    "min_relative_gt_area": 0.42966843749999994,
+    "fp_predictions": [],
+    "fn_ground_truth": []
+  },
+  {
+    "fixed_test_index": 104,
+    "image": "F:\\学习\\大三\\人工智能\\数据\\processed\\task03_detection\\frozen_v1\\images\\test\\2 (85).jpg",
+    "tp": 2,
+    "fp": 0,
+    "fn": 0,
+    "gt_instances": 2,
+    "min_relative_gt_area": 0.210805183216,
+    "fp_predictions": [],
+    "fn_ground_truth": []
+  },
+  {
+    "fixed_test_index": 105,
+    "image": "F:\\学习\\大三\\人工智能\\数据\\processed\\task03_detection\\frozen_v1\\images\\test\\2 (95).jpg",
+    "tp": 2,
+    "fp": 0,
+    "fn": 0,
+    "gt_instances": 2,
+    "min_relative_gt_area": 0.08460937500000003,
+    "fp_predictions": [],
+    "fn_ground_truth": []
+  },
+  {
+    "fixed_test_index": 106,
+    "image": "F:\\学习\\大三\\人工智能\\数据\\processed\\task03_detection\\frozen_v1\\images\\test\\2 (97).jpg",
+    "tp": 2,
+    "fp": 1,
+    "fn": 1,
+    "gt_instances": 3,
+    "min_relative_gt_area": 0.042979781249999995,
+    "fp_predictions": [
+      [
+        0.20859375,
+        0.29577464788732394,
+        0.440625,
+        0.7723004694835681,
+        0.546875,
+        1
+      ]
+    ],
+    "fn_ground_truth": [
+      [
+        0.209375,
+        0.30047,
+        0.690625,
+        0.758216,
+        1
+      ]
+    ]
+  },
+  {
+    "fixed_test_index": 107,
+    "image": "F:\\学习\\大三\\人工智能\\数据\\processed\\task03_detection\\frozen_v1\\images\\test\\3 (12).jpg",
+    "tp": 1,
+    "fp": 0,
+    "fn": 0,
+    "gt_instances": 1,
+    "min_relative_gt_area": 0.6208522027400001,
+    "fp_predictions": [],
+    "fn_ground_truth": []
+  },
+  {
+    "fixed_test_index": 108,
+    "image": "F:\\学习\\大三\\人工智能\\数据\\processed\\task03_detection\\frozen_v1\\images\\test\\3 (120).jpg",
+    "tp": 1,
+    "fp": 0,
+    "fn": 0,
+    "gt_instances": 1,
+    "min_relative_gt_area": 0.676860541714,
+    "fp_predictions": [],
+    "fn_ground_truth": []
+  },
+  {
+    "fixed_test_index": 109,
+    "image": "F:\\学习\\大三\\人工智能\\数据\\processed\\task03_detection\\frozen_v1\\images\\test\\3 (122).jpg",
+    "tp": 1,
+    "fp": 0,
+    "fn": 0,
+    "gt_instances": 1,
+    "min_relative_gt_area": 0.7514860890329998,
+    "fp_predictions": [],
+    "fn_ground_truth": []
+  },
+  {
+    "fixed_test_index": 110,
+    "image": "F:\\学习\\大三\\人工智能\\数据\\processed\\task03_detection\\frozen_v1\\images\\test\\3 (123).jpg",
+    "tp": 2,
+    "fp": 0,
+    "fn": 0,
+    "gt_instances": 2,
+    "min_relative_gt_area": 0.08176078093199998,
+    "fp_predictions": [],
+    "fn_ground_truth": []
+  },
+  {
+    "fixed_test_index": 111,
+    "image": "F:\\学习\\大三\\人工智能\\数据\\processed\\task03_detection\\frozen_v1\\images\\test\\3 (129).jpg",
+    "tp": 1,
+    "fp": 0,
+    "fn": 0,
+    "gt_instances": 1,
+    "min_relative_gt_area": 0.378281475,
+    "fp_predictions": [],
+    "fn_ground_truth": []
+  },
+  {
+    "fixed_test_index": 112,
+    "image": "F:\\学习\\大三\\人工智能\\数据\\processed\\task03_detection\\frozen_v1\\images\\test\\3 (132).jpg",
+    "tp": 1,
+    "fp": 0,
+    "fn": 0,
+    "gt_instances": 1,
+    "min_relative_gt_area": 0.8929281731480001,
+    "fp_predictions": [],
+    "fn_ground_truth": []
+  },
+  {
+    "fixed_test_index": 113,
+    "image": "F:\\学习\\大三\\人工智能\\数据\\processed\\task03_detection\\frozen_v1\\images\\test\\3 (139).jpg",
+    "tp": 1,
+    "fp": 0,
+    "fn": 0,
+    "gt_instances": 1,
+    "min_relative_gt_area": 0.45960179874999996,
+    "fp_predictions": [],
+    "fn_ground_truth": []
+  },
+  {
+    "fixed_test_index": 114,
+    "image": "F:\\学习\\大三\\人工智能\\数据\\processed\\task03_detection\\frozen_v1\\images\\test\\3 (143).jpg",
+    "tp": 1,
+    "fp": 0,
+    "fn": 0,
+    "gt_instances": 1,
+    "min_relative_gt_area": 0.3467064037499999,
+    "fp_predictions": [],
+    "fn_ground_truth": []
+  },
+  {
+    "fixed_test_index": 115,
+    "image": "F:\\学习\\大三\\人工智能\\数据\\processed\\task03_detection\\frozen_v1\\images\\test\\3 (144).jpg",
+    "tp": 2,
+    "fp": 0,
+    "fn": 0,
+    "gt_instances": 2,
+    "min_relative_gt_area": 0.14623947812499996,
+    "fp_predictions": [],
+    "fn_ground_truth": []
+  },
+  {
+    "fixed_test_index": 116,
+    "image": "F:\\学习\\大三\\人工智能\\数据\\processed\\task03_detection\\frozen_v1\\images\\test\\3 (146).jpg",
+    "tp": 1,
+    "fp": 0,
+    "fn": 0,
+    "gt_instances": 1,
+    "min_relative_gt_area": 0.38393173843200007,
+    "fp_predictions": [],
+    "fn_ground_truth": []
+  },
+  {
+    "fixed_test_index": 117,
+    "image": "F:\\学习\\大三\\人工智能\\数据\\processed\\task03_detection\\frozen_v1\\images\\test\\3 (157).jpg",
+    "tp": 1,
+    "fp": 0,
+    "fn": 0,
+    "gt_instances": 1,
+    "min_relative_gt_area": 0.3014809099999999,
+    "fp_predictions": [],
+    "fn_ground_truth": []
+  },
+  {
+    "fixed_test_index": 118,
+    "image": "F:\\学习\\大三\\人工智能\\数据\\processed\\task03_detection\\frozen_v1\\images\\test\\3 (164).jpg",
+    "tp": 1,
+    "fp": 0,
+    "fn": 0,
+    "gt_instances": 1,
+    "min_relative_gt_area": 0.18515383696,
+    "fp_predictions": [],
+    "fn_ground_truth": []
+  },
+  {
+    "fixed_test_index": 119,
+    "image": "F:\\学习\\大三\\人工智能\\数据\\processed\\task03_detection\\frozen_v1\\images\\test\\3 (166).jpg",
+    "tp": 1,
+    "fp": 0,
+    "fn": 1,
+    "gt_instances": 2,
+    "min_relative_gt_area": 0.24578771246600004,
+    "fp_predictions": [],
+    "fn_ground_truth": [
+      [
+        0.0011104999999999865,
+        0.14260199999999995,
+        0.2877775,
+        1.0,
+        2
+      ]
+    ]
+  },
+  {
+    "fixed_test_index": 120,
+    "image": "F:\\学习\\大三\\人工智能\\数据\\processed\\task03_detection\\frozen_v1\\images\\test\\3 (173).jpg",
+    "tp": 1,
+    "fp": 0,
+    "fn": 0,
+    "gt_instances": 1,
+    "min_relative_gt_area": 0.5787098999999999,
+    "fp_predictions": [],
+    "fn_ground_truth": []
+  },
+  {
+    "fixed_test_index": 121,
+    "image": "F:\\学习\\大三\\人工智能\\数据\\processed\\task03_detection\\frozen_v1\\images\\test\\3 (192).jpg",
+    "tp": 2,
+    "fp": 0,
+    "fn": 0,
+    "gt_instances": 2,
+    "min_relative_gt_area": 0.10263678880700003,
+    "fp_predictions": [],
+    "fn_ground_truth": []
+  },
+  {
+    "fixed_test_index": 122,
+    "image": "F:\\学习\\大三\\人工智能\\数据\\processed\\task03_detection\\frozen_v1\\images\\test\\3 (206).jpg",
+    "tp": 1,
+    "fp": 0,
+    "fn": 0,
+    "gt_instances": 1,
+    "min_relative_gt_area": 0.21365121613200003,
+    "fp_predictions": [],
+    "fn_ground_truth": []
+  },
+  {
+    "fixed_test_index": 123,
+    "image": "F:\\学习\\大三\\人工智能\\数据\\processed\\task03_detection\\frozen_v1\\images\\test\\3 (209).jpg",
+    "tp": 2,
+    "fp": 1,
+    "fn": 1,
+    "gt_instances": 3,
+    "min_relative_gt_area": 0.013682399999999987,
+    "fp_predictions": [
+      [
+        0.61953125,
+        0.5229166666666667,
+        0.68828125,
+        0.7069444444444445,
+        0.64599609375,
+        1
+      ]
+    ],
+    "fn_ground_truth": [
+      [
+        0.617187,
+        0.52027,
+        0.692187,
+        0.7027019999999999,
+        2
+      ]
+    ]
+  },
+  {
+    "fixed_test_index": 124,
+    "image": "F:\\学习\\大三\\人工智能\\数据\\processed\\task03_detection\\frozen_v1\\images\\test\\3 (213).jpg",
+    "tp": 1,
+    "fp": 0,
+    "fn": 0,
+    "gt_instances": 1,
+    "min_relative_gt_area": 0.3272970781250001,
+    "fp_predictions": [],
+    "fn_ground_truth": []
+  },
+  {
+    "fixed_test_index": 125,
+    "image": "F:\\学习\\大三\\人工智能\\数据\\processed\\task03_detection\\frozen_v1\\images\\test\\3 (214).jpg",
+    "tp": 1,
+    "fp": 0,
+    "fn": 0,
+    "gt_instances": 1,
+    "min_relative_gt_area": 0.13339536875,
+    "fp_predictions": [],
+    "fn_ground_truth": []
+  },
+  {
+    "fixed_test_index": 126,
+    "image": "F:\\学习\\大三\\人工智能\\数据\\processed\\task03_detection\\frozen_v1\\images\\test\\3 (219).jpg",
+    "tp": 2,
+    "fp": 0,
+    "fn": 0,
+    "gt_instances": 2,
+    "min_relative_gt_area": 0.061059083066000025,
+    "fp_predictions": [],
+    "fn_ground_truth": []
+  },
+  {
+    "fixed_test_index": 127,
+    "image": "F:\\学习\\大三\\人工智能\\数据\\processed\\task03_detection\\frozen_v1\\images\\test\\3 (228).jpg",
+    "tp": 2,
+    "fp": 0,
+    "fn": 0,
+    "gt_instances": 2,
+    "min_relative_gt_area": 0.118660421685,
+    "fp_predictions": [],
+    "fn_ground_truth": []
+  },
+  {
+    "fixed_test_index": 128,
+    "image": "F:\\学习\\大三\\人工智能\\数据\\processed\\task03_detection\\frozen_v1\\images\\test\\3 (232).jpg",
+    "tp": 2,
+    "fp": 0,
+    "fn": 0,
+    "gt_instances": 2,
+    "min_relative_gt_area": 0.11687522939199997,
+    "fp_predictions": [],
+    "fn_ground_truth": []
+  },
+  {
+    "fixed_test_index": 129,
+    "image": "F:\\学习\\大三\\人工智能\\数据\\processed\\task03_detection\\frozen_v1\\images\\test\\3 (233).jpg",
+    "tp": 1,
+    "fp": 0,
+    "fn": 1,
+    "gt_instances": 2,
+    "min_relative_gt_area": 0.018623325,
+    "fp_predictions": [],
+    "fn_ground_truth": [
+      [
+        0.5671879999999999,
+        0.636486,
+        0.698438,
+        0.7783779999999999,
+        2
+      ]
+    ]
+  },
+  {
+    "fixed_test_index": 130,
+    "image": "F:\\学习\\大三\\人工智能\\数据\\processed\\task03_detection\\frozen_v1\\images\\test\\3 (240).jpg",
+    "tp": 1,
+    "fp": 0,
+    "fn": 0,
+    "gt_instances": 1,
+    "min_relative_gt_area": 0.24723791910899998,
+    "fp_predictions": [],
+    "fn_ground_truth": []
+  },
+  {
+    "fixed_test_index": 131,
+    "image": "F:\\学习\\大三\\人工智能\\数据\\processed\\task03_detection\\frozen_v1\\images\\test\\3 (256).jpg",
+    "tp": 1,
+    "fp": 1,
+    "fn": 0,
+    "gt_instances": 1,
+    "min_relative_gt_area": 0.3185323091850001,
+    "fp_predictions": [
+      [
+        0.09462890625,
+        0.4361979166666667,
+        0.4625,
+        0.7010416666666667,
+        0.84814453125,
+        2
+      ]
+    ],
+    "fn_ground_truth": []
+  },
+  {
+    "fixed_test_index": 132,
+    "image": "F:\\学习\\大三\\人工智能\\数据\\processed\\task03_detection\\frozen_v1\\images\\test\\3 (261).jpg",
+    "tp": 1,
+    "fp": 0,
+    "fn": 0,
+    "gt_instances": 1,
+    "min_relative_gt_area": 0.105088904392,
+    "fp_predictions": [],
+    "fn_ground_truth": []
+  },
+  {
+    "fixed_test_index": 133,
+    "image": "F:\\学习\\大三\\人工智能\\数据\\processed\\task03_detection\\frozen_v1\\images\\test\\3 (265).jpg",
+    "tp": 2,
+    "fp": 0,
+    "fn": 0,
+    "gt_instances": 2,
+    "min_relative_gt_area": 0.041887555152,
+    "fp_predictions": [],
+    "fn_ground_truth": []
+  },
+  {
+    "fixed_test_index": 134,
+    "image": "F:\\学习\\大三\\人工智能\\数据\\processed\\task03_detection\\frozen_v1\\images\\test\\3 (266).jpg",
+    "tp": 3,
+    "fp": 0,
+    "fn": 0,
+    "gt_instances": 3,
+    "min_relative_gt_area": 0.031334428125,
+    "fp_predictions": [],
+    "fn_ground_truth": []
+  },
+  {
+    "fixed_test_index": 135,
+    "image": "F:\\学习\\大三\\人工智能\\数据\\processed\\task03_detection\\frozen_v1\\images\\test\\3 (271).jpg",
+    "tp": 1,
+    "fp": 0,
+    "fn": 0,
+    "gt_instances": 1,
+    "min_relative_gt_area": 0.519117979392,
+    "fp_predictions": [],
+    "fn_ground_truth": []
+  },
+  {
+    "fixed_test_index": 136,
+    "image": "F:\\学习\\大三\\人工智能\\数据\\processed\\task03_detection\\frozen_v1\\images\\test\\3 (272).jpg",
+    "tp": 1,
+    "fp": 0,
+    "fn": 0,
+    "gt_instances": 1,
+    "min_relative_gt_area": 0.35184116249999997,
+    "fp_predictions": [],
+    "fn_ground_truth": []
+  },
+  {
+    "fixed_test_index": 137,
+    "image": "F:\\学习\\大三\\人工智能\\数据\\processed\\task03_detection\\frozen_v1\\images\\test\\3 (281).jpg",
+    "tp": 1,
+    "fp": 0,
+    "fn": 0,
+    "gt_instances": 1,
+    "min_relative_gt_area": 0.33020172318400004,
+    "fp_predictions": [],
+    "fn_ground_truth": []
+  },
+  {
+    "fixed_test_index": 138,
+    "image": "F:\\学习\\大三\\人工智能\\数据\\processed\\task03_detection\\frozen_v1\\images\\test\\3 (287).jpg",
+    "tp": 1,
+    "fp": 0,
+    "fn": 0,
+    "gt_instances": 1,
+    "min_relative_gt_area": 0.30540322723800006,
+    "fp_predictions": [],
+    "fn_ground_truth": []
+  },
+  {
+    "fixed_test_index": 139,
+    "image": "F:\\学习\\大三\\人工智能\\数据\\processed\\task03_detection\\frozen_v1\\images\\test\\3 (314).jpg",
+    "tp": 2,
+    "fp": 0,
+    "fn": 0,
+    "gt_instances": 2,
+    "min_relative_gt_area": 0.06552149007599999,
+    "fp_predictions": [],
+    "fn_ground_truth": []
+  },
+  {
+    "fixed_test_index": 140,
+    "image": "F:\\学习\\大三\\人工智能\\数据\\processed\\task03_detection\\frozen_v1\\images\\test\\3 (320).jpg",
+    "tp": 1,
+    "fp": 0,
+    "fn": 0,
+    "gt_instances": 1,
+    "min_relative_gt_area": 0.44800501710299995,
+    "fp_predictions": [],
+    "fn_ground_truth": []
+  },
+  {
+    "fixed_test_index": 141,
+    "image": "F:\\学习\\大三\\人工智能\\数据\\processed\\task03_detection\\frozen_v1\\images\\test\\3 (323).jpg",
+    "tp": 2,
+    "fp": 0,
+    "fn": 0,
+    "gt_instances": 2,
+    "min_relative_gt_area": 0.08102209375000001,
+    "fp_predictions": [],
+    "fn_ground_truth": []
+  },
+  {
+    "fixed_test_index": 142,
+    "image": "F:\\学习\\大三\\人工智能\\数据\\processed\\task03_detection\\frozen_v1\\images\\test\\3 (328).jpg",
+    "tp": 2,
+    "fp": 0,
+    "fn": 0,
+    "gt_instances": 2,
+    "min_relative_gt_area": 0.375868035684,
+    "fp_predictions": [],
+    "fn_ground_truth": []
+  },
+  {
+    "fixed_test_index": 143,
+    "image": "F:\\学习\\大三\\人工智能\\数据\\processed\\task03_detection\\frozen_v1\\images\\test\\3 (329).jpg",
+    "tp": 2,
+    "fp": 0,
+    "fn": 0,
+    "gt_instances": 2,
+    "min_relative_gt_area": 0.12009184486900006,
+    "fp_predictions": [],
+    "fn_ground_truth": []
+  },
+  {
+    "fixed_test_index": 144,
+    "image": "F:\\学习\\大三\\人工智能\\数据\\processed\\task03_detection\\frozen_v1\\images\\test\\3 (334).jpg",
+    "tp": 1,
+    "fp": 0,
+    "fn": 0,
+    "gt_instances": 1,
+    "min_relative_gt_area": 0.692313060304,
+    "fp_predictions": [],
+    "fn_ground_truth": []
+  },
+  {
+    "fixed_test_index": 145,
+    "image": "F:\\学习\\大三\\人工智能\\数据\\processed\\task03_detection\\frozen_v1\\images\\test\\3 (337).jpg",
+    "tp": 1,
+    "fp": 0,
+    "fn": 0,
+    "gt_instances": 1,
+    "min_relative_gt_area": 0.40702232867400007,
+    "fp_predictions": [],
+    "fn_ground_truth": []
+  },
+  {
+    "fixed_test_index": 146,
+    "image": "F:\\学习\\大三\\人工智能\\数据\\processed\\task03_detection\\frozen_v1\\images\\test\\3 (351).jpg",
+    "tp": 2,
+    "fp": 0,
+    "fn": 0,
+    "gt_instances": 2,
+    "min_relative_gt_area": 0.08344592187500004,
+    "fp_predictions": [],
+    "fn_ground_truth": []
+  },
+  {
+    "fixed_test_index": 147,
+    "image": "F:\\学习\\大三\\人工智能\\数据\\processed\\task03_detection\\frozen_v1\\images\\test\\3 (354).jpg",
+    "tp": 1,
+    "fp": 0,
+    "fn": 0,
+    "gt_instances": 1,
+    "min_relative_gt_area": 0.39908554193400003,
+    "fp_predictions": [],
+    "fn_ground_truth": []
+  },
+  {
+    "fixed_test_index": 148,
+    "image": "F:\\学习\\大三\\人工智能\\数据\\processed\\task03_detection\\frozen_v1\\images\\test\\3 (46).jpg",
+    "tp": 1,
+    "fp": 0,
+    "fn": 0,
+    "gt_instances": 1,
+    "min_relative_gt_area": 0.34434592555499993,
+    "fp_predictions": [],
+    "fn_ground_truth": []
+  },
+  {
+    "fixed_test_index": 149,
+    "image": "F:\\学习\\大三\\人工智能\\数据\\processed\\task03_detection\\frozen_v1\\images\\test\\3 (52).jpg",
+    "tp": 1,
+    "fp": 0,
+    "fn": 0,
+    "gt_instances": 1,
+    "min_relative_gt_area": 0.76989927318,
+    "fp_predictions": [],
+    "fn_ground_truth": []
+  },
+  {
+    "fixed_test_index": 150,
+    "image": "F:\\学习\\大三\\人工智能\\数据\\processed\\task03_detection\\frozen_v1\\images\\test\\3 (54).jpg",
+    "tp": 1,
+    "fp": 0,
+    "fn": 0,
+    "gt_instances": 1,
+    "min_relative_gt_area": 0.3604418825,
+    "fp_predictions": [],
+    "fn_ground_truth": []
+  },
+  {
+    "fixed_test_index": 151,
+    "image": "F:\\学习\\大三\\人工智能\\数据\\processed\\task03_detection\\frozen_v1\\images\\test\\3 (55).jpg",
+    "tp": 1,
+    "fp": 1,
+    "fn": 1,
+    "gt_instances": 2,
+    "min_relative_gt_area": 0.06666659999999998,
+    "fp_predictions": [
+      [
+        0.1515625,
+        0.4562647655756787,
+        0.44453125,
+        0.6914894026939316,
+        0.91796875,
+        0
+      ]
+    ],
+    "fn_ground_truth": [
+      [
+        0.15333300000000002,
+        0.45454599999999995,
+        0.453333,
+        0.6767679999999999,
+        2
+      ]
+    ]
+  },
+  {
+    "fixed_test_index": 152,
+    "image": "F:\\学习\\大三\\人工智能\\数据\\processed\\task03_detection\\frozen_v1\\images\\test\\3 (58).jpg",
+    "tp": 1,
+    "fp": 0,
+    "fn": 0,
+    "gt_instances": 1,
+    "min_relative_gt_area": 0.25512393552299995,
+    "fp_predictions": [],
+    "fn_ground_truth": []
+  },
+  {
+    "fixed_test_index": 153,
+    "image": "F:\\学习\\大三\\人工智能\\数据\\processed\\task03_detection\\frozen_v1\\images\\test\\3 (59).jpg",
+    "tp": 1,
+    "fp": 0,
+    "fn": 0,
+    "gt_instances": 1,
+    "min_relative_gt_area": 0.32317492707499995,
+    "fp_predictions": [],
+    "fn_ground_truth": []
+  },
+  {
+    "fixed_test_index": 154,
+    "image": "F:\\学习\\大三\\人工智能\\数据\\processed\\task03_detection\\frozen_v1\\images\\test\\3 (67).jpg",
+    "tp": 1,
+    "fp": 0,
+    "fn": 0,
+    "gt_instances": 1,
+    "min_relative_gt_area": 0.630164200757,
+    "fp_predictions": [],
+    "fn_ground_truth": []
+  },
+  {
+    "fixed_test_index": 155,
+    "image": "F:\\学习\\大三\\人工智能\\数据\\processed\\task03_detection\\frozen_v1\\images\\test\\3 (7).jpg",
+    "tp": 1,
+    "fp": 0,
+    "fn": 0,
+    "gt_instances": 1,
+    "min_relative_gt_area": 0.28209603999999994,
+    "fp_predictions": [],
+    "fn_ground_truth": []
+  },
+  {
+    "fixed_test_index": 156,
+    "image": "F:\\学习\\大三\\人工智能\\数据\\processed\\task03_detection\\frozen_v1\\images\\test\\3 (79).jpg",
+    "tp": 1,
+    "fp": 0,
+    "fn": 0,
+    "gt_instances": 1,
+    "min_relative_gt_area": 0.651723616928,
+    "fp_predictions": [],
+    "fn_ground_truth": []
+  },
+  {
+    "fixed_test_index": 157,
+    "image": "F:\\学习\\大三\\人工智能\\数据\\processed\\task03_detection\\frozen_v1\\images\\test\\3 (8).jpg",
+    "tp": 0,
+    "fp": 0,
+    "fn": 1,
+    "gt_instances": 1,
+    "min_relative_gt_area": 0.34919324302200017,
+    "fp_predictions": [],
+    "fn_ground_truth": [
+      [
+        0.17833349999999998,
+        0.329238,
+        0.7066665000000001,
+        0.990172,
+        2
+      ]
+    ]
+  },
+  {
+    "fixed_test_index": 158,
+    "image": "F:\\学习\\大三\\人工智能\\数据\\processed\\task03_detection\\frozen_v1\\images\\test\\3 (83).jpg",
+    "tp": 1,
+    "fp": 0,
+    "fn": 0,
+    "gt_instances": 1,
+    "min_relative_gt_area": 0.5368781843750001,
+    "fp_predictions": [],
+    "fn_ground_truth": []
+  },
+  {
+    "fixed_test_index": 159,
+    "image": "F:\\学习\\大三\\人工智能\\数据\\processed\\task03_detection\\frozen_v1\\images\\test\\3 (90).jpg",
+    "tp": 2,
+    "fp": 0,
+    "fn": 0,
+    "gt_instances": 2,
+    "min_relative_gt_area": 0.19586085736,
+    "fp_predictions": [],
+    "fn_ground_truth": []
+  },
+  {
+    "fixed_test_index": 160,
+    "image": "F:\\学习\\大三\\人工智能\\数据\\processed\\task03_detection\\frozen_v1\\images\\test\\3 (93).jpg",
+    "tp": 1,
+    "fp": 0,
+    "fn": 0,
+    "gt_instances": 1,
+    "min_relative_gt_area": 0.152073514593,
+    "fp_predictions": [],
+    "fn_ground_truth": []
+  },
+  {
+    "fixed_test_index": 161,
+    "image": "F:\\学习\\大三\\人工智能\\数据\\processed\\task03_detection\\frozen_v1\\images\\test\\3 (97).jpg",
+    "tp": 1,
+    "fp": 0,
+    "fn": 0,
+    "gt_instances": 1,
+    "min_relative_gt_area": 0.637096922202,
+    "fp_predictions": [],
+    "fn_ground_truth": []
+  },
+  {
+    "fixed_test_index": 162,
+    "image": "F:\\学习\\大三\\人工智能\\数据\\processed\\task03_detection\\frozen_v1\\images\\test\\4 (102).jpg",
+    "tp": 2,
+    "fp": 0,
+    "fn": 0,
+    "gt_instances": 2,
+    "min_relative_gt_area": 0.5184721124999999,
+    "fp_predictions": [],
+    "fn_ground_truth": []
+  },
+  {
+    "fixed_test_index": 163,
+    "image": "F:\\学习\\大三\\人工智能\\数据\\processed\\task03_detection\\frozen_v1\\images\\test\\4 (105).jpg",
+    "tp": 2,
+    "fp": 2,
+    "fn": 0,
+    "gt_instances": 2,
+    "min_relative_gt_area": 0.03137703750000001,
+    "fp_predictions": [
+      [
+        0.52578125,
+        0.4239583333333333,
+        0.60234375,
+        0.5166666666666667,
+        0.8984375,
+        1
+      ],
+      [
+        0.609765625,
+        0.4239583333333333,
+        0.712109375,
+        0.5088541666666667,
+        0.85693359375,
+        1
+      ]
+    ],
+    "fn_ground_truth": []
+  },
+  {
+    "fixed_test_index": 164,
+    "image": "F:\\学习\\大三\\人工智能\\数据\\processed\\task03_detection\\frozen_v1\\images\\test\\4 (107).jpg",
+    "tp": 1,
+    "fp": 0,
+    "fn": 0,
+    "gt_instances": 1,
+    "min_relative_gt_area": 0.8490807,
+    "fp_predictions": [],
+    "fn_ground_truth": []
+  },
+  {
+    "fixed_test_index": 165,
+    "image": "F:\\学习\\大三\\人工智能\\数据\\processed\\task03_detection\\frozen_v1\\images\\test\\4 (112).jpg",
+    "tp": 1,
+    "fp": 0,
+    "fn": 1,
+    "gt_instances": 2,
+    "min_relative_gt_area": 0.5737994,
+    "fp_predictions": [],
+    "fn_ground_truth": [
+      [
+        0.13437500000000002,
+        0.0020880000000000343,
+        0.709375,
+        1.0,
+        3
+      ]
+    ]
+  },
+  {
+    "fixed_test_index": 166,
+    "image": "F:\\学习\\大三\\人工智能\\数据\\processed\\task03_detection\\frozen_v1\\images\\test\\4 (116).jpg",
+    "tp": 0,
+    "fp": 1,
+    "fn": 2,
+    "gt_instances": 2,
+    "min_relative_gt_area": 0.017637815015999998,
+    "fp_predictions": [
+      [
+        0.39375,
+        0.36274509301921665,
+        0.5796875,
+        0.6540616438692848,
+        0.87158203125,
+        3
+      ]
+    ],
+    "fn_ground_truth": [
+      [
+        0.442991,
+        0.44630850000000005,
+        0.585047,
+        0.6375835000000001,
+        3
+      ],
+      [
+        0.390654,
+        0.36241599999999996,
+        0.461682,
+        0.610738,
+        3
+      ]
+    ]
+  },
+  {
+    "fixed_test_index": 167,
+    "image": "F:\\学习\\大三\\人工智能\\数据\\processed\\task03_detection\\frozen_v1\\images\\test\\4 (131).jpg",
+    "tp": 2,
+    "fp": 0,
+    "fn": 0,
+    "gt_instances": 2,
+    "min_relative_gt_area": 0.011131361789999997,
+    "fp_predictions": [],
+    "fn_ground_truth": []
+  },
+  {
+    "fixed_test_index": 168,
+    "image": "F:\\学习\\大三\\人工智能\\数据\\processed\\task03_detection\\frozen_v1\\images\\test\\4 (132).jpg",
+    "tp": 2,
+    "fp": 0,
+    "fn": 0,
+    "gt_instances": 2,
+    "min_relative_gt_area": 0.073872248832,
+    "fp_predictions": [],
+    "fn_ground_truth": []
+  },
+  {
+    "fixed_test_index": 169,
+    "image": "F:\\学习\\大三\\人工智能\\数据\\processed\\task03_detection\\frozen_v1\\images\\test\\4 (136).jpg",
+    "tp": 1,
+    "fp": 0,
+    "fn": 0,
+    "gt_instances": 1,
+    "min_relative_gt_area": 0.08336656623400003,
+    "fp_predictions": [],
+    "fn_ground_truth": []
+  },
+  {
+    "fixed_test_index": 170,
+    "image": "F:\\学习\\大三\\人工智能\\数据\\processed\\task03_detection\\frozen_v1\\images\\test\\4 (138).jpg",
+    "tp": 1,
+    "fp": 1,
+    "fn": 1,
+    "gt_instances": 2,
+    "min_relative_gt_area": 0.25482825000000003,
+    "fp_predictions": [
+      [
+        0.224609375,
+        0.0752868044610117,
+        0.566796875,
+        0.27796367570465685,
+        0.521484375,
+        3
+      ]
+    ],
+    "fn_ground_truth": [
+      [
+        0.22599999999999998,
+        0.06862750000000001,
+        0.596,
+        0.7573525000000001,
+        3
+      ]
+    ]
+  },
+  {
+    "fixed_test_index": 171,
+    "image": "F:\\学习\\大三\\人工智能\\数据\\processed\\task03_detection\\frozen_v1\\images\\test\\4 (148).jpg",
+    "tp": 3,
+    "fp": 0,
+    "fn": 0,
+    "gt_instances": 3,
+    "min_relative_gt_area": 0.07279952505600001,
+    "fp_predictions": [],
+    "fn_ground_truth": []
+  },
+  {
+    "fixed_test_index": 172,
+    "image": "F:\\学习\\大三\\人工智能\\数据\\processed\\task03_detection\\frozen_v1\\images\\test\\4 (152).jpg",
+    "tp": 2,
+    "fp": 0,
+    "fn": 0,
+    "gt_instances": 2,
+    "min_relative_gt_area": 0.056640059999999985,
+    "fp_predictions": [],
+    "fn_ground_truth": []
+  },
+  {
+    "fixed_test_index": 173,
+    "image": "F:\\学习\\大三\\人工智能\\数据\\processed\\task03_detection\\frozen_v1\\images\\test\\4 (153).jpg",
+    "tp": 1,
+    "fp": 0,
+    "fn": 0,
+    "gt_instances": 1,
+    "min_relative_gt_area": 0.14949205312499997,
+    "fp_predictions": [],
+    "fn_ground_truth": []
+  },
+  {
+    "fixed_test_index": 174,
+    "image": "F:\\学习\\大三\\人工智能\\数据\\processed\\task03_detection\\frozen_v1\\images\\test\\4 (155).jpg",
+    "tp": 1,
+    "fp": 0,
+    "fn": 0,
+    "gt_instances": 1,
+    "min_relative_gt_area": 0.442913203125,
+    "fp_predictions": [],
+    "fn_ground_truth": []
+  },
+  {
+    "fixed_test_index": 175,
+    "image": "F:\\学习\\大三\\人工智能\\数据\\processed\\task03_detection\\frozen_v1\\images\\test\\4 (16).jpg",
+    "tp": 2,
+    "fp": 1,
+    "fn": 0,
+    "gt_instances": 2,
+    "min_relative_gt_area": 0.14887158236,
+    "fp_predictions": [
+      [
+        0.344921875,
+        0.3691588785046729,
+        0.681640625,
+        0.9450934579439252,
+        0.60009765625,
+        3
+      ]
+    ],
+    "fn_ground_truth": []
+  },
+  {
+    "fixed_test_index": 176,
+    "image": "F:\\学习\\大三\\人工智能\\数据\\processed\\task03_detection\\frozen_v1\\images\\test\\4 (163).jpg",
+    "tp": 1,
+    "fp": 0,
+    "fn": 0,
+    "gt_instances": 1,
+    "min_relative_gt_area": 0.7043752875000001,
+    "fp_predictions": [],
+    "fn_ground_truth": []
+  },
+  {
+    "fixed_test_index": 177,
+    "image": "F:\\学习\\大三\\人工智能\\数据\\processed\\task03_detection\\frozen_v1\\images\\test\\4 (173).jpg",
+    "tp": 3,
+    "fp": 0,
+    "fn": 0,
+    "gt_instances": 3,
+    "min_relative_gt_area": 0.03420553802099998,
+    "fp_predictions": [],
+    "fn_ground_truth": []
+  },
+  {
+    "fixed_test_index": 178,
+    "image": "F:\\学习\\大三\\人工智能\\数据\\processed\\task03_detection\\frozen_v1\\images\\test\\4 (179).jpg",
+    "tp": 3,
+    "fp": 0,
+    "fn": 0,
+    "gt_instances": 3,
+    "min_relative_gt_area": 0.140579050521,
+    "fp_predictions": [],
+    "fn_ground_truth": []
+  },
+  {
+    "fixed_test_index": 179,
+    "image": "F:\\学习\\大三\\人工智能\\数据\\processed\\task03_detection\\frozen_v1\\images\\test\\4 (18).jpg",
+    "tp": 1,
+    "fp": 0,
+    "fn": 0,
+    "gt_instances": 1,
+    "min_relative_gt_area": 0.11041667135399998,
+    "fp_predictions": [],
+    "fn_ground_truth": []
+  },
+  {
+    "fixed_test_index": 180,
+    "image": "F:\\学习\\大三\\人工智能\\数据\\processed\\task03_detection\\frozen_v1\\images\\test\\4 (19).jpg",
+    "tp": 2,
+    "fp": 1,
+    "fn": 0,
+    "gt_instances": 2,
+    "min_relative_gt_area": 0.09879974999999999,
+    "fp_predictions": [
+      [
+        0.73125,
+        0.08782201405152225,
+        0.9375,
+        0.2980093676814988,
+        0.67919921875,
+        3
+      ]
+    ],
+    "fn_ground_truth": []
+  },
+  {
+    "fixed_test_index": 181,
+    "image": "F:\\学习\\大三\\人工智能\\数据\\processed\\task03_detection\\frozen_v1\\images\\test\\4 (191).jpg",
+    "tp": 0,
+    "fp": 0,
+    "fn": 1,
+    "gt_instances": 1,
+    "min_relative_gt_area": 0.23650521249999995,
+    "fp_predictions": [],
+    "fn_ground_truth": [
+      [
+        0.1870965,
+        0.31718799999999997,
+        0.5440855,
+        0.9796879999999999,
+        3
+      ]
+    ]
+  },
+  {
+    "fixed_test_index": 182,
+    "image": "F:\\学习\\大三\\人工智能\\数据\\processed\\task03_detection\\frozen_v1\\images\\test\\4 (196).jpg",
+    "tp": 1,
+    "fp": 0,
+    "fn": 0,
+    "gt_instances": 1,
+    "min_relative_gt_area": 0.4362024520000001,
+    "fp_predictions": [],
+    "fn_ground_truth": []
+  },
+  {
+    "fixed_test_index": 183,
+    "image": "F:\\学习\\大三\\人工智能\\数据\\processed\\task03_detection\\frozen_v1\\images\\test\\4 (199).jpg",
+    "tp": 3,
+    "fp": 0,
+    "fn": 0,
+    "gt_instances": 3,
+    "min_relative_gt_area": 0.10243049861100001,
+    "fp_predictions": [],
+    "fn_ground_truth": []
+  },
+  {
+    "fixed_test_index": 184,
+    "image": "F:\\学习\\大三\\人工智能\\数据\\processed\\task03_detection\\frozen_v1\\images\\test\\4 (200).jpg",
+    "tp": 1,
+    "fp": 0,
+    "fn": 0,
+    "gt_instances": 1,
+    "min_relative_gt_area": 0.3701477812500001,
+    "fp_predictions": [],
+    "fn_ground_truth": []
+  },
+  {
+    "fixed_test_index": 185,
+    "image": "F:\\学习\\大三\\人工智能\\数据\\processed\\task03_detection\\frozen_v1\\images\\test\\4 (209).jpg",
+    "tp": 1,
+    "fp": 0,
+    "fn": 0,
+    "gt_instances": 1,
+    "min_relative_gt_area": 0.8502234060410001,
+    "fp_predictions": [],
+    "fn_ground_truth": []
+  },
+  {
+    "fixed_test_index": 186,
+    "image": "F:\\学习\\大三\\人工智能\\数据\\processed\\task03_detection\\frozen_v1\\images\\test\\4 (210).jpg",
+    "tp": 2,
+    "fp": 0,
+    "fn": 0,
+    "gt_instances": 2,
+    "min_relative_gt_area": 0.35786722,
+    "fp_predictions": [],
+    "fn_ground_truth": []
+  },
+  {
+    "fixed_test_index": 187,
+    "image": "F:\\学习\\大三\\人工智能\\数据\\processed\\task03_detection\\frozen_v1\\images\\test\\4 (213).jpg",
+    "tp": 3,
+    "fp": 0,
+    "fn": 0,
+    "gt_instances": 3,
+    "min_relative_gt_area": 0.0692566875,
+    "fp_predictions": [],
+    "fn_ground_truth": []
+  },
+  {
+    "fixed_test_index": 188,
+    "image": "F:\\学习\\大三\\人工智能\\数据\\processed\\task03_detection\\frozen_v1\\images\\test\\4 (218).jpg",
+    "tp": 1,
+    "fp": 0,
+    "fn": 0,
+    "gt_instances": 1,
+    "min_relative_gt_area": 0.7822660999999999,
+    "fp_predictions": [],
+    "fn_ground_truth": []
+  },
+  {
+    "fixed_test_index": 189,
+    "image": "F:\\学习\\大三\\人工智能\\数据\\processed\\task03_detection\\frozen_v1\\images\\test\\4 (222).jpg",
+    "tp": 2,
+    "fp": 0,
+    "fn": 0,
+    "gt_instances": 2,
+    "min_relative_gt_area": 0.17603032499999996,
+    "fp_predictions": [],
+    "fn_ground_truth": []
+  },
+  {
+    "fixed_test_index": 190,
+    "image": "F:\\学习\\大三\\人工智能\\数据\\processed\\task03_detection\\frozen_v1\\images\\test\\4 (224).jpg",
+    "tp": 1,
+    "fp": 0,
+    "fn": 0,
+    "gt_instances": 1,
+    "min_relative_gt_area": 0.597143665245,
+    "fp_predictions": [],
+    "fn_ground_truth": []
+  },
+  {
+    "fixed_test_index": 191,
+    "image": "F:\\学习\\大三\\人工智能\\数据\\processed\\task03_detection\\frozen_v1\\images\\test\\4 (226).jpg",
+    "tp": 1,
+    "fp": 0,
+    "fn": 1,
+    "gt_instances": 2,
+    "min_relative_gt_area": 0.18357259374999998,
+    "fp_predictions": [],
+    "fn_ground_truth": [
+      [
+        0.639844,
+        0.10540550000000004,
+        0.858594,
+        0.9445945,
+        3
+      ]
+    ]
+  },
+  {
+    "fixed_test_index": 192,
+    "image": "F:\\学习\\大三\\人工智能\\数据\\processed\\task03_detection\\frozen_v1\\images\\test\\4 (23).jpg",
+    "tp": 1,
+    "fp": 0,
+    "fn": 0,
+    "gt_instances": 1,
+    "min_relative_gt_area": 0.6210669499999999,
+    "fp_predictions": [],
+    "fn_ground_truth": []
+  },
+  {
+    "fixed_test_index": 193,
+    "image": "F:\\学习\\大三\\人工智能\\数据\\processed\\task03_detection\\frozen_v1\\images\\test\\4 (233).jpg",
+    "tp": 1,
+    "fp": 0,
+    "fn": 0,
+    "gt_instances": 1,
+    "min_relative_gt_area": 0.498312810684,
+    "fp_predictions": [],
+    "fn_ground_truth": []
+  },
+  {
+    "fixed_test_index": 194,
+    "image": "F:\\学习\\大三\\人工智能\\数据\\processed\\task03_detection\\frozen_v1\\images\\test\\4 (234).jpg",
+    "tp": 1,
+    "fp": 0,
+    "fn": 0,
+    "gt_instances": 1,
+    "min_relative_gt_area": 0.7643361499999999,
+    "fp_predictions": [],
+    "fn_ground_truth": []
+  },
+  {
+    "fixed_test_index": 195,
+    "image": "F:\\学习\\大三\\人工智能\\数据\\processed\\task03_detection\\frozen_v1\\images\\test\\4 (235).jpg",
+    "tp": 5,
+    "fp": 1,
+    "fn": 0,
+    "gt_instances": 5,
+    "min_relative_gt_area": 0.11273655,
+    "fp_predictions": [
+      [
+        0.083984375,
+        0.4708860778808594,
+        0.51953125,
+        0.8860759480794271,
+        0.63720703125,
+        3
+      ]
+    ],
+    "fn_ground_truth": []
+  },
+  {
+    "fixed_test_index": 196,
+    "image": "F:\\学习\\大三\\人工智能\\数据\\processed\\task03_detection\\frozen_v1\\images\\test\\4 (243).jpg",
+    "tp": 1,
+    "fp": 0,
+    "fn": 0,
+    "gt_instances": 1,
+    "min_relative_gt_area": 0.13630493787999995,
+    "fp_predictions": [],
+    "fn_ground_truth": []
+  },
+  {
+    "fixed_test_index": 197,
+    "image": "F:\\学习\\大三\\人工智能\\数据\\processed\\task03_detection\\frozen_v1\\images\\test\\4 (252).jpg",
+    "tp": 2,
+    "fp": 1,
+    "fn": 0,
+    "gt_instances": 2,
+    "min_relative_gt_area": 0.488085703674,
+    "fp_predictions": [
+      [
+        0.22617188096046448,
+        0.14135513528745774,
+        0.650390625,
+        0.9252336290147569,
+        0.69580078125,
+        3
+      ]
+    ],
+    "fn_ground_truth": []
+  },
+  {
+    "fixed_test_index": 198,
+    "image": "F:\\学习\\大三\\人工智能\\数据\\processed\\task03_detection\\frozen_v1\\images\\test\\4 (254).jpg",
+    "tp": 4,
+    "fp": 0,
+    "fn": 0,
+    "gt_instances": 4,
+    "min_relative_gt_area": 0.05629229081500001,
+    "fp_predictions": [],
+    "fn_ground_truth": []
+  },
+  {
+    "fixed_test_index": 199,
+    "image": "F:\\学习\\大三\\人工智能\\数据\\processed\\task03_detection\\frozen_v1\\images\\test\\4 (257).jpg",
+    "tp": 2,
+    "fp": 0,
+    "fn": 0,
+    "gt_instances": 2,
+    "min_relative_gt_area": 0.12240292187500001,
+    "fp_predictions": [],
+    "fn_ground_truth": []
+  },
+  {
+    "fixed_test_index": 200,
+    "image": "F:\\学习\\大三\\人工智能\\数据\\processed\\task03_detection\\frozen_v1\\images\\test\\4 (260).jpg",
+    "tp": 1,
+    "fp": 0,
+    "fn": 0,
+    "gt_instances": 1,
+    "min_relative_gt_area": 0.744032678125,
+    "fp_predictions": [],
+    "fn_ground_truth": []
+  },
+  {
+    "fixed_test_index": 201,
+    "image": "F:\\学习\\大三\\人工智能\\数据\\processed\\task03_detection\\frozen_v1\\images\\test\\4 (266).jpg",
+    "tp": 2,
+    "fp": 1,
+    "fn": 1,
+    "gt_instances": 3,
+    "min_relative_gt_area": 0.066896084945,
+    "fp_predictions": [
+      [
+        0.285546875,
+        0.42249240550391576,
+        0.373046875,
+        0.8221884771565161,
+        0.7841796875,
+        3
+      ]
+    ],
+    "fn_ground_truth": [
+      [
+        0.1585935,
+        0.38648649999999996,
+        0.3281245,
+        0.7810815,
+        3
+      ]
+    ]
+  },
+  {
+    "fixed_test_index": 202,
+    "image": "F:\\学习\\大三\\人工智能\\数据\\processed\\task03_detection\\frozen_v1\\images\\test\\4 (270).jpg",
+    "tp": 2,
+    "fp": 0,
+    "fn": 0,
+    "gt_instances": 2,
+    "min_relative_gt_area": 0.11905633969600002,
+    "fp_predictions": [],
+    "fn_ground_truth": []
+  },
+  {
+    "fixed_test_index": 203,
+    "image": "F:\\学习\\大三\\人工智能\\数据\\processed\\task03_detection\\frozen_v1\\images\\test\\4 (272).jpg",
+    "tp": 1,
+    "fp": 0,
+    "fn": 0,
+    "gt_instances": 1,
+    "min_relative_gt_area": 0.3132706808910001,
+    "fp_predictions": [],
+    "fn_ground_truth": []
+  },
+  {
+    "fixed_test_index": 204,
+    "image": "F:\\学习\\大三\\人工智能\\数据\\processed\\task03_detection\\frozen_v1\\images\\test\\4 (274).jpg",
+    "tp": 2,
+    "fp": 0,
+    "fn": 0,
+    "gt_instances": 2,
+    "min_relative_gt_area": 0.019459462500000003,
+    "fp_predictions": [],
+    "fn_ground_truth": []
+  },
+  {
+    "fixed_test_index": 205,
+    "image": "F:\\学习\\大三\\人工智能\\数据\\processed\\task03_detection\\frozen_v1\\images\\test\\4 (275).jpg",
+    "tp": 1,
+    "fp": 0,
+    "fn": 0,
+    "gt_instances": 1,
+    "min_relative_gt_area": 0.7325801062499999,
+    "fp_predictions": [],
+    "fn_ground_truth": []
+  },
+  {
+    "fixed_test_index": 206,
+    "image": "F:\\学习\\大三\\人工智能\\数据\\processed\\task03_detection\\frozen_v1\\images\\test\\4 (288).jpg",
+    "tp": 2,
+    "fp": 0,
+    "fn": 0,
+    "gt_instances": 2,
+    "min_relative_gt_area": 0.16394413897799998,
+    "fp_predictions": [],
+    "fn_ground_truth": []
+  },
+  {
+    "fixed_test_index": 207,
+    "image": "F:\\学习\\大三\\人工智能\\数据\\processed\\task03_detection\\frozen_v1\\images\\test\\4 (29).jpg",
+    "tp": 1,
+    "fp": 0,
+    "fn": 0,
+    "gt_instances": 1,
+    "min_relative_gt_area": 0.17040530625000003,
+    "fp_predictions": [],
+    "fn_ground_truth": []
+  },
+  {
+    "fixed_test_index": 208,
+    "image": "F:\\学习\\大三\\人工智能\\数据\\processed\\task03_detection\\frozen_v1\\images\\test\\4 (294).jpg",
+    "tp": 4,
+    "fp": 1,
+    "fn": 2,
+    "gt_instances": 6,
+    "min_relative_gt_area": 0.009592415604000017,
+    "fp_predictions": [
+      [
+        0.740625,
+        0.7814370727539063,
+        0.796875,
+        0.91916162109375,
+        0.72802734375,
+        3
+      ]
+    ],
+    "fn_ground_truth": [
+      [
+        0.7625,
+        0.6797295,
+        0.860938,
+        0.8864865000000001,
+        3
+      ],
+      [
+        0.870313,
+        0.7513515,
+        0.9304690000000001,
+        0.9108105,
+        3
+      ]
+    ]
+  },
+  {
+    "fixed_test_index": 209,
+    "image": "F:\\学习\\大三\\人工智能\\数据\\processed\\task03_detection\\frozen_v1\\images\\test\\4 (295).jpg",
+    "tp": 1,
+    "fp": 0,
+    "fn": 0,
+    "gt_instances": 1,
+    "min_relative_gt_area": 0.549197453864,
+    "fp_predictions": [],
+    "fn_ground_truth": []
+  },
+  {
+    "fixed_test_index": 210,
+    "image": "F:\\学习\\大三\\人工智能\\数据\\processed\\task03_detection\\frozen_v1\\images\\test\\4 (305).jpg",
+    "tp": 1,
+    "fp": 0,
+    "fn": 0,
+    "gt_instances": 1,
+    "min_relative_gt_area": 0.5182708974240001,
+    "fp_predictions": [],
+    "fn_ground_truth": []
+  },
+  {
+    "fixed_test_index": 211,
+    "image": "F:\\学习\\大三\\人工智能\\数据\\processed\\task03_detection\\frozen_v1\\images\\test\\4 (307).jpg",
+    "tp": 1,
+    "fp": 0,
+    "fn": 0,
+    "gt_instances": 1,
+    "min_relative_gt_area": 0.14394423749999996,
+    "fp_predictions": [],
+    "fn_ground_truth": []
+  },
+  {
+    "fixed_test_index": 212,
+    "image": "F:\\学习\\大三\\人工智能\\数据\\processed\\task03_detection\\frozen_v1\\images\\test\\4 (315).jpg",
+    "tp": 2,
+    "fp": 0,
+    "fn": 0,
+    "gt_instances": 2,
+    "min_relative_gt_area": 0.396562034544,
+    "fp_predictions": [],
+    "fn_ground_truth": []
+  },
+  {
+    "fixed_test_index": 213,
+    "image": "F:\\学习\\大三\\人工智能\\数据\\processed\\task03_detection\\frozen_v1\\images\\test\\4 (329).jpg",
+    "tp": 2,
+    "fp": 0,
+    "fn": 0,
+    "gt_instances": 2,
+    "min_relative_gt_area": 0.129252789738,
+    "fp_predictions": [],
+    "fn_ground_truth": []
+  },
+  {
+    "fixed_test_index": 214,
+    "image": "F:\\学习\\大三\\人工智能\\数据\\processed\\task03_detection\\frozen_v1\\images\\test\\4 (336).jpg",
+    "tp": 2,
+    "fp": 0,
+    "fn": 0,
+    "gt_instances": 2,
+    "min_relative_gt_area": 0.04552362022799999,
+    "fp_predictions": [],
+    "fn_ground_truth": []
+  },
+  {
+    "fixed_test_index": 215,
+    "image": "F:\\学习\\大三\\人工智能\\数据\\processed\\task03_detection\\frozen_v1\\images\\test\\4 (34).jpg",
+    "tp": 5,
+    "fp": 3,
+    "fn": 1,
+    "gt_instances": 6,
+    "min_relative_gt_area": 0.00828090119999999,
+    "fp_predictions": [
+      [
+        0.52734375,
+        0.275175644028103,
+        0.759375,
+        0.36416861826697894,
+        0.60009765625,
+        3
+      ],
+      [
+        0.530078125,
+        0.2792740046838407,
+        0.707421875,
+        0.3559718969555035,
+        0.56201171875,
+        3
+      ],
+      [
+        0.5515625,
+        0.28454332552693207,
+        0.675,
+        0.36065573770491804,
+        0.529296875,
+        3
+      ]
+    ],
+    "fn_ground_truth": [
+      [
+        0.7875,
+        0.29742399999999997,
+        0.9187500000000001,
+        0.423888,
+        3
+      ]
+    ]
+  },
+  {
+    "fixed_test_index": 216,
+    "image": "F:\\学习\\大三\\人工智能\\数据\\processed\\task03_detection\\frozen_v1\\images\\test\\4 (357).jpg",
+    "tp": 3,
+    "fp": 0,
+    "fn": 0,
+    "gt_instances": 3,
+    "min_relative_gt_area": 0.124139602956,
+    "fp_predictions": [],
+    "fn_ground_truth": []
+  },
+  {
+    "fixed_test_index": 217,
+    "image": "F:\\学习\\大三\\人工智能\\数据\\processed\\task03_detection\\frozen_v1\\images\\test\\4 (366).jpg",
+    "tp": 1,
+    "fp": 0,
+    "fn": 1,
+    "gt_instances": 2,
+    "min_relative_gt_area": 0.18253607647799996,
+    "fp_predictions": [],
+    "fn_ground_truth": [
+      [
+        0.6429685,
+        0.09594600000000003,
+        0.8546875,
+        0.958108,
+        3
+      ]
+    ]
+  },
+  {
+    "fixed_test_index": 218,
+    "image": "F:\\学习\\大三\\人工智能\\数据\\processed\\task03_detection\\frozen_v1\\images\\test\\4 (369).jpg",
+    "tp": 1,
+    "fp": 0,
+    "fn": 0,
+    "gt_instances": 1,
+    "min_relative_gt_area": 0.46660276511800003,
+    "fp_predictions": [],
+    "fn_ground_truth": []
+  },
+  {
+    "fixed_test_index": 219,
+    "image": "F:\\学习\\大三\\人工智能\\数据\\processed\\task03_detection\\frozen_v1\\images\\test\\4 (372).jpg",
+    "tp": 3,
+    "fp": 0,
+    "fn": 0,
+    "gt_instances": 3,
+    "min_relative_gt_area": 0.012869524092000005,
+    "fp_predictions": [],
+    "fn_ground_truth": []
+  },
+  {
+    "fixed_test_index": 220,
+    "image": "F:\\学习\\大三\\人工智能\\数据\\processed\\task03_detection\\frozen_v1\\images\\test\\4 (374).jpg",
+    "tp": 1,
+    "fp": 0,
+    "fn": 0,
+    "gt_instances": 1,
+    "min_relative_gt_area": 0.2544933375000001,
+    "fp_predictions": [],
+    "fn_ground_truth": []
+  },
+  {
+    "fixed_test_index": 221,
+    "image": "F:\\学习\\大三\\人工智能\\数据\\processed\\task03_detection\\frozen_v1\\images\\test\\4 (44).jpg",
+    "tp": 4,
+    "fp": 0,
+    "fn": 0,
+    "gt_instances": 4,
+    "min_relative_gt_area": 0.034374965625,
+    "fp_predictions": [],
+    "fn_ground_truth": []
+  },
+  {
+    "fixed_test_index": 222,
+    "image": "F:\\学习\\大三\\人工智能\\数据\\processed\\task03_detection\\frozen_v1\\images\\test\\4 (53).jpg",
+    "tp": 1,
+    "fp": 0,
+    "fn": 0,
+    "gt_instances": 1,
+    "min_relative_gt_area": 0.8325098096639999,
+    "fp_predictions": [],
+    "fn_ground_truth": []
+  },
+  {
+    "fixed_test_index": 223,
+    "image": "F:\\学习\\大三\\人工智能\\数据\\processed\\task03_detection\\frozen_v1\\images\\test\\4 (68).jpg",
+    "tp": 2,
+    "fp": 0,
+    "fn": 0,
+    "gt_instances": 2,
+    "min_relative_gt_area": 0.2429168875000001,
+    "fp_predictions": [],
+    "fn_ground_truth": []
+  },
+  {
+    "fixed_test_index": 224,
+    "image": "F:\\学习\\大三\\人工智能\\数据\\processed\\task03_detection\\frozen_v1\\images\\test\\4 (75).jpg",
+    "tp": 7,
+    "fp": 1,
+    "fn": 1,
+    "gt_instances": 8,
+    "min_relative_gt_area": 0.03054830000000003,
+    "fp_predictions": [
+      [
+        0.187109375,
+        0.2885117493472585,
+        0.430078125,
+        0.5411227154046997,
+        0.740234375,
+        3
+      ]
+    ],
+    "fn_ground_truth": [
+      [
+        0.7031255,
+        0.3603135,
+        0.8312505,
+        0.6266324999999999,
+        3
+      ]
+    ]
+  },
+  {
+    "fixed_test_index": 225,
+    "image": "F:\\学习\\大三\\人工智能\\数据\\processed\\task03_detection\\frozen_v1\\images\\test\\4 (79).jpg",
+    "tp": 2,
+    "fp": 0,
+    "fn": 0,
+    "gt_instances": 2,
+    "min_relative_gt_area": 0.10265251838399998,
+    "fp_predictions": [],
+    "fn_ground_truth": []
+  },
+  {
+    "fixed_test_index": 226,
+    "image": "F:\\学习\\大三\\人工智能\\数据\\processed\\task03_detection\\frozen_v1\\images\\test\\4 (81).jpg",
+    "tp": 1,
+    "fp": 0,
+    "fn": 0,
+    "gt_instances": 1,
+    "min_relative_gt_area": 0.2905810937499999,
+    "fp_predictions": [],
+    "fn_ground_truth": []
+  },
+  {
+    "fixed_test_index": 227,
+    "image": "F:\\学习\\大三\\人工智能\\数据\\processed\\task03_detection\\frozen_v1\\images\\test\\4 (90).jpg",
+    "tp": 2,
+    "fp": 0,
+    "fn": 0,
+    "gt_instances": 2,
+    "min_relative_gt_area": 0.10319647812500003,
+    "fp_predictions": [],
+    "fn_ground_truth": []
+  }
+]

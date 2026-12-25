@@ -1,0 +1,2 @@
+F:/学习/大三/人工智能/数据/processed/task03_detection/frozen_v1/images/train/1 (10).jpg
+F:/学习/大三/人工智能/数据/processed/task03_detection/frozen_v1/images/train/2 (69).jpg

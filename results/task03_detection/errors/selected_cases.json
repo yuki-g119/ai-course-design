@@ -1,0 +1,192 @@
+{
+  "representative": "B0",
+  "confidence": 0.5,
+  "rule": "lexicographic test image path; first 8 images containing FP or FN",
+  "cases": [
+    {
+      "fixed_test_index": 16,
+      "image": "F:\\学习\\大三\\人工智能\\数据\\processed\\task03_detection\\frozen_v1\\images\\test\\1 (196).jpg",
+      "tp": 1,
+      "fp": 0,
+      "fn": 1,
+      "gt_instances": 2,
+      "min_relative_gt_area": 0.06812420420599999,
+      "fp_predictions": [],
+      "fn_ground_truth": [
+        [
+          0.6475850000000001,
+          0.4293385,
+          0.938283,
+          0.6636855,
+          0
+        ]
+      ]
+    },
+    {
+      "fixed_test_index": 39,
+      "image": "F:\\学习\\大三\\人工智能\\数据\\processed\\task03_detection\\frozen_v1\\images\\test\\1 (373).jpg",
+      "tp": 3,
+      "fp": 0,
+      "fn": 1,
+      "gt_instances": 4,
+      "min_relative_gt_area": 0.142941678294,
+      "fp_predictions": [],
+      "fn_ground_truth": [
+        [
+          0.7273435,
+          0.12432400000000005,
+          0.9351565000000001,
+          0.812162,
+          0
+        ]
+      ]
+    },
+    {
+      "fixed_test_index": 40,
+      "image": "F:\\学习\\大三\\人工智能\\数据\\processed\\task03_detection\\frozen_v1\\images\\test\\1 (376).jpg",
+      "tp": 3,
+      "fp": 0,
+      "fn": 2,
+      "gt_instances": 5,
+      "min_relative_gt_area": 0.020056941215999997,
+      "fp_predictions": [],
+      "fn_ground_truth": [
+        [
+          0.2476565,
+          0.264865,
+          0.38437550000000004,
+          0.478379,
+          0
+        ],
+        [
+          0.1687505,
+          0.24054000000000003,
+          0.2609375,
+          0.458108,
+          0
+        ]
+      ]
+    },
+    {
+      "fixed_test_index": 43,
+      "image": "F:\\学习\\大三\\人工智能\\数据\\processed\\task03_detection\\frozen_v1\\images\\test\\1 (53).jpg",
+      "tp": 1,
+      "fp": 1,
+      "fn": 0,
+      "gt_instances": 1,
+      "min_relative_gt_area": 0.742245125,
+      "fp_predictions": [
+        [
+          0.3046875,
+          0.09236111111111112,
+          0.85,
+          0.9972222222222222,
+          0.7490234375,
+          0
+        ]
+      ],
+      "fn_ground_truth": []
+    },
+    {
+      "fixed_test_index": 53,
+      "image": "F:\\学习\\大三\\人工智能\\数据\\processed\\task03_detection\\frozen_v1\\images\\test\\2 (115).jpg",
+      "tp": 1,
+      "fp": 1,
+      "fn": 0,
+      "gt_instances": 1,
+      "min_relative_gt_area": 0.42656249999999996,
+      "fp_predictions": [
+        [
+          0.0,
+          0.0018229166666666667,
+          0.618359375,
+          0.44296875,
+          0.59619140625,
+          1
+        ]
+      ],
+      "fn_ground_truth": []
+    },
+    {
+      "fixed_test_index": 58,
+      "image": "F:\\学习\\大三\\人工智能\\数据\\processed\\task03_detection\\frozen_v1\\images\\test\\2 (130).jpg",
+      "tp": 7,
+      "fp": 1,
+      "fn": 3,
+      "gt_instances": 10,
+      "min_relative_gt_area": 0.0033007744790000057,
+      "fp_predictions": [
+        [
+          0.884375,
+          0.61796875,
+          1.0,
+          0.69140625,
+          0.658203125,
+          1
+        ]
+      ],
+      "fn_ground_truth": [
+        [
+          0.670833,
+          0.7656245,
+          0.858333,
+          0.8562495,
+          1
+        ],
+        [
+          0.9375,
+          0.6234375000000001,
+          1.0,
+          0.6906245,
+          1
+        ],
+        [
+          0.8833335,
+          0.6156254999999999,
+          0.9375005000000001,
+          0.6765625,
+          1
+        ]
+      ]
+    },
+    {
+      "fixed_test_index": 64,
+      "image": "F:\\学习\\大三\\人工智能\\数据\\processed\\task03_detection\\frozen_v1\\images\\test\\2 (175).jpg",
+      "tp": 1,
+      "fp": 0,
+      "fn": 1,
+      "gt_instances": 2,
+      "min_relative_gt_area": 0.08595576562500001,
+      "fp_predictions": [],
+      "fn_ground_truth": [
+        [
+          0.8578125,
+          0.2716625,
+          0.9984375,
+          0.8829035000000001,
+          1
+        ]
+      ]
+    },
+    {
+      "fixed_test_index": 70,
+      "image": "F:\\学习\\大三\\人工智能\\数据\\processed\\task03_detection\\frozen_v1\\images\\test\\2 (227).jpg",
+      "tp": 4,
+      "fp": 0,
+      "fn": 1,
+      "gt_instances": 5,
+      "min_relative_gt_area": 0.01361912060800001,
+      "fp_predictions": [],
+      "fn_ground_truth": [
+        [
+          0.6148445,
+          0.42837849999999994,
+          0.8695314999999999,
+          0.6891894999999999,
+          1
+        ]
+      ]
+    }
+  ],
+  "interpretation": "红框只表示固定匹配规则下的错误，不自动推断遮挡、背景捷径或物种混淆原因"
+}

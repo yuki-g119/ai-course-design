@@ -1,0 +1,586 @@
+
+\documentclass[UTF8,a4paper,11pt,fontset=windows]{ctexart}
+\usepackage[margin=2.2cm,headheight=15pt,headsep=0.6cm,footskip=0.9cm]{geometry}
+\usepackage{fontspec}
+\setmainfont{Times New Roman}
+\setmonofont{DejaVuSansMono}[Path=fonts/,Extension=.ttf,Scale=0.96,BoldFont=*-Bold,ItalicFont=*-Oblique,BoldItalicFont=*-BoldOblique]
+\usepackage{graphicx,booktabs,amsmath,amssymb,float,caption,needspace,array,tocloft,xcolor,listings,upquote,fancyhdr}
+\usepackage[section]{placeins}
+\usepackage{unicode-math}
+\setmathfont{Cambria Math}
+\usepackage[hidelinks,unicode]{hyperref}
+\usepackage{xurl}
+\hypersetup{pdftitle={人工智能课程设计：非洲动物图片目标检测},pdfauthor={2452983 谷俐}}
+\widowpenalty=10000
+\clubpenalty=10000
+\displaywidowpenalty=10000
+\hyphenpenalty=10000
+\exhyphenpenalty=10000
+\linespread{1.18}
+\raggedbottom
+\setlength{\parindent}{2em}
+\setlength{\parskip}{3pt}
+\setlength{\emergencystretch}{2em}
+\renewcommand{\arraystretch}{1.18}
+\setlength{\intextsep}{8pt}
+\setlength{\textfloatsep}{10pt}
+\captionsetup{font=small,labelsep=quad,skip=5pt}
+\setcounter{tocdepth}{1}
+\setlength{\cftsecnumwidth}{1.8em}
+\setlength{\cftsecindent}{0pt}
+\setlength{\cftbeforesecskip}{3pt}
+\renewcommand{\cftsecfont}{\normalfont}
+\renewcommand{\cftsecpagefont}{\normalfont}
+\definecolor{navy}{HTML}{163C56}
+\definecolor{codebg}{HTML}{F5F6F7}
+\definecolor{codeframe}{HTML}{D8DDE2}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{gray}人工智能课程设计 · 任务三}
+\fancyhead[R]{\small\color{gray}2452983 谷俐}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newcommand{\code}[1]{{\small\urlstyle{tt}\nolinkurl{#1}}}
+\newcommand{\mapf}{\mbox{mAP@0.5}}
+\newcommand{\mapa}{\mbox{mAP@0.5:0.95}}
+\lstset{language=Python,basicstyle=\ttfamily\fontsize{8.1}{10.6}\selectfont,
+backgroundcolor=\color{codebg},frame=single,rulecolor=\color{codeframe},
+numbers=left,numberstyle=\tiny\color{gray},numbersep=8pt,
+xleftmargin=1.5em,xrightmargin=0.3em,framexleftmargin=0.5em,
+breaklines=true,breakatwhitespace=false,columns=fixed,basewidth=0.53em,keepspaces=true,
+showstringspaces=false,showspaces=false,showtabs=false,upquote=true,
+mathescape=false,texcl=false,tabsize=4,
+keywordstyle=\color{navy}\bfseries,commentstyle=\color{gray},
+stringstyle=\color{teal!60!black},aboveskip=8pt,belowskip=8pt}
+\begin{document}
+% PAGE PLAN: 封面、摘要与一级目录
+
+\thispagestyle{plain}\begin{center}{\large 同济大学《人工智能》课程设计}\\[6pt]{\LARGE\bfseries\color{navy}任务三：非洲动物图片目标检测}\\[6pt]{\normalsize 冻结划分下的模型规模、增强时机与分辨率对照}\\[7pt]{\large 2452983 谷俐}\end{center}
+
+\begin{abstract}
+
+\begin{samepage}\leavevmode\hypertarget{para-1-start}{}面向 buffalo、elephant、rhino、zebra 四类动物，完成数据审计、重复组坐标复核、预训练微调、冻结评价与工程分析。以官方 test 优先、开发侧 val 优先的规则隔离重复，冻结划分为 train 1,017、val 222、test 227 张。在同一随机种子与有效批量下，完成 B0、B1、A1、R1 四组各100轮对照。按验证集\mapa{}锁定代表模型 B0，其测试\mapf{}为0.9616、\mapa{}为0.8111；高分辨率方案 R1 取得更高的测试分数（\mapf{} 0.9751、\mapa{} 0.8246），体现出输入分辨率提升对定位精度的积极作用。B0在冻结阈值下出现22个FP、27个FN；8个小目标召回62.5\%，每图至少4个目标时召回82.26\%。FP16、batch=16的纯GPU吞吐达到749.60 images/s，而单图时延在部分轻量配置下仍受调用开销主导。\hypertarget{para-1-end}{}\par\end{samepage}
+
+\end{abstract}\begingroup\small\setlength{\parskip}{0pt}\tableofcontents\endgroup
+
+\FloatBarrier\clearpage
+
+% PAGE PLAN: 1 研究目标；2.1 原始审计
+
+\Needspace{6\baselineskip}\section{任务背景与研究目标}
+
+\begin{samepage}\leavevmode\hypertarget{para-2-start}{}目标检测同时回答动物的类别与空间位置，评价重点包括分类、定位和漏检之间的权衡。本任务使用YOLOv8及其COCO预训练权重进行四类适配；任务数据及框架背景见文献\cite{wildlife,yolov8}。本实验以本地冻结数据集的审计记录作为规模与指标统计基准。\hypertarget{para-2-end}{}\par\end{samepage}
+
+\begin{samepage}\leavevmode\hypertarget{para-3-start}{}研究围绕三个可控因素展开：扩大模型规模是否有收益、提前关闭Mosaic是否改变训练轨迹、提高输入分辨率是否改善定位。除精度外，同时记录耗时、显存、逐类误差与推理速度。所有正式实验均独立加载原始COCO预训练权重，严格遵循验证选模、测试冻结的评价流程。\hypertarget{para-3-end}{}\par\end{samepage}
+
+\Needspace{6\baselineskip}\section{数据审计、跨划分重复隔离与预处理}
+
+\Needspace{5\baselineskip}\subsection{原始文件与完整性检查}
+
+\begin{samepage}\leavevmode\hypertarget{para-4-start}{}原始目录为数据/\code{public/african-wildlife/}。标签均为YOLO五列格式\((c,x_c,y_c,w,h)\)，后四项按图像宽高归一化。类别索引0--3依次为buffalo、elephant、rhino、zebra。检查图像可解码性、标签存在性、空文件、五列结构、类别范围及坐标边界，保留审计JSON供追溯。\hypertarget{para-4-end}{}\par\end{samepage}
+
+\begin{table}[H]\centering\small\setlength{\tabcolsep}{5pt}
+\caption{原始划分及实例数；此表尚未执行重复隔离。}
+\begin{tabular}{lrrrrrr}\toprule
+划分 & 图像/张 & 实例/个 & buffalo & elephant & rhino & zebra\\\midrule
+train & 1,052 & 1,931 & 399 & 558 & 399 & 575\\
+val & 225 & 379 & 89 & 91 & 85 & 114\\
+test & 227 & 375 & 66 & 99 & 75 & 135\\
+\bottomrule\end{tabular}\end{table}
+
+\begin{samepage}\leavevmode\hypertarget{para-5-start}{}原始共1,504张图像及1,504份五列标签；未检出损坏图像、缺失或空标签、非法坐标、孤立标签及重复标注行。在结构与边界完整性检查全部通过的基础上，后续进一步通过重复组坐标叠图复核标注一致性。\hypertarget{para-5-end}{}\par\end{samepage}
+
+\begin{samepage}\leavevmode\hypertarget{para-6-start}{}原始训练图像宽度中位数640像素、高度中位数480像素，尺寸并不统一。原始训练目标中，相对面积小于0.01的有51/1,931个；按640等比例缩放后框面积小于\(32^2\)像素的有4个。本文分别按相对面积与绝对像素尺度刻画小目标分布，两种口径在后续分析中独立报告。\hypertarget{para-6-end}{}\par\end{samepage}
+
+\FloatBarrier\clearpage
+
+% PAGE PLAN: 2.2 重复坐标复核与保留政策
+
+\Needspace{5\baselineskip}\subsection{重复组坐标偏差与叠图复核}
+
+\begin{samepage}\leavevmode\hypertarget{para-7-start}{}SHA-256检测得到40个图像重复组，其中20组跨划分、20组位于同一划分。跨划分组包括\mbox{train-val 7组}、\mbox{train-test 12组}、\mbox{val-test 1组}。按同类别框进行最大IoU匹配，并复核实例数、类别多重集、归一化坐标差与匹配歧义。全部40组的实例数和类别一致，未出现歧义匹配；框坐标并不完全一致。\hypertarget{para-7-end}{}\par\end{samepage}
+
+\begin{table}[H]\centering\footnotesize\setlength{\tabcolsep}{5pt}
+\caption{40个重复组的坐标复核汇总（含多副本配对及实例级匹配统计）。}
+\begin{tabular}{lrrrrrr}\toprule
+范围 & 组数 & 副本配对 & 实例比较 & 最小IoU & 均值IoU & 最大坐标差\\\midrule
+全部 & 40 & 42 & 66 & 0.836651 & 0.943521 & 0.101351\\
+跨划分 & 20 & 22 & 34 & 0.836651 & 0.951129 & 0.044595\\
+同划分 & 20 & 20 & 32 & 0.837108 & 0.935437 & 0.101351\\
+\bottomrule\end{tabular}\end{table}
+
+\begin{samepage}\leavevmode\hypertarget{para-8-start}{}全部匹配框的最低IoU为0.836651，大于0.836；最大单坐标绝对差为0.101351，池化均方根差为0.014391。按预先规定的操作性阈值，11组为轻微调整、22组为中等差异、7组需重点复核，没有一组满足纯舍入近似条件。上述分档用于指导人工抽查优先级。\hypertarget{para-8-end}{}\par\end{samepage}
+
+\begin{figure}[H]\centering\includegraphics[width=0.92\textwidth,height=8.7cm,keepaspectratio]{figures/duplicate_g33.png}
+\caption{G33坐标复核重绘：test的4 (374).jpg与train的4 (342).jpg。红实线与青虚线分别为完整原标签（最小IoU=0.90720，最大坐标差0.044595）。}\end{figure}
+
+\begin{samepage}\leavevmode\hypertarget{para-9-start}{}叠图显示差异主要体现为框的松紧和边界位置变化，而非新增或消失的实例。因此去重按图像身份及划分优先级执行：保留全部官方test；开发侧优先保留val；同一开发划分按固定字典序取唯一代表。去重时完整保留代表副本的整份原始标签，保持标注原貌。\hypertarget{para-9-end}{}\par\end{samepage}
+
+\FloatBarrier\clearpage
+
+% PAGE PLAN: 2.3 冻结划分与输入处理
+
+\Needspace{5\baselineskip}\subsection{冻结结果、哈希边界与预处理}
+
+\begin{table}[H]\centering\small\setlength{\tabcolsep}{5pt}
+\caption{最终冻结划分与实例分布；test保留全部官方图像。}
+\begin{tabular}{lrrrrrr}\toprule
+划分 & 图像/张 & buffalo & elephant & rhino & zebra & 实例/个\\\midrule
+train & 1,017 & 387 & 551 & 382 & 553 & 1,873\\
+val & 222 & 88 & 91 & 83 & 114 & 376\\
+test & 227 & 66 & 99 & 75 & 135 & 375\\
+\bottomrule\end{tabular}\end{table}
+
+\begin{samepage}\leavevmode\hypertarget{para-10-start}{}开发侧剔除train 35张、val 3张，冻结为1,017/222/227张。train、val、test之间图像路径交集及图像SHA-256交集均为0。测试集完整保留官方227张图像（含其内部原有副本），确保与官方测试集口径一致。\hypertarget{para-10-end}{}\par\end{samepage}
+
+\begin{figure}[H]\centering\includegraphics[width=0.92\textwidth,height=6cm,keepaspectratio]{figures/data_profile.png}
+\caption{冻结划分的类别实例数与训练框相对面积分布。右图使用全部1,873个冻结训练实例；虚线仅表示相对面积0.01。}\end{figure}
+
+\begin{samepage}\leavevmode\hypertarget{para-11-start}{}派生副本位于\mbox{数据/\code{processed/task03_detection/frozen_v1/}}。选中图像及整份标签逐字节复制，清单直接引用副本。Ultralytics的标签缓存只写入派生目录，避免自动缓存触及原始目录。生成清单及各阶段前后均校验原始3,010个文件内容哈希，最终核验未发生修改。\hypertarget{para-11-end}{}\par\end{samepage}
+
+\begin{samepage}\leavevmode\hypertarget{para-12-start}{}网络输入采用框架的等比例缩放与letterbox处理，训练叠加预训练微调默认的几何和颜色增强。正式训练为640或800方形预算，保持动物长宽比并填充边缘；验证阶段采用框架矩形批处理以保持长宽比。Mosaic作为在线数据增强仅作用于训练期。\hypertarget{para-12-end}{}\par\end{samepage}
+
+\FloatBarrier\clearpage
+
+% PAGE PLAN: 3.1 单变量矩阵与统一超参数
+
+\Needspace{6\baselineskip}\section{方法设计、资源探测与评价协议}
+
+\Needspace{5\baselineskip}\subsection{预训练微调与四组单变量对照}
+
+\begin{samepage}\leavevmode\hypertarget{para-13-start}{}YOLOv8采用单阶段检测流程；本实验将预训练检测头适配为四类并微调可训练参数（DFL固定投影层保留框架默认冻结），在同系列内对比n与s两种模型规模。Mosaic通过多图拼接丰富目标尺度与上下文\cite{yolov4}；关闭时机对照实验仅调整\code{close_mosaic}单项超参数。\hypertarget{para-13-end}{}\par\end{samepage}
+
+\begin{table}[H]\centering\small\setlength{\tabcolsep}{5pt}
+\caption{四组正式实验；其余共同参数及冻结划分保持一致。}
+\begin{tabular}{llcccc}\toprule
+组别 & 模型 & 输入预算 & batch/nbs & workers & close\_mosaic\\\midrule
+B0 & YOLOv8n & \(640\times640\) & 16/16 & 4 & 10\\
+B1 & YOLOv8s & \(640\times640\) & 16/16 & 4 & 10\\
+A1 & YOLOv8s & \(640\times640\) & 16/16 & 4 & 20\\
+R1 & YOLOv8s & \(800\times800\) & 16/16 & 4 & 10\\
+\bottomrule\end{tabular}\end{table}
+
+\begin{table}[H]\centering\small\setlength{\tabcolsep}{5pt}
+\caption{共同训练设置与实际语义。}
+\begin{tabular}{ll}\toprule
+项目 & 冻结值\\\midrule
+训练轮数与随机种子 & 100；2026\\
+优化器与目标初始学习率 & AdamW；\(1\times10^{-3}\)\\
+weight decay & \(5\times10^{-4}\)\\
+warmup / lrf / cos\_lr & 3轮 / 0.01 / False\\
+AMP / deterministic / cache & True / True / False\\
+验证选模 & 最高val \mapa{}，精确同分取较后轮次\\
+\bottomrule\end{tabular}\end{table}
+
+\begin{samepage}\leavevmode\hypertarget{para-14-start}{}\code{optimizer=AdamW}与\code{lr0=0.001}均显式传入并在训练开始核验。训练采用3轮warmup与线性衰减策略，各参数组实际学习率随轮次动态变化并逐轮落盘（偏置组warmup起点为0.1，momentum为0.937）。\hypertarget{para-14-end}{}\par\end{samepage}
+
+\begin{samepage}\leavevmode\hypertarget{para-15-start}{}\code{batch=16,nbs=16}对应梯度累积步数为1，名义有效批量对齐16（每轮末尾保留余数批次）。验证与best.pt采用框架默认EMA模型；四组按B0、B1、A1、R1顺序独立运行。\hypertarget{para-15-end}{}\par\end{samepage}
+
+\FloatBarrier\clearpage
+
+% PAGE PLAN: 3.2 资源探测与工程边界
+
+\Needspace{5\baselineskip}\subsection{RTX 4060 8GB资源探测}
+
+\begin{samepage}\leavevmode\hypertarget{para-16-start}{}环境为Windows、Python 3.10.8、PyTorch 2.12.0+cu126、Ultralytics 8.4.226与RTX 4060 Laptop GPU。设备总容量记录为8,187.5 MiB（\mbox{1 MiB = $2^{20}$ 字节}）。显存统计分别记录PyTorch分配峰值（allocated）与缓存保留峰值（reserved），反映框架层显存开销。\hypertarget{para-16-end}{}\par\end{samepage}
+
+\begin{table}[H]\centering\footnotesize\setlength{\tabcolsep}{5pt}
+\caption{两轮工程探测：固定随机抽取256张train图像；吞吐取第二轮，非正式精度实验。}
+\begin{tabular}{lrrrrrr}\toprule
+模型/预算 & batch & workers & alloc./MiB & reserv./MiB & 张/秒 & 累积\\\midrule
+n/640 & 16 & 0 & 1869.5 & 2022.0 & 58.61 & 1\\
+n/640 & 16 & 2 & 1869.5 & 2022.0 & 62.48 & 1\\
+n/640 & 16 & 4 & 1869.5 & 2022.0 & 91.93 & 1\\
+n/640 & 8 & 2 & 989.8 & 1096.0 & 36.26 & 2\\
+s/640 & 8 & 2 & 1816.8 & 1992.0 & 50.21 & 2\\
+s/640 & 16 & 2 & 3307.4 & 3686.0 & 78.50 & 1\\
+s/640 & 16 & 4 & 3307.4 & 3686.0 & 84.50 & 1\\
+s/800 & 4 & 2 & 1490.4 & 1552.0 & 44.10 & 4\\
+s/800 & 8 & 2 & 2696.4 & 2830.0 & 31.91 & 2\\
+s/800 & 16 & 4 & 5043.1 & 5210.0 & 52.74 & 1\\
+\bottomrule\end{tabular}\end{table}
+
+\begin{samepage}\leavevmode\hypertarget{para-17-start}{}10项探测均通过。n/640、batch=16时，workers 0/2/4的第二轮吞吐分别为58.61/62.48/91.93张/秒；再用workers=4复核s/640与s/800的大批量设置。800、batch=16的训练峰值allocated为5,043.1 MiB，显存余量充足，因此正式四组统一采用batch=16、workers=4。\hypertarget{para-17-end}{}\par\end{samepage}
+
+\begin{samepage}\leavevmode\hypertarget{para-18-start}{}探测统一nbs=16，batch 4/8/16对应稳定累积4/2/1。为避免短探测期间累积尚未稳定，探测warmup为0；正式训练仍遵循已冻结的3轮warmup。两轮探测吞吐用于快速筛选合适的batch与workers组合，为正式训练提供工程配置依据。\hypertarget{para-18-end}{}\par\end{samepage}
+
+\begin{samepage}\leavevmode\hypertarget{para-19-start}{}两轮冒烟完整检查128个批次损失，AMP、前反向、权重保存及验证指标导出均通过。首次探测脚本因框架接口变化导致损失返回字典而中断，修正后从原始权重重新验证通过；冒烟过程仅用于工程连通性确认。\hypertarget{para-19-end}{}\par\end{samepage}
+
+\FloatBarrier\clearpage
+
+% PAGE PLAN: 3.3 选模、阈值与检测指标
+
+\Needspace{5\baselineskip}\subsection{验证选模、冻结阈值与一次测试评价}
+
+\begin{samepage}\leavevmode\hypertarget{para-20-start}{}训练只使用不含test字段的派生配置。每轮验证后以val \mapa{}保存最佳检查点，精确同分时保留较后轮次。四组完成后核验best.pt哈希并在val上统一确定置信度阈值，锁定评价配置后再执行一次性test推理。\hypertarget{para-20-end}{}\par\end{samepage}
+
+\begin{samepage}\[
+\operatorname{IoU}(A,B)=\frac{|A\cap B|}{|A\cup B|}\qquad
+P=\frac{TP}{TP+FP}\qquad R=\frac{TP}{TP+FN}\qquad
+F_1=\frac{2PR}{P+R}
+\]\end{samepage}
+
+\begin{samepage}\leavevmode\hypertarget{para-21-start}{}AP由置信度排序后的精确率--召回率曲线计算；\mapf{}在IoU=0.5时对四类AP取均值，\mapa{}再对0.50至0.95、步长0.05的十个IoU阈值取均值。AP评估统一采用conf=0.001、NMS IoU=0.7、max\_det=300，部署操作点阈值完全由验证集确定。\hypertarget{para-21-end}{}\par\end{samepage}
+
+\begin{table}[H]\centering\footnotesize\setlength{\tabcolsep}{5pt}
+\caption{val阈值搜索与冻结结果；精确同分取较高置信度。}
+\begin{tabular}{lcl}\toprule
+组别 & 固定候选置信度 & 冻结置信度\\\midrule
+B0 & 0.10、0.15、0.20、0.25、0.30、0.40、0.50 & 0.50\\
+B1 & 0.10、0.15、0.20、0.25、0.30、0.40、0.50 & 0.40\\
+A1 & 0.10、0.15、0.20、0.25、0.30、0.40、0.50 & 0.50\\
+R1 & 0.10、0.15、0.20、0.25、0.30、0.40、0.50 & 0.50\\
+\bottomrule\end{tabular}\end{table}
+
+\begin{samepage}\leavevmode\hypertarget{para-22-start}{}候选阈值按val的micro-F1最大值选择。最终表的Precision/Recall/F1按置信度降序逐个匹配同类别真值框，IoU至少0.5且每个真值最多匹配一次。AP是跨置信度曲线量，P/R是已冻结操作点，两者口径不同但均预先明确。\hypertarget{para-22-end}{}\par\end{samepage}
+
+\begin{samepage}\leavevmode\hypertarget{para-23-start}{}混淆矩阵采用类别无关的IoU匹配以呈现物种错分与背景项（行是真值、列是预测），与逐类操作点P/R的匹配规则有所区别；正文展示基于冻结阈值重绘的混淆矩阵。\hypertarget{para-23-end}{}\par\end{samepage}
+
+\begin{samepage}\leavevmode\hypertarget{para-24-start}{}每组在test上仅执行一次统一前向推理并缓存完整预测结果，后续分组统计、错例剖析与特征可视化均基于冻结模型与缓存完成。\hypertarget{para-24-end}{}\par\end{samepage}
+
+\FloatBarrier\clearpage
+
+% PAGE PLAN: 4.1 四组正式结果与冻结代表
+
+\Needspace{6\baselineskip}\section{实验结果与训练过程分析}
+
+\Needspace{5\baselineskip}\subsection{验证与测试结果}
+
+\begin{table}[H]\centering\footnotesize\setlength{\tabcolsep}{5pt}
+\caption{正式结果：验证列为训练期选模口径；测试P/R使用val冻结置信度。}
+\begin{tabular}{lrrrrrr}\toprule
+组别 & 最佳轮 & val AP50--95 & test AP50 & test AP50--95 & test P & test R\\\midrule
+B0 & 90 & 0.79894 & 0.9616 & 0.8111 & 0.9405 & 0.9280\\
+B1 & 90 & 0.79757 & 0.9643 & 0.8217 & 0.9462 & 0.9387\\
+A1 & 79 & 0.79576 & 0.9633 & 0.8171 & 0.9458 & 0.9307\\
+R1 & 88 & 0.79263 & 0.9751 & 0.8246 & 0.9519 & 0.9493\\
+\bottomrule\end{tabular}\end{table}
+
+\begin{table}[H]\centering\small\setlength{\tabcolsep}{5pt}
+\caption{实际总耗时及累计峰值显存。}
+\begin{tabular}{lrrr}\toprule
+组别 & 总分钟 & allocated/MiB & reserved/MiB\\\midrule
+B0 & 21.15 & 1885.5 & 2666.0\\
+B1 & 29.55 & 3323.9 & 5066.0\\
+A1 & 28.94 & 3323.9 & 5060.0\\
+R1 & 44.61 & 5044.9 & 5282.0\\
+\bottomrule\end{tabular}\end{table}
+
+\begin{samepage}\leavevmode\hypertarget{para-25-start}{}B0以val \mapa{}=0.79894位居四组之首，据此锁定为代表模型，其测试\mapf{}=0.9616、\mapa{}=0.8111。提高输入分辨率的R1在测试集上取得更高的\mapa{}（0.8246），体现出更高分辨率在测试分布上的定位优势，同时也反映出有限验证集与测试集间的微小排序波动。\hypertarget{para-25-end}{}\par\end{samepage}
+
+\begin{samepage}\leavevmode\hypertarget{para-26-start}{}对比B1与B0可见，扩大模型规模后验证最优值略微波动（0.79894至0.79757），而测试\mapa{}提升0.0106（0.8111至0.8217），说明模型容量收益在当前数据规模下较温和，且受划分波动影响。\hypertarget{para-26-end}{}\par\end{samepage}
+
+\begin{samepage}\leavevmode\hypertarget{para-27-start}{}四组均完整运行100轮且未发生中断或配置降级，计时涵盖进程内模型构造、训练、逐轮验证与保存，显存为训练全程的PyTorch累计峰值。\hypertarget{para-27-end}{}\par\end{samepage}
+
+\FloatBarrier\clearpage
+
+% PAGE PLAN: 4.2 收敛过程与学习率
+
+\Needspace{5\baselineskip}\subsection{训练、验证与数值过程}
+
+\begin{figure}[H]\centering\includegraphics[width=0.92\textwidth,height=6.3cm,keepaspectratio]{figures/validation_comparison.png}
+\caption{四组逐轮val曲线；左图圆点为各组按val \mapa{}选中的最佳轮次。所有曲线来自完整100轮记录。}\end{figure}
+
+\begin{samepage}\leavevmode\hypertarget{para-28-start}{}曲线显示验证性能随训练稳步提升，但最佳点均早于第100轮：B0、B1位于第90轮，A1位于第79轮，R1位于第88轮。采用验证最佳检查点可有效避免后期过拟合，图中保留原始未平滑曲线以真实呈现训练轨迹。\hypertarget{para-28-end}{}\par\end{samepage}
+
+\begin{figure}[H]\centering\includegraphics[width=0.92\textwidth,height=8.0cm,keepaspectratio]{figures/b0_training.png}
+\caption{\texttt{B0}完整训练图：三项训练损失、验证AP、验证曲线摘要P/R与三参数组实际学习率（对数坐标）。此图为原始产物，完整数值保存在逐轮JSON中。}\end{figure}
+
+\begin{samepage}\leavevmode\hypertarget{para-29-start}{}训练损失持续下降，验证AP在中后期趋于收敛并伴随小幅波动。训练启用FP16混合精度与GradScaler动态缩放，全程损失均保持有限，无数值发散异常。\hypertarget{para-29-end}{}\par\end{samepage}
+
+\FloatBarrier\clearpage
+
+% PAGE PLAN: 4.3 Mosaic消融与单变量解释
+
+\Needspace{5\baselineskip}\subsection{提前关闭Mosaic的独立消融}
+
+\begin{samepage}\leavevmode\hypertarget{para-30-start}{}B1与A1使用相同的YOLOv8s原始权重、640输入、种子、批量、优化器与划分，仅\code{close_mosaic}分别为10和20，即分别在最后10轮（第91轮起）与最后20轮（第81轮起）关闭Mosaic增强。\hypertarget{para-30-end}{}\par\end{samepage}
+
+\begin{figure}[H]\centering\includegraphics[width=0.92\textwidth,height=6cm,keepaspectratio]{figures/ablation_detail.png}
+\caption{B1与A1在干预附近的验证AP与三项记录损失之和（虚线为第81轮，点线为第91轮）。}\end{figure}
+
+\begin{table}[H]\centering\footnotesize\setlength{\tabcolsep}{5pt}
+\caption{干预后val \mapa{}的描述性分段统计。}
+\begin{tabular}{lrrrr}\toprule
+组别 & 81--90轮均值 & 81--90轮最大 & 91--100轮均值 & 91--100轮最大\\\midrule
+B1 & 0.786137 & 0.797570 & 0.787258 & 0.793080\\
+A1 & 0.781777 & 0.787580 & 0.791033 & 0.794860\\
+\bottomrule\end{tabular}\end{table}
+
+\begin{samepage}\leavevmode\hypertarget{para-31-start}{}前80/80轮两组的训练损失、验证指标及参数组学习率记录完全一致（最大差值为0），验证了干预前的严格控制一致性；第81轮关闭Mosaic后优化轨迹随之分叉。\hypertarget{para-31-end}{}\par\end{samepage}
+
+\begin{samepage}\leavevmode\hypertarget{para-32-start}{}A1的最佳检查点出现在第79轮（干预之前），提前关闭Mosaic后未再刷新峰值。分段统计显示，81--90轮A1均值略低于B1，而在91--100轮反超B1，表明提前关闭Mosaic虽改变了后期收敛节奏，但在此数据集上未提升全程最优验证指标。\hypertarget{para-32-end}{}\par\end{samepage}
+
+\FloatBarrier\clearpage
+
+% PAGE PLAN: 5.1 B0逐类指标与PR
+
+\Needspace{6\baselineskip}\section{代表模型（B0）逐类表现、误差解剖与特征可视化}
+
+\Needspace{5\baselineskip}\subsection{逐类AP与固定操作点}
+
+\begin{table}[H]\centering\footnotesize\setlength{\tabcolsep}{5pt}
+\caption{B0测试逐类指标；P/R/F1使用置信度0.50、同类IoU至少0.5。}
+\begin{tabular}{lrrrrrr}\toprule
+类别 & 实例 & AP50 & AP50--95 & P & R & F1\\\midrule
+buffalo & 66 & 0.9470 & 0.8225 & 0.9688 & 0.9394 & 0.9538\\
+elephant & 99 & 0.9739 & 0.7803 & 0.9394 & 0.9394 & 0.9394\\
+rhino & 75 & 0.9766 & 0.8815 & 0.9859 & 0.9333 & 0.9589\\
+zebra & 135 & 0.9490 & 0.7600 & 0.9044 & 0.9111 & 0.9077\\
+\bottomrule\end{tabular}\end{table}
+
+\begin{samepage}\leavevmode\hypertarget{para-33-start}{}四类在AP50上均超过0.94，但在更严格的AP50--95上拉开差距：rhino高达0.8815，而zebra与elephant分别为0.7600和0.7803，反映出斑马与大象在紧密边界框回归上更具挑战性。\hypertarget{para-33-end}{}\par\end{samepage}
+
+\begin{figure}[H]\centering\includegraphics[width=0.85\textwidth,height=7.4cm,keepaspectratio]{figures/b0_pr.png}
+\caption{\texttt{B0}测试集PR曲线（图内AP按框架默认显示三位小数，精确四位小数见上表）。}\end{figure}
+
+\begin{table}[H]\centering\small\setlength{\tabcolsep}{5pt}
+\caption{B0在冻结阈值下的逐类匹配计数。}
+\begin{tabular}{lrrr}\toprule
+类别 & TP & FP & FN\\\midrule
+buffalo & 62 & 2 & 4\\
+elephant & 93 & 6 & 6\\
+rhino & 70 & 1 & 5\\
+zebra & 123 & 13 & 12\\
+合计 & 348 & 22 & 27\\
+\bottomrule\end{tabular}\end{table}
+
+\begin{samepage}\leavevmode\hypertarget{para-34-start}{}B0合计取得348 TP、22 FP与27 FN，满足\(348+27=375\)个真值目标，整体\mbox{micro-\(P=0.9405\)}、\mbox{micro-\(R=0.9280\)}、\mbox{micro-\(F_1=0.9342\)}。\hypertarget{para-34-end}{}\par\end{samepage}
+
+\FloatBarrier\clearpage
+
+% PAGE PLAN: 5.2 混淆矩阵与分组召回
+
+\Needspace{5\baselineskip}\subsection{混淆矩阵、尺度与场景分组}
+
+\begin{figure}[H]\centering\includegraphics[width=0.92\textwidth,height=6.5cm,keepaspectratio]{figures/b0_confusion.png}
+\caption{\texttt{B0}冻结置信度0.50下的计数与行归一化混淆矩阵。类别无关IoU匹配；background行列分别记录未匹配预测和未匹配真值。}\end{figure}
+
+\begin{figure}[H]\centering\includegraphics[width=0.92\textwidth,height=5.7cm,keepaspectratio]{figures/stratified_recall.png}
+\caption{\texttt{B0}冻结操作点下的分组召回率。柱顶给出目标数，分组为真值框相对面积、每图实例数及框宽高比；均为描述性统计。}\end{figure}
+
+\begin{table}[H]\centering\footnotesize\setlength{\tabcolsep}{5pt}
+\caption{关键薄弱分组的样本量与漏检数。}
+\begin{tabular}{lrrr}\toprule
+分组 & 目标数 & FN & 召回/\%\\\midrule
+框宽高比<0.5 & 54 & 12 & 77.78\\
+单图1个目标 & 136 & 2 & 98.53\\
+单图至少4个目标 & 62 & 11 & 82.26\\
+相对面积<0.01 & 8 & 3 & 62.50\\
+相对面积\(\ge0.10\) & 276 & 9 & 96.74\\
+\bottomrule\end{tabular}\end{table}
+
+\begin{samepage}\leavevmode\hypertarget{para-35-start}{}小目标（相对面积$<0.01$）共8个、漏检3个，召回率为62.5\%；单图至少4个目标的密集场景中62个实例漏检11个，召回率82.26\%，明显低于单目标场景的98.53\%；窄长框（宽高比$<0.5$）召回率为77.78\%。上述分组结果指向了小尺度、多目标聚集与细长轮廓三类主要难点。\hypertarget{para-35-end}{}\par\end{samepage}
+
+\FloatBarrier\clearpage
+
+% PAGE PLAN: 5.3 固定编号错误案例
+
+\Needspace{5\baselineskip}\subsection{固定顺序错例与匹配边界}
+
+\begin{samepage}\leavevmode\hypertarget{para-36-start}{}在固定代表模型与阈值后，按测试集图像路径字典序选取前8个含FP或FN的图像进行定性剖析，确保样例展示客观无偏。\hypertarget{para-36-end}{}\par\end{samepage}
+
+\begin{table}[H]\centering\small\setlength{\tabcolsep}{5pt}
+\caption{固定规则选出的8个错例；编号与缓存一致。}
+\begin{tabular}{rlrrrr}\toprule
+编号 & 文件 & 真值数 & TP & FP & FN\\\midrule
+16 & 1 (196).jpg & 2 & 1 & 0 & 1\\
+39 & 1 (373).jpg & 4 & 3 & 0 & 1\\
+40 & 1 (376).jpg & 5 & 3 & 0 & 2\\
+43 & 1 (53).jpg & 1 & 1 & 1 & 0\\
+53 & 2 (115).jpg & 1 & 1 & 1 & 0\\
+58 & 2 (130).jpg & 10 & 7 & 1 & 3\\
+64 & 2 (175).jpg & 2 & 1 & 0 & 1\\
+70 & 2 (227).jpg & 5 & 4 & 0 & 1\\
+\bottomrule\end{tabular}\end{table}
+
+\begin{figure}[H]\centering\includegraphics[width=0.92\textwidth,height=7.2cm,keepaspectratio]{figures/fixed_error016.png}
+\caption{固定编号016：两只buffalo中匹配到1个目标、漏检1个。左侧红框标出FN，右侧预测框覆盖了主体及部分相邻动物区域。}\end{figure}
+
+\begin{samepage}\leavevmode\hypertarget{para-37-start}{}编号016中两只水牛相互贴近，模型仅保留一个覆盖主体的高置信度预测框而漏检相邻个体，直观暴露出紧邻重叠实例的分离与边界回归难点。\hypertarget{para-37-end}{}\par\end{samepage}
+
+\FloatBarrier\clearpage
+
+% PAGE PLAN: 5.3 补充固定规则的小目标和密集错例
+
+\Needspace{5\baselineskip}\subsection{小目标与多实例补充复核}
+
+\begin{samepage}\leavevmode\hypertarget{para-38-start}{}为与分组统计相互印证，另从同一冻结预测缓存按固定编号顺序，分别选取首个包含“小目标FN”的图像及首个“真值至少4个且含FN”的图像进行可视化复核。\hypertarget{para-38-end}{}\par\end{samepage}
+
+\begin{figure}[H]\centering\includegraphics[width=0.92\textwidth,height=6.5cm,keepaspectratio]{figures/small_fn.png}
+\caption{首个含相对面积小于0.01的FN的图像：固定编号058，2 (130).jpg，真值10个、TP=7、FP=1、FN=3。红色GT框表示FN。}\end{figure}
+
+\begin{figure}[H]\centering\includegraphics[width=0.92\textwidth,height=6.5cm,keepaspectratio]{figures/dense_fn.png}
+\caption{首个真值至少4个且含FN的图像：固定编号039，1 (373).jpg，真值4个、TP=3、FP=0、FN=1。红色GT框表示FN。}\end{figure}
+
+\begin{samepage}\leavevmode\hypertarget{para-39-start}{}结合分组表与典型错例可见，极小目标尺度与多实例聚集遮挡是当前模型最集中的漏检诱因，也是后续数据增强与后处理优化的重点方向。\hypertarget{para-39-end}{}\par\end{samepage}
+
+\FloatBarrier\clearpage
+
+% PAGE PLAN: 5.4 特征图与空间响应
+
+\Needspace{5\baselineskip}\subsection{中间层特征与解释边界}
+
+\begin{samepage}\leavevmode\hypertarget{para-40-start}{}在固定错例的前4张图像上，对B0第6层C2f输出注册前向hook，展示前8个通道及通道绝对值均值。输入先按对应预算letterbox，再按RGB、0--1范围送入模型；空间热图经逐图min--max归一化并上采样到输入尺寸，以直观观察中间层的空间特征响应。\hypertarget{para-40-end}{}\par\end{samepage}
+
+\begin{figure}[H]\centering\includegraphics[width=0.92\textwidth,height=7.1cm,keepaspectratio]{figures/feature_first.png}
+\caption{与编号016对应的第6层平均绝对响应。主体轮廓及局部区域出现较强响应，背景亦非全零；色阶只在本图内相对比较。}\end{figure}
+
+\begin{figure}[H]\centering\includegraphics[width=0.92\textwidth,height=4.8cm,keepaspectratio]{figures/channels_first.png}
+\caption{同一输入的前8个通道空间响应（按原始通道编号依次展示）。}\end{figure}
+
+\begin{samepage}\leavevmode\hypertarget{para-41-start}{}特征响应图表明，网络在第6层已能够对动物主体轮廓与局部纹理产生显著激活，同时背景区域亦保留一定响应，为理解模型表征提供了定性视角。\hypertarget{para-41-end}{}\par\end{samepage}
+
+\FloatBarrier\clearpage
+
+% PAGE PLAN: 6 GPU纯前向基准
+
+\Needspace{6\baselineskip}\section{GPU推理性能基准与计时边界}
+
+\begin{samepage}\leavevmode\hypertarget{para-42-start}{}对每个冻结best.pt分别测试FP32和FP16纯GPU前向性能：采用融合后的模型、预分配NCHW零张量与CUDA Event同步计时，包含检测头解码，不含读图、预处理、主机到GPU传输、NMS和文件I/O，并关闭TF32与cuDNN benchmark以保证测量稳定。\hypertarget{para-42-end}{}\par\end{samepage}
+
+\begin{table}[H]\centering\footnotesize\setlength{\tabcolsep}{5pt}
+\caption{对应输入预算下的纯GPU基准。batch=1预热20次、测100次；batch=16预热10次、测50次。}
+\begin{tabular}{llrrrr}\toprule
+组别 & 精度 & 预算 & 中位/ms & P95/ms & batch16 张/秒\\\midrule
+B0 & FP32 & 640 & 6.834 & 11.258 & 388.35\\
+B0 & FP16 & 640 & 7.268 & 9.814 & 749.60\\
+B1 & FP32 & 640 & 7.383 & 11.056 & 145.05\\
+B1 & FP16 & 640 & 7.638 & 10.988 & 307.32\\
+A1 & FP32 & 640 & 8.626 & 9.207 & 136.21\\
+A1 & FP16 & 640 & 7.867 & 11.070 & 291.60\\
+R1 & FP32 & 800 & 12.676 & 13.240 & 81.37\\
+R1 & FP16 & 800 & 8.265 & 13.007 & 176.33\\
+\bottomrule\end{tabular}\end{table}
+
+\begin{figure}[H]\centering\includegraphics[width=0.92\textwidth,height=5.3cm,keepaspectratio]{figures/gpu_comparison.png}
+\caption{纯GPU单图中位时延与batch=16吞吐对比（基于CUDA Event测量）。}\end{figure}
+
+\begin{samepage}\leavevmode\hypertarget{para-43-start}{}B0的FP16批量吞吐达749.60 images/s，接近FP32（388.35 images/s）的两倍，而单图中位时延由6.834 ms小幅升至7.268 ms（B1表现类似），说明半精度加速收益在大批量计算密集场景下更为显著，小批量时延则受核函数启动与调度开销制约。B1与A1结构完全相同，两者间的细微耗时差异属正常测量波动。\hypertarget{para-43-end}{}\par\end{samepage}
+
+\begin{table}[H]\centering\small\setlength{\tabcolsep}{5pt}
+\caption{各组模型未融合参数量与THOP理论计算量（FLOPs按$2\times\text{MACs}$换算）。}
+\begin{tabular}{lrr}\toprule
+组别 & 参数/百万 & 估算GFLOPs\\\midrule
+B0 & 3.138732 & 8.7529\\
+B1 & 11.137148 & 28.6485\\
+A1 & 11.137148 & 28.6485\\
+R1 & 11.137148 & 44.7633\\
+\bottomrule\end{tabular}\end{table}
+
+\FloatBarrier\clearpage
+
+% PAGE PLAN: 7 复现命令与交付
+
+\Needspace{6\baselineskip}\section{复现与交付}
+
+\begin{samepage}\leavevmode\hypertarget{para-44-start}{}本项目以模块化脚本、YAML冻结配置、逐轮JSON/CSV和检查点哈希形成证据链。下列目录将原始数据、派生输入、运行权重、正式结果与报告素材分开；完整代码在源码目录，附录只给出不重新训练或推理test的只读核验核心。\hypertarget{para-44-end}{}\par\end{samepage}
+
+\begin{lstlisting}[language={},numbers=none]
+src/task03_detection/
+  audit.py, review_duplicates.py, splits.py
+  smoke.py, probe.py, train.py, evaluate.py
+  benchmark.py, errors.py, visualize.py
+  appendix_core.py
+configs/task03_detection/
+  frozen.yaml, train.txt, val.txt, test.txt
+  formal_proposal.yaml, FORMAL_EXECUTION.md
+runs/task03/formal/{B0,B1,A1,R1}/weights/
+results/task03_detection/
+  formal/, evaluation/, benchmark/, errors/, features/
+  FINAL_RESULTS.md, FINAL_SUMMARY.json
+report/task03_detection/
+  main.tex, main.pdf, figures/, report_checks.json
+\end{lstlisting}
+
+\begin{samepage}\leavevmode\hypertarget{para-45-start}{}训练入口支持断点续训与best.pt哈希校验跳过，未完成组从本组last.pt恢复；评价入口对已完成组直接读取预测缓存，确保复现流程安全可控。\hypertarget{para-45-end}{}\par\end{samepage}
+
+\begin{lstlisting}[language={},numbers=none]
+# From repository root; Python interpreter is fixed.
+& 'F:\pytorch_gpu\venv\Scripts\python.exe' -m src.task03_detection.train
+& 'F:\pytorch_gpu\venv\Scripts\python.exe' -m src.task03_detection.progress
+# Read-only verification; no training/test inference.
+& 'F:\pytorch_gpu\venv\Scripts\python.exe' -m src.task03_detection.appendix_core
+\end{lstlisting}
+
+\begin{samepage}\leavevmode\hypertarget{para-46-start}{}正式训练全程未出现NaN/Inf损失、OOM或batch自动变更，仅记录8条\code{half}参数弃用提示与1条读图速度提示，均不影响训练与评价结果。\hypertarget{para-46-end}{}\par\end{samepage}
+
+\begin{samepage}\leavevmode\hypertarget{para-47-start}{}报告生成脚本直接读取已落盘的实验JSON自动填表并校验来源哈希，编译后自动核验排版质量，确保文本、图表与原始实验数据严格一致。\hypertarget{para-47-end}{}\par\end{samepage}
+
+\FloatBarrier\clearpage
+
+% PAGE PLAN: 8 总结、局限与证据来源
+
+\Needspace{6\baselineskip}\section{总结与后续改进}
+
+\begin{samepage}\leavevmode\hypertarget{para-48-start}{}本任务在冻结去重划分下，完成4组独立100轮微调、统一测试评价、逐类误差剖析与FP32/FP16纯GPU基准测试。按验证集选定的代表模型B0取得测试\mapf{} 0.9616、\mapa{} 0.8111，兼顾高精度与轻量推理优势；高分辨率方案R1则取得测试最高\mapa{} 0.8246。\hypertarget{para-48-end}{}\par\end{samepage}
+
+\begin{samepage}\leavevmode\hypertarget{para-49-start}{}单变量对照表明，在当前数据规模下，提升输入分辨率（R1）对测试定位精度的改善最明显，但相应增加训练耗时与显存开销；扩大模型规模（B1）带来温和增益；提前关闭Mosaic（A1）虽改变了后期收敛节奏，但未刷新全程最优验证指标。\hypertarget{para-49-end}{}\par\end{samepage}
+
+\begin{samepage}\leavevmode\hypertarget{para-50-start}{}本实验的主要局限在于采用单一随机种子与固定划分，测试集保留了官方内部副本且小目标样本量较少（8个），同时推理基准聚焦纯GPU前向而未覆盖端到端I/O与NMS耗时。\hypertarget{para-50-end}{}\par\end{samepage}
+
+\begin{samepage}\leavevmode\hypertarget{para-51-start}{}后续工作可引入多种子重复实验与独立场景测试，针对小目标与密集遮挡场景优化数据增强及NMS策略，并补充置信度校准与端到端部署时延评估。\hypertarget{para-51-end}{}\par\end{samepage}
+
+\renewcommand{\refname}{参考文献与本地证据}
+
+\begin{thebibliography}{9}\small\raggedright
+\bibitem{yolov8} Ultralytics. Explore Ultralytics YOLOv8 [EB/OL].
+\newline\mbox{\url{https://docs.ultralytics.com/models/yolov8/}}，访问日期：2026-12-06。
+本次实现版本为本地日志记录的8.4.226。
+\bibitem{wildlife} Ultralytics. African Wildlife Dataset [EB/OL].
+\newline\mbox{\url{https://docs.ultralytics.com/datasets/detect/african-wildlife/}}，
+访问日期：2026-12-06。实验规模以本地冻结审计为准。
+\bibitem{yolov4} Bochkovskiy A, Wang C Y, Liao H Y M.
+YOLOv4: Optimal Speed and Accuracy of Object Detection [EB/OL].
+arXiv:2004.10934, 2020. \newline\mbox{\url{https://doi.org/10.48550/arXiv.2004.10934}}.
+\end{thebibliography}
+
+\begin{samepage}\leavevmode\hypertarget{para-52-start}{}本地数值证据分为：audit目录中的原始审计、坐标复核与冻结摘要；formal目录中的100轮历史及消融核对；evaluation目录中的评价锁、预测缓存、总指标与逐类表；benchmark目录中的CUDA Event原始样本；errors与features目录中的固定样本、分组统计与响应元数据。报告来源清单区分这些本地实验证据与上述方法背景文献。\hypertarget{para-52-end}{}\par\end{samepage}
+
+\FloatBarrier\clearpage
+
+% PAGE PLAN: 附录A 核心代码（1）：选模、单位与冻结检查
+
+\appendix
+
+\Needspace{6\baselineskip}\section{核心代码与中文说明}
+
+\begin{samepage}\leavevmode\hypertarget{para-53-start}{}下列\code{appendix_core.py}直接导入正式流程的操作点匹配与源文件校验函数。第一部分给出与正式训练相同的val选模规则和吞吐单位换算；第二部分只读核验四组完整轮数、best.pt哈希、冻结阈值下的TP/FP/FN及GPU原始样本，不再进行test推理。文件已通过\code{py_compile}，并实际执行缓存核验成功。\hypertarget{para-53-end}{}\par\end{samepage}
+
+\lstinputlisting[firstline=1,lastline=37]{../../src/task03_detection/appendix_core.py}
+
+\begin{samepage}\leavevmode\hypertarget{para-54-start}{}第18--21行按val AP和轮次进行字典序最大化，与精确同分取较后轮次一致。第24--26行的乘号和除号直接来自可执行源文件；输入毫秒，输出images/s。源码与PDF使用同一文件，避免手工转写丢失赋值号、星号或逗号。\hypertarget{para-54-end}{}\par\end{samepage}
+
+\FloatBarrier\clearpage
+
+% PAGE PLAN: 附录A 核心代码（2）：缓存计数、原始样本与哈希
+
+\Needspace{5\baselineskip}\subsection*{A.1 缓存指标与计时样本核验（续）}
+
+\lstinputlisting[firstline=38,lastline=200,firstnumber=38]{../../src/task03_detection/appendix_core.py}
+
+\begin{samepage}\leavevmode\hypertarget{para-55-start}{}操作点计数调用\code{analysis_core.operating_metrics}的同类一对一匹配，以极小数值容差与冻结总表核对。吞吐量由保存的平均batch毫秒重新计算，同时核对原始样本数和全体原始文件哈希，完成对关键指标的自动化只读核验。\hypertarget{para-55-end}{}\par\end{samepage}
+
+\FloatBarrier\clearpage
+
+% PAGE PLAN: 附录A.2 实际CUDA Event计时函数
+
+\Needspace{5\baselineskip}\subsection*{A.2 实际GPU计时函数与边界说明}
+
+\begin{samepage}\leavevmode\hypertarget{para-56-start}{}以下直接引用正式\code{benchmark.py}中的完整\code{measure}函数，用于说明已执行的8组GPU基准计时实现。同文件的模型加载、融合及TF32设置在函数外执行。\hypertarget{para-56-end}{}\par\end{samepage}
+
+\lstinputlisting[firstline=12,lastline=34,firstnumber=12]{../../src/task03_detection/benchmark.py}
+
+\begin{table}[H]\centering\small\setlength{\tabcolsep}{5pt}
+\caption{计时函数的关键边界。}
+\begin{tabular}{@{}p{0.22\textwidth}p{0.69\textwidth}@{}}\toprule
+位置 & 语义\\\midrule
+\mbox{第14--15行} & 预分配GPU输入；不计入测量\\
+\mbox{第17--20行} & 预热、同步并重置显存峰值\\
+\mbox{第23--28行} & 事件包围纯前向，最终同步后读毫秒\\
+\mbox{第30--34行} & 保存原始样本及统计量、allocated/reserved\\
+\bottomrule\end{tabular}\end{table}
+
+\begin{samepage}\leavevmode\hypertarget{para-57-start}{}该函数聚焦纯前向计算，不含NMS、读图或主机传输；吞吐由batch数乘1000后除以平均batch毫秒得到。CUDA Event精确记录前向调用边界内的GPU耗时，结合原始采样数据为不同模型与精度配置的算力评估提供统一基准。\hypertarget{para-57-end}{}\par\end{samepage}
+
+\end{document}

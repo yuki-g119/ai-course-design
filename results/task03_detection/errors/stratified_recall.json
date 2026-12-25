@@ -1,0 +1,70 @@
+{
+  "model": "B0",
+  "confidence": 0.5,
+  "strata": [
+    {
+      "dimension": "bbox_aspect_ratio",
+      "group": "0.5-2.0",
+      "gt_instances": 314,
+      "false_negatives": 14,
+      "recall": 0.9554140127388535
+    },
+    {
+      "dimension": "bbox_aspect_ratio",
+      "group": "<0.5",
+      "gt_instances": 54,
+      "false_negatives": 12,
+      "recall": 0.7777777777777778
+    },
+    {
+      "dimension": "bbox_aspect_ratio",
+      "group": ">2.0",
+      "gt_instances": 7,
+      "false_negatives": 1,
+      "recall": 0.8571428571428571
+    },
+    {
+      "dimension": "instances_per_image",
+      "group": "1",
+      "gt_instances": 136,
+      "false_negatives": 2,
+      "recall": 0.9852941176470589
+    },
+    {
+      "dimension": "instances_per_image",
+      "group": "2-3",
+      "gt_instances": 177,
+      "false_negatives": 14,
+      "recall": 0.9209039548022598
+    },
+    {
+      "dimension": "instances_per_image",
+      "group": ">=4",
+      "gt_instances": 62,
+      "false_negatives": 11,
+      "recall": 0.8225806451612904
+    },
+    {
+      "dimension": "relative_area",
+      "group": "0.01-0.10",
+      "gt_instances": 91,
+      "false_negatives": 15,
+      "recall": 0.8351648351648352
+    },
+    {
+      "dimension": "relative_area",
+      "group": "<0.01",
+      "gt_instances": 8,
+      "false_negatives": 3,
+      "recall": 0.625
+    },
+    {
+      "dimension": "relative_area",
+      "group": ">=0.10",
+      "gt_instances": 276,
+      "false_negatives": 9,
+      "recall": 0.967391304347826
+    }
+  ],
+  "limitation": "描述性分组，需注意样本量；每图实例数不等同于遮挡程度，分组差异不证明因果。"
+}

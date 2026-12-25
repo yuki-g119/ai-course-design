@@ -1,0 +1,28 @@
+{
+  "pdf_sha256": "b6f5477a56dbb1291471d1af91253531a472f9f02631b6b8b87cdd5f3dbe7d8f",
+  "pages": 21,
+  "engine": "Poppler pdftoppm, 100 dpi",
+  "page_png_sha256": {
+    "rendered/page-01.png": "e112c79d2a0327906b77b384f72d512d313cafd38c9700194704943f86845e96",
+    "rendered/page-02.png": "684308c9a9a45094f4dd74d5db2fe3a090d665e46dbbe3ab41c3a533369d94a7",
+    "rendered/page-03.png": "6342655dec2f636f3cd468b6078fcab7b851a58e1a3b9df668cf45147ecda477",
+    "rendered/page-04.png": "515c05950e11adf4b86b1635fe3f3c7b6fd32eee2a03cd157eb39a584b0ad44e",
+    "rendered/page-05.png": "a17fb01d21eb04320c5eae0f0756f45b7dc5617bce7e653de263399d4605ebce",
+    "rendered/page-06.png": "7f18a59c742e8b4dcfd423d03d2fa445933717363613898da124e08e95f5c5a9",
+    "rendered/page-07.png": "8f1c12a151b3e607db25d1aa49afd16ca706adc384fec2e42b1075c96870416f",
+    "rendered/page-08.png": "0a41fa023aaf4aca5debff134a83d54222e15ce75ecbab3521719eabdd06e137",
+    "rendered/page-09.png": "c257873cd94438ad63f1e7e01d9367e0599506361ea20a672d34b35e47688161",
+    "rendered/page-10.png": "50c01ef46e7350301e2f3f7e54b7d1627ae76b6b6ff2db4d015f8f193f457980",
+    "rendered/page-11.png": "c82cbb3f8b1446269894fbde701bf50d2db9be45d437d791366e526d112256d2",
+    "rendered/page-12.png": "a29bfc502b94c2fa15d31182ea2c4fceceea2fcdcc60be397193b9361960d726",
+    "rendered/page-13.png": "2adc5374aa0b3c15475dfb31e895582d18178cd0a0d1f40c74816e5984d2a8fe",
+    "rendered/page-14.png": "122c2046cb6d1330e8ff1b1cfaa9260fe99cb24e58d1334d6bd224183e1f3408",
+    "rendered/page-15.png": "bae270f72c7856888f85712bcbc8ab03dcd48c39e2c697d4383b09fcebebe57d",
+    "rendered/page-16.png": "c969549dc234b183068a94a3550aba7d613f47f9795c4d03274de0018722051b",
+    "rendered/page-17.png": "bf1e50bde5e38bd2e126bddcd216c086790a206afcb2ec850bc99ddb78a69eb0",
+    "rendered/page-18.png": "7d1fccc5adc665c7d027b0ee70e7ce6b5e674a004a258cce1199f6fbd78e76d6",
+    "rendered/page-19.png": "aeed87b21d29807c54c1c965acae5dad9f368bd3b18ec997c421a3cf2e31d918",
+    "rendered/page-20.png": "be1c44638886b97125358d6004d487874dd50ea77ff399236edb779d8049f5eb",
+    "rendered/page-21.png": "6bd8a27cde403527870c98198da232cf1975fe38ebf9fa9a6e7ebefab803673a"
+  }
+}

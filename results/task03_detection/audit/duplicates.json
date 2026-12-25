@@ -1,0 +1,584 @@
+[
+  {
+    "sha256": "41df39bfc658a2251bf042ea3a8b8eda1b68d136cc9426c35b6e571b7655b572",
+    "images": [
+      "images/train/1 (124).jpg",
+      "images/val/1 (122).jpg"
+    ],
+    "splits": [
+      "train",
+      "val"
+    ],
+    "annotation_hashes": [
+      "4e26a2acae7feb76f0a40ebad84513f661e63e30bd98e2ab6f20d620737472ac",
+      "694f0eac991a278638d5734034384db9c40625a2611bd2e93a547025bf0394c1"
+    ]
+  },
+  {
+    "sha256": "8b746c4a4f1d72e57786ba6cd010e8108d24b9d455e7a14fe759bed8a92ab250",
+    "images": [
+      "images/train/1 (151).jpg",
+      "images/test/1 (103).jpg"
+    ],
+    "splits": [
+      "test",
+      "train"
+    ],
+    "annotation_hashes": [
+      "58f5514eac556281c3d880d8bc5fffbc0bb271783c5dadd2439786b2201fd76c",
+      "acf31e2e0848ee2d4ae5cfab57606d1266f22fd3a56fdd18ae3ec257559cb5eb"
+    ]
+  },
+  {
+    "sha256": "ed65685d547dab40061f58dc46f0e8741c55b4905776ee837fc21c9f6ea25423",
+    "images": [
+      "images/train/1 (229).jpg",
+      "images/val/1 (223).jpg"
+    ],
+    "splits": [
+      "train",
+      "val"
+    ],
+    "annotation_hashes": [
+      "ac222df22db3f61cdda086475d4f8a9a3f1ea6c8a94ebabe5eb4518eb8d90a8e",
+      "e2f48d58f68592af3fdf1c1c173dd57a68e036e534921126093037f5a82944fe"
+    ]
+  },
+  {
+    "sha256": "380ec123ec827874e8571534b755dbebed4bc8439eea5dc90e1a2981d119af81",
+    "images": [
+      "images/train/1 (316).jpg",
+      "images/train/1 (67).jpg"
+    ],
+    "splits": [
+      "train"
+    ],
+    "annotation_hashes": [
+      "523affb4175d819d1081520605698ce2badf4e75a86da7ea961a231d3ec5a4d8",
+      "ab7d7f0c5aad1b5a783f66568567e16b1189734a7501f116a49743f81a7c4294"
+    ]
+  },
+  {
+    "sha256": "64c330c35f2495d27e4fe48ef7589f4b9190ab84bf8034b97eff9fba73ae3f44",
+    "images": [
+      "images/train/1 (322).jpg",
+      "images/test/1 (128).jpg"
+    ],
+    "splits": [
+      "test",
+      "train"
+    ],
+    "annotation_hashes": [
+      "a3c9abb4c2ec490fa81f8e207c8338a041ffd16eaf32fb4f496767cc68aca27d",
+      "abcb0d146e2a4f51ff4dae755c458faf7b8c10f982c0ebc12012e44b53bd000b"
+    ]
+  },
+  {
+    "sha256": "2e48cf85b5979395a2fc1a6764376e8ac71fd46965671d689fcd95cc8e6b378f",
+    "images": [
+      "images/train/1 (33).jpg",
+      "images/train/1 (339).jpg"
+    ],
+    "splits": [
+      "train"
+    ],
+    "annotation_hashes": [
+      "254c5d2afe2df37f0c85d00d372545072d2c41a4194d963ab4357b55d5811693",
+      "b8e41a20823626d5dfa9d30f4465ce4dc145c8a9a2913b953e206fc14371f2d4"
+    ]
+  },
+  {
+    "sha256": "ee192b212b9293bb2bd647681cc1f5e515d1e343eae58761e2f0d0bc24b371a3",
+    "images": [
+      "images/train/1 (354).jpg",
+      "images/train/1 (84).jpg"
+    ],
+    "splits": [
+      "train"
+    ],
+    "annotation_hashes": [
+      "2c47bae5383fa235b2005c689eebe55307d9b255e5c1b39f797105d50290892f",
+      "445c314ab3a07ebcf20d05d468322851677be201fb6d8218af428e48739c4457"
+    ]
+  },
+  {
+    "sha256": "5dffcefaba07261a23914d706d4b392c6649a70eee6fd9d3c68a6a01a9d6deef",
+    "images": [
+      "images/train/1 (371).jpg",
+      "images/test/1 (171).jpg"
+    ],
+    "splits": [
+      "test",
+      "train"
+    ],
+    "annotation_hashes": [
+      "460582cdbb6bc34f3bb357a6cf7a9a4065d2749d00924f94ea625dc84b60d190",
+      "cd1d7aa89673a02715b6a69886222b30eaff6fa663c48b6a378c90e1bc758cbf"
+    ]
+  },
+  {
+    "sha256": "424163fcf8e6665d874bf6bb09d63678753490be2cbf4d4c0dec765c22669306",
+    "images": [
+      "images/train/1 (98).jpg",
+      "images/val/1 (334).jpg"
+    ],
+    "splits": [
+      "train",
+      "val"
+    ],
+    "annotation_hashes": [
+      "1be2c69a6708f3ef68132df0bb12042a8195abe3d43eb93a575e5f85c074dc4f",
+      "aac0f7559a8bd48249726a5c1a223df453d711ae2b1588006e1a2c0f7ea63aa1"
+    ]
+  },
+  {
+    "sha256": "c04b86583b08f6d3faaab9105947c30442b2cefd1a80fa1d64b3f612a6fcc040",
+    "images": [
+      "images/train/2 (237).jpg",
+      "images/val/2 (355).jpg"
+    ],
+    "splits": [
+      "train",
+      "val"
+    ],
+    "annotation_hashes": [
+      "443c20db62231761c5e7b2d00e9167f94d3f8010715f38ec4d58a5da47b987ad",
+      "f0101998b6cbe4c198d55a040a1f57dd1883b6a7976ebc8ba391a5c96fc534c7"
+    ]
+  },
+  {
+    "sha256": "1556ec22072b0d13d2dfde1d740c3213394dcff69d7ec89f30b27568feaf77dd",
+    "images": [
+      "images/train/2 (242).jpg",
+      "images/test/2 (270).jpg"
+    ],
+    "splits": [
+      "test",
+      "train"
+    ],
+    "annotation_hashes": [
+      "7726b4641099b9be82c2fa86fa4f0703a17d4af81c5771986df492f2a1b58c6c",
+      "878acec88d65853ba3d1d32740e1ce38dbbdfd36abdf74349f2c49146c3b11d2"
+    ]
+  },
+  {
+    "sha256": "a2fa3e6766cdf9bc5ebac5bc3885ae12bb216ab757307dc5fb88bc7fa2050848",
+    "images": [
+      "images/train/2 (373).jpg",
+      "images/test/2 (269).jpg"
+    ],
+    "splits": [
+      "test",
+      "train"
+    ],
+    "annotation_hashes": [
+      "5c0a8aee716ef0ee9d8d257361f2a0ec3e9d23ac4c9edbcaac5b06113a9c43e4",
+      "e49679339fc990891dffa52acc2b859fcff05dbe0a257848f1fc2ece5750f644"
+    ]
+  },
+  {
+    "sha256": "bd133c933dddfad17e3203597f34c6d8599b42699bb393d43ed800e716189366",
+    "images": [
+      "images/train/3 (1).jpg",
+      "images/train/3 (289).jpg"
+    ],
+    "splits": [
+      "train"
+    ],
+    "annotation_hashes": [
+      "cfce40c360699ff6bfec30365af97e97497bcc9a62348cddfe66fc5429161e7e",
+      "f0a95ca56d336adf8da42846081273c3b47a2a12e09d4d564bb1c6e22a82237f"
+    ]
+  },
+  {
+    "sha256": "b1e99a8e580d8543fdaf8bed85a0d6d0630ee51ab4af5988cfe102cb503c3a93",
+    "images": [
+      "images/train/3 (118).jpg",
+      "images/train/3 (316).jpg"
+    ],
+    "splits": [
+      "train"
+    ],
+    "annotation_hashes": [
+      "20abe41c21e27da2e6d00422d63ae6d73d16b7ddbb91d2382597a50f4eb43b27",
+      "8aa4d30d3a26a4aee75f895e8f84468656bc5f834c7760561a515a0ff76aba76"
+    ]
+  },
+  {
+    "sha256": "618471d72edfc65372a8929a877acb1d12d8db3c2d4d08993dbceb17669a065e",
+    "images": [
+      "images/train/3 (124).jpg",
+      "images/train/3 (332).jpg"
+    ],
+    "splits": [
+      "train"
+    ],
+    "annotation_hashes": [
+      "18f735070113c6fd808d8bcd3ce4329d67615d94b8ba2f3563e17db218d2eb51",
+      "f31f7bbd9854b93b05e93d908a18fbdb763af971f6b86a9c43677a86f267c366"
+    ]
+  },
+  {
+    "sha256": "84627e56546b1bf5ba7b402935b100d02ab097858f886e0a5e3a19f1feee0e6a",
+    "images": [
+      "images/train/3 (175).jpg",
+      "images/train/3 (216).jpg"
+    ],
+    "splits": [
+      "train"
+    ],
+    "annotation_hashes": [
+      "8045970e4bd9f96e5abbe980b1d5b29c101c954a3b8e7acb7381032bcb0e30ad",
+      "a58e746beac5429eb3da0e4781a7b740fd72910d5c7638cfbf12d68f438d180f"
+    ]
+  },
+  {
+    "sha256": "8263d4596289ee3375c8582683f45ce9f4aa38a38f005b74982b7882cb9f1105",
+    "images": [
+      "images/train/3 (190).jpg",
+      "images/train/3 (365).jpg"
+    ],
+    "splits": [
+      "train"
+    ],
+    "annotation_hashes": [
+      "1f1252e8d4aa620aed7fc953e2f7820347533f0f98f640a03ffc4e197edc344b",
+      "842a730165032836de932467e3c13ffbac7272912df6f17adabddd9b4f303ad8"
+    ]
+  },
+  {
+    "sha256": "3e1066fb2a49462f702eab5f89d4ac137fd69ca1d7e9a64ee37decd828402108",
+    "images": [
+      "images/train/3 (191).jpg",
+      "images/train/3 (333).jpg"
+    ],
+    "splits": [
+      "train"
+    ],
+    "annotation_hashes": [
+      "72b40e4cd09e59982b242eb3dac0f1f383111a7abd705ac356b7280292188652",
+      "dae66411d9f43b04be4ad3c310e1a9c65e8262cf67c34b84f8a6f543b15590ea"
+    ]
+  },
+  {
+    "sha256": "18613be809d4a74b5f30a2ae308c504fabfdb3c6bdab8a37c50342c61188c9b2",
+    "images": [
+      "images/train/3 (195).jpg",
+      "images/train/3 (288).jpg"
+    ],
+    "splits": [
+      "train"
+    ],
+    "annotation_hashes": [
+      "e286d4525be00a2a03a0701b8458343870cf0bf9640c707f4a7f44a141bdc2e2",
+      "e82188907fd8625b34c65272c40f7a1dc98cfe8b63e255f9ab7f91a06ad15cc8"
+    ]
+  },
+  {
+    "sha256": "ca2e6934e437b493618ba6d024e27783e45c6f772d32d4d74c1119e5dde5bf7c",
+    "images": [
+      "images/train/3 (230).jpg",
+      "images/val/3 (226).jpg"
+    ],
+    "splits": [
+      "train",
+      "val"
+    ],
+    "annotation_hashes": [
+      "c845377bed1be358fe52c63ff281c0d02139f476d0838b1ab2bd750a8ff1720b",
+      "fff3e6ef5fce168a70734639ece57b40510ee16cfbe91552b5156e774a35c8cb"
+    ]
+  },
+  {
+    "sha256": "5049dde9d116e5f742a433f5e5c48714f00fd29e79744eb2719bcc4b85956b37",
+    "images": [
+      "images/train/3 (235).jpg",
+      "images/val/3 (326).jpg"
+    ],
+    "splits": [
+      "train",
+      "val"
+    ],
+    "annotation_hashes": [
+      "b2f724ecd653278238b5bd556f4157d7df71c507585a759488bee40b766e0fad",
+      "d4ecd3107b0e42076bfffce027658a6353ce29da9538f6ad700e9df3a8a4bcef"
+    ]
+  },
+  {
+    "sha256": "4412536800ded33301e82e9242fb224ab689de02469962bb993184014889cb67",
+    "images": [
+      "images/train/3 (321).jpg",
+      "images/test/3 (139).jpg"
+    ],
+    "splits": [
+      "test",
+      "train"
+    ],
+    "annotation_hashes": [
+      "bcff4a37157f4bd1d10ce223a4f3a186cca89c393b2f261e222961b9164cbc54",
+      "e155601abad76995577c9a3feb13b3cf81e13288fc16113a0d3fa2f18ada7136"
+    ]
+  },
+  {
+    "sha256": "89bb2c078800d43e9db98adfb6c703b51485180809af3f7bce8a492ebd7082b0",
+    "images": [
+      "images/train/3 (342).jpg",
+      "images/test/3 (59).jpg"
+    ],
+    "splits": [
+      "test",
+      "train"
+    ],
+    "annotation_hashes": [
+      "1b0d846d9547ca60f7f7fd2a8c7535ff68175a6fce768ea10efb8864a4cf6d00",
+      "b8d86c3d1f4823cac0966eafc9d10794ce28fea69395ae6087192cbea4c30814"
+    ]
+  },
+  {
+    "sha256": "4b6f50daf119ef57f7c7549d8482523c5603f71b02763119134e2698a9db0faf",
+    "images": [
+      "images/train/3 (360).jpg",
+      "images/test/3 (213).jpg"
+    ],
+    "splits": [
+      "test",
+      "train"
+    ],
+    "annotation_hashes": [
+      "c6ac6921ab4a8a28db78e613210029ef8396cd5a01998a5e1bebee028f17c936",
+      "d5e43a35529067b18b5961035f6e1c1e7e7cd404624eaead5438051f45623d0b"
+    ]
+  },
+  {
+    "sha256": "d3bd22cfdd3c8ade23ed2da9ead809614c32f9b68793f8cf34c9f6f27e0d3c60",
+    "images": [
+      "images/train/4 (215).jpg",
+      "images/train/4 (242).jpg"
+    ],
+    "splits": [
+      "train"
+    ],
+    "annotation_hashes": [
+      "31a96980f1d8200e05126f7bad1c8ed6b5c175a3c62ee4b03a7f76d5b5491d34",
+      "d5a327f3b83c4546d7c7f943b557e9d259b465cb373f422c4f291057d8f813fb"
+    ]
+  },
+  {
+    "sha256": "b9df0c4449d2c5a2050534a61efa178dd9c6dcdeac7977b57b66c921b53a8506",
+    "images": [
+      "images/train/4 (216).jpg",
+      "images/train/4 (356).jpg"
+    ],
+    "splits": [
+      "train"
+    ],
+    "annotation_hashes": [
+      "05744e12d7ad78a38e893ceed29158f51511e28894c3d64c09d9111f4c6a524c",
+      "218b53506a123e9cb88fe6f44deffd6f309aa254c789b017ec549c5822a4cc2a"
+    ]
+  },
+  {
+    "sha256": "475f293f5e81956e3730a5e6c0f88129f50540285e95b0d78d8c35dd19404714",
+    "images": [
+      "images/train/4 (236).jpg",
+      "images/test/4 (213).jpg"
+    ],
+    "splits": [
+      "test",
+      "train"
+    ],
+    "annotation_hashes": [
+      "1cf26c71b9bbed6dd17c3c20ffbdbe76c0f43eac9d674edfa439f1061493498a",
+      "f292d9318f964afa9870677d5bd4ba1f20ed3fb4be5f9c875e8a2e027a216f84"
+    ]
+  },
+  {
+    "sha256": "e364f55729b5a8272f4c0a39b08aa1c67f0ad2d1fc3333e53e0480ec3ab28639",
+    "images": [
+      "images/train/4 (253).jpg",
+      "images/val/4 (318).jpg"
+    ],
+    "splits": [
+      "train",
+      "val"
+    ],
+    "annotation_hashes": [
+      "8d3a9479a62c9009b01412af0b8b55e8d423ba0ee24dd62b1b351b9e7b3b347f",
+      "c2ac1cbb3665d11dfda32da23b4c07002d7cf33dbe7de92bd781729ab52854f3"
+    ]
+  },
+  {
+    "sha256": "4476f8cfe0640795ab41b1eb332b6053333a84ad655cd9950b9abbcb198b3e5f",
+    "images": [
+      "images/train/4 (255).jpg",
+      "images/train/4 (319).jpg"
+    ],
+    "splits": [
+      "train"
+    ],
+    "annotation_hashes": [
+      "9c0bd52e269be8d7a3589572c5dd6f599c07cee7e08b804ffb16ce35a1b405ae",
+      "bc99001b299f76b98f770d809b7c0d0463dfe88349302624d2eeb0a80a66158d"
+    ]
+  },
+  {
+    "sha256": "3d928f424a2d23a8fc2a0d99c9983d9b611615fd3daaceacd364b8c63050b570",
+    "images": [
+      "images/train/4 (258).jpg",
+      "images/train/4 (287).jpg"
+    ],
+    "splits": [
+      "train"
+    ],
+    "annotation_hashes": [
+      "49541ae1ea01b4af2e2ee1ec9879df02a8bcad7651d2ce08f6ab41c1df00bfd0",
+      "60e7e5cf403b64074935f8941ed3d9fb593ebef4769e1a45e167819493287274"
+    ]
+  },
+  {
+    "sha256": "05a7bf27d47158fb57e5343031809c3d9e8b405c6873c5d900da848048e1cb89",
+    "images": [
+      "images/train/4 (282).jpg",
+      "images/train/4 (286).jpg"
+    ],
+    "splits": [
+      "train"
+    ],
+    "annotation_hashes": [
+      "2c461443979d12efe9cf28f626b36c50c1cbfcd7ff7a372e81bfbc9b2b0503ce",
+      "e8083c341db1fda28a5ac65f65138ab4bdba19911c090b0156cf4bb16dcaa5c3"
+    ]
+  },
+  {
+    "sha256": "dd4b54a043e27c77fefb0d5dbb716ab65c402abb4c42d489b90c2d4b966bf397",
+    "images": [
+      "images/train/4 (320).jpg",
+      "images/test/4 (266).jpg"
+    ],
+    "splits": [
+      "test",
+      "train"
+    ],
+    "annotation_hashes": [
+      "bb558ccb0fa84849c520426ff18dfaea0c4b586ae9ad24558e35026f2d2b929a",
+      "e8347335106911fbde6f6cad506132a6e84c27baf8371fd6572db233d4cab259"
+    ]
+  },
+  {
+    "sha256": "c3ab57677ae479979362b1150df30a8d1a8e3ac994686b873934882f074e88e4",
+    "images": [
+      "images/train/4 (342).jpg",
+      "images/test/4 (374).jpg"
+    ],
+    "splits": [
+      "test",
+      "train"
+    ],
+    "annotation_hashes": [
+      "1ae70559e7634bc8adb7ea627b1e877c04fdc8ab2c1dcec4895393b214b790a4",
+      "9f638cfd08d52ee912d3969dda01168cbe78b747c1e9bf082c7d3e7e808b4d17"
+    ]
+  },
+  {
+    "sha256": "0566868e6ff0055f27b207f45b913dc59d60cdfd69ad066856ef18ff373ccd50",
+    "images": [
+      "images/train/4 (363).jpg",
+      "images/train/4 (365).jpg"
+    ],
+    "splits": [
+      "train"
+    ],
+    "annotation_hashes": [
+      "473488cfd7afb411d768d9d1357a5f126e9cd1333fcb938e707ab67020e449c8",
+      "ae61db8f26714378bf84d032d4f51cdc9819837317c366214bdd24f20ac15488"
+    ]
+  },
+  {
+    "sha256": "f589f0b3e2fba5dd3604bf0bdc22bbba24a37d72323aaba687e8e93c5d05cd9f",
+    "images": [
+      "images/train/4 (364).jpg",
+      "images/test/4 (222).jpg"
+    ],
+    "splits": [
+      "test",
+      "train"
+    ],
+    "annotation_hashes": [
+      "13b933e4d980b0b2e9e3868d8d9b425f1d785ba44ac48aa64d2bcb10e3d81e16",
+      "3e157f5a34499dc84d7eb5d8e26e453ca0ce339737182dafecb2bf5bca73fb01"
+    ]
+  },
+  {
+    "sha256": "fd1a5f8af521075712b0622dca9359498c8378e8cdc1c032d01af326b4630a21",
+    "images": [
+      "images/val/1 (15).jpg",
+      "images/val/1 (327).jpg"
+    ],
+    "splits": [
+      "val"
+    ],
+    "annotation_hashes": [
+      "05aad90b1e65462766e5987940f3fd28e2023664d931354bfe4b8cd554ec5608",
+      "cd7df9bdecbb7b94337b95c1d44a63bc87756ba7a4501150b214eb4da00ef7e1"
+    ]
+  },
+  {
+    "sha256": "161a6e1c9347e95963a9daff3cda2d32be9b0f38583b615e071eb08bae042f7c",
+    "images": [
+      "images/val/3 (269).jpg",
+      "images/val/3 (318).jpg",
+      "images/test/3 (83).jpg"
+    ],
+    "splits": [
+      "test",
+      "val"
+    ],
+    "annotation_hashes": [
+      "1a881e5e90ad98bace86f8d5e6698d731d55845f1750a0b036a6dee334f7a076",
+      "1fe4f5884bf915c2fc3fde6d3351c12069a3d11cba6aebd98e368052075f8604",
+      "c83f6f88c5797f99cd8be9767cad458aa79d8a63cce7aa8b0f001c4d1a640c95"
+    ]
+  },
+  {
+    "sha256": "00254e6e5bff196fa0bd088b6f02b0f2c93d9fb89f9eefaadf6bac32763abd89",
+    "images": [
+      "images/test/3 (129).jpg",
+      "images/test/3 (354).jpg"
+    ],
+    "splits": [
+      "test"
+    ],
+    "annotation_hashes": [
+      "59fe0f59bbc4ed8f61c170298b1cea5b49632a8606ab9363f53d50b378ea46d5",
+      "8f9a413a65661e2344e38d2abc6d4fdcbde3cabf09cf841eccd7a69a30443d6e"
+    ]
+  },
+  {
+    "sha256": "081918cca8f2872499d9933d0178273e2f79845f2cde756abc0879c756e91bc8",
+    "images": [
+      "images/test/3 (287).jpg",
+      "images/test/3 (7).jpg"
+    ],
+    "splits": [
+      "test"
+    ],
+    "annotation_hashes": [
+      "ac2e30e1aba66d18bd174ae322f6712ab64e3aebd431210a08a3a37abc9e7184",
+      "f5349cdbd161ad2c1a20c2e06037240850cd26084ced726b8a52cf1d919db7fe"
+    ]
+  },
+  {
+    "sha256": "bb1053c35b969f1d207e6c64522a9c9a2d4e0e7b4045a4dbe3d0ba0d131680aa",
+    "images": [
+      "images/test/4 (226).jpg",
+      "images/test/4 (366).jpg"
+    ],
+    "splits": [
+      "test"
+    ],
+    "annotation_hashes": [
+      "bbfdf66d53d4cbf27e4e22b877dce8780f3d619682f61776d05388d518cde492",
+      "bf3a9171f2f27254c57d5e5efd62ef25a8afca465469cee218bb31dce0c3a44b"
+    ]
+  }
+]
