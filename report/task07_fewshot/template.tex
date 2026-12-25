@@ -1,0 +1,247 @@
+% 数值由 summarize.py 从既有 JSON 生成；禁止手改 generated/ 中的数值。
+\documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
+\usepackage[margin=2.25cm]{geometry}
+\usepackage{graphicx,booktabs,amsmath,amssymb,caption,needspace,listings,xcolor}
+\usepackage{accsupp}
+\usepackage[section]{placeins}
+\usepackage{tocloft}
+\usepackage[hidelinks]{hyperref}
+\setmonofont{Consolas}[Ligatures=NoCommon,RawFeature={-liga,-clig,-calt}]
+\widowpenalty=10000\clubpenalty=10000\displaywidowpenalty=10000
+\hyphenpenalty=10000\exhyphenpenalty=10000
+\pagestyle{plain}
+\linespread{1.22}\renewcommand{\arraystretch}{1.18}\raggedbottom
+\setlength{\parskip}{4pt}\setlength{\parindent}{2em}
+\setlength{\emergencystretch}{2em}
+\setlength{\textfloatsep}{10pt}\setlength{\intextsep}{9pt}
+\captionsetup{font=small,labelsep=quad,skip=6pt}
+\renewcommand{\topfraction}{.95}\renewcommand{\bottomfraction}{.85}
+\renewcommand{\textfraction}{.05}\renewcommand{\floatpagefraction}{.75}
+\setcounter{tocdepth}{1}
+\setlength{\cftsecnumwidth}{2.2em}
+\renewcommand{\cftsecfont}{\small\bfseries}\renewcommand{\cftsecpagefont}{\small}
+\newcommand{\codehyphen}{\BeginAccSupp{method=hex,unicode,ActualText=002D}\char45\EndAccSupp{}}
+\lstdefinestyle{corepython}{language=Python,basicstyle=\ttfamily\fontsize{9.3}{11.2}\selectfont,
+ keywordstyle=\color{blue!45!black},commentstyle=\color{black!65},stringstyle=\color{teal!50!black},
+ backgroundcolor=\color{gray!5},frame=single,rulecolor=\color{gray!40},framerule=.3pt,
+ framesep=5pt,columns=fullflexible,keepspaces=true,showstringspaces=false,
+ breaklines=true,breakatwhitespace=false,mathescape=false,texcl=false,upquote=true,tabsize=4,
+ literate={=}{{\char61}}1 {-}{{\codehyphen}}1 {_}{{\char95}}1 {*}{{\char42}}1}
+\newenvironment{para}{\begin{samepage}}{\par\end{samepage}}
+\newcommand{\sheet}{\FloatBarrier\clearpage}
+\newcommand{\fig}[4]{\begin{figure}[!htbp]\centering
+ \includegraphics[width=#2\textwidth,height=#3\textheight,keepaspectratio]{#1}
+ \caption{#4}\end{figure}\FloatBarrier}
+\let\oldsubsection\subsection
+\renewcommand{\subsection}{\FloatBarrier\Needspace{6\baselineskip}\oldsubsection}
+\newcommand{\boundaries}{\textbf{统计与解释边界：}episode bootstrap CI 仅描述固定数据划分和检查点下的 episode 采样波动，不代表训练种子不确定性；配对比较未做多重比较校正；二维 PCA 仅作描述，不能替代高维分类指标；随机跨字母表的 5-way 协议不同于官方原始同字母表 20-way one-shot 挑战，成绩不直接混比。}
+\input{generated/numbers.tex}
+\title{人工智能课程设计\\小样本学习：Omniglot\\5-way 1-shot 与 3-shot}
+\author{2452983 谷俐}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+\begin{para}面向新字符仅有少量标注的分类问题，本文在 Omniglot 上实现 Siamese、ProtoNet 和完整二阶 MAML。按字母表冻结 24/6/20 个字母表用于元训练、元验证和元测试，统一采用 32 通道 Conv-4 与 GroupNorm，并在全部新增训练及检查点冻结后，使用共享的 1,000 个配对 episode 完成盲测。核心欧氏 ProtoNet 的 1-shot/3-shot 测试准确率为 \PoneAbsAcc\%/\PthreeAbsAcc\%，在三类核心模型中具有最高精度及较好的训练效率；seed=2027 的补充欧氏模型在 3-shot 上达到 \RthreeAbsAcc\%，不能把核心 seed=2026 模型称为全部十二组的绝对最高。\end{para}
+\begin{para}FOMAML 虽降低训练成本，但在固定内循环步长和五步适应下明显退化；固定十倍余弦相似度也未超过欧氏距离。负结果完整保留，不依据测试分数反向调整参数或更换权重。\end{para}
+\begin{para}\boundaries\end{para}
+\end{abstract}
+\noindent\textbf{关键词：}小样本分类；度量学习；元学习；配对 bootstrap；工程复现
+\sheet
+\tableofcontents
+\vspace{1em}
+\subsection*{阅读与结果索引}
+\begin{para}P/S/M 分别表示欧氏 ProtoNet、Siamese 与二阶 MAML；F/C 表示 FOMAML 和余弦 ProtoNet；R 表示欧氏 ProtoNet 的第二个训练种子。编号末尾的 1/3 表示 shot，完整定义见表\ref{tab:ids}。所有方案按内部验证 query 准确率选模，元测试仅用于冻结后的统一评价。\end{para}
+\begin{table}[!htbp]\centering\small
+\caption{十二组模型的编号。未标注的核心和消融种子均为2026。}\label{tab:ids}
+\input{generated/ids.tex}\end{table}\FloatBarrier
+\begin{para}\textbf{显示精度：}准确率、CI 与 SD 统一保留四位小数；时间及显存保留两位，延迟保留三位。摘要按两位显示。所有格式化由脚本完成，原始浮点值、来源 SHA-256 和显示规则保存于数值审计清单，显示舍入不回写实验记录。\end{para}
+\sheet
+\section{任务背景、数据审计与防泄漏协议}
+\begin{para}任务要求在 Omniglot 的未见字符类别上比较样本对度量、类原型度量与梯度适应三种机制。官方数据将 background 与 evaluation 按字母表区分\cite{lake,omniglot}；本项目进一步在 background 内划出独立字母表验证集，使已见字符实例、同字符的新书写样本和完全未见字符三者边界清晰。\end{para}
+\begin{para}全量核验 background：\BackgroundAlphabets{}个字母表、\BackgroundClasses{}类、\BackgroundImages{}图；evaluation：\EvaluationAlphabets{}个字母表、\EvaluationClasses{}类、\EvaluationImages{}图。每类原始样本均为20张、尺寸均为$105\times105$，未发现损坏图像。原始 PIL 模式为\texttt{1}，必须先转\texttt{L}，再以双线性插值缩放至$28\times28$并除以255，得到白底黑笔画的 FP32 单通道张量；直接对布尔数组除以255会破坏像素尺度。\end{para}
+\begin{table}[!htbp]\centering\small
+\caption{冻结的字母表分组划分。类别比例不强行等于字母表比例。}\label{tab:splits}
+\input{generated/splits.tex}\end{table}\FloatBarrier
+\begin{para}仅发现一组相同字节图像：\path{Braille/character01/} \texttt{0192\_03.png}与\texttt{0192\_19.png}。派生索引按字典序保留前者，原始文件均不修改。去重后该类仍有19张唯一图像，满足三张 support 加十五张 query；跨划分的字母表、类别、图像ID和图像 SHA-256 交集均为零。\end{para}
+\subsection{配对采样与评价边界}
+\begin{para}每个 episode 无放回选取5类，每类预留3张 support 和15张 query。1-shot 仅取三张 support 的首张；两种 shot 共享五个类别与全部75张 query。三算法及两个训练种子共享同一套最终 episode 清单。图像允许在不同 episode 复用，但任何相同 SHA-256 不得分置于同一 episode 的 support/query 两侧。核心实验不启用旋转增强。\end{para}
+\begin{para}固定200个 meta-val episode 用于每250步选模；阶段四全部六组新增实验完成并冻结十二组权重后，才从 evaluation 生成1,000个配对 meta-test episode，每组共75,000次 query 预测。内部验证不等于最终测试。\end{para}
+\begin{para}\boundaries\end{para}
+\sheet
+\section{三算法的统一实现与优化目标}
+\subsection{共用编码器与样本对学习}
+\begin{para}三算法均采用四层 $3\times3$ 卷积、32通道、GroupNorm、ReLU与$2\times2$最大池化，输入$28\times28$后得到32维特征。GroupNorm 不维护跨任务运行统计\cite{gn}，避免以 query 批次统计参与支持集适应。本文是统一工程对照，不声称逐项复现原论文的网络与训练配方。\end{para}
+\begin{para}Siamese 借鉴共享特征与相似性学习机制\cite{siamese}，以特征绝对差接线性关系头：\end{para}
+\[
+ r_\theta(q,s)=\sigma\!\left(w^{\mathsf T}|f_\theta(q)-f_\theta(s)|+b\right),\qquad
+ \mathcal L_{\rm pair}=\operatorname{BCEWithLogits}(a,y_{\rm same}).
+\]
+\begin{para}正负样本对保持1:1。每步采样4个 episode；1-shot 每步600对、累计1,800,000对，3-shot 每步1,800对、累计5,400,000对。分类时对同类 support 的 sigmoid 关系分数求均值，并在五类中取最大。训练目标是“同类/异类”的样本对判断，与直接优化五分类 query 交叉熵存在机制差异。\end{para}
+\subsection{原型网络与度量消融}
+\begin{para}ProtoNet 将支持集均值作为类原型\cite{proto}，核心版本采用负平方欧氏距离与温度1：\end{para}
+\[
+ c_k=\frac{1}{K}\sum_{s\in S_k}f_\theta(s),\qquad
+ z_k(q)=-\|f_\theta(q)-c_k\|_2^2,\qquad
+ \mathcal L_Q=-\frac{1}{|Q|}\sum_{(q,y)\in Q}\log\operatorname{softmax}(z(q))_y.
+\]
+\begin{para}余弦消融保留原始特征均值构造原型，仅将 logits 替换为$z_k(q)=10\,\cos(f_\theta(q),c_k)$。本文将10称为\textbf{logit缩放系数}，相当于温度$T=0.1$；它不是在分母中使用温度10，也不是测试后搜索出的最优尺度。归一化会去除特征及原型范数信息，但其对精度的作用需由本次固定设置的实际结果判断。\end{para}
+\begin{table}[!htbp]\centering\small
+\caption{同一episode中三种机制的推理差异。}
+\begin{tabular}{lll}\toprule
+方法 & support侧操作 & query侧决策\\\midrule
+Siamese & 共享编码器提取特征 & 关系分数按支持类别求均值\\
+ProtoNet & 按类求特征均值原型 & 在完整特征空间比较距离\\
+MAML/FOMAML & 支持集上五步梯度适应 & 适应后分类头输出五类logits\\
+\bottomrule\end{tabular}\end{table}\FloatBarrier
+\sheet
+\subsection{完整二阶 MAML 与一阶近似}
+\begin{para}MAML 学习便于少量梯度更新的初始化\cite{maml}。每任务从共享初始化重新开始，五步支持集适应后，以 query 损失更新共享参数：\end{para}
+\[
+ \theta_i^{(0)}=\theta,\qquad
+ \theta_i^{(t+1)}=\theta_i^{(t)}-\alpha\nabla_{\theta_i^{(t)}}\mathcal L_{S_i}(\theta_i^{(t)}),\qquad
+ \min_\theta\frac{1}{B}\sum_{i=1}^{B}\mathcal L_{Q_i}(\theta_i^{(5)}).
+\]
+\begin{para}内循环$\alpha=0.4$，$B=4$；原生\texttt{torch.func.functional\_call}传递独立 fast 参数及缓冲区副本，\texttt{create\_graph=True}保留完整二阶元梯度。任务顺序反向并累积梯度，每个外更新统一求均值。query 标签只进入外循环损失，不能进入支持集适应。\end{para}
+\begin{para}FOMAML 只将内循环设为\texttt{create\_graph=False}。更新式仍保留到初始化参数的恒等梯度通路，不把 fast 参数整体 detach；完整二阶版本与一阶版本的外梯度差异已通过测试。测试时两者均执行相同的五步支持集适应，无需构建二阶图，因为不再更新元初始化。\end{para}
+\subsection{冻结预算与稳定性记录}
+\begin{table}[!htbp]\centering\small
+\caption{六组核心及六组补充实验的共同预算与差异。}
+\begin{tabular}{ll}\toprule
+共同项 & FP32、32通道Conv-4、Adam、学习率$10^{-3}$\\
+训练预算 & 3,000次外更新、meta-batch=4、12,000个episode\\
+查询曝光 & 每组900,000张query；support选取60,000/180,000张\\
+验证与选模 & 每250步固定200个episode；最高query准确率检查点\\
+MAML/FOMAML & 内循环5步、$\alpha=0.4$、外梯度裁剪阈值10\\
+ProtoNet随机性参考 & 仅补充seed=2027；字母表划分及评价清单不变\\
+\bottomrule\end{tabular}\end{table}\FloatBarrier
+\begin{para}MAML 每组共执行60,000次内循环梯度更新；support曝光数指样本分配次数，五步重用会增加实际支持集计算次数。Siamese 的样本对量随shot增加三倍，不能声称所有算法拥有相同的优化计算量。TF32和AMP均关闭，不复用冒烟探测权重。\end{para}
+\begin{table}[!htbp]\centering\small\caption{外循环梯度裁剪的实际记录。}\input{generated/clips.tex}\end{table}\FloatBarrier
+\sheet
+\section{完整结果与配对统计分析}
+\subsection{内部验证选模结果}
+\begin{para}表\ref{tab:val}完整保留核心、消融及第二种子十二组结果。验证准确率仅用于选择各自检查点；阶段三与四结束后参数冻结，后续不以测试分数重新决定训练步数、度量尺度或保留哪项消融。\end{para}
+\begin{table}[!htbp]\centering\small\setlength{\tabcolsep}{5pt}
+\caption{固定200个内部meta-val episode上的最佳检查点。}\label{tab:val}
+\input{generated/validation.tex}\end{table}\FloatBarrier
+\begin{para}核心欧氏 ProtoNet 的 P1/P3 验证准确率为\PoneVal\%/\PthreeVal\%；完整二阶 MAML 为\MoneVal\%/\MthreeVal\%。FOMAML 的 F1/F3 分别为\FoneVal\%/\FthreeVal\%，且 F3 较早达到最佳点，继续训练未取得更高验证准确率。这里的最佳步数不能与元测试盲测后的方案选择混淆。\end{para}
+\begin{para}第二种子同时改变网络初始化和训练 episode 随机流，验证 episode 不变；它是训练随机性参考，不是增加一次可自由挑选的测试尝试。两个种子均纳入冻结清单和完整结果表。\end{para}
+\subsection{最终评价前的冻结顺序}
+\begin{para}程序闸门要求十二组训练状态均为完成、每组3,000步且有12次验证记录，才写入检查点及 SHA-256 冻结清单。其后生成元测试配对清单并按固定顺序评价。中断恢复可以读取已完成结果，但不得在查看测试分数后追加训练或替换权重；失败记录不会静默删除。\end{para}
+\sheet
+\subsection{元测试主结果：准确率与不确定性}
+\begin{para}每组使用同一套1,000个episode，每个episode有75张query。先计算各episode准确率，再报告平均值、样本标准差（$\mathrm{ddof}=1$）及10,000次有放回episode bootstrap百分位区间。表\ref{tab:test}与下一页计算成本表按编号逐行对应，共同构成十二组完整主结果。\end{para}
+\begin{table}[!htbp]\centering\small\setlength{\tabcolsep}{7pt}
+\caption{冻结检查点的meta-test结果；SD单位为百分点。}\label{tab:test}
+\input{generated/accuracy.tex}\end{table}\FloatBarrier
+\begin{para}欧氏 ProtoNet 在核心三算法中两种shot均领先：\PoneAcc\%与\PthreeAcc\%。第二种子R3为\RthreeAcc\%，数值略高于P3；本报告不据此删除P3或以R3替换事先冻结的核心对照。所有单元格均来自实际预测，不以最佳测试种子代替完整结果。\end{para}
+\begin{para}元测试区间反映固定数据、固定检查点下的episode抽样波动。单个图像可出现在多个episode中，不能把75,000张query当作独立新图像，也不能把窄CI解释为跨种子或跨字母表划分均稳定。\end{para}
+\begin{table}[!htbp]\centering\small
+\caption{仅有两个ProtoNet训练种子的变异参考；不是跨种子置信区间。}
+\input{generated/seeds.tex}\end{table}\FloatBarrier
+\sheet
+\subsection{元测试主结果：计算成本与延迟拆分}
+\begin{table}[!htbp]\centering\small\setlength{\tabcolsep}{4pt}
+\caption{训练成本与完整episode推理。A/R分别为allocated/reserved。}\label{tab:compute}
+\input{generated/compute.tex}\end{table}\FloatBarrier
+\begin{para}训练总时间包含内部验证与检查点保存，共用数据缓存初始化另计；峰值显存包含内部图像张量缓存及模型、Adam状态和验证过程，不等于整卡显存占用，且\mbox{1 MiB = $2^{20}$ 字节}。单模型时间受笔记本温度、调度和后台负载影响；同结构不同种子的速度差不归因为随机种子能加速网络。\end{para}
+\begin{para}推理固定FP32、GPU驻留输入、预热10个episode，测量前100个固定episode。以\texttt{CUDA synchronize}保护支持集阶段与查询集阶段边界，计时包含Python调度及同步，不含读图、预处理和主机至GPU传输。完整episode延迟不是单张query延迟，不能直接与图像分类任务的ms/image混排。\end{para}
+\begin{para}M1完整耗时\MoneLatency{}ms，其中五步适应\MoneSupport{}ms、query分类\MoneQuery{}ms。F1完整耗时\FoneLatency{}ms，训练时省去二阶图并不会省掉测试时的五步适应。FOMAML的1/3-shot训练时间分别较对应二阶版本降低\FOTimeOne\%/\FOTimeThree\%，但其测试精度代价见配对结果，不能只报加速比例。\end{para}
+\subsection{三种训练目标的计算解释}
+\begin{para}ProtoNet每任务只需支持/查询编码与距离计算；Siamese额外构造查询与全部support的关系评分；MAML在测试时先求五次支持集梯度，训练时完整二阶版本还需对这些更新路径反向。顺序累积使meta-batch增大时不同时保留四个完整任务图，故峰值显存远低于8GB仍可产生较长耗时：显存容量与算子调度成本不是同一指标。\end{para}
+\sheet
+\subsection{预先指定的配对差异}
+\begin{para}差值在同一episode上先相减，再对差值向量做10,000次bootstrap，不能用两个独立CI端点相减代替配对区间。表\ref{tab:pairs}完整列出六组shot增益、核心算法对照及距离/阶数/种子对照。正值表示前者更高；本表未作多重比较校正，只作预先指定的探索性统计解释。\end{para}
+\begin{table}[!htbp]\centering\small\setlength{\tabcolsep}{6pt}
+\caption{同一批episode上的配对差值与95\%区间。}\label{tab:pairs}
+\input{generated/pairs.tex}\end{table}\FloatBarrier
+\begin{para}P1相对M1为\PoneMinusMone{}个百分点，P3相对M3为\PthreeMinusMthree{}个百分点，区间均在零以上。这支持当前冻结配置中欧氏ProtoNet的优势，不是架构在所有小样本任务上的普遍排序。R1与P1的差异区间包含零，R3与P3的条件区间略高于零；仅两个训练种子仍不足以估计种子总体分布。\end{para}
+\sheet
+\subsection{训练过程与负结果诊断}
+\fig{figures/validation_publication.png}{1.0}{.24}{十二组内部验证轨迹。P/S/M/F/C/R编号定义见表\ref{tab:ids}，两面板分别为1-shot和3-shot；不是meta-test随训练变化的曲线。}
+\fig{figures/loss_publication.png}{1.0}{.40}{每50步平均训练目标；不同算法各自成图，避免将Siamese BCE与其他算法CE的绝对大小当作精度排名。实线为3-shot，虚线为1-shot。}
+\begin{para}FOMAML的F1/F3测试准确率为\FoneAcc\%/\FthreeAcc\%，相对完整二阶版本分别为\FoneMinusMone{}、\FthreeMinusMthree{}个百分点。该结果说明在固定$\alpha=0.4$、五步内循环和当前编码器下，一阶近似没有保住完整二阶方法的适应质量。遗漏曲率项可能使元更新方向与真实适应后损失不匹配，但本实验没有独立分解Hessian或扫描步长，\textbf{不能把该假设写成已证明的单一原因}。\end{para}
+\begin{para}余弦版本C1/C3相对P1/P3分别为\ConeMinusPone{}、\CthreeMinusPthree{}个百分点。固定尺度会改变softmax梯度与置信度，归一化也改变范数信息的使用；没有温度搜索消融，不能宣称余弦度量普遍较差。\end{para}
+\sheet
+\section{可视化、适应过程与误差分析}
+\subsection{配对shot增益及episode波动}
+\fig{figures/gains_publication.png}{1.0}{.48}{同类别、同query、support嵌套条件下的1-shot至3-shot差值分布。正值表示3-shot更好；各面板横轴根据实际差值范围独立显示，均为百分点。}
+\begin{table}[!htbp]\centering\small\caption{六组训练配方的shot配对增益。}\input{generated/shot_gains.tex}\end{table}\FloatBarrier
+\begin{para}Siamese平均提升\SthreeMinusSone{}个百分点，Episode SD由\SoneSD{}降为\SthreeSD{}个百分点，相对降低\SiameseSDReduction\%。这是本设置下任务间波动减小的描述性证据，与多support平均评分相容；但3-shot同时改变训练支持量与样本对曝光量，不能将全部收益因果归于推理平均。FOMAML的负shot增益进一步表明，增加support并不自动修复不合适的训练/适应配方。\end{para}
+\sheet
+\subsection{固定episode的原型分类错误}
+\fig{figures/protonet_1shot_seed2026_episode_0000.png}{.87}{.72}{P1固定\texttt{episode\_0000}。每行一个局部类别，左侧support，右侧固定前三张query；T/P为真值/预测，绿框正确、红框错误。完整75张query预测保存在结果JSON中，面板不是完整错误率统计。}
+\begin{para}本文使用固定编号与首次错误顺序，避免为叙事挑选有利例子。P1中局部C0/C4在二维投影有重叠，图中部分笔画较少、外轮廓接近的字符存在混淆；粗细、倾斜与局部连接差异可作为观察线索，但不能仅凭可视相似性断言模型的实际因果判据。具体错误编号与原始字符ID保存在数值审计清单。\end{para}
+\sheet
+\subsection{固定episode的样本对分类错误}
+\fig{figures/siamese_1shot_seed2026_episode_0000.png}{.87}{.72}{S1使用与P1相同的\texttt{episode\_0000}及query。展示规则和T/P命名保持一致，不额外筛选高置信正确样例。}
+\begin{para}相同外轮廓并不保证同类，局部笔画差异也可能受到书写风格干扰。Siamese的全局绝对差关系头需要将样本对的二元分数转为类排名，可能出现多个类别关系分数接近的情况。该机制差异与本次错误现象相容，但没有因果遮挡实验，不能把每一处错误直接归因于某条笔画。\end{para}
+\sheet
+\subsection{ProtoNet特征与原型的二维PCA}
+\fig{figures/protonet_1shot_pca.png}{.94}{.56}{P1固定\texttt{episode\_0000}的特征与原型。颜色对应局部真值类，叉号为support，空心菱形为原型，圆点为query；坐标轴给出实际解释方差比例。}
+\begin{para}PCA在该固定episode的support和query特征上拟合，仅用于展示，不参与分类、选模或尺度决定。原型与query在图中的远近只保留前两个方向的变化，高维欧氏最近原型判断仍在完整32维空间完成。1-shot原型就是唯一support的特征，所以叉号与空心菱形重合是定义使然，不是绘图重影。\end{para}
+\begin{para}\textbf{解释边界：}局部C0/C4在投影中存在混合，C1/C2/C3相对分散，仅说明这些方向上的几何形态；不能从二维重叠断言高维不可分，也不能由二维分离推断不存在错误。37张原始可视化中另保存了3-shot对应结果，本报告精选而不堆砌。\end{para}
+\sheet
+\subsection{查询与支持原型的完整空间距离}
+\fig{figures/protonet_1shot_distance.png}{.69}{.69}{P1同一固定episode的75\,query$\times$5原型平方欧氏距离。行按五个真值类别分组，每组15张；颜色较低表示距离较近，分类取每行最小值。}
+\begin{para}距离热图保留完整32维分类空间中的比较，因此可以与PCA互补。若某行最小值落在非真值列，就构成该query的最近原型误判；行间距离绝对尺度可能受样本特征范数影响，不能把所有亮色都解释为低质量或把暗色当作概率。该图与PCA、错误面板使用同一检查点、同一episode及同一局部标签。\end{para}
+\sheet
+\subsection{Siamese同类与异类关系得分}
+\fig{figures/siamese_1shot_pair_scores.png}{.75}{.33}{S1固定episode的同类/异类sigmoid关系分数密度。密度分别归一化，样本数量差异不直接决定曲线高度。}
+\fig{figures/siamese_3shot_pair_scores.png}{.75}{.33}{S3相同episode的对应分布；三张support引入更多同类和异类关系对。}
+\begin{para}同类分数偏高有利于类排名，但同异类分布的重叠意味着单个关系分数不总能稳定区分。直方图来自一个固定episode，不代表总体校准性能；sigmoid关系分数也不是已校准的五分类后验。两种shot的模型分别训练，不能把分布变化全部归因于支持集平均。\end{para}
+\sheet
+\subsection{五步适应中的query准确率与损失}
+\fig{figures/adaptation_accuracy_publication.png}{1.0}{.31}{固定前20个meta-test episode的query准确率，阴影为episode SD；只在support上更新参数，query标签仅用于绘制各步评分。}
+\fig{figures/adaptation_loss_publication.png}{1.0}{.31}{相同20个episode的query交叉熵。Step 0是未适应的已训练初始化，Step 5对应冻结的正式推理步数。}
+\begin{para}曲线用于区分“初始化即能分类”与“经过support更新后改善”。完整二阶MAML与FOMAML均执行相同五步SGD适应，但其元训练所得初始化不同，因此最终query表现不同。不同episode未必每一步单调改善；本报告不以曲线中局部最优步数替换已冻结的Step 5，也不把20个episode的描述性均值当成完整1,000个episode统计。\end{para}
+\sheet
+\section{复现交付、局限性与后续改进}
+\subsection{可复查的交付与运行入口}
+\begin{para}源码位于\path{src/task07_fewshot/}，协议与配方位于\path{configs/task07_fewshot/}，检查点位于\path{runs/task07/}，结果与全部图表位于\path{results/task07_fewshot/}。报告数值由\texttt{summarize.py}直接读取已验收JSON生成，重建报告不会训练、重选模型或重新评价元测试。\end{para}
+\begin{lstlisting}[style=corepython]
+python -m pytest tests/test_task07_training.py tests/test_task07_stage45.py
+python -m src.task07_fewshot.summarize
+python scripts/build_task07_report.py
+\end{lstlisting}
+\begin{para}完整训练入口为\texttt{train.py}与\texttt{stage45.py}；对已有完成实验会核验配置后跳过，冻结后不允许启动新增训练。仅需复查本报告时不要重新运行训练或评价。附录代码采用\texttt{\textbackslash{}lstinputlisting}直接引入真实Python文件，实际执行语法编译检查，避免手抄导致赋值号、乘号或括号丢失。\end{para}
+\subsection{证据边界与诚实披露}
+\begin{para}阶段三初次预检曾复用阶段二隔离测试，读取了meta-test类别清单，但未读取测试图像、生成episode、计算测试分数或用于训练调参；其后使用内部划分专用测试。该边界失误及修正记录保留。阶段四没有再次读取最终类别清单，阶段五在全部新增检查点冻结后才正式生成并评价测试episode。\end{para}
+\begin{para}仅ProtoNet补充两个训练种子，未对二阶MAML重复多种子；未完成旋转增强、字母表划分重复、FOMAML步长扫描或余弦尺度搜索。这些属于后续独立研究方向，不能在已查看本次meta-test后继续调参再将其称作同一盲测。若开展新实验，应预先定义新的验证计划及确认性评价边界。\end{para}
+\subsection{总结}
+\begin{para}本课程设计完成了从原始审计、字母表级划分、共享episode、函数式二阶梯度、单元测试、六组核心训练，到精准消融、冻结盲测、配对统计、计时与误差可视化的完整闭环。核心欧氏ProtoNet以较少计算取得\PoneAbsAcc\%/\PthreeAbsAcc\%，完整二阶MAML体现了适应机制但计算代价更高，FOMAML及固定尺度余弦的负结果说明“更省计算”或“更换度量”不自动带来更好性能。结论限于当前冻结设置，科研价值来自可追溯对照、边界清楚和正负结果同时保留。\end{para}
+\begin{para}\boundaries\end{para}
+\sheet
+\renewcommand{\refname}{\mbox{参考文献与本地证据来源}}
+\phantomsection
+\addcontentsline{toc}{section}{\protect\mbox{参考文献与本地证据来源}}
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{lake} Lake B M, Salakhutdinov R, Tenenbaum J B. Human-level concept learning through probabilistic program induction. \emph{Science}, 2015, 350(6266): 1332--1338. DOI: 10.1126/science.aab3050.
+\bibitem{omniglot} Lake B M, et al. Omniglot data set. \url{https://github.com/brendenlake/omniglot}. 官方图像与原始挑战协议；访问日期：2026-12-07。
+\bibitem{siamese} Koch G, Zemel R, Salakhutdinov R. Siamese Neural Networks for One-shot Image Recognition. \emph{ICML Deep Learning Workshop}, 2015.
+\bibitem{proto} Snell J, Swersky K, Zemel R S. Prototypical Networks for Few-shot Learning. \emph{Advances in Neural Information Processing Systems}, 2017, 30. arXiv:1703.05175.
+\bibitem{maml} Finn C, Abbeel P, Levine S. Model-Agnostic Meta-Learning for Fast Adaptation of Deep Networks. \emph{Proceedings of ICML}, PMLR, 2017, 70: 1126--1135.
+\bibitem{gn} Wu Y, He K. Group Normalization. \emph{Proceedings of ECCV}, 2018: 3--19.
+\end{thebibliography}
+\subsection*{本地实验记录与完整性索引}
+\begin{para}\raggedright 原始审计：\path{audit/summary.json}及\path{audit/splits_summary.json}；阶段三核心结果：\path{metrics/STAGE03_RESULTS.json}；阶段四/五总表：\path{FINAL_RESULTS.json}；冻结权重：\path{freeze/stage05_manifest.json}；推理原始计时：\path{final/benchmark.json}；图表目录：\path{figures/manifest.json}。以上路径均相对于\path{results/task07_fewshot/}；论文引用解释方法来源，本地记录支撑实验数值，二者不混作证据。\end{para}
+\begin{para}报告目录的\path{numeric_audit.json}保留来源文件SHA-256、原始数值、单位换算、显示舍入及固定错误样本ID；\path{page_review.json}保留逐页结构与渲染核查记录。报告生成前后对来源哈希再次核验，确保排版工作不改变实验结果。\end{para}
+\sheet
+\appendix
+\section{核心代码与中文说明}
+\subsection{字母表级防泄漏划分}
+\begin{para}以下为真实工程逻辑的独立简化示例，不在导入时读取文件或启动训练。先对字母表名去重排序，再以固定种子打乱；同一字母表的全部字符与图像必须跟随该字母表，不得在字符层独立随机拆分。完整的路径与哈希断言位于工程\texttt{splits.py}。\end{para}
+\input{generated/appendix_split.tex}
+\subsection{共享的1-shot/3-shot配对采样}
+\begin{para}输入为按SHA-256分组、组内按路径字典序保留唯一代表的类内索引。每类先无放回抽18张，再切分3张support和15张query；1-shot是同一三张support的首张子集。局部标签由抽中类别的固定顺序映射为0--4，不能把文件路径或字符名拼接为模型输入。\end{para}
+\input{generated/appendix_sampling.tex}
+\sheet
+\subsection{二阶MAML函数式内循环}
+\begin{para}每次调用创建独立参数字典与buffer副本，更新式不做原地赋值，query标签不进入函数。\texttt{create\_graph=True}保留二阶路径；一阶消融仅关闭该图，不整体detach fast参数。训练外循环对各任务query损失除以meta-batch后顺序反向，最后统一Adam更新。\end{para}
+\input{generated/appendix_maml.tex}
+\subsection{原型网络前向与平方距离}
+\begin{para}每类对support特征求均值，query在完整特征空间中分类。这里使用显式广播计算平方欧氏距离，避免距离函数实现是否平方的歧义。余弦版本另在\texttt{protonet\_cosine.py}中实现，固定乘10而不改变原型均值步骤。\end{para}
+\input{generated/appendix_proto.tex}
+\begin{para}\raggedright 附录从\path{src/task07_fewshot/appendix_core.py}直接按函数行号引入。已用\texttt{python -m py\_compile}校验语法；它是教学用核心示例，不替代包含缓存、恢复、日志、GPU占用闸门和冻结检查的完整运行入口。\end{para}
+\end{document}

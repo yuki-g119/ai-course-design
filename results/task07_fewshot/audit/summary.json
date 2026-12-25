@@ -1,0 +1,38 @@
+{
+  "background": {
+    "alphabets": 30,
+    "classes": 964,
+    "images": 19280,
+    "unique_images": 19279,
+    "per_class_histogram": {
+      "20": 964
+    },
+    "unique_under18": [],
+    "modes": {
+      "1": 19280
+    },
+    "resolutions": {
+      "[105, 105]": 19280
+    },
+    "mean_gray": 235.12539030965084,
+    "border_mean_gray": 254.92842138411382
+  },
+  "evaluation": {
+    "alphabets": 20,
+    "classes": 659,
+    "images": 13180,
+    "unique_images": 13180,
+    "per_class_histogram": {
+      "20": 659
+    },
+    "unique_under18": [],
+    "modes": {
+      "1": 13180
+    },
+    "resolutions": {
+      "[105, 105]": 13180
+    },
+    "mean_gray": 233.50758859537746,
+    "border_mean_gray": 254.9183259267288
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "version": "task07_ablation_v1",
+  "algorithm": "protonet",
+  "seed": 2027,
+  "shots": [
+    1,
+    3
+  ],
+  "channels": 32,
+  "precision": "fp32",
+  "amp": false,
+  "tf32": false,
+  "optimizer": "Adam",
+  "lr": 0.001,
+  "meta_batch": 4,
+  "updates": 3000,
+  "validate_every": 250,
+  "val_episodes": 200,
+  "distance": "negative_squared_euclidean",
+  "temperature": 1.0,
+  "gradient_clip_norm": null,
+  "train_episode_seed": 2027,
+  "shot": 3,
+  "data_fingerprints": {
+    "configs\\task07_fewshot\\protocol.yaml": "030bea20f1edba8c4b09bad71027e05bddb3a73d3d85c2e2640dcc7f8a071c4b",
+    "configs\\task07_fewshot\\splits\\meta-train.json": "dcae9610e430e4b31748c0ac409fee0a18caf679f67b3c0d32dade86a7061ae5",
+    "configs\\task07_fewshot\\splits\\meta-val.json": "52a2d83553262ffe99c54e410a85334773e2b60611e0f5e084063e82fc0ff110",
+    "results\\task07_fewshot\\episodes\\meta-val_paired.json": "5370209b1ed4a4d80462c37b87b357d7dcd24bac81639370307b838f0f2ee69e"
+  },
+  "model_source_fingerprints": {
+    "__init__.py": "e4f1693825f8d5a77d84a65705599fb3f67c01d950ea35527ed66e2823fdadad",
+    "encoder.py": "a82bc8bf89dd1c3afeb9a8d98f8f7951e69a5679f34cd693d665d418e4ac5ec4",
+    "maml.py": "b5b38d3180d2f8365d45efeeb01918cfeb2f135c6a5e597ce4fb9970e04a09b9",
+    "protonet.py": "c8a4485c707f11f5b52c926cffa95f21f65ab47733aa93251ff895299a33d0ab",
+    "protonet_cosine.py": "e422c31c8dc7a3d95fa1564f67739595793501cc4d01bb339f4bacb7368cd54a",
+    "siamese.py": "6c383d3cf7920ee7788d028cecfe56900786b6adb360f07f269f996bab5bda60"
+  },
+  "implementation_fingerprints": {
+    "train.py": "4b1c5f505910e4a2a9f42ac7d32390f006a17eb8fd34e65f15583f03e9ce25cd",
+    "cache.py": "540ef6c90b5dfae83b6bf722f24784ededeca538eb70947b0963d4cc74d18fe7"
+  }
+}

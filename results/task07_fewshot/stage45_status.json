@@ -1,0 +1,61 @@
+{
+  "status": "completed",
+  "initial_occupancy": {
+    "other_training_pids": [],
+    "memory_used_mib": 3,
+    "utilization_percent": 0
+  },
+  "completed_additional_runs": [
+    {
+      "name": "fomaml_1shot_seed2026",
+      "best_accuracy": 0.5977333487570285,
+      "best_step": 3000,
+      "wall_seconds": 389.26564750001126,
+      "peak_allocated_mib": 113.05078125,
+      "peak_reserved_mib": 126.0
+    },
+    {
+      "name": "fomaml_3shot_seed2026",
+      "best_accuracy": 0.5259333443641663,
+      "best_step": 750,
+      "wall_seconds": 387.26961999999185,
+      "peak_allocated_mib": 113.08056640625,
+      "peak_reserved_mib": 126.0
+    },
+    {
+      "name": "protonet_cosine_1shot_seed2026",
+      "best_accuracy": 0.9188666883111,
+      "best_step": 1250,
+      "wall_seconds": 150.52877770000487,
+      "peak_allocated_mib": 114.6787109375,
+      "peak_reserved_mib": 126.0
+    },
+    {
+      "name": "protonet_cosine_3shot_seed2026",
+      "best_accuracy": 0.9618000173568726,
+      "best_step": 2500,
+      "wall_seconds": 157.77400180000404,
+      "peak_allocated_mib": 118.53271484375,
+      "peak_reserved_mib": 128.0
+    },
+    {
+      "name": "protonet_repeat_1shot_seed2027",
+      "best_accuracy": 0.9600000163912773,
+      "best_step": 3000,
+      "wall_seconds": 143.3134951999964,
+      "peak_allocated_mib": 114.6787109375,
+      "peak_reserved_mib": 126.0
+    },
+    {
+      "name": "protonet_repeat_3shot_seed2027",
+      "best_accuracy": 0.9820666781067848,
+      "best_step": 2250,
+      "wall_seconds": 144.25923599999805,
+      "peak_allocated_mib": 118.53271484375,
+      "peak_reserved_mib": 128.0
+    }
+  ],
+  "meta_test_started": true,
+  "current_run": "protonet_repeat_3shot_seed2027",
+  "wall_seconds": 1567.0211984999914
+}

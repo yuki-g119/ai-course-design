@@ -1,0 +1,9 @@
+{
+  "preflight_meta_test_class_manifest_read": true,
+  "test_images_read": false,
+  "test_episodes_generated": 0,
+  "test_evaluation_performed": false,
+  "used_for_training_or_hyperparameter_selection": false,
+  "cause": "Reused stage02 test_split_isolation in initial preflight",
+  "correction": "Stage03 now runs tests/test_task07_training.py only; original test record retained"
+}

@@ -1,0 +1,73 @@
+{
+  "meta-train": {
+    "alphabets": [
+      "Alphabet_of_the_Magi",
+      "Anglo-Saxon_Futhorc",
+      "Arcadian",
+      "Asomtavruli_(Georgian)",
+      "Balinese",
+      "Bengali",
+      "Blackfoot_(Canadian_Aboriginal_Syllabics)",
+      "Braille",
+      "Burmese_(Myanmar)",
+      "Early_Aramaic",
+      "Futurama",
+      "Grantha",
+      "Greek",
+      "Gujarati",
+      "Inuktitut_(Canadian_Aboriginal_Syllabics)",
+      "Japanese_(hiragana)",
+      "Japanese_(katakana)",
+      "Latin",
+      "Malay_(Jawi_-_Arabic)",
+      "Mkhedruli_(Georgian)",
+      "N_Ko",
+      "Ojibwe_(Canadian_Aboriginal_Syllabics)",
+      "Sanskrit",
+      "Tagalog"
+    ],
+    "classes": 750,
+    "raw_images": 15000,
+    "unique_images": 14999
+  },
+  "meta-val": {
+    "alphabets": [
+      "Armenian",
+      "Cyrillic",
+      "Hebrew",
+      "Korean",
+      "Syriac_(Estrangelo)",
+      "Tifinagh"
+    ],
+    "classes": 214,
+    "raw_images": 4280,
+    "unique_images": 4280
+  },
+  "meta-test": {
+    "alphabets": [
+      "Angelic",
+      "Atemayar_Qelisayer",
+      "Atlantean",
+      "Aurek-Besh",
+      "Avesta",
+      "Ge_ez",
+      "Glagolitic",
+      "Gurmukhi",
+      "Kannada",
+      "Keble",
+      "Malayalam",
+      "Manipuri",
+      "Mongolian",
+      "Old_Church_Slavonic_(Cyrillic)",
+      "Oriya",
+      "Sylheti",
+      "Syriac_(Serto)",
+      "Tengwar",
+      "Tibetan",
+      "ULOG"
+    ],
+    "classes": 659,
+    "raw_images": 13180,
+    "unique_images": 13180
+  }
+}

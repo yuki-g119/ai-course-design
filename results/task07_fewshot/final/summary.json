@@ -1,0 +1,1001 @@
+{
+  "models": [
+    {
+      "name": "protonet_1shot_seed2026",
+      "family": "protonet",
+      "shot": 1,
+      "seed": 2026,
+      "checkpoint": "runs/task07/protonet_1shot_seed2026/best.pt",
+      "checkpoint_sha256": "cac4b53ea11c611c982be2c6dd0401ae778c861a7f1f366d9efd71a7648b0ac7",
+      "config": {
+        "version": "task07_core_v1",
+        "algorithm": "protonet",
+        "seed": 2026,
+        "shots": [
+          1,
+          3
+        ],
+        "channels": 32,
+        "precision": "fp32",
+        "amp": false,
+        "tf32": false,
+        "optimizer": "Adam",
+        "lr": 0.001,
+        "meta_batch": 4,
+        "updates": 3000,
+        "validate_every": 250,
+        "val_episodes": 200,
+        "distance": "negative_squared_euclidean",
+        "temperature": 1.0,
+        "gradient_clip_norm": null,
+        "train_episode_seed": 2026,
+        "shot": 1,
+        "data_fingerprints": {
+          "configs\\task07_fewshot\\protocol.yaml": "030bea20f1edba8c4b09bad71027e05bddb3a73d3d85c2e2640dcc7f8a071c4b",
+          "configs\\task07_fewshot\\splits\\meta-train.json": "dcae9610e430e4b31748c0ac409fee0a18caf679f67b3c0d32dade86a7061ae5",
+          "configs\\task07_fewshot\\splits\\meta-val.json": "52a2d83553262ffe99c54e410a85334773e2b60611e0f5e084063e82fc0ff110",
+          "results\\task07_fewshot\\episodes\\meta-val_paired.json": "5370209b1ed4a4d80462c37b87b357d7dcd24bac81639370307b838f0f2ee69e"
+        },
+        "model_source_fingerprints": {
+          "__init__.py": "e4f1693825f8d5a77d84a65705599fb3f67c01d950ea35527ed66e2823fdadad",
+          "encoder.py": "a82bc8bf89dd1c3afeb9a8d98f8f7951e69a5679f34cd693d665d418e4ac5ec4",
+          "maml.py": "b5b38d3180d2f8365d45efeeb01918cfeb2f135c6a5e597ce4fb9970e04a09b9",
+          "protonet.py": "c8a4485c707f11f5b52c926cffa95f21f65ab47733aa93251ff895299a33d0ab",
+          "siamese.py": "6c383d3cf7920ee7788d028cecfe56900786b6adb360f07f269f996bab5bda60"
+        },
+        "implementation_fingerprints": {
+          "train.py": "e282d4edfcaded6573c9c9edf12a7e1e4b4a4c8c728b64a0029da461f11e4391",
+          "cache.py": "540ef6c90b5dfae83b6bf722f24784ededeca538eb70947b0963d4cc74d18fe7"
+        }
+      },
+      "best_step": 2750,
+      "meta_val_accuracy": 0.956333349943161,
+      "training_wall_seconds": 130.39721810001356,
+      "peak_allocated_mib": 98.267578125,
+      "peak_reserved_mib": 106.0,
+      "episode_manifest_sha256": "6588c0a700c9a83e90c90c1f2817af011a9c3acf2110f0363cd1942a48aa941a",
+      "freeze_sha256": "8bf848fb72d0e12491b88ff972d2c1a8a09dd2cacbd360d84f0b16b596af7aa0",
+      "mean_accuracy": 0.9505866666666666,
+      "episode_sd": 0.05289032560022347,
+      "bootstrap95": [
+        0.9473599999999999,
+        0.9538666666666665
+      ],
+      "bootstrap_resamples": 10000
+    },
+    {
+      "name": "protonet_3shot_seed2026",
+      "family": "protonet",
+      "shot": 3,
+      "seed": 2026,
+      "checkpoint": "runs/task07/protonet_3shot_seed2026/best.pt",
+      "checkpoint_sha256": "5cbf81faf3a74a1f775081a7e7e41e673231f29e22a816058759538e5afbdb87",
+      "config": {
+        "version": "task07_core_v1",
+        "algorithm": "protonet",
+        "seed": 2026,
+        "shots": [
+          1,
+          3
+        ],
+        "channels": 32,
+        "precision": "fp32",
+        "amp": false,
+        "tf32": false,
+        "optimizer": "Adam",
+        "lr": 0.001,
+        "meta_batch": 4,
+        "updates": 3000,
+        "validate_every": 250,
+        "val_episodes": 200,
+        "distance": "negative_squared_euclidean",
+        "temperature": 1.0,
+        "gradient_clip_norm": null,
+        "train_episode_seed": 2026,
+        "shot": 3,
+        "data_fingerprints": {
+          "configs\\task07_fewshot\\protocol.yaml": "030bea20f1edba8c4b09bad71027e05bddb3a73d3d85c2e2640dcc7f8a071c4b",
+          "configs\\task07_fewshot\\splits\\meta-train.json": "dcae9610e430e4b31748c0ac409fee0a18caf679f67b3c0d32dade86a7061ae5",
+          "configs\\task07_fewshot\\splits\\meta-val.json": "52a2d83553262ffe99c54e410a85334773e2b60611e0f5e084063e82fc0ff110",
+          "results\\task07_fewshot\\episodes\\meta-val_paired.json": "5370209b1ed4a4d80462c37b87b357d7dcd24bac81639370307b838f0f2ee69e"
+        },
+        "model_source_fingerprints": {
+          "__init__.py": "e4f1693825f8d5a77d84a65705599fb3f67c01d950ea35527ed66e2823fdadad",
+          "encoder.py": "a82bc8bf89dd1c3afeb9a8d98f8f7951e69a5679f34cd693d665d418e4ac5ec4",
+          "maml.py": "b5b38d3180d2f8365d45efeeb01918cfeb2f135c6a5e597ce4fb9970e04a09b9",
+          "protonet.py": "c8a4485c707f11f5b52c926cffa95f21f65ab47733aa93251ff895299a33d0ab",
+          "siamese.py": "6c383d3cf7920ee7788d028cecfe56900786b6adb360f07f269f996bab5bda60"
+        },
+        "implementation_fingerprints": {
+          "train.py": "e282d4edfcaded6573c9c9edf12a7e1e4b4a4c8c728b64a0029da461f11e4391",
+          "cache.py": "540ef6c90b5dfae83b6bf722f24784ededeca538eb70947b0963d4cc74d18fe7"
+        }
+      },
+      "best_step": 2250,
+      "meta_val_accuracy": 0.9824000111222267,
+      "training_wall_seconds": 141.07929789999616,
+      "peak_allocated_mib": 102.53955078125,
+      "peak_reserved_mib": 120.0,
+      "episode_manifest_sha256": "6588c0a700c9a83e90c90c1f2817af011a9c3acf2110f0363cd1942a48aa941a",
+      "freeze_sha256": "8bf848fb72d0e12491b88ff972d2c1a8a09dd2cacbd360d84f0b16b596af7aa0",
+      "mean_accuracy": 0.9763733333333332,
+      "episode_sd": 0.030019505022450054,
+      "bootstrap95": [
+        0.9744933333333333,
+        0.9782
+      ],
+      "bootstrap_resamples": 10000
+    },
+    {
+      "name": "siamese_1shot_seed2026",
+      "family": "siamese",
+      "shot": 1,
+      "seed": 2026,
+      "checkpoint": "runs/task07/siamese_1shot_seed2026/best.pt",
+      "checkpoint_sha256": "27c678200a7dc39b01f813451ae70f4d520f9ee8e774f6d2409252aaf8d2d9f8",
+      "config": {
+        "version": "task07_core_v1",
+        "algorithm": "siamese",
+        "seed": 2026,
+        "shots": [
+          1,
+          3
+        ],
+        "channels": 32,
+        "precision": "fp32",
+        "amp": false,
+        "tf32": false,
+        "optimizer": "Adam",
+        "lr": 0.001,
+        "meta_batch": 4,
+        "updates": 3000,
+        "validate_every": 250,
+        "val_episodes": 200,
+        "pair_loss": "BCEWithLogitsLoss",
+        "positive_negative_ratio": [
+          1,
+          1
+        ],
+        "pair_batch_size_1shot": 600,
+        "pair_batch_size_3shot": 1800,
+        "pair_exposures_1shot": 1800000,
+        "pair_exposures_3shot": 5400000,
+        "evaluation_aggregation": "mean_sigmoid_score_per_class",
+        "gradient_clip_norm": null,
+        "train_episode_seed": 2026,
+        "shot": 1,
+        "data_fingerprints": {
+          "configs\\task07_fewshot\\protocol.yaml": "030bea20f1edba8c4b09bad71027e05bddb3a73d3d85c2e2640dcc7f8a071c4b",
+          "configs\\task07_fewshot\\splits\\meta-train.json": "dcae9610e430e4b31748c0ac409fee0a18caf679f67b3c0d32dade86a7061ae5",
+          "configs\\task07_fewshot\\splits\\meta-val.json": "52a2d83553262ffe99c54e410a85334773e2b60611e0f5e084063e82fc0ff110",
+          "results\\task07_fewshot\\episodes\\meta-val_paired.json": "5370209b1ed4a4d80462c37b87b357d7dcd24bac81639370307b838f0f2ee69e"
+        },
+        "model_source_fingerprints": {
+          "__init__.py": "e4f1693825f8d5a77d84a65705599fb3f67c01d950ea35527ed66e2823fdadad",
+          "encoder.py": "a82bc8bf89dd1c3afeb9a8d98f8f7951e69a5679f34cd693d665d418e4ac5ec4",
+          "maml.py": "b5b38d3180d2f8365d45efeeb01918cfeb2f135c6a5e597ce4fb9970e04a09b9",
+          "protonet.py": "c8a4485c707f11f5b52c926cffa95f21f65ab47733aa93251ff895299a33d0ab",
+          "siamese.py": "6c383d3cf7920ee7788d028cecfe56900786b6adb360f07f269f996bab5bda60"
+        },
+        "implementation_fingerprints": {
+          "train.py": "e282d4edfcaded6573c9c9edf12a7e1e4b4a4c8c728b64a0029da461f11e4391",
+          "cache.py": "540ef6c90b5dfae83b6bf722f24784ededeca538eb70947b0963d4cc74d18fe7"
+        }
+      },
+      "best_step": 3000,
+      "meta_val_accuracy": 0.9071333542466163,
+      "training_wall_seconds": 117.38493630000448,
+      "peak_allocated_mib": 114.51904296875,
+      "peak_reserved_mib": 126.0,
+      "episode_manifest_sha256": "6588c0a700c9a83e90c90c1f2817af011a9c3acf2110f0363cd1942a48aa941a",
+      "freeze_sha256": "8bf848fb72d0e12491b88ff972d2c1a8a09dd2cacbd360d84f0b16b596af7aa0",
+      "mean_accuracy": 0.8651066666666666,
+      "episode_sd": 0.09863426047556592,
+      "bootstrap95": [
+        0.85896,
+        0.8712003333333335
+      ],
+      "bootstrap_resamples": 10000
+    },
+    {
+      "name": "siamese_3shot_seed2026",
+      "family": "siamese",
+      "shot": 3,
+      "seed": 2026,
+      "checkpoint": "runs/task07/siamese_3shot_seed2026/best.pt",
+      "checkpoint_sha256": "803a6fe1f4055b92884696f76fe76dbd730cfb6276ad5d1346df2e96f1ab1373",
+      "config": {
+        "version": "task07_core_v1",
+        "algorithm": "siamese",
+        "seed": 2026,
+        "shots": [
+          1,
+          3
+        ],
+        "channels": 32,
+        "precision": "fp32",
+        "amp": false,
+        "tf32": false,
+        "optimizer": "Adam",
+        "lr": 0.001,
+        "meta_batch": 4,
+        "updates": 3000,
+        "validate_every": 250,
+        "val_episodes": 200,
+        "pair_loss": "BCEWithLogitsLoss",
+        "positive_negative_ratio": [
+          1,
+          1
+        ],
+        "pair_batch_size_1shot": 600,
+        "pair_batch_size_3shot": 1800,
+        "pair_exposures_1shot": 1800000,
+        "pair_exposures_3shot": 5400000,
+        "evaluation_aggregation": "mean_sigmoid_score_per_class",
+        "gradient_clip_norm": null,
+        "train_episode_seed": 2026,
+        "shot": 3,
+        "data_fingerprints": {
+          "configs\\task07_fewshot\\protocol.yaml": "030bea20f1edba8c4b09bad71027e05bddb3a73d3d85c2e2640dcc7f8a071c4b",
+          "configs\\task07_fewshot\\splits\\meta-train.json": "dcae9610e430e4b31748c0ac409fee0a18caf679f67b3c0d32dade86a7061ae5",
+          "configs\\task07_fewshot\\splits\\meta-val.json": "52a2d83553262ffe99c54e410a85334773e2b60611e0f5e084063e82fc0ff110",
+          "results\\task07_fewshot\\episodes\\meta-val_paired.json": "5370209b1ed4a4d80462c37b87b357d7dcd24bac81639370307b838f0f2ee69e"
+        },
+        "model_source_fingerprints": {
+          "__init__.py": "e4f1693825f8d5a77d84a65705599fb3f67c01d950ea35527ed66e2823fdadad",
+          "encoder.py": "a82bc8bf89dd1c3afeb9a8d98f8f7951e69a5679f34cd693d665d418e4ac5ec4",
+          "maml.py": "b5b38d3180d2f8365d45efeeb01918cfeb2f135c6a5e597ce4fb9970e04a09b9",
+          "protonet.py": "c8a4485c707f11f5b52c926cffa95f21f65ab47733aa93251ff895299a33d0ab",
+          "siamese.py": "6c383d3cf7920ee7788d028cecfe56900786b6adb360f07f269f996bab5bda60"
+        },
+        "implementation_fingerprints": {
+          "train.py": "e282d4edfcaded6573c9c9edf12a7e1e4b4a4c8c728b64a0029da461f11e4391",
+          "cache.py": "540ef6c90b5dfae83b6bf722f24784ededeca538eb70947b0963d4cc74d18fe7"
+        }
+      },
+      "best_step": 2750,
+      "meta_val_accuracy": 0.940600018799305,
+      "training_wall_seconds": 119.31122220000543,
+      "peak_allocated_mib": 118.40576171875,
+      "peak_reserved_mib": 128.0,
+      "episode_manifest_sha256": "6588c0a700c9a83e90c90c1f2817af011a9c3acf2110f0363cd1942a48aa941a",
+      "freeze_sha256": "8bf848fb72d0e12491b88ff972d2c1a8a09dd2cacbd360d84f0b16b596af7aa0",
+      "mean_accuracy": 0.9233466666666666,
+      "episode_sd": 0.06736900511003693,
+      "bootstrap95": [
+        0.91916,
+        0.9276266666666667
+      ],
+      "bootstrap_resamples": 10000
+    },
+    {
+      "name": "maml_1shot_seed2026",
+      "family": "maml",
+      "shot": 1,
+      "seed": 2026,
+      "checkpoint": "runs/task07/maml_1shot_seed2026/best.pt",
+      "checkpoint_sha256": "c16f2346e20b623fcf38cc6ee47c1b22ebdeb5a3968f3dad0c9e23a852a8d61a",
+      "config": {
+        "version": "task07_core_v1",
+        "algorithm": "maml",
+        "seed": 2026,
+        "shots": [
+          1,
+          3
+        ],
+        "channels": 32,
+        "precision": "fp32",
+        "amp": false,
+        "tf32": false,
+        "optimizer": "Adam",
+        "lr": 0.001,
+        "meta_batch": 4,
+        "updates": 3000,
+        "validate_every": 250,
+        "val_episodes": 200,
+        "inner_steps": 5,
+        "inner_lr": 0.4,
+        "first_order": false,
+        "create_graph": true,
+        "task_accumulation": "sequential",
+        "gradient_clip_norm": 10.0,
+        "train_episode_seed": 2026,
+        "shot": 1,
+        "data_fingerprints": {
+          "configs\\task07_fewshot\\protocol.yaml": "030bea20f1edba8c4b09bad71027e05bddb3a73d3d85c2e2640dcc7f8a071c4b",
+          "configs\\task07_fewshot\\splits\\meta-train.json": "dcae9610e430e4b31748c0ac409fee0a18caf679f67b3c0d32dade86a7061ae5",
+          "configs\\task07_fewshot\\splits\\meta-val.json": "52a2d83553262ffe99c54e410a85334773e2b60611e0f5e084063e82fc0ff110",
+          "results\\task07_fewshot\\episodes\\meta-val_paired.json": "5370209b1ed4a4d80462c37b87b357d7dcd24bac81639370307b838f0f2ee69e"
+        },
+        "model_source_fingerprints": {
+          "__init__.py": "e4f1693825f8d5a77d84a65705599fb3f67c01d950ea35527ed66e2823fdadad",
+          "encoder.py": "a82bc8bf89dd1c3afeb9a8d98f8f7951e69a5679f34cd693d665d418e4ac5ec4",
+          "maml.py": "b5b38d3180d2f8365d45efeeb01918cfeb2f135c6a5e597ce4fb9970e04a09b9",
+          "protonet.py": "c8a4485c707f11f5b52c926cffa95f21f65ab47733aa93251ff895299a33d0ab",
+          "siamese.py": "6c383d3cf7920ee7788d028cecfe56900786b6adb360f07f269f996bab5bda60"
+        },
+        "implementation_fingerprints": {
+          "train.py": "e282d4edfcaded6573c9c9edf12a7e1e4b4a4c8c728b64a0029da461f11e4391",
+          "cache.py": "540ef6c90b5dfae83b6bf722f24784ededeca538eb70947b0963d4cc74d18fe7"
+        }
+      },
+      "best_step": 3000,
+      "meta_val_accuracy": 0.9150000235438347,
+      "training_wall_seconds": 1271.8567399000021,
+      "peak_allocated_mib": 128.52197265625,
+      "peak_reserved_mib": 142.0,
+      "episode_manifest_sha256": "6588c0a700c9a83e90c90c1f2817af011a9c3acf2110f0363cd1942a48aa941a",
+      "freeze_sha256": "8bf848fb72d0e12491b88ff972d2c1a8a09dd2cacbd360d84f0b16b596af7aa0",
+      "mean_accuracy": 0.8927466666666667,
+      "episode_sd": 0.08298090468085272,
+      "bootstrap95": [
+        0.8874663333333332,
+        0.8979733333333334
+      ],
+      "bootstrap_resamples": 10000
+    },
+    {
+      "name": "maml_3shot_seed2026",
+      "family": "maml",
+      "shot": 3,
+      "seed": 2026,
+      "checkpoint": "runs/task07/maml_3shot_seed2026/best.pt",
+      "checkpoint_sha256": "4048c3c564009f8d9429a8764de695e452c82cd71f8b45192b95b3b2bbf811cb",
+      "config": {
+        "version": "task07_core_v1",
+        "algorithm": "maml",
+        "seed": 2026,
+        "shots": [
+          1,
+          3
+        ],
+        "channels": 32,
+        "precision": "fp32",
+        "amp": false,
+        "tf32": false,
+        "optimizer": "Adam",
+        "lr": 0.001,
+        "meta_batch": 4,
+        "updates": 3000,
+        "validate_every": 250,
+        "val_episodes": 200,
+        "inner_steps": 5,
+        "inner_lr": 0.4,
+        "first_order": false,
+        "create_graph": true,
+        "task_accumulation": "sequential",
+        "gradient_clip_norm": 10.0,
+        "train_episode_seed": 2026,
+        "shot": 3,
+        "data_fingerprints": {
+          "configs\\task07_fewshot\\protocol.yaml": "030bea20f1edba8c4b09bad71027e05bddb3a73d3d85c2e2640dcc7f8a071c4b",
+          "configs\\task07_fewshot\\splits\\meta-train.json": "dcae9610e430e4b31748c0ac409fee0a18caf679f67b3c0d32dade86a7061ae5",
+          "configs\\task07_fewshot\\splits\\meta-val.json": "52a2d83553262ffe99c54e410a85334773e2b60611e0f5e084063e82fc0ff110",
+          "results\\task07_fewshot\\episodes\\meta-val_paired.json": "5370209b1ed4a4d80462c37b87b357d7dcd24bac81639370307b838f0f2ee69e"
+        },
+        "model_source_fingerprints": {
+          "__init__.py": "e4f1693825f8d5a77d84a65705599fb3f67c01d950ea35527ed66e2823fdadad",
+          "encoder.py": "a82bc8bf89dd1c3afeb9a8d98f8f7951e69a5679f34cd693d665d418e4ac5ec4",
+          "maml.py": "b5b38d3180d2f8365d45efeeb01918cfeb2f135c6a5e597ce4fb9970e04a09b9",
+          "protonet.py": "c8a4485c707f11f5b52c926cffa95f21f65ab47733aa93251ff895299a33d0ab",
+          "siamese.py": "6c383d3cf7920ee7788d028cecfe56900786b6adb360f07f269f996bab5bda60"
+        },
+        "implementation_fingerprints": {
+          "train.py": "e282d4edfcaded6573c9c9edf12a7e1e4b4a4c8c728b64a0029da461f11e4391",
+          "cache.py": "540ef6c90b5dfae83b6bf722f24784ededeca538eb70947b0963d4cc74d18fe7"
+        }
+      },
+      "best_step": 2750,
+      "meta_val_accuracy": 0.9440000188350678,
+      "training_wall_seconds": 1134.2143436999904,
+      "peak_allocated_mib": 160.3056640625,
+      "peak_reserved_mib": 176.0,
+      "episode_manifest_sha256": "6588c0a700c9a83e90c90c1f2817af011a9c3acf2110f0363cd1942a48aa941a",
+      "freeze_sha256": "8bf848fb72d0e12491b88ff972d2c1a8a09dd2cacbd360d84f0b16b596af7aa0",
+      "mean_accuracy": 0.9406533333333332,
+      "episode_sd": 0.06105526468164187,
+      "bootstrap95": [
+        0.9368533333333332,
+        0.9444000000000001
+      ],
+      "bootstrap_resamples": 10000
+    },
+    {
+      "name": "fomaml_1shot_seed2026",
+      "family": "fomaml",
+      "shot": 1,
+      "seed": 2026,
+      "checkpoint": "runs/task07/fomaml_1shot_seed2026/best.pt",
+      "checkpoint_sha256": "6c8890320aebbe0d7ed7d62b5f42ed7dca1bff6a058f41cc0779191c6f124f71",
+      "config": {
+        "version": "task07_ablation_v1",
+        "algorithm": "maml",
+        "seed": 2026,
+        "shots": [
+          1,
+          3
+        ],
+        "channels": 32,
+        "precision": "fp32",
+        "amp": false,
+        "tf32": false,
+        "optimizer": "Adam",
+        "lr": 0.001,
+        "meta_batch": 4,
+        "updates": 3000,
+        "validate_every": 250,
+        "val_episodes": 200,
+        "inner_steps": 5,
+        "inner_lr": 0.4,
+        "first_order": true,
+        "create_graph": false,
+        "task_accumulation": "sequential",
+        "gradient_clip_norm": 10.0,
+        "train_episode_seed": 2026,
+        "shot": 1,
+        "data_fingerprints": {
+          "configs\\task07_fewshot\\protocol.yaml": "030bea20f1edba8c4b09bad71027e05bddb3a73d3d85c2e2640dcc7f8a071c4b",
+          "configs\\task07_fewshot\\splits\\meta-train.json": "dcae9610e430e4b31748c0ac409fee0a18caf679f67b3c0d32dade86a7061ae5",
+          "configs\\task07_fewshot\\splits\\meta-val.json": "52a2d83553262ffe99c54e410a85334773e2b60611e0f5e084063e82fc0ff110",
+          "results\\task07_fewshot\\episodes\\meta-val_paired.json": "5370209b1ed4a4d80462c37b87b357d7dcd24bac81639370307b838f0f2ee69e"
+        },
+        "model_source_fingerprints": {
+          "__init__.py": "e4f1693825f8d5a77d84a65705599fb3f67c01d950ea35527ed66e2823fdadad",
+          "encoder.py": "a82bc8bf89dd1c3afeb9a8d98f8f7951e69a5679f34cd693d665d418e4ac5ec4",
+          "maml.py": "b5b38d3180d2f8365d45efeeb01918cfeb2f135c6a5e597ce4fb9970e04a09b9",
+          "protonet.py": "c8a4485c707f11f5b52c926cffa95f21f65ab47733aa93251ff895299a33d0ab",
+          "protonet_cosine.py": "e422c31c8dc7a3d95fa1564f67739595793501cc4d01bb339f4bacb7368cd54a",
+          "siamese.py": "6c383d3cf7920ee7788d028cecfe56900786b6adb360f07f269f996bab5bda60"
+        },
+        "implementation_fingerprints": {
+          "train.py": "4b1c5f505910e4a2a9f42ac7d32390f006a17eb8fd34e65f15583f03e9ce25cd",
+          "cache.py": "540ef6c90b5dfae83b6bf722f24784ededeca538eb70947b0963d4cc74d18fe7"
+        }
+      },
+      "best_step": 3000,
+      "meta_val_accuracy": 0.5977333487570285,
+      "training_wall_seconds": 389.26564750001126,
+      "peak_allocated_mib": 113.05078125,
+      "peak_reserved_mib": 126.0,
+      "episode_manifest_sha256": "6588c0a700c9a83e90c90c1f2817af011a9c3acf2110f0363cd1942a48aa941a",
+      "freeze_sha256": "8bf848fb72d0e12491b88ff972d2c1a8a09dd2cacbd360d84f0b16b596af7aa0",
+      "mean_accuracy": 0.5648933333333335,
+      "episode_sd": 0.13719487336530534,
+      "bootstrap95": [
+        0.5563866666666667,
+        0.57356
+      ],
+      "bootstrap_resamples": 10000
+    },
+    {
+      "name": "fomaml_3shot_seed2026",
+      "family": "fomaml",
+      "shot": 3,
+      "seed": 2026,
+      "checkpoint": "runs/task07/fomaml_3shot_seed2026/best.pt",
+      "checkpoint_sha256": "3b07b767852b68025980c00bc48ab3d9cbad240e0ab8d71b49607409ec3169e6",
+      "config": {
+        "version": "task07_ablation_v1",
+        "algorithm": "maml",
+        "seed": 2026,
+        "shots": [
+          1,
+          3
+        ],
+        "channels": 32,
+        "precision": "fp32",
+        "amp": false,
+        "tf32": false,
+        "optimizer": "Adam",
+        "lr": 0.001,
+        "meta_batch": 4,
+        "updates": 3000,
+        "validate_every": 250,
+        "val_episodes": 200,
+        "inner_steps": 5,
+        "inner_lr": 0.4,
+        "first_order": true,
+        "create_graph": false,
+        "task_accumulation": "sequential",
+        "gradient_clip_norm": 10.0,
+        "train_episode_seed": 2026,
+        "shot": 3,
+        "data_fingerprints": {
+          "configs\\task07_fewshot\\protocol.yaml": "030bea20f1edba8c4b09bad71027e05bddb3a73d3d85c2e2640dcc7f8a071c4b",
+          "configs\\task07_fewshot\\splits\\meta-train.json": "dcae9610e430e4b31748c0ac409fee0a18caf679f67b3c0d32dade86a7061ae5",
+          "configs\\task07_fewshot\\splits\\meta-val.json": "52a2d83553262ffe99c54e410a85334773e2b60611e0f5e084063e82fc0ff110",
+          "results\\task07_fewshot\\episodes\\meta-val_paired.json": "5370209b1ed4a4d80462c37b87b357d7dcd24bac81639370307b838f0f2ee69e"
+        },
+        "model_source_fingerprints": {
+          "__init__.py": "e4f1693825f8d5a77d84a65705599fb3f67c01d950ea35527ed66e2823fdadad",
+          "encoder.py": "a82bc8bf89dd1c3afeb9a8d98f8f7951e69a5679f34cd693d665d418e4ac5ec4",
+          "maml.py": "b5b38d3180d2f8365d45efeeb01918cfeb2f135c6a5e597ce4fb9970e04a09b9",
+          "protonet.py": "c8a4485c707f11f5b52c926cffa95f21f65ab47733aa93251ff895299a33d0ab",
+          "protonet_cosine.py": "e422c31c8dc7a3d95fa1564f67739595793501cc4d01bb339f4bacb7368cd54a",
+          "siamese.py": "6c383d3cf7920ee7788d028cecfe56900786b6adb360f07f269f996bab5bda60"
+        },
+        "implementation_fingerprints": {
+          "train.py": "4b1c5f505910e4a2a9f42ac7d32390f006a17eb8fd34e65f15583f03e9ce25cd",
+          "cache.py": "540ef6c90b5dfae83b6bf722f24784ededeca538eb70947b0963d4cc74d18fe7"
+        }
+      },
+      "best_step": 750,
+      "meta_val_accuracy": 0.5259333443641663,
+      "training_wall_seconds": 387.26961999999185,
+      "peak_allocated_mib": 113.08056640625,
+      "peak_reserved_mib": 126.0,
+      "episode_manifest_sha256": "6588c0a700c9a83e90c90c1f2817af011a9c3acf2110f0363cd1942a48aa941a",
+      "freeze_sha256": "8bf848fb72d0e12491b88ff972d2c1a8a09dd2cacbd360d84f0b16b596af7aa0",
+      "mean_accuracy": 0.5038933333333333,
+      "episode_sd": 0.13789251317469733,
+      "bootstrap95": [
+        0.49532000000000004,
+        0.5124133333333333
+      ],
+      "bootstrap_resamples": 10000
+    },
+    {
+      "name": "protonet_cosine_1shot_seed2026",
+      "family": "protonet_cosine",
+      "shot": 1,
+      "seed": 2026,
+      "checkpoint": "runs/task07/protonet_cosine_1shot_seed2026/best.pt",
+      "checkpoint_sha256": "bff631725a9ccc842afe1bc97acfef1917458fd20b7ddbad80d5ab0092098664",
+      "config": {
+        "version": "task07_ablation_v1",
+        "algorithm": "protonet",
+        "seed": 2026,
+        "shots": [
+          1,
+          3
+        ],
+        "channels": 32,
+        "precision": "fp32",
+        "amp": false,
+        "tf32": false,
+        "optimizer": "Adam",
+        "lr": 0.001,
+        "meta_batch": 4,
+        "updates": 3000,
+        "validate_every": 250,
+        "val_episodes": 200,
+        "distance": "cosine",
+        "temperature": 1.0,
+        "gradient_clip_norm": null,
+        "train_episode_seed": 2026,
+        "logit_scale": 10.0,
+        "shot": 1,
+        "data_fingerprints": {
+          "configs\\task07_fewshot\\protocol.yaml": "030bea20f1edba8c4b09bad71027e05bddb3a73d3d85c2e2640dcc7f8a071c4b",
+          "configs\\task07_fewshot\\splits\\meta-train.json": "dcae9610e430e4b31748c0ac409fee0a18caf679f67b3c0d32dade86a7061ae5",
+          "configs\\task07_fewshot\\splits\\meta-val.json": "52a2d83553262ffe99c54e410a85334773e2b60611e0f5e084063e82fc0ff110",
+          "results\\task07_fewshot\\episodes\\meta-val_paired.json": "5370209b1ed4a4d80462c37b87b357d7dcd24bac81639370307b838f0f2ee69e"
+        },
+        "model_source_fingerprints": {
+          "__init__.py": "e4f1693825f8d5a77d84a65705599fb3f67c01d950ea35527ed66e2823fdadad",
+          "encoder.py": "a82bc8bf89dd1c3afeb9a8d98f8f7951e69a5679f34cd693d665d418e4ac5ec4",
+          "maml.py": "b5b38d3180d2f8365d45efeeb01918cfeb2f135c6a5e597ce4fb9970e04a09b9",
+          "protonet.py": "c8a4485c707f11f5b52c926cffa95f21f65ab47733aa93251ff895299a33d0ab",
+          "protonet_cosine.py": "e422c31c8dc7a3d95fa1564f67739595793501cc4d01bb339f4bacb7368cd54a",
+          "siamese.py": "6c383d3cf7920ee7788d028cecfe56900786b6adb360f07f269f996bab5bda60"
+        },
+        "implementation_fingerprints": {
+          "train.py": "4b1c5f505910e4a2a9f42ac7d32390f006a17eb8fd34e65f15583f03e9ce25cd",
+          "cache.py": "540ef6c90b5dfae83b6bf722f24784ededeca538eb70947b0963d4cc74d18fe7"
+        }
+      },
+      "best_step": 1250,
+      "meta_val_accuracy": 0.9188666883111,
+      "training_wall_seconds": 150.52877770000487,
+      "peak_allocated_mib": 114.6787109375,
+      "peak_reserved_mib": 126.0,
+      "episode_manifest_sha256": "6588c0a700c9a83e90c90c1f2817af011a9c3acf2110f0363cd1942a48aa941a",
+      "freeze_sha256": "8bf848fb72d0e12491b88ff972d2c1a8a09dd2cacbd360d84f0b16b596af7aa0",
+      "mean_accuracy": 0.8896933333333332,
+      "episode_sd": 0.0812935909947747,
+      "bootstrap95": [
+        0.8846799999999999,
+        0.8947200000000001
+      ],
+      "bootstrap_resamples": 10000
+    },
+    {
+      "name": "protonet_cosine_3shot_seed2026",
+      "family": "protonet_cosine",
+      "shot": 3,
+      "seed": 2026,
+      "checkpoint": "runs/task07/protonet_cosine_3shot_seed2026/best.pt",
+      "checkpoint_sha256": "39d394b06f65dba32f3f379b7487229c675a53a856bd898c541227af33edb1bb",
+      "config": {
+        "version": "task07_ablation_v1",
+        "algorithm": "protonet",
+        "seed": 2026,
+        "shots": [
+          1,
+          3
+        ],
+        "channels": 32,
+        "precision": "fp32",
+        "amp": false,
+        "tf32": false,
+        "optimizer": "Adam",
+        "lr": 0.001,
+        "meta_batch": 4,
+        "updates": 3000,
+        "validate_every": 250,
+        "val_episodes": 200,
+        "distance": "cosine",
+        "temperature": 1.0,
+        "gradient_clip_norm": null,
+        "train_episode_seed": 2026,
+        "logit_scale": 10.0,
+        "shot": 3,
+        "data_fingerprints": {
+          "configs\\task07_fewshot\\protocol.yaml": "030bea20f1edba8c4b09bad71027e05bddb3a73d3d85c2e2640dcc7f8a071c4b",
+          "configs\\task07_fewshot\\splits\\meta-train.json": "dcae9610e430e4b31748c0ac409fee0a18caf679f67b3c0d32dade86a7061ae5",
+          "configs\\task07_fewshot\\splits\\meta-val.json": "52a2d83553262ffe99c54e410a85334773e2b60611e0f5e084063e82fc0ff110",
+          "results\\task07_fewshot\\episodes\\meta-val_paired.json": "5370209b1ed4a4d80462c37b87b357d7dcd24bac81639370307b838f0f2ee69e"
+        },
+        "model_source_fingerprints": {
+          "__init__.py": "e4f1693825f8d5a77d84a65705599fb3f67c01d950ea35527ed66e2823fdadad",
+          "encoder.py": "a82bc8bf89dd1c3afeb9a8d98f8f7951e69a5679f34cd693d665d418e4ac5ec4",
+          "maml.py": "b5b38d3180d2f8365d45efeeb01918cfeb2f135c6a5e597ce4fb9970e04a09b9",
+          "protonet.py": "c8a4485c707f11f5b52c926cffa95f21f65ab47733aa93251ff895299a33d0ab",
+          "protonet_cosine.py": "e422c31c8dc7a3d95fa1564f67739595793501cc4d01bb339f4bacb7368cd54a",
+          "siamese.py": "6c383d3cf7920ee7788d028cecfe56900786b6adb360f07f269f996bab5bda60"
+        },
+        "implementation_fingerprints": {
+          "train.py": "4b1c5f505910e4a2a9f42ac7d32390f006a17eb8fd34e65f15583f03e9ce25cd",
+          "cache.py": "540ef6c90b5dfae83b6bf722f24784ededeca538eb70947b0963d4cc74d18fe7"
+        }
+      },
+      "best_step": 2500,
+      "meta_val_accuracy": 0.9618000173568726,
+      "training_wall_seconds": 157.77400180000404,
+      "peak_allocated_mib": 118.53271484375,
+      "peak_reserved_mib": 128.0,
+      "episode_manifest_sha256": "6588c0a700c9a83e90c90c1f2817af011a9c3acf2110f0363cd1942a48aa941a",
+      "freeze_sha256": "8bf848fb72d0e12491b88ff972d2c1a8a09dd2cacbd360d84f0b16b596af7aa0",
+      "mean_accuracy": 0.9490933333333332,
+      "episode_sd": 0.044741501760195035,
+      "bootstrap95": [
+        0.9463329999999999,
+        0.9518533333333332
+      ],
+      "bootstrap_resamples": 10000
+    },
+    {
+      "name": "protonet_repeat_1shot_seed2027",
+      "family": "protonet_repeat",
+      "shot": 1,
+      "seed": 2027,
+      "checkpoint": "runs/task07/protonet_repeat_1shot_seed2027/best.pt",
+      "checkpoint_sha256": "b0b1d26083e73f3f733ce64ab4e7406bc22b93751506417c2916ae297b865003",
+      "config": {
+        "version": "task07_ablation_v1",
+        "algorithm": "protonet",
+        "seed": 2027,
+        "shots": [
+          1,
+          3
+        ],
+        "channels": 32,
+        "precision": "fp32",
+        "amp": false,
+        "tf32": false,
+        "optimizer": "Adam",
+        "lr": 0.001,
+        "meta_batch": 4,
+        "updates": 3000,
+        "validate_every": 250,
+        "val_episodes": 200,
+        "distance": "negative_squared_euclidean",
+        "temperature": 1.0,
+        "gradient_clip_norm": null,
+        "train_episode_seed": 2027,
+        "shot": 1,
+        "data_fingerprints": {
+          "configs\\task07_fewshot\\protocol.yaml": "030bea20f1edba8c4b09bad71027e05bddb3a73d3d85c2e2640dcc7f8a071c4b",
+          "configs\\task07_fewshot\\splits\\meta-train.json": "dcae9610e430e4b31748c0ac409fee0a18caf679f67b3c0d32dade86a7061ae5",
+          "configs\\task07_fewshot\\splits\\meta-val.json": "52a2d83553262ffe99c54e410a85334773e2b60611e0f5e084063e82fc0ff110",
+          "results\\task07_fewshot\\episodes\\meta-val_paired.json": "5370209b1ed4a4d80462c37b87b357d7dcd24bac81639370307b838f0f2ee69e"
+        },
+        "model_source_fingerprints": {
+          "__init__.py": "e4f1693825f8d5a77d84a65705599fb3f67c01d950ea35527ed66e2823fdadad",
+          "encoder.py": "a82bc8bf89dd1c3afeb9a8d98f8f7951e69a5679f34cd693d665d418e4ac5ec4",
+          "maml.py": "b5b38d3180d2f8365d45efeeb01918cfeb2f135c6a5e597ce4fb9970e04a09b9",
+          "protonet.py": "c8a4485c707f11f5b52c926cffa95f21f65ab47733aa93251ff895299a33d0ab",
+          "protonet_cosine.py": "e422c31c8dc7a3d95fa1564f67739595793501cc4d01bb339f4bacb7368cd54a",
+          "siamese.py": "6c383d3cf7920ee7788d028cecfe56900786b6adb360f07f269f996bab5bda60"
+        },
+        "implementation_fingerprints": {
+          "train.py": "4b1c5f505910e4a2a9f42ac7d32390f006a17eb8fd34e65f15583f03e9ce25cd",
+          "cache.py": "540ef6c90b5dfae83b6bf722f24784ededeca538eb70947b0963d4cc74d18fe7"
+        }
+      },
+      "best_step": 3000,
+      "meta_val_accuracy": 0.9600000163912773,
+      "training_wall_seconds": 143.3134951999964,
+      "peak_allocated_mib": 114.6787109375,
+      "peak_reserved_mib": 126.0,
+      "episode_manifest_sha256": "6588c0a700c9a83e90c90c1f2817af011a9c3acf2110f0363cd1942a48aa941a",
+      "freeze_sha256": "8bf848fb72d0e12491b88ff972d2c1a8a09dd2cacbd360d84f0b16b596af7aa0",
+      "mean_accuracy": 0.9486666666666667,
+      "episode_sd": 0.05534012283924322,
+      "bootstrap95": [
+        0.9452263333333332,
+        0.9521199999999999
+      ],
+      "bootstrap_resamples": 10000
+    },
+    {
+      "name": "protonet_repeat_3shot_seed2027",
+      "family": "protonet_repeat",
+      "shot": 3,
+      "seed": 2027,
+      "checkpoint": "runs/task07/protonet_repeat_3shot_seed2027/best.pt",
+      "checkpoint_sha256": "b73ef543a691577507dc1ae9bff326d381f20ca0440d564a31c912e03db4b3ee",
+      "config": {
+        "version": "task07_ablation_v1",
+        "algorithm": "protonet",
+        "seed": 2027,
+        "shots": [
+          1,
+          3
+        ],
+        "channels": 32,
+        "precision": "fp32",
+        "amp": false,
+        "tf32": false,
+        "optimizer": "Adam",
+        "lr": 0.001,
+        "meta_batch": 4,
+        "updates": 3000,
+        "validate_every": 250,
+        "val_episodes": 200,
+        "distance": "negative_squared_euclidean",
+        "temperature": 1.0,
+        "gradient_clip_norm": null,
+        "train_episode_seed": 2027,
+        "shot": 3,
+        "data_fingerprints": {
+          "configs\\task07_fewshot\\protocol.yaml": "030bea20f1edba8c4b09bad71027e05bddb3a73d3d85c2e2640dcc7f8a071c4b",
+          "configs\\task07_fewshot\\splits\\meta-train.json": "dcae9610e430e4b31748c0ac409fee0a18caf679f67b3c0d32dade86a7061ae5",
+          "configs\\task07_fewshot\\splits\\meta-val.json": "52a2d83553262ffe99c54e410a85334773e2b60611e0f5e084063e82fc0ff110",
+          "results\\task07_fewshot\\episodes\\meta-val_paired.json": "5370209b1ed4a4d80462c37b87b357d7dcd24bac81639370307b838f0f2ee69e"
+        },
+        "model_source_fingerprints": {
+          "__init__.py": "e4f1693825f8d5a77d84a65705599fb3f67c01d950ea35527ed66e2823fdadad",
+          "encoder.py": "a82bc8bf89dd1c3afeb9a8d98f8f7951e69a5679f34cd693d665d418e4ac5ec4",
+          "maml.py": "b5b38d3180d2f8365d45efeeb01918cfeb2f135c6a5e597ce4fb9970e04a09b9",
+          "protonet.py": "c8a4485c707f11f5b52c926cffa95f21f65ab47733aa93251ff895299a33d0ab",
+          "protonet_cosine.py": "e422c31c8dc7a3d95fa1564f67739595793501cc4d01bb339f4bacb7368cd54a",
+          "siamese.py": "6c383d3cf7920ee7788d028cecfe56900786b6adb360f07f269f996bab5bda60"
+        },
+        "implementation_fingerprints": {
+          "train.py": "4b1c5f505910e4a2a9f42ac7d32390f006a17eb8fd34e65f15583f03e9ce25cd",
+          "cache.py": "540ef6c90b5dfae83b6bf722f24784ededeca538eb70947b0963d4cc74d18fe7"
+        }
+      },
+      "best_step": 2250,
+      "meta_val_accuracy": 0.9820666781067848,
+      "training_wall_seconds": 144.25923599999805,
+      "peak_allocated_mib": 118.53271484375,
+      "peak_reserved_mib": 128.0,
+      "episode_manifest_sha256": "6588c0a700c9a83e90c90c1f2817af011a9c3acf2110f0363cd1942a48aa941a",
+      "freeze_sha256": "8bf848fb72d0e12491b88ff972d2c1a8a09dd2cacbd360d84f0b16b596af7aa0",
+      "mean_accuracy": 0.97796,
+      "episode_sd": 0.028350542576386202,
+      "bootstrap95": [
+        0.9761733333333333,
+        0.9796933333333333
+      ],
+      "bootstrap_resamples": 10000
+    }
+  ],
+  "paired_comparisons": [
+    {
+      "a": "protonet_3shot_seed2026",
+      "b": "protonet_1shot_seed2026",
+      "kind": "3shot_minus_1shot",
+      "mean_difference": 0.02578666666666667,
+      "bootstrap95": [
+        0.022933333333333337,
+        0.0286
+      ],
+      "bootstrap_resamples": 10000
+    },
+    {
+      "a": "siamese_3shot_seed2026",
+      "b": "siamese_1shot_seed2026",
+      "kind": "3shot_minus_1shot",
+      "mean_difference": 0.05824,
+      "bootstrap95": [
+        0.05342666666666668,
+        0.06312033333333333
+      ],
+      "bootstrap_resamples": 10000
+    },
+    {
+      "a": "maml_3shot_seed2026",
+      "b": "maml_1shot_seed2026",
+      "kind": "3shot_minus_1shot",
+      "mean_difference": 0.047906666666666674,
+      "bootstrap95": [
+        0.04321333333333334,
+        0.05261366666666667
+      ],
+      "bootstrap_resamples": 10000
+    },
+    {
+      "a": "fomaml_3shot_seed2026",
+      "b": "fomaml_1shot_seed2026",
+      "kind": "3shot_minus_1shot",
+      "mean_difference": -0.061,
+      "bootstrap95": [
+        -0.07193333333333334,
+        -0.049986333333333334
+      ],
+      "bootstrap_resamples": 10000
+    },
+    {
+      "a": "protonet_cosine_3shot_seed2026",
+      "b": "protonet_cosine_1shot_seed2026",
+      "kind": "3shot_minus_1shot",
+      "mean_difference": 0.05940000000000001,
+      "bootstrap95": [
+        0.05481333333333333,
+        0.06400033333333333
+      ],
+      "bootstrap_resamples": 10000
+    },
+    {
+      "a": "protonet_repeat_3shot_seed2027",
+      "b": "protonet_repeat_1shot_seed2027",
+      "kind": "3shot_minus_1shot",
+      "mean_difference": 0.029293333333333338,
+      "bootstrap95": [
+        0.026320000000000007,
+        0.03230666666666667
+      ],
+      "bootstrap_resamples": 10000
+    },
+    {
+      "a": "protonet_1shot_seed2026",
+      "b": "siamese_1shot_seed2026",
+      "kind": "core_algorithm_difference",
+      "mean_difference": 0.08548,
+      "bootstrap95": [
+        0.08045333333333335,
+        0.09048033333333334
+      ],
+      "bootstrap_resamples": 10000
+    },
+    {
+      "a": "protonet_1shot_seed2026",
+      "b": "maml_1shot_seed2026",
+      "kind": "core_algorithm_difference",
+      "mean_difference": 0.05784,
+      "bootstrap95": [
+        0.05365333333333334,
+        0.06210666666666667
+      ],
+      "bootstrap_resamples": 10000
+    },
+    {
+      "a": "siamese_1shot_seed2026",
+      "b": "maml_1shot_seed2026",
+      "kind": "core_algorithm_difference",
+      "mean_difference": -0.027640000000000005,
+      "bootstrap95": [
+        -0.033427000000000005,
+        -0.021826666666666668
+      ],
+      "bootstrap_resamples": 10000
+    },
+    {
+      "a": "fomaml_1shot_seed2026",
+      "b": "maml_1shot_seed2026",
+      "kind": "ablation_or_seed_difference",
+      "mean_difference": -0.32785333333333333,
+      "bootstrap95": [
+        -0.3363603333333333,
+        -0.31916
+      ],
+      "bootstrap_resamples": 10000
+    },
+    {
+      "a": "protonet_cosine_1shot_seed2026",
+      "b": "protonet_1shot_seed2026",
+      "kind": "ablation_or_seed_difference",
+      "mean_difference": -0.06089333333333335,
+      "bootstrap95": [
+        -0.06484000000000001,
+        -0.05690633333333334
+      ],
+      "bootstrap_resamples": 10000
+    },
+    {
+      "a": "protonet_repeat_1shot_seed2027",
+      "b": "protonet_1shot_seed2026",
+      "kind": "ablation_or_seed_difference",
+      "mean_difference": -0.0019200000000000013,
+      "bootstrap95": [
+        -0.0045733333333333355,
+        0.0006533333333333294
+      ],
+      "bootstrap_resamples": 10000
+    },
+    {
+      "a": "protonet_3shot_seed2026",
+      "b": "siamese_3shot_seed2026",
+      "kind": "core_algorithm_difference",
+      "mean_difference": 0.05302666666666667,
+      "bootstrap95": [
+        0.04948000000000001,
+        0.05653333333333334
+      ],
+      "bootstrap_resamples": 10000
+    },
+    {
+      "a": "protonet_3shot_seed2026",
+      "b": "maml_3shot_seed2026",
+      "kind": "core_algorithm_difference",
+      "mean_difference": 0.03572000000000001,
+      "bootstrap95": [
+        0.03250666666666668,
+        0.03901333333333334
+      ],
+      "bootstrap_resamples": 10000
+    },
+    {
+      "a": "siamese_3shot_seed2026",
+      "b": "maml_3shot_seed2026",
+      "kind": "core_algorithm_difference",
+      "mean_difference": -0.017306666666666668,
+      "bootstrap95": [
+        -0.02138666666666666,
+        -0.013093333333333334
+      ],
+      "bootstrap_resamples": 10000
+    },
+    {
+      "a": "fomaml_3shot_seed2026",
+      "b": "maml_3shot_seed2026",
+      "kind": "ablation_or_seed_difference",
+      "mean_difference": -0.43676,
+      "bootstrap95": [
+        -0.4454666666666666,
+        -0.4279066666666667
+      ],
+      "bootstrap_resamples": 10000
+    },
+    {
+      "a": "protonet_cosine_3shot_seed2026",
+      "b": "protonet_3shot_seed2026",
+      "kind": "ablation_or_seed_difference",
+      "mean_difference": -0.02728000000000001,
+      "bootstrap95": [
+        -0.029600000000000005,
+        -0.02497333333333334
+      ],
+      "bootstrap_resamples": 10000
+    },
+    {
+      "a": "protonet_repeat_3shot_seed2027",
+      "b": "protonet_3shot_seed2026",
+      "kind": "ablation_or_seed_difference",
+      "mean_difference": 0.001586666666666666,
+      "bootstrap95": [
+        0.00033333333333333316,
+        0.002919999999999999
+      ],
+      "bootstrap_resamples": 10000
+    }
+  ],
+  "limitations": [
+    "同一图像可跨 episode 复用；episode CI 不等于训练种子不确定性",
+    "多项配对 CI 未做多重比较校正；仅作预先指定的探索性比较",
+    "只有 ProtoNet 有两个训练种子，不足以稳定估计跨种子分布"
+  ]
+}

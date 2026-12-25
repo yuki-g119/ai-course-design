@@ -1,0 +1,66 @@
+Omniglot 小样本学习正式报告交付说明
+
+最终报告：main.pdf（21页），main.tex（主源码），template.tex（正文模板）。
+署名：2452983 谷俐。
+
+数值来源与显示
+所有结果来自既有 FINAL_RESULTS.json、STAGE03_RESULTS.json、审计和推理记录。
+generated/ 为自动生成的数值宏、表格与附录引用；不要手动修改数值。
+numeric_audit.json 保存来源SHA-256、原始数值、显示精度和固定错误样本ID。
+准确率/CI/SD显示四位小数，时间/显存两位，延迟三位，摘要百分比两位。
+显示舍入不回写原始实验记录。
+
+复查命令（仓库根目录）
+F:\pytorch_gpu\venv\Scripts\python.exe scripts/build_task07_report.py
+F:\pytorch_gpu\venv\Scripts\python.exe -m pytest tests/test_task07_report.py -v
+F:\pytorch_gpu\venv\Scripts\python.exe -m py_compile src/task07_fewshot/appendix_core.py
+
+本轮检查
+1. 36行主表、18行配对差异按PDF同行坐标核验通过。
+2. 所有源JSON、训练日志及12组冻结检查点SHA-256保持不变。
+3. 7项报告/附录回归测试通过，附录通过Python语法检查。
+4. 21页均使用Poppler渲染并逐页目检；附录另用PyMuPDF复核。
+5. 未发现自然段跨页、标题悬空、图题分离、图表压线、截断或代码符号缺失。
+6. LaTeX无缺字、Overfull、Underfull或未定义引用；仍有本机Consolas路径的可移植性提示。
+7. 本轮没有训练、重新评价meta-test、修改原始实验数值或重选检查点。
+8. 重新编译会重做机器检查并将人工复核状态设为待检；不要把旧版目检状态冒用于新PDF。
+
+逐页结构（各页目检均通过）
+01 封面、摘要、关键词与四项边界
+02 目录、十二组编号与显示精度说明
+03 数据审计、24/6/20划分与配对采样协议
+04 Siamese/ProtoNet目标、余弦缩放与推理机制对照
+05 二阶MAML/FOMAML、冻结预算与梯度裁剪记录
+06 十二组meta-val结果、选模规则与冻结顺序
+07 十二组meta-test准确率、CI、SD与两种子参考
+08 十二组训练秒数、显存A/R、适应/分类/完整延迟
+09 十八组配对差值及bootstrap CI
+10 验证/训练曲线、FOMAML与余弦负结果解释
+11 配对shot增益分布、数值表及Siamese波动分析
+12 固定episode_0000的ProtoNet图像与误差分析
+13 同一episode的Siamese图像与误差分析
+14 原型与特征PCA、解释方差及投影局限
+15 完整32维空间的查询-原型距离热图
+16 Siamese同类/异类得分分布
+17 MAML/FOMAML五步适应的query准确率/损失曲线
+18 复现、边界披露、局限、总结与四项边界重申
+19 规范参考文献与本地证据索引
+20 附录A.1/A.2：字母表划分与共享配对采样代码
+21 附录A.3/A.4：二阶MAML与ProtoNet核心代码
+
+补充交付
+src/task07_fewshot/summarize.py：数值核验与LaTeX数值生成。
+src/task07_fewshot/report_figures.py：只从既有记录绘制A4阅读版图，不改原37图。
+src/task07_fewshot/appendix_core.py：可独立语法检查的附录源文件。
+scripts/build_task07_report.py：本机Tectonic编译与检查入口。
+scripts/check_task07_report.py：PDF数字同行核验、哈希校验与逐页渲染。
+page_review.json：本版PDF哈希、逐页结构、渲染图哈希与人工复核结论。
+figure_sources.json：原37图哈希和5张A4阅读版图的来源。
+report_tests.xml：7项回归测试结果。
+
+科研表述修正
+“最高精度”限定为三种核心seed=2026配方；3-shot补充seed=2027数值略高。
+“最优效率”不作全局断言，Siamese实测训练略快。
+FOMAML退化是实测结论；缺少二阶项造成失稳仅列为待验证解释。
+Siamese的SD下降为描述性现象，不能全部因果归于support评分平均。
+已保留阶段三预检读取测试类别清单的边界披露，不声称从未有元数据读取。

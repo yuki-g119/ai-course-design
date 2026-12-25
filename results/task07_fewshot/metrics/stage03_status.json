@@ -1,0 +1,41 @@
+{
+  "status": "completed",
+  "initial_occupancy": {
+    "other_training_pids": [],
+    "memory_used_mib": 3,
+    "utilization_percent": 0
+  },
+  "order": [
+    [
+      "protonet",
+      1
+    ],
+    [
+      "protonet",
+      3
+    ],
+    [
+      "siamese",
+      1
+    ],
+    [
+      "siamese",
+      3
+    ],
+    [
+      "maml",
+      1
+    ],
+    [
+      "maml",
+      3
+    ]
+  ],
+  "test_accessed": false,
+  "cache_setup_seconds": 7.098936999987927,
+  "cache_images": 19279,
+  "cache_tensor_mib": 57.65814208984375,
+  "current_run": "maml_3shot_seed2026",
+  "completed_runs": 6,
+  "stage_wall_seconds": 2923.9207670999895
+}

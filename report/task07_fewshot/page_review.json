@@ -1,0 +1,769 @@
+{
+  "pdf_sha256": "2290385d967139d5daba83cd330a1ee9417c27da114aa7d1b2a348bd89676683",
+  "pages": [
+    {
+      "page": 1,
+      "first_lines": [
+        "人工智能课程设计",
+        "小样本学习：Omniglot",
+        "5-way 1-shot 与3-shot",
+        "2452983 谷俐",
+        "摘要",
+        "面向新字符仅有少量标注的分类问题，本文在Omniglot 上实现Siamese、ProtoNet 和完整",
+        "二阶MAML。按字母表冻结24/6/20 个字母表用于元训练、元验证和元测试，统一采用32 通道",
+        "Conv-4 与GroupNorm，并在全部新增训练及检查点冻结后，使用共享的1,000 个配对episode"
+      ],
+      "last_lines": [
+        "动，不代表训练种子不确定性；配对比较未做多重比较校正；二维PCA 仅作描述，不能替代高",
+        "维分类指标；随机跨字母表的5-way 协议不同于官方原始同字母表20-way one-shot 挑战，成绩",
+        "不直接混比。",
+        "关键词：小样本分类；度量学习；元学习；配对bootstrap；工程复现",
+        "1"
+      ],
+      "characters": 642,
+      "image_blocks": 0,
+      "png": "report/task07_fewshot/rendered/page-01.png",
+      "render_sha256": "a1f6b689a3e4a2266f4d860d42ef5ea74d1cdfac542ee223de97d030b1c472e4",
+      "visual_review": "passed",
+      "paragraph_split": "none observed",
+      "module": "封面、摘要、关键词与四项边界",
+      "title_orphan": false,
+      "figure_caption_separated": false,
+      "table_or_code_split": false,
+      "overlap_or_clipping_observed": false
+    },
+    {
+      "page": 2,
+      "first_lines": [
+        "目录",
+        "1",
+        "任务背景、数据审计与防泄漏协议",
+        "3",
+        "2",
+        "三算法的统一实现与优化目标",
+        "4",
+        "3"
+      ],
+      "last_lines": [
+        "2027",
+        "显示精度：准确率、CI 与SD 统一保留四位小数；时间及显存保留两位，延迟保留三位。摘要",
+        "按两位显示。所有格式化由脚本完成，原始浮点值、来源SHA-256 和显示规则保存于数值审计清",
+        "单，显示舍入不回写实验记录。",
+        "2"
+      ],
+      "characters": 685,
+      "image_blocks": 0,
+      "png": "report/task07_fewshot/rendered/page-02.png",
+      "render_sha256": "ae0aa56b24eea44b6f2160159cfc178f9707792d8052ad004fd109415174657e",
+      "visual_review": "passed",
+      "paragraph_split": "none observed",
+      "module": "目录、十二组编号与显示精度说明",
+      "title_orphan": false,
+      "figure_caption_separated": false,
+      "table_or_code_split": false,
+      "overlap_or_clipping_observed": false
+    },
+    {
+      "page": 3,
+      "first_lines": [
+        "1",
+        "任务背景、数据审计与防泄漏协议",
+        "任务要求在Omniglot 的未见字符类别上比较样本对度量、类原型度量与梯度适应三种机制。",
+        "官方数据将background 与evaluation 按字母表区分[1, 2]；本项目进一步在background 内划出独",
+        "立字母表验证集，使已见字符实例、同字符的新书写样本和完全未见字符三者边界清晰。",
+        "全量核验background：30 个字母表、964 类、19280 图；evaluation：20 个字母表、659 类、",
+        "13180 图。每类原始样本均为20 张、尺寸均为105 × 105，未发现损坏图像。原始PIL 模式为1，",
+        "必须先转L，再以双线性插值缩放至28 × 28 并除以255，得到白底黑笔画的FP32 单通道张量；"
+      ],
+      "last_lines": [
+        "统计与解释边界：episode bootstrap CI 仅描述固定数据划分和检查点下的episode 采样波动，",
+        "不代表训练种子不确定性；配对比较未做多重比较校正；二维PCA 仅作描述，不能替代高维分类",
+        "指标；随机跨字母表的5-way 协议不同于官方原始同字母表20-way one-shot 挑战，成绩不直接混",
+        "比。",
+        "3"
+      ],
+      "characters": 1163,
+      "image_blocks": 0,
+      "png": "report/task07_fewshot/rendered/page-03.png",
+      "render_sha256": "dd47d8702f1b013303170b609df2ef24b883b378599c9cd857513030fd29db3f",
+      "visual_review": "passed",
+      "paragraph_split": "none observed",
+      "module": "数据审计、24/6/20划分与配对采样协议",
+      "title_orphan": false,
+      "figure_caption_separated": false,
+      "table_or_code_split": false,
+      "overlap_or_clipping_observed": false
+    },
+    {
+      "page": 4,
+      "first_lines": [
+        "2",
+        "三算法的统一实现与优化目标",
+        "2.1",
+        "共用编码器与样本对学习",
+        "三算法均采用四层3 × 3 卷积、32 通道、GroupNorm、ReLU 与2 × 2 最大池化，输入28 × 28",
+        "后得到32 维特征。GroupNorm 不维护跨任务运行统计[6]，避免以query 批次统计参与支持集适",
+        "应。本文是统一工程对照，不声称逐项复现原论文的网络与训练配方。",
+        "Siamese 借鉴共享特征与相似性学习机制[3]，以特征绝对差接线性关系头："
+      ],
+      "last_lines": [
+        "在完整特征空间比较距离",
+        "MAML/FOMAML",
+        "支持集上五步梯度适应",
+        "适应后分类头输出五类logits",
+        "4"
+      ],
+      "characters": 923,
+      "image_blocks": 0,
+      "png": "report/task07_fewshot/rendered/page-04.png",
+      "render_sha256": "c45d29146d8d32f7a851a5c1fd986365d1c1c5127102bd14534f6f0bb896e3ea",
+      "visual_review": "passed",
+      "paragraph_split": "none observed",
+      "module": "Siamese/ProtoNet目标、余弦缩放与推理机制对照",
+      "title_orphan": false,
+      "figure_caption_separated": false,
+      "table_or_code_split": false,
+      "overlap_or_clipping_observed": false
+    },
+    {
+      "page": 5,
+      "first_lines": [
+        "2.3",
+        "完整二阶MAML 与一阶近似",
+        "MAML 学习便于少量梯度更新的初始化[5]。每任务从共享初始化重新开始，五步支持集适应",
+        "后，以query 损失更新共享参数：",
+        "θ(0)",
+        "i",
+        "= θ,",
+        "θ(t+1)"
+      ],
+      "last_lines": [
+        "2.5407",
+        "F3",
+        "0",
+        "2.4349",
+        "5"
+      ],
+      "characters": 965,
+      "image_blocks": 0,
+      "png": "report/task07_fewshot/rendered/page-05.png",
+      "render_sha256": "bff743296072390a0b6532dbd3835439b200dd5a4339ff6b276930a8728b2183",
+      "visual_review": "passed",
+      "paragraph_split": "none observed",
+      "module": "二阶MAML/FOMAML、冻结预算与梯度裁剪记录",
+      "title_orphan": false,
+      "figure_caption_separated": false,
+      "table_or_code_split": false,
+      "overlap_or_clipping_observed": false
+    },
+    {
+      "page": 6,
+      "first_lines": [
+        "3",
+        "完整结果与配对统计分析",
+        "3.1",
+        "内部验证选模结果",
+        "表6完整保留核心、消融及第二种子十二组结果。验证准确率仅用于选择各自检查点；阶段三",
+        "与四结束后参数冻结，后续不以测试分数重新决定训练步数、度量尺度或保留哪项消融。",
+        "表6",
+        "固定200 个内部meta-val episode 上的最佳检查点。"
+      ],
+      "last_lines": [
+        "最终评价前的冻结顺序",
+        "程序闸门要求十二组训练状态均为完成、每组3,000 步且有12 次验证记录，才写入检查点及",
+        "SHA-256 冻结清单。其后生成元测试配对清单并按固定顺序评价。中断恢复可以读取已完成结果，",
+        "但不得在查看测试分数后追加训练或替换权重；失败记录不会静默删除。",
+        "6"
+      ],
+      "characters": 971,
+      "image_blocks": 0,
+      "png": "report/task07_fewshot/rendered/page-06.png",
+      "render_sha256": "5180fb9a031c2cf091071a0e7f3ce76b8e5438ae0141cef91b731290802cd151",
+      "visual_review": "passed",
+      "paragraph_split": "none observed",
+      "module": "十二组meta-val结果、选模规则与冻结顺序",
+      "title_orphan": false,
+      "figure_caption_separated": false,
+      "table_or_code_split": false,
+      "overlap_or_clipping_observed": false
+    },
+    {
+      "page": 7,
+      "first_lines": [
+        "3.3",
+        "元测试主结果：准确率与不确定性",
+        "每组使用同一套1,000 个episode，每个episode 有75 张query。先计算各episode 准确率，再",
+        "报告平均值、样本标准差（ddof = 1）及10,000 次有放回episode bootstrap 百分位区间。表7与下",
+        "一页计算成本表按编号逐行对应，共同构成十二组完整主结果。",
+        "表7",
+        "冻结检查点的meta-test 结果；SD 单位为百分点。",
+        "编号"
+      ],
+      "last_lines": [
+        "3",
+        "2",
+        "97.7167",
+        "0.1122",
+        "7"
+      ],
+      "characters": 1038,
+      "image_blocks": 0,
+      "png": "report/task07_fewshot/rendered/page-07.png",
+      "render_sha256": "0d1ef167c853d449ad890b20692edf3a2280f0bba22123566e5e02a84c0c9332",
+      "visual_review": "passed",
+      "paragraph_split": "none observed",
+      "module": "十二组meta-test准确率、CI、SD与两种子参考",
+      "title_orphan": false,
+      "figure_caption_separated": false,
+      "table_or_code_split": false,
+      "overlap_or_clipping_observed": false
+    },
+    {
+      "page": 8,
+      "first_lines": [
+        "3.4",
+        "元测试主结果：计算成本与延迟拆分",
+        "表9",
+        "训练成本与完整episode 推理。A/R 分别为allocated/reserved。",
+        "编号",
+        "训练总时间",
+        "(s)",
+        "峰值A/R (MiB)"
+      ],
+      "last_lines": [
+        "ProtoNet 每任务只需支持/查询编码与距离计算；Siamese 额外构造查询与全部support 的关",
+        "系评分；MAML 在测试时先求五次支持集梯度，训练时完整二阶版本还需对这些更新路径反向。顺",
+        "序累积使meta-batch 增大时不同时保留四个完整任务图，故峰值显存远低于8GB 仍可产生较长",
+        "耗时：显存容量与算子调度成本不是同一指标。",
+        "8"
+      ],
+      "characters": 1397,
+      "image_blocks": 0,
+      "png": "report/task07_fewshot/rendered/page-08.png",
+      "render_sha256": "2e4e0dea596f975d8ed8f3084a0b8ce6febf292e02a442f37f0944221b5fffc4",
+      "visual_review": "passed",
+      "paragraph_split": "none observed",
+      "module": "十二组训练秒数、显存A/R、适应/分类/完整延迟",
+      "title_orphan": false,
+      "figure_caption_separated": false,
+      "table_or_code_split": false,
+      "overlap_or_clipping_observed": false
+    },
+    {
+      "page": 9,
+      "first_lines": [
+        "3.6",
+        "预先指定的配对差异",
+        "差值在同一episode 上先相减，再对差值向量做10,000 次bootstrap，不能用两个独立CI 端",
+        "点相减代替配对区间。表10完整列出六组shot 增益、核心算法对照及距离/阶数/种子对照。正值",
+        "表示前者更高；本表未作多重比较校正，只作预先指定的探索性统计解释。",
+        "表10",
+        "同一批episode 上的配对差值与95% 区间。",
+        "对照（前者减后者）平均差/百分点"
+      ],
+      "last_lines": [
+        "[+0.0333, +0.2920]",
+        "P1 相对M1 为+5.7840 个百分点，P3 相对M3 为+3.5720 个百分点，区间均在零以上。这",
+        "支持当前冻结配置中欧氏ProtoNet 的优势，不是架构在所有小样本任务上的普遍排序。R1 与P1",
+        "的差异区间包含零，R3 与P3 的条件区间略高于零；仅两个训练种子仍不足以估计种子总体分布。",
+        "9"
+      ],
+      "characters": 982,
+      "image_blocks": 0,
+      "png": "report/task07_fewshot/rendered/page-09.png",
+      "render_sha256": "4b43ea829e95c2772578f3748fad913a46e947fb08e32ff5eba028c9cd66daa8",
+      "visual_review": "passed",
+      "paragraph_split": "none observed",
+      "module": "十八组配对差值及bootstrap CI",
+      "title_orphan": false,
+      "figure_caption_separated": false,
+      "table_or_code_split": false,
+      "overlap_or_clipping_observed": false
+    },
+    {
+      "page": 10,
+      "first_lines": [
+        "3.7",
+        "训练过程与负结果诊断",
+        "图1",
+        "十二组内部验证轨迹。P/S/M/F/C/R 编号定义见表1，两面板分别为1-shot 和3-shot；不是meta-test",
+        "随训练变化的曲线。",
+        "图2",
+        "每50 步平均训练目标；不同算法各自成图，避免将Siamese BCE 与其他算法CE 的绝对大小当作精",
+        "度排名。实线为3-shot，虚线为1-shot。"
+      ],
+      "last_lines": [
+        "完整二阶方法的适应质量。遗漏曲率项可能使元更新方向与真实适应后损失不匹配，但本实验没有",
+        "独立分解Hessian 或扫描步长，不能把该假设写成已证明的单一原因。",
+        "余弦版本C1/C3 相对P1/P3 分别为-6.0893、-2.7280 个百分点。固定尺度会改变softmax 梯",
+        "度与置信度，归一化也改变范数信息的使用；没有温度搜索消融，不能宣称余弦度量普遍较差。",
+        "10"
+      ],
+      "characters": 468,
+      "image_blocks": 0,
+      "png": "report/task07_fewshot/rendered/page-10.png",
+      "render_sha256": "227f83d9e28e0a16379dd05d4f96e1e6dadd086bdc44bd28a4fca68345bdda6b",
+      "visual_review": "passed",
+      "paragraph_split": "none observed",
+      "module": "验证/训练曲线、FOMAML与余弦负结果解释",
+      "title_orphan": false,
+      "figure_caption_separated": false,
+      "table_or_code_split": false,
+      "overlap_or_clipping_observed": false
+    },
+    {
+      "page": 11,
+      "first_lines": [
+        "4",
+        "可视化、适应过程与误差分析",
+        "4.1",
+        "配对shot 增益及episode 波动",
+        "图3",
+        "同类别、同query、support 嵌套条件下的1-shot 至3-shot 差值分布。正值表示3-shot 更好；各面板",
+        "横轴根据实际差值范围独立显示，均为百分点。",
+        "表11"
+      ],
+      "last_lines": [
+        "Siamese 平均提升+5.8240 个百分点，Episode SD 由9.8634 降为6.7369 个百分点，相对降低",
+        "31.70%。这是本设置下任务间波动减小的描述性证据，与多support 平均评分相容；但3-shot 同",
+        "时改变训练支持量与样本对曝光量，不能将全部收益因果归于推理平均。FOMAML 的负shot 增",
+        "益进一步表明，增加support 并不自动修复不合适的训练/适应配方。",
+        "11"
+      ],
+      "characters": 595,
+      "image_blocks": 0,
+      "png": "report/task07_fewshot/rendered/page-11.png",
+      "render_sha256": "84dd9a8a5733abbdfbccc1593f949683e0b614f16c9a2f686af38704d15bab28",
+      "visual_review": "passed",
+      "paragraph_split": "none observed",
+      "module": "配对shot增益分布、数值表及Siamese波动分析",
+      "title_orphan": false,
+      "figure_caption_separated": false,
+      "table_or_code_split": false,
+      "overlap_or_clipping_observed": false
+    },
+    {
+      "page": 12,
+      "first_lines": [
+        "4.2",
+        "固定episode 的原型分类错误",
+        "图4",
+        "P1 固定episode_0000。每行一个局部类别，左侧support，右侧固定前三张query；T/P 为真值/预",
+        "测，绿框正确、红框错误。完整75 张query 预测保存在结果JSON 中，面板不是完整错误率统计。",
+        "本文使用固定编号与首次错误顺序，避免为叙事挑选有利例子。P1 中局部C0/C4 在二维投影",
+        "有重叠，图中部分笔画较少、外轮廓接近的字符存在混淆；粗细、倾斜与局部连接差异可作为观察",
+        "线索，但不能仅凭可视相似性断言模型的实际因果判据。具体错误编号与原始字符ID 保存在数值"
+      ],
+      "last_lines": [
+        "本文使用固定编号与首次错误顺序，避免为叙事挑选有利例子。P1 中局部C0/C4 在二维投影",
+        "有重叠，图中部分笔画较少、外轮廓接近的字符存在混淆；粗细、倾斜与局部连接差异可作为观察",
+        "线索，但不能仅凭可视相似性断言模型的实际因果判据。具体错误编号与原始字符ID 保存在数值",
+        "审计清单。",
+        "12"
+      ],
+      "characters": 280,
+      "image_blocks": 0,
+      "png": "report/task07_fewshot/rendered/page-12.png",
+      "render_sha256": "64fe647b4735324eb863da3d7188c4f1e0aa6e80dbc33154fc153ee50d034599",
+      "visual_review": "passed",
+      "paragraph_split": "none observed",
+      "module": "固定episode_0000的ProtoNet图像与误差分析",
+      "title_orphan": false,
+      "figure_caption_separated": false,
+      "table_or_code_split": false,
+      "overlap_or_clipping_observed": false
+    },
+    {
+      "page": 13,
+      "first_lines": [
+        "4.3",
+        "固定episode 的样本对分类错误",
+        "图5",
+        "S1 使用与P1 相同的episode_0000 及query。展示规则和T/P 命名保持一致，不额外筛选高置信",
+        "正确样例。",
+        "相同外轮廓并不保证同类，局部笔画差异也可能受到书写风格干扰。Siamese 的全局绝对差关",
+        "系头需要将样本对的二元分数转为类排名，可能出现多个类别关系分数接近的情况。该机制差异与",
+        "本次错误现象相容，但没有因果遮挡实验，不能把每一处错误直接归因于某条笔画。"
+      ],
+      "last_lines": [
+        "正确样例。",
+        "相同外轮廓并不保证同类，局部笔画差异也可能受到书写风格干扰。Siamese 的全局绝对差关",
+        "系头需要将样本对的二元分数转为类排名，可能出现多个类别关系分数接近的情况。该机制差异与",
+        "本次错误现象相容，但没有因果遮挡实验，不能把每一处错误直接归因于某条笔画。",
+        "13"
+      ],
+      "characters": 220,
+      "image_blocks": 0,
+      "png": "report/task07_fewshot/rendered/page-13.png",
+      "render_sha256": "7cf1efbb62c1efb5a8b2402429670b12f04471f46a7abc90d6179e72389de45c",
+      "visual_review": "passed",
+      "paragraph_split": "none observed",
+      "module": "同一episode的Siamese图像与误差分析",
+      "title_orphan": false,
+      "figure_caption_separated": false,
+      "table_or_code_split": false,
+      "overlap_or_clipping_observed": false
+    },
+    {
+      "page": 14,
+      "first_lines": [
+        "4.4",
+        "ProtoNet 特征与原型的二维PCA",
+        "图6",
+        "P1 固定episode_0000 的特征与原型。颜色对应局部真值类，叉号为support，空心菱形为原型，圆",
+        "点为query；坐标轴给出实际解释方差比例。",
+        "PCA 在该固定episode 的support 和query 特征上拟合，仅用于展示，不参与分类、选模或",
+        "尺度决定。原型与query 在图中的远近只保留前两个方向的变化，高维欧氏最近原型判断仍在完整",
+        "32 维空间完成。1-shot 原型就是唯一support 的特征，所以叉号与空心菱形重合是定义使然，不是"
+      ],
+      "last_lines": [
+        "绘图重影。",
+        "解释边界：局部C0/C4 在投影中存在混合，C1/C2/C3 相对分散，仅说明这些方向上的几何",
+        "形态；不能从二维重叠断言高维不可分，也不能由二维分离推断不存在错误。37 张原始可视化中另",
+        "保存了3-shot 对应结果，本报告精选而不堆砌。",
+        "14"
+      ],
+      "characters": 391,
+      "image_blocks": 0,
+      "png": "report/task07_fewshot/rendered/page-14.png",
+      "render_sha256": "0d1d3f2d1ae3faf1fbb13f44221d4ddc4e7d2f31a25888a03404c486fe020b10",
+      "visual_review": "passed",
+      "paragraph_split": "none observed",
+      "module": "原型与特征PCA、解释方差及投影局限",
+      "title_orphan": false,
+      "figure_caption_separated": false,
+      "table_or_code_split": false,
+      "overlap_or_clipping_observed": false
+    },
+    {
+      "page": 15,
+      "first_lines": [
+        "4.5",
+        "查询与支持原型的完整空间距离",
+        "图7",
+        "P1 同一固定episode 的75 query×5 原型平方欧氏距离。行按五个真值类别分组，每组15 张；颜色较",
+        "低表示距离较近，分类取每行最小值。",
+        "距离热图保留完整32 维分类空间中的比较，因此可以与PCA 互补。若某行最小值落在非真",
+        "值列，就构成该query 的最近原型误判；行间距离绝对尺度可能受样本特征范数影响，不能把所有",
+        "亮色都解释为低质量或把暗色当作概率。该图与PCA、错误面板使用同一检查点、同一episode 及"
+      ],
+      "last_lines": [
+        "距离热图保留完整32 维分类空间中的比较，因此可以与PCA 互补。若某行最小值落在非真",
+        "值列，就构成该query 的最近原型误判；行间距离绝对尺度可能受样本特征范数影响，不能把所有",
+        "亮色都解释为低质量或把暗色当作概率。该图与PCA、错误面板使用同一检查点、同一episode 及",
+        "同一局部标签。",
+        "15"
+      ],
+      "characters": 249,
+      "image_blocks": 0,
+      "png": "report/task07_fewshot/rendered/page-15.png",
+      "render_sha256": "226fe518acb1853caa392a4ccdced593269fa0fd70c2215c4ee624a9ba059432",
+      "visual_review": "passed",
+      "paragraph_split": "none observed",
+      "module": "完整32维空间的查询-原型距离热图",
+      "title_orphan": false,
+      "figure_caption_separated": false,
+      "table_or_code_split": false,
+      "overlap_or_clipping_observed": false
+    },
+    {
+      "page": 16,
+      "first_lines": [
+        "4.6",
+        "Siamese 同类与异类关系得分",
+        "图8",
+        "S1 固定episode 的同类/异类sigmoid 关系分数密度。密度分别归一化，样本数量差异不直接决定曲",
+        "线高度。",
+        "图9",
+        "S3 相同episode 的对应分布；三张support 引入更多同类和异类关系对。",
+        "同类分数偏高有利于类排名，但同异类分布的重叠意味着单个关系分数不总能稳定区分。直方"
+      ],
+      "last_lines": [
+        "S3 相同episode 的对应分布；三张support 引入更多同类和异类关系对。",
+        "同类分数偏高有利于类排名，但同异类分布的重叠意味着单个关系分数不总能稳定区分。直方",
+        "图来自一个固定episode，不代表总体校准性能；sigmoid 关系分数也不是已校准的五分类后验。两",
+        "种shot 的模型分别训练，不能把分布变化全部归因于支持集平均。",
+        "16"
+      ],
+      "characters": 261,
+      "image_blocks": 0,
+      "png": "report/task07_fewshot/rendered/page-16.png",
+      "render_sha256": "5d20afe7f633fa4f7ce4e45a90b756e1a80a1e0558d4319b438e351065a8fe28",
+      "visual_review": "passed",
+      "paragraph_split": "none observed",
+      "module": "Siamese同类/异类得分分布",
+      "title_orphan": false,
+      "figure_caption_separated": false,
+      "table_or_code_split": false,
+      "overlap_or_clipping_observed": false
+    },
+    {
+      "page": 17,
+      "first_lines": [
+        "4.7",
+        "五步适应中的query 准确率与损失",
+        "图10",
+        "固定前20 个meta-test episode 的query 准确率，阴影为episode SD；只在support 上更新参数，",
+        "query 标签仅用于绘制各步评分。",
+        "图11",
+        "相同20 个episode 的query 交叉熵。Step 0 是未适应的已训练初始化，Step 5 对应冻结的正式推理",
+        "步数。"
+      ],
+      "last_lines": [
+        "曲线用于区分“初始化即能分类”与“经过support 更新后改善”。完整二阶MAML 与FOMAML",
+        "均执行相同五步SGD 适应，但其元训练所得初始化不同，因此最终query 表现不同。不同episode",
+        "未必每一步单调改善；本报告不以曲线中局部最优步数替换已冻结的Step 5，也不把20 个episode",
+        "的描述性均值当成完整1,000 个episode 统计。",
+        "17"
+      ],
+      "characters": 369,
+      "image_blocks": 0,
+      "png": "report/task07_fewshot/rendered/page-17.png",
+      "render_sha256": "a8170a22222cca13c13ffea98f4fbffb3e5c24252bf4526d7897dbe1769ef1db",
+      "visual_review": "passed",
+      "paragraph_split": "none observed",
+      "module": "MAML/FOMAML五步适应的query准确率/损失曲线",
+      "title_orphan": false,
+      "figure_caption_separated": false,
+      "table_or_code_split": false,
+      "overlap_or_clipping_observed": false
+    },
+    {
+      "page": 18,
+      "first_lines": [
+        "5",
+        "复现交付、局限性与后续改进",
+        "5.1",
+        "可复查的交付与运行入口",
+        "源码位于src/task07_fewshot/，协议与配方位于configs/task07_fewshot/，检查点位",
+        "于runs/task07/，结果与全部图表位于results/task07_fewshot/。报告数值由summarize.py",
+        "直接读取已验收JSON 生成，重建报告不会训练、重选模型或重新评价元测试。",
+        "python -m pytest tests/test_task07_training.py tests/test_task07_stage45.py"
+      ],
+      "last_lines": [
+        "统计与解释边界：episode bootstrap CI 仅描述固定数据划分和检查点下的episode 采样波动，",
+        "不代表训练种子不确定性；配对比较未做多重比较校正；二维PCA 仅作描述，不能替代高维分类",
+        "指标；随机跨字母表的5-way 协议不同于官方原始同字母表20-way one-shot 挑战，成绩不直接混",
+        "比。",
+        "18"
+      ],
+      "characters": 1196,
+      "image_blocks": 0,
+      "png": "report/task07_fewshot/rendered/page-18.png",
+      "render_sha256": "fdb460c8ff4a3e8535020c3ab0627c5cd029ebc32cada066142a49ceae5264bb",
+      "visual_review": "passed",
+      "paragraph_split": "none observed",
+      "module": "复现、边界披露、局限、总结与四项边界重申",
+      "title_orphan": false,
+      "figure_caption_separated": false,
+      "table_or_code_split": false,
+      "overlap_or_clipping_observed": false
+    },
+    {
+      "page": 19,
+      "first_lines": [
+        "参考文献与本地证据来源",
+        "[1] Lake B M, Salakhutdinov R, Tenenbaum J B. Human-level concept learning through",
+        "probabilistic program induction. Science, 2015, 350(6266): 1332–1338. DOI:",
+        "10.1126/science.aab3050.",
+        "[2] Lake B M, et al. Omniglot data set. https://github.com/brendenlake/omniglot. 官方图",
+        "像与原始挑战协议；访问日期：2026-12-07。",
+        "[3] Koch G, Zemel R, Salakhutdinov R. Siamese Neural Networks for One-shot Image",
+        "Recognition. ICML Deep Learning Workshop, 2015."
+      ],
+      "last_lines": [
+        "来源，本地记录支撑实验数值，二者不混作证据。",
+        "报告目录的numeric_audit.json 保留来源文件SHA-256、原始数值、单位换算、显示舍入",
+        "及固定错误样本ID；page_review.json 保留逐页结构与渲染核查记录。报告生成前后对来源哈",
+        "希再次核验，确保排版工作不改变实验结果。",
+        "19"
+      ],
+      "characters": 1224,
+      "image_blocks": 0,
+      "png": "report/task07_fewshot/rendered/page-19.png",
+      "render_sha256": "35bee89c6114dab2fe857a1c14339550fa91c12ac199eb84e069fb3d755894e4",
+      "visual_review": "passed",
+      "paragraph_split": "none observed",
+      "module": "规范参考文献与本地证据索引",
+      "title_orphan": false,
+      "figure_caption_separated": false,
+      "table_or_code_split": false,
+      "overlap_or_clipping_observed": false
+    },
+    {
+      "page": 20,
+      "first_lines": [
+        "A",
+        "核心代码与中文说明",
+        "A.1",
+        "字母表级防泄漏划分",
+        "以下为真实工程逻辑的独立简化示例，不在导入时读取文件或启动训练。先对字母表名去重排",
+        "序，再以固定种子打乱；同一字母表的全部字符与图像必须跟随该字母表，不得在字符层独立随机",
+        "拆分。完整的路径与哈希断言位于工程splits.py。",
+        "def split_alphabets(alphabets, seed=2026):"
+      ],
+      "last_lines": [
+        "\"support1\": support3[:1],",
+        "\"support3\": support3,",
+        "\"query\": query})",
+        "return episode",
+        "20"
+      ],
+      "characters": 991,
+      "image_blocks": 0,
+      "png": "report/task07_fewshot/rendered/page-20.png",
+      "render_sha256": "50a4d8701c5c2bd537cfa81ff81f81290876f63dd1b2449d5939dee5b0b2ee6a",
+      "visual_review": "passed",
+      "paragraph_split": "none observed",
+      "module": "附录A.1/A.2：字母表划分与共享配对采样代码",
+      "title_orphan": false,
+      "figure_caption_separated": false,
+      "table_or_code_split": false,
+      "overlap_or_clipping_observed": false
+    },
+    {
+      "page": 21,
+      "first_lines": [
+        "A.3",
+        "二阶MAML 函数式内循环",
+        "每次调用创建独立参数字典与buffer 副本，更新式不做原地赋值，query 标签不进入函数。",
+        "create_graph=True 保留二阶路径；一阶消融仅关闭该图，不整体detach fast 参数。训练外循环",
+        "对各任务query 损失除以meta-batch 后顺序反向，最后统一Adam 更新。",
+        "def maml_adapt(model, support, labels, steps=5, lr=0.4,",
+        "first_order=False):",
+        "params = dict(model.named_parameters())"
+      ],
+      "last_lines": [
+        "return -(query_features[:, None] - prototypes[None]).square().sum(-1)",
+        "附录从src/task07_fewshot/appendix_core.py 直接按函数行号引入。已用python ‐m",
+        "py_compile 校验语法；它是教学用核心示例，不替代包含缓存、恢复、日志、GPU 占用闸门和",
+        "冻结检查的完整运行入口。",
+        "21"
+      ],
+      "characters": 1246,
+      "image_blocks": 0,
+      "png": "report/task07_fewshot/rendered/page-21.png",
+      "render_sha256": "6120050808551e9db2d3249b275424b93fa022f57c1361ca133ce8c6687f8311",
+      "visual_review": "passed",
+      "paragraph_split": "none observed",
+      "module": "附录A.3/A.4：二阶MAML与ProtoNet核心代码",
+      "title_orphan": false,
+      "figure_caption_separated": false,
+      "table_or_code_split": false,
+      "overlap_or_clipping_observed": false
+    }
+  ],
+  "numeric_rows_checked": [
+    {
+      "id": "P1",
+      "validation_row": "P1 ProtoNet 欧氏 1 2026 2750 95.6333",
+      "test_row": "P1 95.0587 [94.7360, 95.3867] 5.2890",
+      "compute_row": "P1 130.40 98.27 / 106.00 1.820 1.200 3.020 4.597"
+    },
+    {
+      "id": "P3",
+      "validation_row": "P3 ProtoNet 欧氏 3 2026 2250 98.2400",
+      "test_row": "P3 97.6373 [97.4493, 97.8200] 3.0020",
+      "compute_row": "P3 141.08 102.54 / 120.00 2.022 1.165 3.187 4.780"
+    },
+    {
+      "id": "S1",
+      "validation_row": "S1 Siamese 1 2026 3000 90.7133",
+      "test_row": "S1 86.5107 [85.8960, 87.1200] 9.8634",
+      "compute_row": "S1 117.38 114.52 / 126.00 0.859 1.847 2.706 4.489"
+    },
+    {
+      "id": "S3",
+      "validation_row": "S3 Siamese 3 2026 2750 94.0600",
+      "test_row": "S3 92.3347 [91.9160, 92.7627] 6.7369",
+      "compute_row": "S3 119.31 118.41 / 128.00 0.936 2.166 3.101 5.305"
+    },
+    {
+      "id": "M1",
+      "validation_row": "M1 MAML 二阶 1 2026 3000 91.5000",
+      "test_row": "M1 89.2747 [88.7466, 89.7973] 8.2981",
+      "compute_row": "M1 1271.86 128.52 / 142.00 22.547 1.341 23.889 29.849"
+    },
+    {
+      "id": "M3",
+      "validation_row": "M3 MAML 二阶 3 2026 2750 94.4000",
+      "test_row": "M3 94.0653 [93.6853, 94.4400] 6.1055",
+      "compute_row": "M3 1134.21 160.31 / 176.00 23.211 1.321 24.533 28.920"
+    },
+    {
+      "id": "F1",
+      "validation_row": "F1 FOMAML 一阶 1 2026 3000 59.7733",
+      "test_row": "F1 56.4893 [55.6387, 57.3560] 13.7195",
+      "compute_row": "F1 389.27 113.05 / 126.00 22.139 1.333 23.472 27.747"
+    },
+    {
+      "id": "F3",
+      "validation_row": "F3 FOMAML 一阶 3 2026 750 52.5933",
+      "test_row": "F3 50.3893 [49.5320, 51.2413] 13.7893",
+      "compute_row": "F3 387.27 113.08 / 126.00 23.027 1.275 24.303 28.459"
+    },
+    {
+      "id": "C1",
+      "validation_row": "C1 ProtoNet 余弦 1 2026 1250 91.8867",
+      "test_row": "C1 88.9693 [88.4680, 89.4720] 8.1294",
+      "compute_row": "C1 150.53 114.68 / 126.00 1.758 1.218 2.976 4.948"
+    },
+    {
+      "id": "C3",
+      "validation_row": "C3 ProtoNet 余弦 3 2026 2500 96.1800",
+      "test_row": "C3 94.9093 [94.6333, 95.1853] 4.4742",
+      "compute_row": "C3 157.77 118.53 / 128.00 1.546 0.997 2.543 4.570"
+    },
+    {
+      "id": "R1",
+      "validation_row": "R1 ProtoNet 欧氏 1 2027 3000 96.0000",
+      "test_row": "R1 94.8667 [94.5226, 95.2120] 5.5340",
+      "compute_row": "R1 143.31 114.68 / 126.00 1.981 1.157 3.138 5.148"
+    },
+    {
+      "id": "R3",
+      "validation_row": "R3 ProtoNet 欧氏 3 2027 2250 98.2067",
+      "test_row": "R3 97.7960 [97.6173, 97.9693] 2.8351",
+      "compute_row": "R3 144.26 118.53 / 128.00 1.559 0.895 2.454 4.317"
+    }
+  ],
+  "paired_rows_checked": [
+    "P3 -P1 +2.5787 [+2.2933, +2.8600]",
+    "S3 -S1 +5.8240 [+5.3427, +6.3120]",
+    "M3 -M1 +4.7907 [+4.3213, +5.2614]",
+    "F3 -F1 -6.1000 [-7.1933, -4.9986]",
+    "C3 -C1 +5.9400 [+5.4813, +6.4000]",
+    "R3 -R1 +2.9293 [+2.6320, +3.2307]",
+    "P1 -S1 +8.5480 [+8.0453, +9.0480]",
+    "P1 -M1 +5.7840 [+5.3653, +6.2107]",
+    "S1 -M1 -2.7640 [-3.3427, -2.1827]",
+    "F1 -M1 -32.7853 [-33.6360, -31.9160]",
+    "C1 -P1 -6.0893 [-6.4840, -5.6906]",
+    "R1 -P1 -0.1920 [-0.4573, +0.0653]",
+    "P3 -S3 +5.3027 [+4.9480, +5.6533]",
+    "P3 -M3 +3.5720 [+3.2507, +3.9013]",
+    "S3 -M3 -1.7307 [-2.1387, -1.3093]",
+    "F3 -M3 -43.6760 [-44.5467, -42.7907]",
+    "C3 -P3 -2.7280 [-2.9600, -2.4973]",
+    "R3 -P3 +0.1587 [+0.0333, +0.2920]"
+  ],
+  "source_and_checkpoint_hashes_unchanged": true,
+  "latex_layout_warnings": [],
+  "missing_characters": false,
+  "render_engine": "Poppler 110dpi + selected PyMuPDF 119dpi",
+  "manual_review_complete": true,
+  "manual_review_date": "2026-12-07",
+  "regression_tests": "7 passed",
+  "appendix_py_compile": "passed",
+  "requested_microfixes": {
+    "f3_ci_brackets": "verified",
+    "peak_header_single_line": "verified",
+    "paired_minus_signs": "math mode verified",
+    "math_superscripts": "verified",
+    "lstinputlisting_spelling": "verified",
+    "contents_title_single_line": "verified",
+    "page11_edge_clean": "verified",
+    "appendix_visible_and_copyable_ascii_operators": "verified"
+  },
+  "review_method": "Final microrevision: final key Poppler pages visually checked, appendix additionally checked with PyMuPDF and ASCII extraction assertions"
+}

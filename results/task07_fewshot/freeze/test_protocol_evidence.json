@@ -1,0 +1,7 @@
+{
+  "freeze_sha256": "8bf848fb72d0e12491b88ff972d2c1a8a09dd2cacbd360d84f0b16b596af7aa0",
+  "test_index_sha256": "106f30686407dd3e60b31d223c553a70e0f50a2dae6762d3884e878c4d880919",
+  "episode_manifest_sha256": "6588c0a700c9a83e90c90c1f2817af011a9c3acf2110f0363cd1942a48aa941a",
+  "episodes": 1000,
+  "query_images_per_episode": 75
+}

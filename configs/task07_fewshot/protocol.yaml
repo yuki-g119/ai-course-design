@@ -1,0 +1,19 @@
+version: task07_v1
+seed: 2026
+background_train_alphabets: 24
+background_val_alphabets: 6
+expected_test_classes: 659
+image_size: 28
+channels: 1
+pixel_range: [0.0, 1.0]
+polarity: black_ink_white_background
+rotation_augmentation: false
+ways: 5
+shots: [1, 3]
+queries_per_class: 15
+val_episodes: 200
+test_episodes: 1000
+paired_shots: true
+deduplication: sha256_within_class_lexicographic_first
+cross_class_duplicates: reject
+test_manifest_creation: after_final_freeze_only

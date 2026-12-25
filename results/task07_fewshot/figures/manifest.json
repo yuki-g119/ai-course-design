@@ -1,0 +1,240 @@
+{
+  "artifacts": [
+    {
+      "path": "results/task07_fewshot/figures/all_validation_curves.png",
+      "boundary": "Internal train/val only; loss magnitudes across BCE/CE are not rankings"
+    },
+    {
+      "path": "results/task07_fewshot/figures/all_loss_curves.png",
+      "boundary": "Internal train/val only; loss magnitudes across BCE/CE are not rankings"
+    },
+    {
+      "path": "results/task07_fewshot/figures/paired_shot_gains.png",
+      "episodes": 1000
+    },
+    {
+      "path": "results/task07_fewshot/figures/protonet_1shot_seed2026_episode_0000.png",
+      "episode": 0,
+      "selection": "episode 0 plus first two error episodes by ascending ID; within error panels show first errors then fill in ascending order"
+    },
+    {
+      "path": "results/task07_fewshot/figures/protonet_1shot_seed2026_episode_0001.png",
+      "episode": 1,
+      "selection": "episode 0 plus first two error episodes by ascending ID; within error panels show first errors then fill in ascending order"
+    },
+    {
+      "path": "results/task07_fewshot/figures/protonet_3shot_seed2026_episode_0000.png",
+      "episode": 0,
+      "selection": "episode 0 plus first two error episodes by ascending ID; within error panels show first errors then fill in ascending order"
+    },
+    {
+      "path": "results/task07_fewshot/figures/protonet_3shot_seed2026_episode_0001.png",
+      "episode": 1,
+      "selection": "episode 0 plus first two error episodes by ascending ID; within error panels show first errors then fill in ascending order"
+    },
+    {
+      "path": "results/task07_fewshot/figures/siamese_1shot_seed2026_episode_0000.png",
+      "episode": 0,
+      "selection": "episode 0 plus first two error episodes by ascending ID; within error panels show first errors then fill in ascending order"
+    },
+    {
+      "path": "results/task07_fewshot/figures/siamese_1shot_seed2026_episode_0001.png",
+      "episode": 1,
+      "selection": "episode 0 plus first two error episodes by ascending ID; within error panels show first errors then fill in ascending order"
+    },
+    {
+      "path": "results/task07_fewshot/figures/siamese_3shot_seed2026_episode_0000.png",
+      "episode": 0,
+      "selection": "episode 0 plus first two error episodes by ascending ID; within error panels show first errors then fill in ascending order"
+    },
+    {
+      "path": "results/task07_fewshot/figures/siamese_3shot_seed2026_episode_0001.png",
+      "episode": 1,
+      "selection": "episode 0 plus first two error episodes by ascending ID; within error panels show first errors then fill in ascending order"
+    },
+    {
+      "path": "results/task07_fewshot/figures/maml_1shot_seed2026_episode_0000.png",
+      "episode": 0,
+      "selection": "episode 0 plus first two error episodes by ascending ID; within error panels show first errors then fill in ascending order"
+    },
+    {
+      "path": "results/task07_fewshot/figures/maml_1shot_seed2026_episode_0001.png",
+      "episode": 1,
+      "selection": "episode 0 plus first two error episodes by ascending ID; within error panels show first errors then fill in ascending order"
+    },
+    {
+      "path": "results/task07_fewshot/figures/maml_3shot_seed2026_episode_0000.png",
+      "episode": 0,
+      "selection": "episode 0 plus first two error episodes by ascending ID; within error panels show first errors then fill in ascending order"
+    },
+    {
+      "path": "results/task07_fewshot/figures/maml_3shot_seed2026_episode_0001.png",
+      "episode": 1,
+      "selection": "episode 0 plus first two error episodes by ascending ID; within error panels show first errors then fill in ascending order"
+    },
+    {
+      "path": "results/task07_fewshot/figures/maml_3shot_seed2026_episode_0003.png",
+      "episode": 3,
+      "selection": "episode 0 plus first two error episodes by ascending ID; within error panels show first errors then fill in ascending order"
+    },
+    {
+      "path": "results/task07_fewshot/figures/fomaml_1shot_seed2026_episode_0000.png",
+      "episode": 0,
+      "selection": "episode 0 plus first two error episodes by ascending ID; within error panels show first errors then fill in ascending order"
+    },
+    {
+      "path": "results/task07_fewshot/figures/fomaml_1shot_seed2026_episode_0001.png",
+      "episode": 1,
+      "selection": "episode 0 plus first two error episodes by ascending ID; within error panels show first errors then fill in ascending order"
+    },
+    {
+      "path": "results/task07_fewshot/figures/fomaml_3shot_seed2026_episode_0000.png",
+      "episode": 0,
+      "selection": "episode 0 plus first two error episodes by ascending ID; within error panels show first errors then fill in ascending order"
+    },
+    {
+      "path": "results/task07_fewshot/figures/fomaml_3shot_seed2026_episode_0001.png",
+      "episode": 1,
+      "selection": "episode 0 plus first two error episodes by ascending ID; within error panels show first errors then fill in ascending order"
+    },
+    {
+      "path": "results/task07_fewshot/figures/protonet_cosine_1shot_seed2026_episode_0000.png",
+      "episode": 0,
+      "selection": "episode 0 plus first two error episodes by ascending ID; within error panels show first errors then fill in ascending order"
+    },
+    {
+      "path": "results/task07_fewshot/figures/protonet_cosine_1shot_seed2026_episode_0001.png",
+      "episode": 1,
+      "selection": "episode 0 plus first two error episodes by ascending ID; within error panels show first errors then fill in ascending order"
+    },
+    {
+      "path": "results/task07_fewshot/figures/protonet_cosine_3shot_seed2026_episode_0000.png",
+      "episode": 0,
+      "selection": "episode 0 plus first two error episodes by ascending ID; within error panels show first errors then fill in ascending order"
+    },
+    {
+      "path": "results/task07_fewshot/figures/protonet_cosine_3shot_seed2026_episode_0001.png",
+      "episode": 1,
+      "selection": "episode 0 plus first two error episodes by ascending ID; within error panels show first errors then fill in ascending order"
+    },
+    {
+      "path": "results/task07_fewshot/figures/protonet_repeat_1shot_seed2027_episode_0000.png",
+      "episode": 0,
+      "selection": "episode 0 plus first two error episodes by ascending ID; within error panels show first errors then fill in ascending order"
+    },
+    {
+      "path": "results/task07_fewshot/figures/protonet_repeat_1shot_seed2027_episode_0001.png",
+      "episode": 1,
+      "selection": "episode 0 plus first two error episodes by ascending ID; within error panels show first errors then fill in ascending order"
+    },
+    {
+      "path": "results/task07_fewshot/figures/protonet_repeat_3shot_seed2027_episode_0000.png",
+      "episode": 0,
+      "selection": "episode 0 plus first two error episodes by ascending ID; within error panels show first errors then fill in ascending order"
+    },
+    {
+      "path": "results/task07_fewshot/figures/protonet_repeat_3shot_seed2027_episode_0001.png",
+      "episode": 1,
+      "selection": "episode 0 plus first two error episodes by ascending ID; within error panels show first errors then fill in ascending order"
+    },
+    {
+      "path": "results/task07_fewshot/figures/protonet_repeat_3shot_seed2027_episode_0002.png",
+      "episode": 2,
+      "selection": "episode 0 plus first two error episodes by ascending ID; within error panels show first errors then fill in ascending order"
+    },
+    {
+      "path": "results/task07_fewshot/figures/protonet_1shot_pca.png",
+      "episode": 0,
+      "explained_variance": [
+        0.4645999073982239,
+        0.16224218904972076
+      ],
+      "boundary": "2D projection does not prove high-dimensional separability"
+    },
+    {
+      "path": "results/task07_fewshot/figures/protonet_1shot_distance.png",
+      "episode": 0
+    },
+    {
+      "path": "results/task07_fewshot/figures/siamese_1shot_pair_scores.png",
+      "episode": 0,
+      "boundary": "Single fixed episode, not population-wide calibration"
+    },
+    {
+      "path": "results/task07_fewshot/figures/protonet_3shot_pca.png",
+      "episode": 0,
+      "explained_variance": [
+        0.41034647822380066,
+        0.15762662887573242
+      ],
+      "boundary": "2D projection does not prove high-dimensional separability"
+    },
+    {
+      "path": "results/task07_fewshot/figures/protonet_3shot_distance.png",
+      "episode": 0
+    },
+    {
+      "path": "results/task07_fewshot/figures/siamese_3shot_pair_scores.png",
+      "episode": 0,
+      "boundary": "Single fixed episode, not population-wide calibration"
+    },
+    {
+      "path": "results/task07_fewshot/figures/maml_adaptation_accuracies.png",
+      "episodes": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19
+      ],
+      "boundary": "Mean +/- episode SD; query labels only score, never enter adaptation; no causal attribution"
+    },
+    {
+      "path": "results/task07_fewshot/figures/maml_adaptation_losses.png",
+      "episodes": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19
+      ],
+      "boundary": "Mean +/- episode SD; query labels only score, never enter adaptation; no causal attribution"
+    }
+  ],
+  "count": 37,
+  "notes": [
+    "PCA is descriptive",
+    "Fixed error selection is not favorable-example selection",
+    "Adaptation curves do not select new checkpoints or hyperparameters"
+  ]
+}

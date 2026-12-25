@@ -1,0 +1,56 @@
+Task07 阶段④/⑤结果（仅真实记录）
+
+阶段④：run | meta-val Acc (%) | best step | wall s | allocated/reserved MiB
+fomaml_1shot_seed2026 | 59.7733 | 3000 | 389.27 | 113.05/126.00
+fomaml_3shot_seed2026 | 52.5933 | 750 | 387.27 | 113.08/126.00
+protonet_cosine_1shot_seed2026 | 91.8867 | 1250 | 150.53 | 114.68/126.00
+protonet_cosine_3shot_seed2026 | 96.1800 | 2500 | 157.77 | 118.53/128.00
+protonet_repeat_1shot_seed2027 | 96.0000 | 3000 | 143.31 | 114.68/126.00
+protonet_repeat_3shot_seed2027 | 98.2067 | 2250 | 144.26 | 118.53/128.00
+
+阶段⑤：run | test Acc (%) | bootstrap 95% CI (%) | Episode SD (pp) | train wall s | allocated/reserved MiB | support/query/full ms
+protonet_1shot_seed2026 | 95.0587 | [94.7360, 95.3867] | 5.2890 | 130.40 | 98.27/106.00 | 1.820/1.200/3.020
+protonet_3shot_seed2026 | 97.6373 | [97.4493, 97.8200] | 3.0020 | 141.08 | 102.54/120.00 | 2.022/1.165/3.187
+siamese_1shot_seed2026 | 86.5107 | [85.8960, 87.1200] | 9.8634 | 117.38 | 114.52/126.00 | 0.859/1.847/2.706
+siamese_3shot_seed2026 | 92.3347 | [91.9160, 92.7627] | 6.7369 | 119.31 | 118.41/128.00 | 0.936/2.166/3.101
+maml_1shot_seed2026 | 89.2747 | [88.7466, 89.7973] | 8.2981 | 1271.86 | 128.52/142.00 | 22.547/1.341/23.889
+maml_3shot_seed2026 | 94.0653 | [93.6853, 94.4400] | 6.1055 | 1134.21 | 160.31/176.00 | 23.211/1.321/24.533
+fomaml_1shot_seed2026 | 56.4893 | [55.6387, 57.3560] | 13.7195 | 389.27 | 113.05/126.00 | 22.139/1.333/23.472
+fomaml_3shot_seed2026 | 50.3893 | [49.5320, 51.2413] | 13.7893 | 387.27 | 113.08/126.00 | 23.027/1.275/24.303
+protonet_cosine_1shot_seed2026 | 88.9693 | [88.4680, 89.4720] | 8.1294 | 150.53 | 114.68/126.00 | 1.758/1.218/2.976
+protonet_cosine_3shot_seed2026 | 94.9093 | [94.6333, 95.1853] | 4.4742 | 157.77 | 118.53/128.00 | 1.546/0.997/2.543
+protonet_repeat_1shot_seed2027 | 94.8667 | [94.5226, 95.2120] | 5.5340 | 143.31 | 114.68/126.00 | 1.981/1.157/3.138
+protonet_repeat_3shot_seed2027 | 97.7960 | [97.6173, 97.9693] | 2.8351 | 144.26 | 118.53/128.00 | 1.559/0.895/2.454
+
+配对差异：A - B | mean (pp) | bootstrap 95% CI (pp)
+protonet_3shot_seed2026 - protonet_1shot_seed2026 | +2.5787 | [+2.2933, +2.8600]
+siamese_3shot_seed2026 - siamese_1shot_seed2026 | +5.8240 | [+5.3427, +6.3120]
+maml_3shot_seed2026 - maml_1shot_seed2026 | +4.7907 | [+4.3213, +5.2614]
+fomaml_3shot_seed2026 - fomaml_1shot_seed2026 | -6.1000 | [-7.1933, -4.9986]
+protonet_cosine_3shot_seed2026 - protonet_cosine_1shot_seed2026 | +5.9400 | [+5.4813, +6.4000]
+protonet_repeat_3shot_seed2027 - protonet_repeat_1shot_seed2027 | +2.9293 | [+2.6320, +3.2307]
+protonet_1shot_seed2026 - siamese_1shot_seed2026 | +8.5480 | [+8.0453, +9.0480]
+protonet_1shot_seed2026 - maml_1shot_seed2026 | +5.7840 | [+5.3653, +6.2107]
+siamese_1shot_seed2026 - maml_1shot_seed2026 | -2.7640 | [-3.3427, -2.1827]
+fomaml_1shot_seed2026 - maml_1shot_seed2026 | -32.7853 | [-33.6360, -31.9160]
+protonet_cosine_1shot_seed2026 - protonet_1shot_seed2026 | -6.0893 | [-6.4840, -5.6906]
+protonet_repeat_1shot_seed2027 - protonet_1shot_seed2026 | -0.1920 | [-0.4573, +0.0653]
+protonet_3shot_seed2026 - siamese_3shot_seed2026 | +5.3027 | [+4.9480, +5.6533]
+protonet_3shot_seed2026 - maml_3shot_seed2026 | +3.5720 | [+3.2507, +3.9013]
+siamese_3shot_seed2026 - maml_3shot_seed2026 | -1.7307 | [-2.1387, -1.3093]
+fomaml_3shot_seed2026 - maml_3shot_seed2026 | -43.6760 | [-44.5467, -42.7907]
+protonet_cosine_3shot_seed2026 - protonet_3shot_seed2026 | -2.7280 | [-2.9600, -2.4973]
+protonet_repeat_3shot_seed2027 - protonet_3shot_seed2026 | +0.1587 | [+0.0333, +0.2920]
+
+局限：
+同一图像可跨 episode 复用；episode CI 不等于训练种子不确定性
+多项配对 CI 未做多重比较校正；仅作预先指定的探索性比较
+只有 ProtoNet 有两个训练种子，不足以稳定估计跨种子分布
+未对二阶 MAML 重复多种子；不得把 episode bootstrap CI 当作训练随机性 CI
+统计区间条件于当前固定字母表划分与检查点，不覆盖划分不确定性
+随机跨字母表 5-way episode 不等同于官方原始固定同字母表挑战，不直接混比文献成绩
+推理基准使用 GPU 驻留输入，不包含读图、预处理和 H2D
+PCA 只作描述，二维重叠不证明高维不可分；适应曲线不进行因果归因
+阶段③初次预检曾读取 meta-test 类别清单，未读取图像或做测试评价；已有边界披露记录
+
+已核验图表数量：37

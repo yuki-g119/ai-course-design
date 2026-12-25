@@ -1,0 +1,797 @@
+{
+  "stage04": [
+    {
+      "run": "fomaml_1shot_seed2026",
+      "best_accuracy": 0.5977333487570285,
+      "best_step": 3000,
+      "wall_seconds": 389.26564750001126,
+      "training_seconds": 332.5497108995478,
+      "peak_allocated_mib": 113.05078125,
+      "peak_reserved_mib": 126.0,
+      "train_episodes_seen": 12000,
+      "max_preclip_grad_norm": 2.5407352447509766,
+      "gradient_clipped_updates": 0
+    },
+    {
+      "run": "fomaml_3shot_seed2026",
+      "best_accuracy": 0.5259333443641663,
+      "best_step": 750,
+      "wall_seconds": 387.26961999999185,
+      "training_seconds": 329.7872307996877,
+      "peak_allocated_mib": 113.08056640625,
+      "peak_reserved_mib": 126.0,
+      "train_episodes_seen": 12000,
+      "max_preclip_grad_norm": 2.4349312782287598,
+      "gradient_clipped_updates": 0
+    },
+    {
+      "run": "protonet_cosine_1shot_seed2026",
+      "best_accuracy": 0.9188666883111,
+      "best_step": 1250,
+      "wall_seconds": 150.52877770000487,
+      "training_seconds": 140.96522080054274,
+      "peak_allocated_mib": 114.6787109375,
+      "peak_reserved_mib": 126.0,
+      "train_episodes_seen": 12000,
+      "max_preclip_grad_norm": 24.260345458984375,
+      "gradient_clipped_updates": 0
+    },
+    {
+      "run": "protonet_cosine_3shot_seed2026",
+      "best_accuracy": 0.9618000173568726,
+      "best_step": 2500,
+      "wall_seconds": 157.77400180000404,
+      "training_seconds": 147.98496110006818,
+      "peak_allocated_mib": 118.53271484375,
+      "peak_reserved_mib": 128.0,
+      "train_episodes_seen": 12000,
+      "max_preclip_grad_norm": 19.345361709594727,
+      "gradient_clipped_updates": 0
+    },
+    {
+      "run": "protonet_repeat_1shot_seed2027",
+      "best_accuracy": 0.9600000163912773,
+      "best_step": 3000,
+      "wall_seconds": 143.3134951999964,
+      "training_seconds": 134.57471730008547,
+      "peak_allocated_mib": 114.6787109375,
+      "peak_reserved_mib": 126.0,
+      "train_episodes_seen": 12000,
+      "max_preclip_grad_norm": 22.04702377319336,
+      "gradient_clipped_updates": 0
+    },
+    {
+      "run": "protonet_repeat_3shot_seed2027",
+      "best_accuracy": 0.9820666781067848,
+      "best_step": 2250,
+      "wall_seconds": 144.25923599999805,
+      "training_seconds": 135.45717899958254,
+      "peak_allocated_mib": 118.53271484375,
+      "peak_reserved_mib": 128.0,
+      "train_episodes_seen": 12000,
+      "max_preclip_grad_norm": 17.244075775146484,
+      "gradient_clipped_updates": 0
+    }
+  ],
+  "stage05": [
+    {
+      "name": "protonet_1shot_seed2026",
+      "family": "protonet",
+      "seed": 2026,
+      "shot": 1,
+      "accuracy": 0.9505866666666666,
+      "bootstrap95": [
+        0.9473599999999999,
+        0.9538666666666665
+      ],
+      "episode_sd": 0.05289032560022347,
+      "train_wall_seconds": 130.39721810001356,
+      "peak_allocated_mib": 98.267578125,
+      "peak_reserved_mib": 106.0,
+      "support_ms": 1.8202509994443972,
+      "query_ms": 1.199582000990631,
+      "complete_ms": 3.0198330004350282,
+      "complete_p95_ms": 4.597284997726092,
+      "checkpoint_sha256": "cac4b53ea11c611c982be2c6dd0401ae778c861a7f1f366d9efd71a7648b0ac7"
+    },
+    {
+      "name": "protonet_3shot_seed2026",
+      "family": "protonet",
+      "seed": 2026,
+      "shot": 3,
+      "accuracy": 0.9763733333333332,
+      "bootstrap95": [
+        0.9744933333333333,
+        0.9782
+      ],
+      "episode_sd": 0.030019505022450054,
+      "train_wall_seconds": 141.07929789999616,
+      "peak_allocated_mib": 102.53955078125,
+      "peak_reserved_mib": 120.0,
+      "support_ms": 2.021540000132518,
+      "query_ms": 1.1652059995685704,
+      "complete_ms": 3.1867459997010883,
+      "complete_p95_ms": 4.780414998094784,
+      "checkpoint_sha256": "5cbf81faf3a74a1f775081a7e7e41e673231f29e22a816058759538e5afbdb87"
+    },
+    {
+      "name": "siamese_1shot_seed2026",
+      "family": "siamese",
+      "seed": 2026,
+      "shot": 1,
+      "accuracy": 0.8651066666666666,
+      "bootstrap95": [
+        0.85896,
+        0.8712003333333335
+      ],
+      "episode_sd": 0.09863426047556592,
+      "train_wall_seconds": 117.38493630000448,
+      "peak_allocated_mib": 114.51904296875,
+      "peak_reserved_mib": 126.0,
+      "support_ms": 0.8586620006826706,
+      "query_ms": 1.8470519993570633,
+      "complete_ms": 2.705714000039734,
+      "complete_p95_ms": 4.489100004866486,
+      "checkpoint_sha256": "27c678200a7dc39b01f813451ae70f4d520f9ee8e774f6d2409252aaf8d2d9f8"
+    },
+    {
+      "name": "siamese_3shot_seed2026",
+      "family": "siamese",
+      "seed": 2026,
+      "shot": 3,
+      "accuracy": 0.9233466666666666,
+      "bootstrap95": [
+        0.91916,
+        0.9276266666666667
+      ],
+      "episode_sd": 0.06736900511003693,
+      "train_wall_seconds": 119.31122220000543,
+      "peak_allocated_mib": 118.40576171875,
+      "peak_reserved_mib": 128.0,
+      "support_ms": 0.9357240008830559,
+      "query_ms": 2.1656409997376613,
+      "complete_ms": 3.101365000620717,
+      "complete_p95_ms": 5.304909987899009,
+      "checkpoint_sha256": "803a6fe1f4055b92884696f76fe76dbd730cfb6276ad5d1346df2e96f1ab1373"
+    },
+    {
+      "name": "maml_1shot_seed2026",
+      "family": "maml",
+      "seed": 2026,
+      "shot": 1,
+      "accuracy": 0.8927466666666667,
+      "bootstrap95": [
+        0.8874663333333332,
+        0.8979733333333334
+      ],
+      "episode_sd": 0.08298090468085272,
+      "train_wall_seconds": 1271.8567399000021,
+      "peak_allocated_mib": 128.52197265625,
+      "peak_reserved_mib": 142.0,
+      "support_ms": 22.547427000972675,
+      "query_ms": 1.3414849997207057,
+      "complete_ms": 23.88891200069338,
+      "complete_p95_ms": 29.849130006914493,
+      "checkpoint_sha256": "c16f2346e20b623fcf38cc6ee47c1b22ebdeb5a3968f3dad0c9e23a852a8d61a"
+    },
+    {
+      "name": "maml_3shot_seed2026",
+      "family": "maml",
+      "seed": 2026,
+      "shot": 3,
+      "accuracy": 0.9406533333333332,
+      "bootstrap95": [
+        0.9368533333333332,
+        0.9444000000000001
+      ],
+      "episode_sd": 0.06105526468164187,
+      "train_wall_seconds": 1134.2143436999904,
+      "peak_allocated_mib": 160.3056640625,
+      "peak_reserved_mib": 176.0,
+      "support_ms": 23.21125500035123,
+      "query_ms": 1.32138400018448,
+      "complete_ms": 24.53263900053571,
+      "complete_p95_ms": 28.920405007374935,
+      "checkpoint_sha256": "4048c3c564009f8d9429a8764de695e452c82cd71f8b45192b95b3b2bbf811cb"
+    },
+    {
+      "name": "fomaml_1shot_seed2026",
+      "family": "fomaml",
+      "seed": 2026,
+      "shot": 1,
+      "accuracy": 0.5648933333333335,
+      "bootstrap95": [
+        0.5563866666666667,
+        0.57356
+      ],
+      "episode_sd": 0.13719487336530534,
+      "train_wall_seconds": 389.26564750001126,
+      "peak_allocated_mib": 113.05078125,
+      "peak_reserved_mib": 126.0,
+      "support_ms": 22.138620999758132,
+      "query_ms": 1.3329479997628368,
+      "complete_ms": 23.47156899952097,
+      "complete_p95_ms": 27.747245009231847,
+      "checkpoint_sha256": "6c8890320aebbe0d7ed7d62b5f42ed7dca1bff6a058f41cc0779191c6f124f71"
+    },
+    {
+      "name": "fomaml_3shot_seed2026",
+      "family": "fomaml",
+      "seed": 2026,
+      "shot": 3,
+      "accuracy": 0.5038933333333333,
+      "bootstrap95": [
+        0.49532000000000004,
+        0.5124133333333333
+      ],
+      "episode_sd": 0.13789251317469733,
+      "train_wall_seconds": 387.26961999999185,
+      "peak_allocated_mib": 113.08056640625,
+      "peak_reserved_mib": 126.0,
+      "support_ms": 23.027440999285318,
+      "query_ms": 1.2751839999691583,
+      "complete_ms": 24.302624999254476,
+      "complete_p95_ms": 28.458755006431602,
+      "checkpoint_sha256": "3b07b767852b68025980c00bc48ab3d9cbad240e0ab8d71b49607409ec3169e6"
+    },
+    {
+      "name": "protonet_cosine_1shot_seed2026",
+      "family": "protonet_cosine",
+      "seed": 2026,
+      "shot": 1,
+      "accuracy": 0.8896933333333332,
+      "bootstrap95": [
+        0.8846799999999999,
+        0.8947200000000001
+      ],
+      "episode_sd": 0.0812935909947747,
+      "train_wall_seconds": 150.52877770000487,
+      "peak_allocated_mib": 114.6787109375,
+      "peak_reserved_mib": 126.0,
+      "support_ms": 1.7576980007288512,
+      "query_ms": 1.2184189991967287,
+      "complete_ms": 2.97611699992558,
+      "complete_p95_ms": 4.948234994662926,
+      "checkpoint_sha256": "bff631725a9ccc842afe1bc97acfef1917458fd20b7ddbad80d5ab0092098664"
+    },
+    {
+      "name": "protonet_cosine_3shot_seed2026",
+      "family": "protonet_cosine",
+      "seed": 2026,
+      "shot": 3,
+      "accuracy": 0.9490933333333332,
+      "bootstrap95": [
+        0.9463329999999999,
+        0.9518533333333332
+      ],
+      "episode_sd": 0.044741501760195035,
+      "train_wall_seconds": 157.77400180000404,
+      "peak_allocated_mib": 118.53271484375,
+      "peak_reserved_mib": 128.0,
+      "support_ms": 1.5461709993542172,
+      "query_ms": 0.9970189999148715,
+      "complete_ms": 2.5431899992690887,
+      "complete_p95_ms": 4.570054997020633,
+      "checkpoint_sha256": "39d394b06f65dba32f3f379b7487229c675a53a856bd898c541227af33edb1bb"
+    },
+    {
+      "name": "protonet_repeat_1shot_seed2027",
+      "family": "protonet_repeat",
+      "seed": 2027,
+      "shot": 1,
+      "accuracy": 0.9486666666666667,
+      "bootstrap95": [
+        0.9452263333333332,
+        0.9521199999999999
+      ],
+      "episode_sd": 0.05534012283924322,
+      "train_wall_seconds": 143.3134951999964,
+      "peak_allocated_mib": 114.6787109375,
+      "peak_reserved_mib": 126.0,
+      "support_ms": 1.980893000290962,
+      "query_ms": 1.15664899974945,
+      "complete_ms": 3.137542000040412,
+      "complete_p95_ms": 5.147634995955741,
+      "checkpoint_sha256": "b0b1d26083e73f3f733ce64ab4e7406bc22b93751506417c2916ae297b865003"
+    },
+    {
+      "name": "protonet_repeat_3shot_seed2027",
+      "family": "protonet_repeat",
+      "seed": 2027,
+      "shot": 3,
+      "accuracy": 0.97796,
+      "bootstrap95": [
+        0.9761733333333333,
+        0.9796933333333333
+      ],
+      "episode_sd": 0.028350542576386202,
+      "train_wall_seconds": 144.25923599999805,
+      "peak_allocated_mib": 118.53271484375,
+      "peak_reserved_mib": 128.0,
+      "support_ms": 1.5592079987982288,
+      "query_ms": 0.89511300160666,
+      "complete_ms": 2.4543210004048888,
+      "complete_p95_ms": 4.317345005983952,
+      "checkpoint_sha256": "b73ef543a691577507dc1ae9bff326d381f20ca0440d564a31c912e03db4b3ee"
+    }
+  ],
+  "paired_comparisons": [
+    {
+      "a": "protonet_3shot_seed2026",
+      "b": "protonet_1shot_seed2026",
+      "kind": "3shot_minus_1shot",
+      "mean_difference": 0.02578666666666667,
+      "bootstrap95": [
+        0.022933333333333337,
+        0.0286
+      ],
+      "bootstrap_resamples": 10000
+    },
+    {
+      "a": "siamese_3shot_seed2026",
+      "b": "siamese_1shot_seed2026",
+      "kind": "3shot_minus_1shot",
+      "mean_difference": 0.05824,
+      "bootstrap95": [
+        0.05342666666666668,
+        0.06312033333333333
+      ],
+      "bootstrap_resamples": 10000
+    },
+    {
+      "a": "maml_3shot_seed2026",
+      "b": "maml_1shot_seed2026",
+      "kind": "3shot_minus_1shot",
+      "mean_difference": 0.047906666666666674,
+      "bootstrap95": [
+        0.04321333333333334,
+        0.05261366666666667
+      ],
+      "bootstrap_resamples": 10000
+    },
+    {
+      "a": "fomaml_3shot_seed2026",
+      "b": "fomaml_1shot_seed2026",
+      "kind": "3shot_minus_1shot",
+      "mean_difference": -0.061,
+      "bootstrap95": [
+        -0.07193333333333334,
+        -0.049986333333333334
+      ],
+      "bootstrap_resamples": 10000
+    },
+    {
+      "a": "protonet_cosine_3shot_seed2026",
+      "b": "protonet_cosine_1shot_seed2026",
+      "kind": "3shot_minus_1shot",
+      "mean_difference": 0.05940000000000001,
+      "bootstrap95": [
+        0.05481333333333333,
+        0.06400033333333333
+      ],
+      "bootstrap_resamples": 10000
+    },
+    {
+      "a": "protonet_repeat_3shot_seed2027",
+      "b": "protonet_repeat_1shot_seed2027",
+      "kind": "3shot_minus_1shot",
+      "mean_difference": 0.029293333333333338,
+      "bootstrap95": [
+        0.026320000000000007,
+        0.03230666666666667
+      ],
+      "bootstrap_resamples": 10000
+    },
+    {
+      "a": "protonet_1shot_seed2026",
+      "b": "siamese_1shot_seed2026",
+      "kind": "core_algorithm_difference",
+      "mean_difference": 0.08548,
+      "bootstrap95": [
+        0.08045333333333335,
+        0.09048033333333334
+      ],
+      "bootstrap_resamples": 10000
+    },
+    {
+      "a": "protonet_1shot_seed2026",
+      "b": "maml_1shot_seed2026",
+      "kind": "core_algorithm_difference",
+      "mean_difference": 0.05784,
+      "bootstrap95": [
+        0.05365333333333334,
+        0.06210666666666667
+      ],
+      "bootstrap_resamples": 10000
+    },
+    {
+      "a": "siamese_1shot_seed2026",
+      "b": "maml_1shot_seed2026",
+      "kind": "core_algorithm_difference",
+      "mean_difference": -0.027640000000000005,
+      "bootstrap95": [
+        -0.033427000000000005,
+        -0.021826666666666668
+      ],
+      "bootstrap_resamples": 10000
+    },
+    {
+      "a": "fomaml_1shot_seed2026",
+      "b": "maml_1shot_seed2026",
+      "kind": "ablation_or_seed_difference",
+      "mean_difference": -0.32785333333333333,
+      "bootstrap95": [
+        -0.3363603333333333,
+        -0.31916
+      ],
+      "bootstrap_resamples": 10000
+    },
+    {
+      "a": "protonet_cosine_1shot_seed2026",
+      "b": "protonet_1shot_seed2026",
+      "kind": "ablation_or_seed_difference",
+      "mean_difference": -0.06089333333333335,
+      "bootstrap95": [
+        -0.06484000000000001,
+        -0.05690633333333334
+      ],
+      "bootstrap_resamples": 10000
+    },
+    {
+      "a": "protonet_repeat_1shot_seed2027",
+      "b": "protonet_1shot_seed2026",
+      "kind": "ablation_or_seed_difference",
+      "mean_difference": -0.0019200000000000013,
+      "bootstrap95": [
+        -0.0045733333333333355,
+        0.0006533333333333294
+      ],
+      "bootstrap_resamples": 10000
+    },
+    {
+      "a": "protonet_3shot_seed2026",
+      "b": "siamese_3shot_seed2026",
+      "kind": "core_algorithm_difference",
+      "mean_difference": 0.05302666666666667,
+      "bootstrap95": [
+        0.04948000000000001,
+        0.05653333333333334
+      ],
+      "bootstrap_resamples": 10000
+    },
+    {
+      "a": "protonet_3shot_seed2026",
+      "b": "maml_3shot_seed2026",
+      "kind": "core_algorithm_difference",
+      "mean_difference": 0.03572000000000001,
+      "bootstrap95": [
+        0.03250666666666668,
+        0.03901333333333334
+      ],
+      "bootstrap_resamples": 10000
+    },
+    {
+      "a": "siamese_3shot_seed2026",
+      "b": "maml_3shot_seed2026",
+      "kind": "core_algorithm_difference",
+      "mean_difference": -0.017306666666666668,
+      "bootstrap95": [
+        -0.02138666666666666,
+        -0.013093333333333334
+      ],
+      "bootstrap_resamples": 10000
+    },
+    {
+      "a": "fomaml_3shot_seed2026",
+      "b": "maml_3shot_seed2026",
+      "kind": "ablation_or_seed_difference",
+      "mean_difference": -0.43676,
+      "bootstrap95": [
+        -0.4454666666666666,
+        -0.4279066666666667
+      ],
+      "bootstrap_resamples": 10000
+    },
+    {
+      "a": "protonet_cosine_3shot_seed2026",
+      "b": "protonet_3shot_seed2026",
+      "kind": "ablation_or_seed_difference",
+      "mean_difference": -0.02728000000000001,
+      "bootstrap95": [
+        -0.029600000000000005,
+        -0.02497333333333334
+      ],
+      "bootstrap_resamples": 10000
+    },
+    {
+      "a": "protonet_repeat_3shot_seed2027",
+      "b": "protonet_3shot_seed2026",
+      "kind": "ablation_or_seed_difference",
+      "mean_difference": 0.001586666666666666,
+      "bootstrap95": [
+        0.00033333333333333316,
+        0.002919999999999999
+      ],
+      "bootstrap_resamples": 10000
+    }
+  ],
+  "seed_reference": [
+    {
+      "shot": 1,
+      "seeds": [
+        2026,
+        2027
+      ],
+      "accuracy_mean": 0.9496266666666666,
+      "across_seed_sd": 0.0013576450198781159,
+      "n_seeds": 2,
+      "limitation": "两个种子仅作变异参考，不构建可靠的跨种子置信区间"
+    },
+    {
+      "shot": 3,
+      "seeds": [
+        2026,
+        2027
+      ],
+      "accuracy_mean": 0.9771666666666666,
+      "across_seed_sd": 0.001121942759482783,
+      "n_seeds": 2,
+      "limitation": "两个种子仅作变异参考，不构建可靠的跨种子置信区间"
+    }
+  ],
+  "figures": {
+    "artifacts": [
+      {
+        "path": "results/task07_fewshot/figures/all_validation_curves.png",
+        "boundary": "Internal train/val only; loss magnitudes across BCE/CE are not rankings"
+      },
+      {
+        "path": "results/task07_fewshot/figures/all_loss_curves.png",
+        "boundary": "Internal train/val only; loss magnitudes across BCE/CE are not rankings"
+      },
+      {
+        "path": "results/task07_fewshot/figures/paired_shot_gains.png",
+        "episodes": 1000
+      },
+      {
+        "path": "results/task07_fewshot/figures/protonet_1shot_seed2026_episode_0000.png",
+        "episode": 0,
+        "selection": "episode 0 plus first two error episodes by ascending ID; within error panels show first errors then fill in ascending order"
+      },
+      {
+        "path": "results/task07_fewshot/figures/protonet_1shot_seed2026_episode_0001.png",
+        "episode": 1,
+        "selection": "episode 0 plus first two error episodes by ascending ID; within error panels show first errors then fill in ascending order"
+      },
+      {
+        "path": "results/task07_fewshot/figures/protonet_3shot_seed2026_episode_0000.png",
+        "episode": 0,
+        "selection": "episode 0 plus first two error episodes by ascending ID; within error panels show first errors then fill in ascending order"
+      },
+      {
+        "path": "results/task07_fewshot/figures/protonet_3shot_seed2026_episode_0001.png",
+        "episode": 1,
+        "selection": "episode 0 plus first two error episodes by ascending ID; within error panels show first errors then fill in ascending order"
+      },
+      {
+        "path": "results/task07_fewshot/figures/siamese_1shot_seed2026_episode_0000.png",
+        "episode": 0,
+        "selection": "episode 0 plus first two error episodes by ascending ID; within error panels show first errors then fill in ascending order"
+      },
+      {
+        "path": "results/task07_fewshot/figures/siamese_1shot_seed2026_episode_0001.png",
+        "episode": 1,
+        "selection": "episode 0 plus first two error episodes by ascending ID; within error panels show first errors then fill in ascending order"
+      },
+      {
+        "path": "results/task07_fewshot/figures/siamese_3shot_seed2026_episode_0000.png",
+        "episode": 0,
+        "selection": "episode 0 plus first two error episodes by ascending ID; within error panels show first errors then fill in ascending order"
+      },
+      {
+        "path": "results/task07_fewshot/figures/siamese_3shot_seed2026_episode_0001.png",
+        "episode": 1,
+        "selection": "episode 0 plus first two error episodes by ascending ID; within error panels show first errors then fill in ascending order"
+      },
+      {
+        "path": "results/task07_fewshot/figures/maml_1shot_seed2026_episode_0000.png",
+        "episode": 0,
+        "selection": "episode 0 plus first two error episodes by ascending ID; within error panels show first errors then fill in ascending order"
+      },
+      {
+        "path": "results/task07_fewshot/figures/maml_1shot_seed2026_episode_0001.png",
+        "episode": 1,
+        "selection": "episode 0 plus first two error episodes by ascending ID; within error panels show first errors then fill in ascending order"
+      },
+      {
+        "path": "results/task07_fewshot/figures/maml_3shot_seed2026_episode_0000.png",
+        "episode": 0,
+        "selection": "episode 0 plus first two error episodes by ascending ID; within error panels show first errors then fill in ascending order"
+      },
+      {
+        "path": "results/task07_fewshot/figures/maml_3shot_seed2026_episode_0001.png",
+        "episode": 1,
+        "selection": "episode 0 plus first two error episodes by ascending ID; within error panels show first errors then fill in ascending order"
+      },
+      {
+        "path": "results/task07_fewshot/figures/maml_3shot_seed2026_episode_0003.png",
+        "episode": 3,
+        "selection": "episode 0 plus first two error episodes by ascending ID; within error panels show first errors then fill in ascending order"
+      },
+      {
+        "path": "results/task07_fewshot/figures/fomaml_1shot_seed2026_episode_0000.png",
+        "episode": 0,
+        "selection": "episode 0 plus first two error episodes by ascending ID; within error panels show first errors then fill in ascending order"
+      },
+      {
+        "path": "results/task07_fewshot/figures/fomaml_1shot_seed2026_episode_0001.png",
+        "episode": 1,
+        "selection": "episode 0 plus first two error episodes by ascending ID; within error panels show first errors then fill in ascending order"
+      },
+      {
+        "path": "results/task07_fewshot/figures/fomaml_3shot_seed2026_episode_0000.png",
+        "episode": 0,
+        "selection": "episode 0 plus first two error episodes by ascending ID; within error panels show first errors then fill in ascending order"
+      },
+      {
+        "path": "results/task07_fewshot/figures/fomaml_3shot_seed2026_episode_0001.png",
+        "episode": 1,
+        "selection": "episode 0 plus first two error episodes by ascending ID; within error panels show first errors then fill in ascending order"
+      },
+      {
+        "path": "results/task07_fewshot/figures/protonet_cosine_1shot_seed2026_episode_0000.png",
+        "episode": 0,
+        "selection": "episode 0 plus first two error episodes by ascending ID; within error panels show first errors then fill in ascending order"
+      },
+      {
+        "path": "results/task07_fewshot/figures/protonet_cosine_1shot_seed2026_episode_0001.png",
+        "episode": 1,
+        "selection": "episode 0 plus first two error episodes by ascending ID; within error panels show first errors then fill in ascending order"
+      },
+      {
+        "path": "results/task07_fewshot/figures/protonet_cosine_3shot_seed2026_episode_0000.png",
+        "episode": 0,
+        "selection": "episode 0 plus first two error episodes by ascending ID; within error panels show first errors then fill in ascending order"
+      },
+      {
+        "path": "results/task07_fewshot/figures/protonet_cosine_3shot_seed2026_episode_0001.png",
+        "episode": 1,
+        "selection": "episode 0 plus first two error episodes by ascending ID; within error panels show first errors then fill in ascending order"
+      },
+      {
+        "path": "results/task07_fewshot/figures/protonet_repeat_1shot_seed2027_episode_0000.png",
+        "episode": 0,
+        "selection": "episode 0 plus first two error episodes by ascending ID; within error panels show first errors then fill in ascending order"
+      },
+      {
+        "path": "results/task07_fewshot/figures/protonet_repeat_1shot_seed2027_episode_0001.png",
+        "episode": 1,
+        "selection": "episode 0 plus first two error episodes by ascending ID; within error panels show first errors then fill in ascending order"
+      },
+      {
+        "path": "results/task07_fewshot/figures/protonet_repeat_3shot_seed2027_episode_0000.png",
+        "episode": 0,
+        "selection": "episode 0 plus first two error episodes by ascending ID; within error panels show first errors then fill in ascending order"
+      },
+      {
+        "path": "results/task07_fewshot/figures/protonet_repeat_3shot_seed2027_episode_0001.png",
+        "episode": 1,
+        "selection": "episode 0 plus first two error episodes by ascending ID; within error panels show first errors then fill in ascending order"
+      },
+      {
+        "path": "results/task07_fewshot/figures/protonet_repeat_3shot_seed2027_episode_0002.png",
+        "episode": 2,
+        "selection": "episode 0 plus first two error episodes by ascending ID; within error panels show first errors then fill in ascending order"
+      },
+      {
+        "path": "results/task07_fewshot/figures/protonet_1shot_pca.png",
+        "episode": 0,
+        "explained_variance": [
+          0.4645999073982239,
+          0.16224218904972076
+        ],
+        "boundary": "2D projection does not prove high-dimensional separability"
+      },
+      {
+        "path": "results/task07_fewshot/figures/protonet_1shot_distance.png",
+        "episode": 0
+      },
+      {
+        "path": "results/task07_fewshot/figures/siamese_1shot_pair_scores.png",
+        "episode": 0,
+        "boundary": "Single fixed episode, not population-wide calibration"
+      },
+      {
+        "path": "results/task07_fewshot/figures/protonet_3shot_pca.png",
+        "episode": 0,
+        "explained_variance": [
+          0.41034647822380066,
+          0.15762662887573242
+        ],
+        "boundary": "2D projection does not prove high-dimensional separability"
+      },
+      {
+        "path": "results/task07_fewshot/figures/protonet_3shot_distance.png",
+        "episode": 0
+      },
+      {
+        "path": "results/task07_fewshot/figures/siamese_3shot_pair_scores.png",
+        "episode": 0,
+        "boundary": "Single fixed episode, not population-wide calibration"
+      },
+      {
+        "path": "results/task07_fewshot/figures/maml_adaptation_accuracies.png",
+        "episodes": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19
+        ],
+        "boundary": "Mean +/- episode SD; query labels only score, never enter adaptation; no causal attribution"
+      },
+      {
+        "path": "results/task07_fewshot/figures/maml_adaptation_losses.png",
+        "episodes": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19
+        ],
+        "boundary": "Mean +/- episode SD; query labels only score, never enter adaptation; no causal attribution"
+      }
+    ],
+    "count": 37,
+    "notes": [
+      "PCA is descriptive",
+      "Fixed error selection is not favorable-example selection",
+      "Adaptation curves do not select new checkpoints or hyperparameters"
+    ]
+  },
+  "limitations": [
+    "同一图像可跨 episode 复用；episode CI 不等于训练种子不确定性",
+    "多项配对 CI 未做多重比较校正；仅作预先指定的探索性比较",
+    "只有 ProtoNet 有两个训练种子，不足以稳定估计跨种子分布",
+    "未对二阶 MAML 重复多种子；不得把 episode bootstrap CI 当作训练随机性 CI",
+    "统计区间条件于当前固定字母表划分与检查点，不覆盖划分不确定性",
+    "随机跨字母表 5-way episode 不等同于官方原始固定同字母表挑战，不直接混比文献成绩",
+    "推理基准使用 GPU 驻留输入，不包含读图、预处理和 H2D",
+    "PCA 只作描述，二维重叠不证明高维不可分；适应曲线不进行因果归因",
+    "阶段③初次预检曾读取 meta-test 类别清单，未读取图像或做测试评价；已有边界披露记录"
+  ],
+  "all_12_checkpoint_hashes_unchanged": true,
+  "bootstrap_resamples": 10000,
+  "frozen_before_test": true,
+  "final_model_count": 12
+}

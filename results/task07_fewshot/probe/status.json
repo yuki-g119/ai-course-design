@@ -1,0 +1,9 @@
+{
+  "status": "completed",
+  "initial_occupancy": {
+    "existing_training_pids": [],
+    "memory_used_mib": 3,
+    "utilization_percent": 0
+  },
+  "cases": 30
+}

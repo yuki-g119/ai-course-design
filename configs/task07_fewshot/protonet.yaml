@@ -1,0 +1,18 @@
+version: task07_core_v1
+algorithm: protonet
+seed: 2026
+shots: [1, 3]
+channels: 32
+precision: fp32
+amp: false
+tf32: false
+optimizer: Adam
+lr: 0.001
+meta_batch: 4
+updates: 3000
+validate_every: 250
+val_episodes: 200
+distance: negative_squared_euclidean
+temperature: 1.0
+gradient_clip_norm: null
+train_episode_seed: 2026
