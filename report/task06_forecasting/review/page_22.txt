@@ -1,0 +1,35 @@
+A.4
+盲测读取器之前验证清单、预测、时间索引与检查点哈希
+盲测读取器之前验证清单、预测、时间索引与检查点哈希。
+1 def require_sealed(manifest_path=None):
+2
+"""All prerequisites verified before the blind reader is even imported."""
+3
+path=manifest_path or OUT/'future_manifest.json'
+4
+m=json.loads(path.read_text(encoding='utf8'))
+5
+if sha(path)!=(path.parent/'future_manifest.sha256').read_text().strip():raise ValueError('Manifest
+changed')
+6
+if m.get('status')!='predictions_sealed':raise ValueError('Forecasts not sealed')
+7
+if sha(path.parent/'selection.json')!=m['selection_sha256']:raise ValueError('Selection changed after
+freeze')
+8
+cfg=m['config'];expected=pd.date_range(cfg['future_start'],cfg['future_end'],freq='h')
+9
+assert len(expected)==4416
+10
+for r in m['entries']:
+11
+file=ROOT/r['prediction'];assert sha(file)==r['prediction_sha256']
+12
+f=pd.read_csv(file);idx=pd.DatetimeIndex(pd.to_datetime(f.ds))
+13
+assert idx.equals(expected) and idx.tz is None and np.isfinite(f.prediction).all()
+14
+if r.get('checkpoint'):assert sha(ROOT/r['checkpoint'])==r['checkpoint_sha256']
+15
+return m
+22

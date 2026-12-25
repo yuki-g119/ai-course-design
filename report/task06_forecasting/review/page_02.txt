@@ -1,0 +1,56 @@
+1
+任务背景与整体实验架构
+子任务6.1 在AirPassengers、课程提供的美国销售序列和工业指数上比较六种神经网络及朴
+素基线；子任务6.2 在历史小时负荷上进行回测、冻结和未来外推。研究重点是在可复核的时间边
+界下比较实际工程方案，保留不利结果，而非把深度模型或调参过程预设为更优。
+实验分三阶段推进：环境隔离与Smoke Test 确认数据、接口和保存重载；月度固定预算对比
+后开展小预算搜索；小时历史回测后冻结全部预测，最后执行单次独立计分。第一阶段的2 步接口
+探测与5 步最小训练仅是工程验证，不并入正式成绩或模型排名。
+1.1
+运行环境与实现口径
+表1
+落盘环境版本；新增时序依赖位于独立环境。
+项目
+记录
+torch
+2.12.0+cu126
+numpy
+2.2.6
+pandas
+2.3.3
+neuralforecast
+3.3.0
+optuna
+5.1.0
+pytorch-lightning 2.6.6
+statsmodels
+0.15.0
+运行于Windows、Python 3.10.8 与RTX 4060 Laptop GPU。独立时序环境入口见第7 节命
+令，复用既有GPU 运行库，不覆盖原环境。正式训练调用NeuralForecast 真实模型类的原生窗口
+字典forward，使用自定义PyTorch 训练器；不能将其表述为NeuralForecast.fit 默认训练配方或
+论文结果复现。
+表2
+课程名称与实际调用类名；歧义名称保留候选映射。
+课程名称
+实际类名
+说明
+LSTM
+LSTM
+循环模型
+NEATS
+NBEATS
+按课程名称作候选映射
+NHiTS
+NHITS
+大小写规范化
+Dlinear
+DLinear
+线性分解模型
+AutoFormer Autoformer 类名大小写规范化
+Informer
+Informer
+稀疏注意力
+TimeNet
+TimesNet
+候选对应，不声明算法同义
+2
