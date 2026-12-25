@@ -38,6 +38,9 @@ Desktop.ini
 /logs/
 /cache/
 /.cache/
+/tmp/
+*.sqlite
+*.sqlite3
 *.pt
 *.pth
 *.ckpt
@@ -90,6 +93,14 @@ lightning_logs/
 /report/**/build/
 /report/**/rendered/
 /report/**/*.pdf
+!/report/task01_classification/main.pdf
+!/report/task02_sentiment/combined/main.pdf
+!/report/task03_detection/main.pdf
+!/report/task04_segmentation/main.pdf
+!/report/task05_generation/main.pdf
+!/report/task06_forecasting/main.pdf
+!/report/task07_fewshot/main.pdf
+!/report/prompt_engineering/main.pdf
 *.tmp
 *.temp
 *.part
