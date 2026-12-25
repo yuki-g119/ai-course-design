@@ -1,0 +1,258 @@
+{
+  "test_samples": 10000,
+  "test_accuracy": 0.9892,
+  "gate": 0.985,
+  "gate_passed": true,
+  "best_epoch": 5,
+  "internal_validation_accuracy": 0.9895,
+  "classification_report": {
+    "0": {
+      "precision": 0.9868819374369324,
+      "recall": 0.9979591836734694,
+      "f1-score": 0.9923896499238964,
+      "support": 980.0
+    },
+    "1": {
+      "precision": 0.9912434325744308,
+      "recall": 0.9973568281938326,
+      "f1-score": 0.9942907334211682,
+      "support": 1135.0
+    },
+    "2": {
+      "precision": 0.9855630413859481,
+      "recall": 0.9922480620155039,
+      "f1-score": 0.9888942539835828,
+      "support": 1032.0
+    },
+    "3": {
+      "precision": 0.9881773399014778,
+      "recall": 0.9930693069306931,
+      "f1-score": 0.9906172839506173,
+      "support": 1010.0
+    },
+    "4": {
+      "precision": 0.9898167006109979,
+      "recall": 0.9898167006109979,
+      "f1-score": 0.9898167006109979,
+      "support": 982.0
+    },
+    "5": {
+      "precision": 0.9833333333333333,
+      "recall": 0.992152466367713,
+      "f1-score": 0.9877232142857143,
+      "support": 892.0
+    },
+    "6": {
+      "precision": 0.9957716701902748,
+      "recall": 0.9832985386221295,
+      "f1-score": 0.9894957983193278,
+      "support": 958.0
+    },
+    "7": {
+      "precision": 0.9892891918208374,
+      "recall": 0.9883268482490273,
+      "f1-score": 0.9888077858880778,
+      "support": 1028.0
+    },
+    "8": {
+      "precision": 0.9947368421052631,
+      "recall": 0.9702258726899384,
+      "f1-score": 0.9823284823284824,
+      "support": 974.0
+    },
+    "9": {
+      "precision": 0.9871031746031746,
+      "recall": 0.9861248761149654,
+      "f1-score": 0.9866137828458106,
+      "support": 1009.0
+    },
+    "accuracy": 0.9892,
+    "macro avg": {
+      "precision": 0.989191666396267,
+      "recall": 0.9890578683468272,
+      "f1-score": 0.9890977685557676,
+      "support": 10000.0
+    },
+    "weighted avg": {
+      "precision": 0.989229843662353,
+      "recall": 0.9892,
+      "f1-score": 0.9891885900764708,
+      "support": 10000.0
+    }
+  },
+  "confusion_matrix": [
+    [
+      978,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0
+    ],
+    [
+      0,
+      1132,
+      1,
+      0,
+      0,
+      1,
+      1,
+      0,
+      0,
+      0
+    ],
+    [
+      1,
+      3,
+      1024,
+      0,
+      1,
+      0,
+      0,
+      3,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      1,
+      1003,
+      0,
+      5,
+      0,
+      1,
+      0,
+      0
+    ],
+    [
+      0,
+      1,
+      0,
+      0,
+      972,
+      0,
+      1,
+      1,
+      1,
+      6
+    ],
+    [
+      2,
+      0,
+      0,
+      4,
+      0,
+      885,
+      1,
+      0,
+      0,
+      0
+    ],
+    [
+      6,
+      2,
+      0,
+      0,
+      4,
+      3,
+      942,
+      0,
+      1,
+      0
+    ],
+    [
+      0,
+      1,
+      6,
+      1,
+      0,
+      0,
+      0,
+      1016,
+      1,
+      3
+    ],
+    [
+      4,
+      1,
+      6,
+      6,
+      1,
+      3,
+      1,
+      3,
+      945,
+      4
+    ],
+    [
+      0,
+      2,
+      1,
+      0,
+      4,
+      3,
+      0,
+      3,
+      1,
+      995
+    ]
+  ],
+  "evaluation_seconds": 0.10634459998982493,
+  "evaluation_memory": {
+    "allocated_mib": 74.4140625,
+    "reserved_mib": 114.0
+  },
+  "checkpoint_sha256": "83ca9a14b94258cf35b7c58986bbab602ae58550f1838d1e7072593feed466c3",
+  "checkpoint": "F:\\学习\\大三\\人工智能\\runs\\task05\\formal\\classifier\\best.pt",
+  "training": {
+    "smoke": false,
+    "purpose": "assessor_training",
+    "history": [
+      {
+        "epoch": 1,
+        "loss": 0.2242526584201389,
+        "internal_validation_accuracy": 0.9746666666666667,
+        "seconds": 2.0308480999956373
+      },
+      {
+        "epoch": 2,
+        "loss": 0.056893202039930556,
+        "internal_validation_accuracy": 0.9873333333333333,
+        "seconds": 1.7019323999993503
+      },
+      {
+        "epoch": 3,
+        "loss": 0.03697997142650463,
+        "internal_validation_accuracy": 0.987,
+        "seconds": 1.641502300000866
+      },
+      {
+        "epoch": 4,
+        "loss": 0.027690242060908563,
+        "internal_validation_accuracy": 0.9888333333333333,
+        "seconds": 1.674446299992269
+      },
+      {
+        "epoch": 5,
+        "loss": 0.021915185998987268,
+        "internal_validation_accuracy": 0.9895,
+        "seconds": 1.6336687000002712
+      }
+    ],
+    "reload_checked": false,
+    "official_test_evaluated": false,
+    "seconds": 8.780688700004248,
+    "memory": {
+      "allocated_mib": 244.2236328125,
+      "reserved_mib": 276.0
+    }
+  },
+  "single_test_pass": true,
+  "frozen": true,
+  "readonly": true
+}

@@ -1,0 +1,13 @@
+seed: 2026
+epochs: 30
+single_variable_protocol: true
+dcgan_diag_fix:
+  baseline: dcgan
+  changed: discriminator BatchNorm2d replaced with Identity
+  discriminator_learning_rate: 0.0002
+cgan_diag_fix:
+  baseline: cgan
+  changed: discriminator real BCE target only, 1.0 to 0.9
+  real_target: 0.9
+  generator_target: 1.0
+unchanged: split, architecture otherwise, initialization seed, z_dim100, batch128, FP32, Adam, D:G1:1, fixed noise

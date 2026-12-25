@@ -1,0 +1,146 @@
+{
+  "name": "dcgan_diag_fix",
+  "alias": "dcgan_diag_fix",
+  "group": "diagnostics",
+  "n": 10000,
+  "evaluation_noise_seed": 8127,
+  "noise_sha256": "3902f1dddf802e19a6710e6fa2dd2017bae471bef4acc272363d681b8f436164",
+  "generator_checkpoint_sha256": "4d1104b9cd9ff58bb4684a0d39c3a83a3e81267d169ab958f828e56af300180e",
+  "assessor_sha256": "83ca9a14b94258cf35b7c58986bbab602ae58550f1838d1e7072593feed466c3",
+  "predicted_class_counts": [
+    1039,
+    892,
+    970,
+    1261,
+    606,
+    863,
+    760,
+    1212,
+    870,
+    1527
+  ],
+  "prediction_entropy_nats": 2.2706154254330184,
+  "prediction_entropy_normalized": 0.9861157497899644,
+  "conditional_accuracy": null,
+  "pixel_mean": 0.13087955117225647,
+  "pixel_global_variance": 0.09526968132687168,
+  "mean_within_image_variance": 0.09366723895072937,
+  "near_black_count_image_mean_lt_0_01": 0,
+  "pixel_mean_quantiles": [
+    0.0369122214615345,
+    0.0821920707821846,
+    0.12685290724039078,
+    0.18478745669126512,
+    0.3373088836669922
+  ],
+  "discriminator_fake_train_mean": 0.2939222013037652,
+  "discriminator_fake_eval_mean": 0.2939222013037652,
+  "discriminator_fake_train_std": 0.11008025603212387,
+  "discriminator_fake_eval_std": 0.11008025603212387,
+  "class_group_basis": "assessor predicted label",
+  "per_class": {
+    "0": {
+      "feature_pair_distance_mean": 35.217124938964844,
+      "pixel_pair_rms_mean": 0.3651001751422882,
+      "near_duplicate_pair_fraction_rms_le_0_01": 0.0,
+      "samples": 1039,
+      "pairwise_subset_count": 128,
+      "exact_duplicate_fraction_8bit": 0.0,
+      "prediction_entropy": -0.0,
+      "conditional_accuracy": null
+    },
+    "1": {
+      "feature_pair_distance_mean": 30.092832565307617,
+      "pixel_pair_rms_mean": 0.283905565738678,
+      "near_duplicate_pair_fraction_rms_le_0_01": 0.0,
+      "samples": 892,
+      "pairwise_subset_count": 128,
+      "exact_duplicate_fraction_8bit": 0.0,
+      "prediction_entropy": -0.0,
+      "conditional_accuracy": null
+    },
+    "2": {
+      "feature_pair_distance_mean": 38.275875091552734,
+      "pixel_pair_rms_mean": 0.35417503118515015,
+      "near_duplicate_pair_fraction_rms_le_0_01": 0.0,
+      "samples": 970,
+      "pairwise_subset_count": 128,
+      "exact_duplicate_fraction_8bit": 0.0,
+      "prediction_entropy": -0.0,
+      "conditional_accuracy": null
+    },
+    "3": {
+      "feature_pair_distance_mean": 34.704471588134766,
+      "pixel_pair_rms_mean": 0.3339604139328003,
+      "near_duplicate_pair_fraction_rms_le_0_01": 0.0,
+      "samples": 1261,
+      "pairwise_subset_count": 128,
+      "exact_duplicate_fraction_8bit": 0.0,
+      "prediction_entropy": -0.0,
+      "conditional_accuracy": null
+    },
+    "4": {
+      "feature_pair_distance_mean": 33.82222366333008,
+      "pixel_pair_rms_mean": 0.34498468041419983,
+      "near_duplicate_pair_fraction_rms_le_0_01": 0.0,
+      "samples": 606,
+      "pairwise_subset_count": 128,
+      "exact_duplicate_fraction_8bit": 0.0,
+      "prediction_entropy": -0.0,
+      "conditional_accuracy": null
+    },
+    "5": {
+      "feature_pair_distance_mean": 35.6474723815918,
+      "pixel_pair_rms_mean": 0.3370717763900757,
+      "near_duplicate_pair_fraction_rms_le_0_01": 0.0,
+      "samples": 863,
+      "pairwise_subset_count": 128,
+      "exact_duplicate_fraction_8bit": 0.0,
+      "prediction_entropy": -0.0,
+      "conditional_accuracy": null
+    },
+    "6": {
+      "feature_pair_distance_mean": 34.908260345458984,
+      "pixel_pair_rms_mean": 0.3385404944419861,
+      "near_duplicate_pair_fraction_rms_le_0_01": 0.0,
+      "samples": 760,
+      "pairwise_subset_count": 128,
+      "exact_duplicate_fraction_8bit": 0.0,
+      "prediction_entropy": -0.0,
+      "conditional_accuracy": null
+    },
+    "7": {
+      "feature_pair_distance_mean": 30.89838218688965,
+      "pixel_pair_rms_mean": 0.3236069977283478,
+      "near_duplicate_pair_fraction_rms_le_0_01": 0.0,
+      "samples": 1212,
+      "pairwise_subset_count": 128,
+      "exact_duplicate_fraction_8bit": 0.0,
+      "prediction_entropy": -0.0,
+      "conditional_accuracy": null
+    },
+    "8": {
+      "feature_pair_distance_mean": 34.97685623168945,
+      "pixel_pair_rms_mean": 0.35563889145851135,
+      "near_duplicate_pair_fraction_rms_le_0_01": 0.0,
+      "samples": 870,
+      "pairwise_subset_count": 128,
+      "exact_duplicate_fraction_8bit": 0.0,
+      "prediction_entropy": -0.0,
+      "conditional_accuracy": null
+    },
+    "9": {
+      "feature_pair_distance_mean": 33.16669845581055,
+      "pixel_pair_rms_mean": 0.3490416705608368,
+      "near_duplicate_pair_fraction_rms_le_0_01": 0.0,
+      "samples": 1527,
+      "pairwise_subset_count": 128,
+      "exact_duplicate_fraction_8bit": 0.0,
+      "prediction_entropy": -0.0,
+      "conditional_accuracy": null
+    }
+  },
+  "mean_within_group_feature_distance": 34.17101974487305,
+  "mean_within_group_near_duplicate_pair_fraction": 0.0,
+  "limits": "Not FID; confidence and class entropy do not establish quality; conditional entropy can also reflect label errors. Pair statistics use first 128 samples per group; exact duplicates use all group samples after 8-bit quantization. Train/eval probe uses same generated images and unchanged weights; local BN buffers updated only after eval probe and never saved."
+}

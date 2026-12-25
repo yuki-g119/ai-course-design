@@ -1,0 +1,615 @@
+{
+  "provenance": {
+    "sources": {
+      "results\\task05_generation\\metrics\\classifier_eval.json": "85b2e4c3ea9c69bf99be637e7623754c1f25bae33fdf0b422ca073582fe36e07",
+      "results\\task05_generation\\audit\\mnist_split.json": "1c3a03fc920946299f2c36263328e4907b62a84cc96e7e3a9c425bd6447daa02",
+      "results\\task05_generation\\audit\\style_asset_status.json": "6c418b5f087c4d0f5d696e34eca49ea261df670453ecca130b715ec535b9b3b4",
+      "results\\task05_generation\\metrics\\stage34_results.json": "bf3d3325035c4a45fdf988ed2ed923abe01311b74c02f9e86ac50c9fef276c4a",
+      "results\\task05_generation\\audit\\resource_audit.json": "cb0dfd0f6af27d2be3d5a0603e474d29066699667d7081c2983cda1bbd34adf8",
+      "results\\task05_generation\\smoke\\suite_results.json": "c5195ad9a486faae40b3be75dbf407dd609f1a47ec577049a28e9ab8b8a03b87",
+      "tests/test_task05.py": "a5c104c5d45db3b11adb3f0735b5af1fab133e8743172376c0cd088fa2d461dc",
+      "runs/task05_stage56_tests.log": "a0e84a30b22399e8a1c7bccd5ceb8442eba5d398eb37e898d30fc65830ca6dc8",
+      "results\\task05_generation\\stage05\\results.json": "e7286fc08098fa0b4ae6b59796d80d1290f84a0453ef08770be8e6ac62f0bd2d",
+      "results\\task05_generation\\stage06\\results.json": "4779cc5817d448bb58d46a3006b0fdfda3894e35d6528d06d1c31152013b653e",
+      "results\\task05_generation\\audit\\stage56_protocol.json": "905afb335eeb9127d19159f8347bd922b18e4096222a06299ff05f5a5750f0a3",
+      "results\\task05_generation\\audit\\stage34_protocol.json": "6880fe7532f37bda00e380675c7c3c9e830a4bea7ecca27ac5ea71df8a72bb51",
+      "results\\task05_generation\\stage05\\baselines\\Vanilla_GAN\\metrics.json": "64c83e9fec8839adc82fdb9b79502e567d34bb77ba5f72a2cfda6bb4052b7606",
+      "results\\task05_generation\\stage05\\baselines\\DCGAN_base\\metrics.json": "cc672ff15203a4b72f3256c9db0eb6499c7c620d21adc962282df10a1f5d0e85",
+      "results\\task05_generation\\stage05\\baselines\\cGAN_base\\metrics.json": "17c83ca4833537dabdc697bc299a0518b30af1e5180e8ae9a4a8b24d174620f8",
+      "results\\task05_generation\\stage05\\diagnostics\\dcgan_diag_fix\\metrics.json": "cbdf5952c15ffc171a593ffb12efeb89842cc18f1518bcda2a60cd70cd3a12df",
+      "results\\task05_generation\\stage05\\diagnostics\\cgan_diag_fix\\metrics.json": "bfa915973f5318c01569cda540f2490fa607f61080af5f53e13bff083b5ac521",
+      "results\\task05_generation\\formal\\style\\gear_full_beta10000\\results.json": "ebefabb667c012b19886d43927f103825cbe6277998ef1932d8cbecc1497d74e",
+      "results\\task05_generation\\formal\\style\\gear_full_beta100000\\results.json": "ff3631f11e3615cd94e2eb0e79f7e4a7e0de696035732f59992cb0d7ba9082a7",
+      "results\\task05_generation\\formal\\style\\gear_full_beta1e+06\\results.json": "6545c08815ad215c49703fd3cf0f78e36c6d5af9fd1e96367ae59014beecd273",
+      "results\\task05_generation\\formal\\style\\gear_shallow\\results.json": "90a6675e50bd32575af582b5a55a5d64e7c14388790b9fda1d833f939f9d365c",
+      "results\\task05_generation\\formal\\style\\gear_deep\\results.json": "ea40b9610c6dcf46dee893fa43734085170227e5897a7a2e30b3b961ecadd554",
+      "results\\task05_generation\\formal\\style\\animal_full_beta10000\\results.json": "724f70d92cd06bbb10fb51cdd855c35dd8f63065ffe510ae5abbc4c6c7d932b9",
+      "results\\task05_generation\\formal\\style\\animal_full_beta100000\\results.json": "1b5d579f1f695fd075a6a204ad0b9175a21cb810e32491165b5f119b5220a286",
+      "results\\task05_generation\\formal\\style\\animal_full_beta1e+06\\results.json": "11785c85fa0e443df48e1f99c1395b922ee38a2a1e8278c9df6db03b11b00576",
+      "results\\task05_generation\\formal\\style\\animal_shallow\\results.json": "b35a19adfc6d7a326e2355884d05a4388cd0bd5ed1cc8ad8c59bfca94a5f135b",
+      "results\\task05_generation\\formal\\style\\animal_deep\\results.json": "8e4701f7db763ef811f82d32d25a391b72a9417418353ba0caa288bf308189e3",
+      "src\\task05_generation\\models\\dcgan.py": "03741f99002c78615c43a653e4b5643477dda2133d3431d7f0fab201f0cd0fff",
+      "src\\task05_generation\\models\\conditional.py": "315d8dc233bf62503b8bdf4326ff08ca6038565f7ac4b0f882e92d8a2280a926",
+      "src\\task05_generation\\checks.py": "4c2cb34e855afdf85be9be6123a578795dee49294cf945d4ca9e881d20d567a1",
+      "src\\task05_generation\\style\\losses.py": "36058c05c7be1807dbe886a551f7047f7d359b464909e20e40189e5fa74279fb",
+      "src\\task05_generation\\train_gan.py": "5d502f1f6350f6a2c7ada41fb4213cdb9b2918ce75690b535e6050d5f5e43fec"
+    },
+    "tables": {
+      "classifier": {
+        "headers": [
+          "数字",
+          "Precision",
+          "Recall",
+          "F1",
+          "样本数/张"
+        ],
+        "rows": [
+          [
+            "0",
+            "0.9869",
+            "0.9980",
+            "0.9924",
+            "980"
+          ],
+          [
+            "1",
+            "0.9912",
+            "0.9974",
+            "0.9943",
+            "1135"
+          ],
+          [
+            "2",
+            "0.9856",
+            "0.9922",
+            "0.9889",
+            "1032"
+          ],
+          [
+            "3",
+            "0.9882",
+            "0.9931",
+            "0.9906",
+            "1010"
+          ],
+          [
+            "4",
+            "0.9898",
+            "0.9898",
+            "0.9898",
+            "982"
+          ],
+          [
+            "5",
+            "0.9833",
+            "0.9922",
+            "0.9877",
+            "892"
+          ],
+          [
+            "6",
+            "0.9958",
+            "0.9833",
+            "0.9895",
+            "958"
+          ],
+          [
+            "7",
+            "0.9893",
+            "0.9883",
+            "0.9888",
+            "1028"
+          ],
+          [
+            "8",
+            "0.9947",
+            "0.9702",
+            "0.9823",
+            "974"
+          ],
+          [
+            "9",
+            "0.9871",
+            "0.9861",
+            "0.9866",
+            "1009"
+          ]
+        ]
+      },
+      "architecture": {
+        "headers": [
+          "编号",
+          "结构",
+          "G参数量",
+          "D参数量"
+        ],
+        "rows": [
+          [
+            "V",
+            "MLP",
+            "559632",
+            "533505"
+          ],
+          [
+            "DB",
+            "卷积",
+            "765953",
+            "36577"
+          ],
+          [
+            "CB",
+            "条件卷积",
+            "866465",
+            "44929"
+          ]
+        ]
+      },
+      "baseline": {
+        "headers": [
+          "编号",
+          "像素均值",
+          "单图方差",
+          "近黑/张",
+          "熵/nat",
+          "条件Acc"
+        ],
+        "rows": [
+          [
+            "V",
+            "0.118322",
+            "0.080711",
+            "0",
+            "2.1430",
+            "--"
+          ],
+          [
+            "DB",
+            "0.001767",
+            "0.001328",
+            "10000",
+            "0.0000",
+            "--"
+          ],
+          [
+            "CB",
+            "0.147731",
+            "0.099930",
+            "0",
+            "1.5571",
+            "30.00\\%"
+          ]
+        ]
+      },
+      "diagnostic": {
+        "headers": [
+          "编号",
+          "像素均值",
+          "单图方差",
+          "近黑/张",
+          "熵/nat",
+          "条件Acc"
+        ],
+        "rows": [
+          [
+            "DF",
+            "0.130880",
+            "0.093667",
+            "0",
+            "2.2706",
+            "--"
+          ],
+          [
+            "CF",
+            "0.254362",
+            "0.168726",
+            "0",
+            "1.3658",
+            "10.00\\%"
+          ]
+        ]
+      },
+      "diversity": {
+        "headers": [
+          "编号",
+          "同组特征距离",
+          "近重复配对比例",
+          "8-bit精确重复率"
+        ],
+        "rows": [
+          [
+            "V",
+            "26.6161",
+            "0.00\\%",
+            "0.00\\%"
+          ],
+          [
+            "DB",
+            "0.0133",
+            "100.00\\%",
+            "2.65\\%"
+          ],
+          [
+            "CB",
+            "0.3028",
+            "100.00\\%",
+            "0.00\\%"
+          ],
+          [
+            "DF",
+            "34.1710",
+            "0.00\\%",
+            "0.00\\%"
+          ],
+          [
+            "CF",
+            "0.4107",
+            "90.27\\%",
+            "0.00\\%"
+          ]
+        ]
+      },
+      "mode": {
+        "headers": [
+          "编号",
+          "D train均值",
+          "D eval均值",
+          "绝对差"
+        ],
+        "rows": [
+          [
+            "V",
+            "0.31827929",
+            "0.318279",
+            "0.000000"
+          ],
+          [
+            "DB",
+            "0.00000012",
+            "0.995831",
+            "0.995831"
+          ],
+          [
+            "CB",
+            "0.00000503",
+            "0.215914",
+            "0.215909"
+          ],
+          [
+            "DF",
+            "0.29392220",
+            "0.293922",
+            "0.000000"
+          ],
+          [
+            "CF",
+            "0.00001671",
+            "0.059194",
+            "0.059178"
+          ]
+        ]
+      },
+      "training": {
+        "headers": [
+          "编号",
+          "轮数",
+          "各更新步数",
+          "$L_D$",
+          "$L_G$",
+          "耗时/s",
+          "A/R MiB"
+        ],
+        "rows": [
+          [
+            "V",
+            "30",
+            "12660",
+            "0.9738820",
+            "1.3909",
+            "143.73",
+            "200.1/212.0"
+          ],
+          [
+            "DB",
+            "30",
+            "12660",
+            "0.0000002",
+            "0.0041",
+            "193.59",
+            "239.5/264.0"
+          ],
+          [
+            "CB",
+            "30",
+            "12660",
+            "0.0000143",
+            "1.6227",
+            "184.51",
+            "241.2/266.0"
+          ],
+          [
+            "DF",
+            "30",
+            "12660",
+            "1.1678658",
+            "0.9139",
+            "232.53",
+            "236.3/264.0"
+          ],
+          [
+            "CF",
+            "30",
+            "12660",
+            "0.3256023",
+            "2.6848",
+            "311.23",
+            "240.9/266.0"
+          ]
+        ]
+      },
+      "style_full": {
+        "headers": [
+          "素材",
+          "组合",
+          "$\\beta$",
+          "$L_c$",
+          "$L_s$",
+          "$L_{TV}$",
+          "耗时/s"
+        ],
+        "rows": [
+          [
+            "齿轮",
+            "全层",
+            "10000",
+            "0.3256",
+            "0.0000762",
+            "0.2281",
+            "21.38"
+          ],
+          [
+            "齿轮",
+            "全层",
+            "100000",
+            "2.2698",
+            "0.0000207",
+            "0.2247",
+            "21.48"
+          ],
+          [
+            "齿轮",
+            "全层",
+            "1000000",
+            "8.6851",
+            "0.0000036",
+            "0.1952",
+            "21.51"
+          ],
+          [
+            "动物",
+            "全层",
+            "10000",
+            "2.5592",
+            "0.0011690",
+            "0.3022",
+            "34.56"
+          ],
+          [
+            "动物",
+            "全层",
+            "100000",
+            "29.5301",
+            "0.0001547",
+            "0.3051",
+            "35.31"
+          ],
+          [
+            "动物",
+            "全层",
+            "1000000",
+            "55.5387",
+            "0.0000473",
+            "0.2739",
+            "35.48"
+          ]
+        ]
+      },
+      "style_layers": {
+        "headers": [
+          "素材",
+          "组合",
+          "$\\beta$",
+          "$L_c$",
+          "$L_s$",
+          "$L_{TV}$",
+          "耗时/s"
+        ],
+        "rows": [
+          [
+            "齿轮",
+            "浅层",
+            "100000",
+            "1.3011",
+            "0.0000081",
+            "0.2171",
+            "17.45"
+          ],
+          [
+            "齿轮",
+            "深层",
+            "100000",
+            "3.1886",
+            "0.0000215",
+            "0.2492",
+            "19.20"
+          ],
+          [
+            "动物",
+            "浅层",
+            "100000",
+            "6.7898",
+            "0.0000645",
+            "0.2686",
+            "28.63"
+          ],
+          [
+            "动物",
+            "深层",
+            "100000",
+            "35.4705",
+            "0.0001538",
+            "0.3523",
+            "29.97"
+          ]
+        ]
+      }
+    },
+    "macros": {
+      "TrainCount": "54000",
+      "ValCount": "6000",
+      "TestCount": "10000",
+      "ClassifierAcc": "98.92\\%",
+      "ClassifierVal": "98.95\\%",
+      "ClassifierEpoch": "5",
+      "ClassifierSeconds": "8.78",
+      "BlackBase": "10000",
+      "BlackFix": "0",
+      "EntropyFix": "2.2706",
+      "CBAcc": "30.00\\%",
+      "CBDistance": "0.3028",
+      "CBRepeat": "100.00\\%",
+      "CFAcc": "10.00\\%",
+      "CFDistance": "0.4107",
+      "CFRepeat": "90.27\\%",
+      "StyleSeconds": "264.99",
+      "StylePeak": "440.42"
+    },
+    "figures": {
+      "gear_layer.png": {
+        "source": "results\\task05_generation\\stage06\\panels\\gear_layer_comparison.png",
+        "sha256": "0ea1aaee5ccc7f72d62f5900749457477b8e9bfb813fe467db4c281bff447b9e"
+      },
+      "results\\task05_generation\\formal\\style\\gear_full_beta100000\\content.png": {
+        "sha256": "c9485280d0dc5686410d33f3758c6563abc33f49f002df1322202c3e53fc9b62"
+      },
+      "results\\task05_generation\\formal\\style\\gear_full_beta100000\\style.png": {
+        "sha256": "321f97d9bff8e8c1acf09155aee03b78de5fa9fd75c75860fd65f859f3ae1551"
+      },
+      "results\\task05_generation\\formal\\style\\gear_full_beta10000\\result.png": {
+        "sha256": "37555e3d9d3390240fb9900394454a98482d53052bf7c84958d0db7321efc0cf"
+      },
+      "results\\task05_generation\\formal\\style\\gear_full_beta100000\\result.png": {
+        "sha256": "81d440b28da62c6ec93ae9e1b0229b3fd0ba05c51b8e440914a0df3bb99869cd"
+      },
+      "results\\task05_generation\\formal\\style\\gear_full_beta1e+06\\result.png": {
+        "sha256": "79f2e01f1edf67b736e00090fe9cbf0104b8c38b1a4696202a0d7f2af3f11f89"
+      },
+      "animal_layer.png": {
+        "source": "results\\task05_generation\\stage06\\panels\\animal_layer_comparison.png",
+        "sha256": "38239b819fbfda2af3a9f23f97fad1ab54a02ac4ad472ff208b527adc6e31e22"
+      },
+      "results\\task05_generation\\formal\\style\\animal_full_beta100000\\content.png": {
+        "sha256": "711ccb2faf7975b7286b9256153babbc389ef192f6b284874bc3e54e4ae0787b"
+      },
+      "results\\task05_generation\\formal\\style\\animal_full_beta100000\\style.png": {
+        "sha256": "5c72b56a59c2af78ae8ae013e909f2c9f90bbde9507a358ea86b24534c3617c7"
+      },
+      "results\\task05_generation\\formal\\style\\animal_full_beta10000\\result.png": {
+        "sha256": "0cfc3abb6094d10dc1cc34d0a38b1e1e4158143b58a103b81eea1e688c18db8b"
+      },
+      "results\\task05_generation\\formal\\style\\animal_full_beta100000\\result.png": {
+        "sha256": "7c28e1e52ef8a01c626675b1f3f1cd65b308b56cb7a723cc93fa200c5be2b872"
+      },
+      "results\\task05_generation\\formal\\style\\animal_full_beta1e+06\\result.png": {
+        "sha256": "44b3300d87ff572b10eec4bd733842d86c6bada5b398b7c0fe6745f97e5108ff"
+      },
+      "results\\task05_generation\\stage05\\baselines\\Vanilla_GAN\\fixed_noise.png": {
+        "sha256": "da877505f2cbf5f2ab662e7ce7fdf0d1b842ad9cbb60d1d25668bd93114c2d53"
+      },
+      "results\\task05_generation\\stage05\\baselines\\DCGAN_base\\fixed_noise.png": {
+        "sha256": "7e34940d02c901526055e7a7d264b012d4b15ceea512f38be47819272ac1b0b1"
+      },
+      "results\\task05_generation\\stage05\\baselines\\cGAN_base\\fixed_noise.png": {
+        "sha256": "41103c28235585d9717b36c81ef5402d1e0833cb6c1c56eed9d219171caa67dd"
+      },
+      "results\\task05_generation\\stage05\\diagnostics\\dcgan_diag_fix\\fixed_noise.png": {
+        "sha256": "c31cee25432a195f8f06f34487925d82ca8e6c522a11f16a943dd3b9b51e17cd"
+      },
+      "results\\task05_generation\\stage05\\diagnostics\\cgan_diag_fix\\fixed_noise.png": {
+        "sha256": "e32874aa5157b596d5081dbdccee37bc16c1e9428dec7ac0b9f0b4667b5acb1a"
+      },
+      "results\\task05_generation\\stage05\\diagnostics\\dcgan_diag_fix\\interpolation.png": {
+        "sha256": "aea1d7e15acce4676d823482e4e037d188cc84df0e90d9adbb21c3a0ec7ec89b"
+      },
+      "results\\task05_generation\\stage05\\baselines\\cGAN_base\\interpolation.png": {
+        "sha256": "b78913901fb72b1336b171b8d7ec6624aad3ecb6dae6da50aedf57452ca42ccd"
+      },
+      "results\\task05_generation\\stage05\\diagnostics\\cgan_diag_fix\\interpolation.png": {
+        "sha256": "dc6936a0dbc628859aa766595337e7e45e5e75cb3f933dce238ee94f4b671ff4"
+      },
+      "results\\task05_generation\\stage05\\diagnostics\\dcgan_diag_fix\\nearest_train.png": {
+        "sha256": "6a0cfb2e70c2bc729eb2d224404b03a8032ba9185459aa6a1d0d396a11b595ad"
+      },
+      "results\\task05_generation\\stage05\\baselines\\cGAN_base\\nearest_train.png": {
+        "sha256": "c86ab00e1ee57e70fc552f178c1d77749aec9be804710041f5ccb9898eaad59c"
+      },
+      "results\\task05_generation\\stage05\\diagnostics\\cgan_diag_fix\\nearest_train.png": {
+        "sha256": "5c314d96e23e0899a9ba51440d95c75e81931ca2060000d859db6a752bc2b50b"
+      },
+      "results\\task05_generation\\stage05\\baselines\\DCGAN_base\\discriminator_kernels.png": {
+        "sha256": "44169617bfd4d3049d150b9c7998447b6c95920ddee715ef994762274eb716ce"
+      },
+      "results\\task05_generation\\stage05\\baselines\\DCGAN_base\\discriminator_features.png": {
+        "sha256": "9f33cbc6909fe530d72de94c1a3887a685aefc77de2cf752edd543b78496addf"
+      },
+      "results\\task05_generation\\stage05\\diagnostics\\dcgan_diag_fix\\discriminator_kernels.png": {
+        "sha256": "00bc573b8455fefebd95a63bdc76ed0c67f7899a4cfcbd2bcb7fcd1a50bd5d4b"
+      },
+      "results\\task05_generation\\stage05\\diagnostics\\dcgan_diag_fix\\discriminator_features.png": {
+        "sha256": "46bee06fdb743976e428f020957a1e81fde12ef5aa63275d5e02494d3f717342"
+      },
+      "results\\task05_generation\\formal\\style\\animal_full_beta100000\\content_features_relu1_1.png": {
+        "sha256": "a1ff7fa4ea9837f9a3cee12c8c13ab154febe7039f6c4a779b0c78053fc40971"
+      },
+      "results\\task05_generation\\formal\\style\\animal_full_beta100000\\style_features_relu1_1.png": {
+        "sha256": "88966d4a06fa2d58f12cba7111b1117262349ffcb13651869622f3ffa4c16000"
+      },
+      "results\\task05_generation\\formal\\style\\animal_full_beta100000\\features_relu1_1.png": {
+        "sha256": "7512e8ef644f3190168503411da45a006d8e910324120b7cb5576f6dad7aa8c6"
+      },
+      "results\\task05_generation\\formal\\style\\animal_full_beta100000\\content_features_relu4_2.png": {
+        "sha256": "75a7502cc37f6e748865e2a984c59df25eea4c875a04729e8c711645a18f13e9"
+      },
+      "results\\task05_generation\\formal\\style\\animal_full_beta100000\\style_features_relu4_2.png": {
+        "sha256": "43269c49e079aef59cf1d29a51495cde44ffe04e066927d6ac2a58efd0d7c031"
+      },
+      "results\\task05_generation\\formal\\style\\animal_full_beta100000\\features_relu4_2.png": {
+        "sha256": "a6001c027441b9aedde3cc3b9d14968bda40819a9bd6b4143afedfb9e054617c"
+      }
+    },
+    "generated_figure_hashes": {
+      "animal_layer.png": "38239b819fbfda2af3a9f23f97fad1ab54a02ac4ad472ff208b527adc6e31e22",
+      "animal_weight.png": "8c2669beeca34d170cb3a052938006e67ee3c463ba3d5bc48b3b80cd42b46ebb",
+      "baseline_grids.png": "75ffbcd17081f384371d6d06fd6be34314394310e107b0ff5968dd0f8440113a",
+      "diagnostic_grids.png": "8dbd2856b22880586da7f89e5ed0378d07b801e86c2dad407c0fc4bb0ace0a38",
+      "filters.png": "0abac036127a768474a70bf6c35e69ceef827d44beb55d9db9199400e5d5d0b0",
+      "gear_layer.png": "0ea1aaee5ccc7f72d62f5900749457477b8e9bfb813fe467db4c281bff447b9e",
+      "gear_weight.png": "58861d2597f660c8b17fc8bc7779e11c2c2c56bfcbea02bdabec9199814c8179",
+      "latent.png": "5bbd6c2e702233a9fccb16f17097a9e5fd27c2f4f77ec3c78c0205c83c17204f",
+      "nearest.png": "9a3502f56cf38337455d1ba5efaa13fbbad36cdf66349cf2ae8a3a8bc8dfdd0f",
+      "style_curves.png": "8261aa6a1e9436c290c11322c0298d3c97ef819eb4fedab3d27314664c10fc46",
+      "training.png": "8e1076f9051be8fbc14f8270ecaede5999252d2e67ce16ced48203c18eac5854",
+      "vgg_features.png": "806b10aa442b69ae9443a17c0ffde25f34cfbbb5967e25bafebd66f5776bb688"
+    },
+    "appendix_files": [
+      "models/dcgan.py",
+      "models/conditional.py",
+      "checks.py",
+      "style/losses.py",
+      "train_gan.py"
+    ],
+    "original_baseline_hashes_verified": true
+  },
+  "audit": {
+    "abstract": "\n在MNIST 固定开发划分上完成Vanilla GAN、DCGAN 与条件GAN 的同预算对照，使用\n测试准确率为98.92% 的冻结独立分类器，对每组模型生成的10,000 张独立噪声样本进行参考\n评价。DCGAN 基线全部触发近黑检查；仅移除判别器BatchNorm 后，近黑样本降至0 张，类\n别熵升至2.2706 nat。cGAN 真实标签平滑将同类近重复配对比例由100.00% 降至90.27%，但\n条件准确率由30.00% 降至10.00%，未形成整体改善。另完成两组素材、三档风格权重与浅/深\n层组合的十次VGG19 优化型风格迁移，呈现内容保持与风格匹配的实测权衡。基线、诊断实\n验与失败记录分别存档；结论限于单随机种子及本文评价口径，不将分类器特征距离冒充标准\nFID。\n"
+  }
+}

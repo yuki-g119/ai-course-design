@@ -1,0 +1,43 @@
+{
+  "smoke": false,
+  "purpose": "assessor_training",
+  "history": [
+    {
+      "epoch": 1,
+      "loss": 0.2242526584201389,
+      "internal_validation_accuracy": 0.9746666666666667,
+      "seconds": 2.0308480999956373
+    },
+    {
+      "epoch": 2,
+      "loss": 0.056893202039930556,
+      "internal_validation_accuracy": 0.9873333333333333,
+      "seconds": 1.7019323999993503
+    },
+    {
+      "epoch": 3,
+      "loss": 0.03697997142650463,
+      "internal_validation_accuracy": 0.987,
+      "seconds": 1.641502300000866
+    },
+    {
+      "epoch": 4,
+      "loss": 0.027690242060908563,
+      "internal_validation_accuracy": 0.9888333333333333,
+      "seconds": 1.674446299992269
+    },
+    {
+      "epoch": 5,
+      "loss": 0.021915185998987268,
+      "internal_validation_accuracy": 0.9895,
+      "seconds": 1.6336687000002712
+    }
+  ],
+  "reload_checked": false,
+  "official_test_evaluated": false,
+  "seconds": 8.780688700004248,
+  "memory": {
+    "allocated_mib": 244.2236328125,
+    "reserved_mib": 276.0
+  }
+}

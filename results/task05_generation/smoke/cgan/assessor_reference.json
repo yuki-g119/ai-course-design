@@ -1,0 +1,47 @@
+{
+  "smoke": true,
+  "purpose": "engineering_only_untrained_assessor",
+  "n": 100,
+  "predicted_class_counts": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    100,
+    0,
+    0
+  ],
+  "class_entropy": -0.0,
+  "confidence_quantiles": [
+    0.11801773011684417,
+    0.11848842725157738,
+    0.11888407543301582
+  ],
+  "conditional_accuracy": 0.1,
+  "feature_pairwise_distance": {
+    "0": 0.03516708314418793,
+    "1": 0.037966158241033554,
+    "2": 0.04407773166894913,
+    "3": 0.03964214771986008,
+    "4": 0.039574895054101944,
+    "5": 0.038887396454811096,
+    "6": 0.040970273315906525,
+    "7": 0.03696740046143532,
+    "8": 0.03735147416591644,
+    "9": 0.03972816839814186
+  },
+  "image_checks": [
+    {
+      "finite": true,
+      "min": -0.35795965790748596,
+      "max": 0.09132359176874161,
+      "mean_variance": 0.0028140326030552387,
+      "degenerate_count": 0,
+      "saturated_fraction": 0.0
+    }
+  ],
+  "limitation": "assessor confidence/diversity are references, not standalone quality measures or standard Inception FID"
+}

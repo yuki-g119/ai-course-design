@@ -1,0 +1,28 @@
+{
+  "smoke": false,
+  "interpolation": {
+    "finite": true,
+    "min": -1.0,
+    "max": 0.9967924356460571,
+    "mean_variance": 0.005146356765180826,
+    "degenerate_count": 0,
+    "saturated_fraction": 0.9926403164863586,
+    "saved": {
+      "size": [
+        302,
+        302
+      ],
+      "mode": "RGB"
+    }
+  },
+  "nearest_search_train_count": 54000,
+  "nearest_source_indices": [
+    17664,
+    17664
+  ],
+  "pixel_l2": [
+    7.422442436218262,
+    7.418921947479248
+  ],
+  "limitation": "interpolation shows local continuity, not proof against memorization; smoke nearest search is partial"
+}

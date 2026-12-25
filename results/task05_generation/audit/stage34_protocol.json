@@ -1,0 +1,78 @@
+{
+  "style": {
+    "seed": 2026,
+    "long_edge": 384,
+    "steps": 500,
+    "learning_rate": 0.02,
+    "content_layer": "relu4_2",
+    "style_layers": [
+      "relu1_1",
+      "relu2_1",
+      "relu3_1",
+      "relu4_1",
+      "relu5_1"
+    ],
+    "content_weight": 1.0,
+    "style_weight": 100000.0,
+    "tv_weight": 0.0001,
+    "precision": "fp32",
+    "initialization": "content_image",
+    "weight_candidates": [
+      10000.0,
+      100000.0,
+      1000000.0
+    ],
+    "layer_sets": {
+      "full": [
+        "relu1_1",
+        "relu2_1",
+        "relu3_1",
+        "relu4_1",
+        "relu5_1"
+      ],
+      "shallow": [
+        "relu1_1",
+        "relu2_1",
+        "relu3_1"
+      ],
+      "deep": [
+        "relu3_1",
+        "relu4_1",
+        "relu5_1"
+      ]
+    }
+  },
+  "gan": {
+    "seed": 2026,
+    "models": [
+      "vanilla",
+      "dcgan",
+      "cgan"
+    ],
+    "z_dim": 100,
+    "batch_size": 128,
+    "epochs": 30,
+    "learning_rate": 0.0002,
+    "betas": [
+      0.5,
+      0.999
+    ],
+    "precision": "fp32",
+    "update_ratio": "D:G = 1:1",
+    "selection": "final_epoch_prespecified"
+  },
+  "classifier": {
+    "seed": 2026,
+    "batch_size": 128,
+    "epochs": 5,
+    "learning_rate": 0.001,
+    "selection": "internal_validation_accuracy",
+    "final_test_evaluation": true,
+    "test_accuracy_gate": 0.985
+  },
+  "split_sha256": "1c3a03fc920946299f2c36263328e4907b62a84cc96e7e3a9c425bd6447daa02",
+  "acceleration": "FP32, batch 128 unchanged; resident GPU MNIST tensors; reduced scalar sync; no mixed precision or TF32 enabled",
+  "diagnostic_noise": "independent CPU generator seed 2026 shared across models",
+  "gate": "single official test; accuracy >=0.985; stop on failure, no automatic retraining",
+  "stages_05_06": "not authorized in this run"
+}

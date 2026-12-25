@@ -1,0 +1,7 @@
+seed: 2026
+batch_size: 128
+epochs: 5
+learning_rate: 0.001
+selection: internal_validation_accuracy
+final_test_evaluation: true
+test_accuracy_gate: 0.985

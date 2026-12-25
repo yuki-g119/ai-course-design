@@ -1,0 +1,8 @@
+seed: 2026
+batch_size: 32
+epochs: 1
+max_batches: 2
+resume_extra_batches: 1
+style_steps: 5
+style_long_edge: 384
+purpose: engineering_only_not_formal_metrics

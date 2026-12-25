@@ -1,0 +1,16 @@
+{
+  "baseline_models": 3,
+  "diagnostic_models": 2,
+  "style_optimizations": 10,
+  "high_resolution_panels": [
+    "F:\\学习\\大三\\人工智能\\results\\task05_generation\\stage06\\panels\\gear_weight_comparison.png",
+    "F:\\学习\\大三\\人工智能\\results\\task05_generation\\stage06\\panels\\gear_layer_comparison.png",
+    "F:\\学习\\大三\\人工智能\\results\\task05_generation\\stage06\\panels\\gear_feature_comparison.png",
+    "F:\\学习\\大三\\人工智能\\results\\task05_generation\\stage06\\panels\\animal_weight_comparison.png",
+    "F:\\学习\\大三\\人工智能\\results\\task05_generation\\stage06\\panels\\animal_layer_comparison.png",
+    "F:\\学习\\大三\\人工智能\\results\\task05_generation\\stage06\\panels\\animal_feature_comparison.png",
+    "F:\\学习\\大三\\人工智能\\results\\task05_generation\\stage05\\class_distributions.png"
+  ],
+  "baseline_hashes_unchanged": true,
+  "shared_independent_noise": true
+}

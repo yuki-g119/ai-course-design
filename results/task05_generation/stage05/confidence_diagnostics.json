@@ -1,0 +1,57 @@
+{
+  "Vanilla_GAN": {
+    "mean_max_probability": 0.8806275129318237,
+    "max_probability_quantiles_10_50_90": [
+      0.5712866187095642,
+      0.9858505725860596,
+      0.9999948740005493
+    ],
+    "mean_predictive_entropy_nats": 0.32129454612731934,
+    "source_sha256": "3e843cf9cf5279a3c9e616be493bf1143b35b003e66dee90cdda2d87e0eaab51",
+    "note": "derived from saved evaluation probabilities, no re-evaluation"
+  },
+  "DCGAN_base": {
+    "mean_max_probability": 0.40452614426612854,
+    "max_probability_quantiles_10_50_90": [
+      0.4034854471683502,
+      0.40467187762260437,
+      0.405412495136261
+    ],
+    "mean_predictive_entropy_nats": 1.9101207256317139,
+    "source_sha256": "33eb30cfca38405857204c2e23420b282f608a461aef4515070926e406dc903b",
+    "note": "derived from saved evaluation probabilities, no re-evaluation"
+  },
+  "cGAN_base": {
+    "mean_max_probability": 0.8528038859367371,
+    "max_probability_quantiles_10_50_90": [
+      0.6052867770195007,
+      0.9071953296661377,
+      0.9975515007972717
+    ],
+    "mean_predictive_entropy_nats": 0.4550638794898987,
+    "source_sha256": "55ec9e9d327be38febe4983b4398f20701580886ff3ca0f10f47529f22bc556f",
+    "note": "derived from saved evaluation probabilities, no re-evaluation"
+  },
+  "dcgan_diag_fix": {
+    "mean_max_probability": 0.8846891522407532,
+    "max_probability_quantiles_10_50_90": [
+      0.5946498513221741,
+      0.9774567484855652,
+      0.9999645948410034
+    ],
+    "mean_predictive_entropy_nats": 0.29756197333335876,
+    "source_sha256": "25cd5aa64ec5e30cd6793ac9005c925c06cfef43be68efc9937361c3c3ac32ad",
+    "note": "derived from saved evaluation probabilities, no re-evaluation"
+  },
+  "cgan_diag_fix": {
+    "mean_max_probability": 0.7279475927352905,
+    "max_probability_quantiles_10_50_90": [
+      0.5151885747909546,
+      0.735090970993042,
+      0.9775090217590332
+    ],
+    "mean_predictive_entropy_nats": 0.717686116695404,
+    "source_sha256": "7036c7519b07b2e27d5084a60a9af7685837443901f968ee5785d3b8684326e2",
+    "note": "derived from saved evaluation probabilities, no re-evaluation"
+  }
+}

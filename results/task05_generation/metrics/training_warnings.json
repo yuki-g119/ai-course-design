@@ -1,0 +1,23 @@
+[
+  {
+    "model": "vanilla",
+    "near_black_fixed_images_mean_below_0_01": 0,
+    "fixed_images": 100,
+    "fake_probability_train_eval_gap": 0.024695932865142822,
+    "note": "engineering warnings, not classifier-based quality scores"
+  },
+  {
+    "model": "dcgan",
+    "near_black_fixed_images_mean_below_0_01": 100,
+    "fixed_images": 100,
+    "fake_probability_train_eval_gap": 0.9959332257784723,
+    "note": "engineering warnings, not classifier-based quality scores"
+  },
+  {
+    "model": "cgan",
+    "near_black_fixed_images_mean_below_0_01": 0,
+    "fixed_images": 100,
+    "fake_probability_train_eval_gap": 0.213307121174239,
+    "note": "engineering warnings, not classifier-based quality scores"
+  }
+]

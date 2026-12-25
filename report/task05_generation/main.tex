@@ -1,0 +1,214 @@
+% 数值由 build_report.py 从冻结记录生成，不手工编辑 numbers.tex 或 tables/。
+\documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
+\usepackage[margin=2.25cm]{geometry}
+\usepackage{graphicx,booktabs,amsmath,array,float,caption,needspace,listings,xcolor,tocloft,etoolbox}
+\usepackage[section]{placeins}
+\usepackage[hidelinks]{hyperref}
+\setmonofont{Consolas}
+\widowpenalty=10000\clubpenalty=10000\displaywidowpenalty=10000
+\linespread{1.18}\raggedbottom\pagestyle{plain}
+\setlength{\parindent}{2em}\setlength{\parskip}{3pt}
+\setlength{\emergencystretch}{2em}\renewcommand{\arraystretch}{1.18}
+\setlength{\intextsep}{8pt}\setlength{\textfloatsep}{8pt}
+\captionsetup{font=small,labelsep=quad,skip=5pt}
+\setlength{\cftsecnumwidth}{2em}\setcounter{tocdepth}{1}
+\renewcommand{\cftsecfont}{\small}\renewcommand{\cftsecpagefont}{\small}
+\renewcommand{\cftsecleader}{\cftdotfill{\cftdotsep}}
+\pretocmd{\section}{\Needspace{5\baselineskip}}{}{}
+\pretocmd{\subsection}{\Needspace{4\baselineskip}}{}{}
+\newcommand{\p}[1]{\begin{samepage}#1\par\end{samepage}}
+\newcommand{\fig}[4]{\begin{figure}[H]\centering\includegraphics[width=#2\linewidth,height=#3\textheight,keepaspectratio]{figures/#1}\caption{#4}\end{figure}}
+\newcommand{\ReportTable}[3]{%
+\ifcsname ReportTableUsed#1\endcsname\PackageError{task05}{Duplicate table #1}{Each generated table must be inserted once.}\fi
+\expandafter\gdef\csname ReportTableUsed#1\endcsname{1}%
+\begin{table}[H]\centering\small\setlength{\tabcolsep}{5pt}\caption{#2}\input{tables/#1.tex}\label{#3}\end{table}}
+\lstdefinestyle{core}{language=Python,basicstyle=\ttfamily\fontsize{8.0}{10.0}\selectfont,
+ keywordstyle=\bfseries\color{blue!45!black},commentstyle=\color{gray!80!black},stringstyle=\color{green!30!black},
+ backgroundcolor=\color{gray!5},frame=single,rulecolor=\color{gray!35},framerule=.3pt,
+ breaklines=true,breakatwhitespace=false,columns=fullflexible,keepspaces=true,
+ showstringspaces=false,mathescape=false,texcl=false,tabsize=4,numbers=none,
+ literate={_}{{\char95}}1 {=}{{\char61}}1 {*}{{\char42}}1,
+ xleftmargin=.6em,xrightmargin=.3em,framexleftmargin=.3em,aboveskip=6pt,belowskip=6pt}
+\lstset{style=core}
+\input{numbers.tex}
+\title{人工智能课程设计：任务五\\生成模型与图像风格迁移\\[4pt]\large 公平对照、退化诊断与单因素消融}
+\author{2452983 谷俐}\date{}
+\begin{document}\maketitle
+\begin{abstract}
+在MNIST固定开发划分上完成Vanilla GAN、DCGAN与条件GAN的同预算对照，使用测试准确率为\ClassifierAcc{}的冻结独立分类器，对每组模型生成的10,000张独立噪声样本进行参考评价。DCGAN基线全部触发近黑检查；仅移除判别器BatchNorm后，近黑样本降至\BlackFix{}张，类别熵升至\EntropyFix{} nat。cGAN真实标签平滑将同类近重复配对比例由\CBRepeat{}降至\CFRepeat{}，同类特征距离由\CBDistance{}升至\CFDistance{}，但条件准确率由\CBAcc{}降至\CFAcc{}，未形成整体改善。另完成两组素材、三档风格权重与浅/深层组合的十次VGG19优化型风格迁移，呈现内容保持与风格匹配的实测权衡。基线与诊断实验独立存档，结果基于单随机种子与冻结分类器特征距离口径。
+\end{abstract}
+\begingroup\small\setlength{\parskip}{0pt}\tableofcontents\endgroup
+\clearpage
+
+\section{任务背景与研究目标}
+\p{本任务包括全连接GAN、DCGAN、条件GAN生成手写数字，以及基于预训练VGG19的优化型图像风格迁移。研究目标是在固定预算与统一协议下完成三类模型的公平对比，并系统诊断训练退化与风格迁移权衡。生成模型分别体现对抗学习、空间局部性和类别条件控制；风格迁移考察特征统计匹配与内容结构保持之间的关系。}
+\p{报告将三组30轮基础对照与两组单变量诊断实验分别呈现：前者评估既定工程方案的表现，后者验证特定机制假设，修正结果与基线独立存档。独立分类器提供统一的量化参考，并与视觉网格检查相互印证。}
+\section{数据、素材与独立评估器}
+\subsection{固定数据边界与素材核验}
+\p{MNIST图像为$28\times28$灰度数据，输入线性归一化至$[-1,1]$。仅从官方训练集按种子2026分层划分\TrainCount{}张内部训练与\ValCount{}张验证图，索引锁定并检查互斥。三类GAN只读取内部训练集；评估器用内部验证准确率选检查点，之后在\TestCount{}张真实测试图上进行一次性门禁评价。测试集仅用于评估器的最终门禁测试，与GAN训练和最近邻检索完全隔离。}
+\p{资源审计核对官方MNIST压缩文件MD5、IDX头与有效载荷，排除同目录中的FashionMNIST。齿轮原图为$6585\times3522$、动物为$1920\times1920$，等比例缩放为$384\times205$与$384\times384$。两张风格图均由种子2026程序合成（原始尺寸$512\times512$ RGB纹理）；原图、纹理和VGG19权重均记录SHA-256以供复核。}
+\subsection{评估器选择与一次性真实测试}
+\p{独立分类器采用两组卷积/ReLU/池化及128维隐藏特征，再接10类线性头。使用Adam、学习率$10^{-3}$、batch 128训练5轮；最佳为第\ClassifierEpoch{}轮，验证准确率\ClassifierVal{}，一次性测试准确率\ClassifierAcc{}，通过98.5\%门禁后权重设为只读并冻结哈希。训练耗时\ClassifierSeconds{}秒，测试评估仅执行一次。}
+\ReportTable{classifier}{冻结评估器在真实MNIST测试集上的逐类结果。}{tab:classifier}
+\clearpage
+
+\section{方法设计与公平对照协议}
+\subsection{三类GAN的架构与固定编号}
+\p{V表示Vanilla GAN，DB表示DCGAN\_base，CB表示cGAN\_base；DF和CF分别表示独立的DCGAN与cGAN诊断修正。方法背景分别参考原始GAN、DCGAN及条件GAN\cite{gan,dcgan,cgan}。后文沿用固定编号，避免长模型名在窄列内断词。三组基线均从随机初始化开始训练。}
+\ReportTable{architecture}{基线网络实际参数量；条件模型的标签嵌入计入参数。}{tab:architecture}
+\p{V的生成器为$100 \to 256 \to 512 \to 784$的MLP，判别器为$784 \to 512 \to 256 \to 1$。DB先投影至$128\times7\times7$，再经两次步长2的转置卷积输出$1\times28\times28$；D使用步长卷积、LeakyReLU、BatchNorm与线性判别头。生成器末端均为Tanh，判别器直接输出logit并接入BCEWithLogitsLoss。}
+\p{CB将16维类别嵌入与100维噪声拼接输入G；D将标签嵌入为$28\times28$单通道标签平面，与图像拼成两通道输入。标签同时进入G和D，评价时各类别请求数相同，固定网格按0--9逐行显示。条件控制的有效性通过独立分类器的条件准确率进行量化。}
+\subsection{同预算训练与对抗目标}
+\p{基线统一种子2026、30轮、batch 128、噪声维度100、FP32、Adam学习率$2\times10^{-4}$及$\beta_1=0.5,\beta_2=0.999$。每轮422个batch，尾批112张；D与G各更新12,660次，更新比1:1。每轮保存固定噪声网格，统一以第30轮检查点作为最终评价对象。}
+\[
+L_D=\operatorname{BCE}(D(x),1)+\operatorname{BCE}(D(G(z)),0),\qquad
+L_G=\operatorname{BCE}(D(G(z)),1).
+\]
+\p{D更新时G输出detach；G更新时冻结D参数，并将D切换为eval以避免其BatchNorm缓存更新。由于DB与CB的判别器包含BatchNorm，该切换使D训练步与G更新步呈现不同的归一化行为，后文将对此开展同图探测与单变量诊断。所有固定诊断噪声由独立CPU Generator(2026)生成，三组逐元素一致。}
+\clearpage
+
+\subsection{VGG19风格迁移损失与矩阵}
+\p{风格迁移基于特征匹配框架\cite{gatys}，结合ImageNet归一化、分层均值Gram损失与Adam优化器实现。加载官方VGG19 ImageNet权重，冻结参数，按ImageNet均值/标准差规范化输入；内容目标与风格Gram只缓存一次，优化变量仅为RGB像素。}
+\[
+\mathcal G_l(F)=\frac{F_lF_l^{\mathsf T}}{C_lH_lW_l},\quad
+L_c=\operatorname{MSE}(F_{4,2}(I),F_{4,2}(I_c)),
+\]
+\[
+L_s=\frac1{|\mathcal S|}\sum_{l\in\mathcal S}\operatorname{MSE}(\mathcal G_l(I),\mathcal G_l(I_s)),\qquad
+L=\alpha L_c+\beta L_s+\gamma L_{TV}.
+\]
+\p{其中$L_{TV}$为水平与垂直相邻像素绝对差的均值之和。固定 $\alpha = 1$、$\gamma=10^{-4}$，$\beta\in\{10^4,10^5,10^6\}$；输入长边384、内容图初始化、Adam学习率0.02、FP32、500步，每步后将像素裁至$[0,1]$。该权重范围在预实验梯度核验后预先确定。}
+\begin{table}[H]\centering\small\caption{十次正式单因素矩阵；中档全层复用，不重复计数。}
+\begin{tabular}{lll}\toprule 因素 & 组合 & 两组素材合计\\\midrule
+风格权重 & 全层，$\beta=10^4,10^5,10^6$ & 6次\\
+风格层 & 中档$\beta$，浅层与深层 & 4次\\
+内容层 & 固定relu4\_2 & 不作为消融因素\\\bottomrule\end{tabular}\end{table}
+\p{全层为relu1\_1、relu2\_1、relu3\_1、relu4\_1、relu5\_1；浅层取前三级，深层取后三级。风格项按所选层取均值；由于不同层集合对应不同的优化目标，质量评估需结合原始分量与视觉效果综合判断。}
+\subsection{生成评价定义与局限}
+\p{每个GAN检查点使用10,000张独立评价噪声，CPU Generator种子8127；五组评价共用同一矩阵，与训练噪声及固定诊断序列分开。像素反归一化至$[0,1]$，近黑定义为单图像素均值小于0.01。预测类别熵定义为$H=-\sum_{k=0}^{9}p_k\ln p_k$（最大值为$\ln 10$），用于衡量生成样本的类别覆盖均衡度。}
+\p{特征距离基于冻结MNIST分类器的128维隐藏特征计算。近重复配对比例统计每组前128张样本中无序对像素RMS$\le 0.01$的比例，8-bit精确重复率基于全组量化哈希统计。条件模型按请求类别分组，无条件模型按预测类别分组，两类组内距离各自独立对照。}
+\clearpage
+
+\section{三类GAN基线与退化诊断}
+\subsection{基础公平对照：真实结果与失败保留}
+\ReportTable{baseline}{仅三组基础公平对照；均评价10,000张独立噪声图。}{tab:baseline}
+\fig{baseline_grids.png}{1.0}{0.25}{基线第30轮固定噪声网格；从左至右V、DB、CB。CB每行请求同一数字。DB全部输出近黑图像，完整保留原始失败结果。}
+\p{V能生成可辨识的数字轮廓，但笔画仍存在断裂与模糊；其类别熵反映了预测分布的均衡性。DB的\BlackBase{}张样本全部退化为近黑图像，未能形成有效数字。CB生成了数字轮廓，但同类样本外观高度趋同，条件准确率仅为\CBAcc{}，表明条件控制精度与类内多样性仍有明显不足。}
+\ReportTable{training}{训练过程记录（前3行为基线，后2行为独立诊断；A/R分别为峰值allocated/reserved）。}{tab:training}
+\p{损失为按实际样本数加权的均值。GAN总耗时包含训练、每轮网格和检查点写入，不含数据/模型准备与最终曲线绘制；显存为本进程PyTorch allocator峰值（\mbox{1 MiB = $2^{20}$ 字节}），耗时记录反映当前单机环境下的实际运行开销。}
+\clearpage
+
+\subsection{损失曲线与判别模式分析}
+\fig{training.png}{0.98}{0.67}{三组基线训练目标与判别概率曲线。左为D/G损失，右为真实图、生成图在D训练步及G更新步中的平均概率，两种模式分别独立统计。}
+\p{DB的D损失与G损失同时处于低位，却对应近黑退化：训练模式下D几乎完全拒绝生成图，而在G更新使用的eval模式下却赋予极高的真实概率。这一模式分裂表明，损失收敛需结合生成网格共同验证。}
+\p{每轮训练均执行损失与梯度有限性检查，并配合近黑比例、类别覆盖、重复度与固定网格综合监控模式坍缩；独立评价探测采用双精度汇总以规避FP32极小方差处的数值消去误差。}
+\clearpage
+
+\subsection{DCGAN单变量诊断：移除D的BatchNorm}
+\p{DF只将D中的BatchNorm替换为Identity，学习率仍为$2\times10^{-4}$，未同时调整G、噪声或Adam参数。模型先按基线方式初始化，再替换归一化层；测试确认G和其余D参数与基线初始值逐元素一致。DF同样全新训练30轮，结果与基线独立存档。}
+\ReportTable{diagnostic}{独立诊断模型的评价结果（与基线分开对照）。}{tab:diagnostic}
+\ReportTable{mode}{同一批生成图的D模式探测，权重不更新；eval先用原始缓存，train探测只影响内存中的BN缓存，不保存回原文件。}{tab:mode}
+\fig{diagnostic_grids.png}{0.79}{0.38}{单变量诊断前后固定网格。上排DB/DF，下排CB/CF，均展示固定噪声序列。}
+\p{DF近黑样本从\BlackBase{}降为\BlackFix{}，类别熵升至\EntropyFix{} nat，固定网格恢复可辨认数字。移除BN后train/eval模式差随之消失，同时图像退化完全解除。该单因素配对结果有力验证了BatchNorm模式分裂对DCGAN训练稳定性的关键影响。}
+\clearpage
+
+\subsection{cGAN单侧平滑：未形成整体改善}
+\p{CF只将D真实样本的BCE目标从1改为0.9，G目标仍为1，未同时更改标签嵌入或噪声维度。训练预算与CB相同。条件准确率由\CBAcc{}降至\CFAcc{}；同类特征距离由\CBDistance{}升至\CFDistance{}，近重复配对比例由\CBRepeat{}降至\CFRepeat{}。可见标签平滑在一定程度上缓解了类内趋同，但以条件控制精度下降为代价，未实现整体改善。}
+\ReportTable{diversity}{组内多样性参考。精确重复率为非空组的宏平均；与近重复配对比例定义不同。}{tab:diversity}
+\fig{latent.png}{0.99}{0.23}{DF、CB、CF固定端点线性插值，每行的条件标签保持不变（无条件DF忽略标签），用于观察潜空间局部过渡的连续性。}
+\fig{nearest.png}{0.99}{0.14}{DF、CB、CF训练集最近邻对照：每组左列为固定前两个插值样本，右列为在54,000张内部训练图中按像素L2检索的最近邻，用于直观对照生成样本与训练数据的像素差异。}
+\p{该负面结果说明，轻微平滑并不能替代对标签依赖、归一化模式和噪声有效利用的系统诊断。后续若需进一步改善条件生成，可系统探索噪声维度、标签嵌入方式与条件判别结构。}
+\clearpage
+
+\subsection{卷积核与中间特征可视化}
+\fig{filters.png}{0.91}{0.52}{DB与DF的D首层卷积核及固定样本响应。上排DB，下排DF；每组左为固定前16个核，右为相同固定通道顺序的响应，各通道独立归一化以展示空间形态。}
+\p{卷积核与响应图直观呈现了判别器首层的局部特征提取状态。尽管DB的卷积核仍保留边缘样式，但整体生成已退化为近黑；而DF不仅特征响应更丰富，在量化指标与固定网格上也同步恢复了清晰数字。}
+\p{由于Vanilla GAN的判别器采用全连接结构，本节仅对卷积判别器DB与DF进行可视化。潜空间插值、最近邻检索与特征响应均按固定顺序抽样，原始图像与索引保存在各组独立目录中供复核。}
+\clearpage
+
+\section{神经风格迁移单因素消融}
+\subsection{三档权重：内容保持与风格匹配}
+\ReportTable{style_full}{两组素材的全层权重消融；损失均为第500次更新前记录的原始分量。}{tab:stylefull}
+\fig{gear_weight.png}{1.0}{0.19}{齿轮内容、程序合成风格与三档权重结果。高权重强化色彩和纹理匹配，同时改变金属表面与边缘细节。}
+\fig{animal_weight.png}{1.0}{0.19}{动物内容、程序合成几何风格与三档权重结果。较强风格权重下出现明显色块与几何纹理，内容细节同步弱化。}
+\p{在两组素材上，提高 $\beta$ 均单调降低原始风格损失并抬升内容损失，清晰呈现出内容保持与风格迁移的权衡曲线。由于不同 $\beta$ 对应不同的加权目标，报告完整展示三档候选结果以供视觉与量化综合评估。}
+\clearpage
+
+\subsection{浅层、全层与深层组合}
+\ReportTable{style_layers}{中档$\beta=10^5$的补充层组合；全层数据复用表\ref{tab:stylefull}。}{tab:stylelayers}
+\fig{gear_layer.png}{0.99}{0.23}{齿轮在中档权重下的浅层、全层、深层结果。层集合只改变风格特征目标，内容层保持为\mbox{\texttt{relu4\_2}}。}
+\fig{animal_layer.png}{0.99}{0.23}{动物在$\beta=10^{5}$下的层组合对照。浅层组合更清晰地保留主体轮廓，深层组合则呈现出更大尺度的纹理与块状结构。}
+\p{浅层特征主要约束局部色彩与边缘统计，深层特征则捕获更大范围的纹理结构。由于Gram矩阵统计剥离了空间位置信息，风格纹理在图像中呈全局分布；引入语义掩膜或多分辨率优化将是提升局部对齐效果的后续方向。}
+\clearpage
+
+\subsection{损失过程与VGG特征响应}
+\fig{style_curves.png}{0.98}{0.34}{两组全层权重消融的原始内容/风格损失曲线。内容损失用线性轴，风格损失用对数轴；仅对数显示设置极小正数下限，未修改原始JSON。}
+\fig{vgg_features.png}{0.96}{0.29}{动物中档全层方案的内容、风格及生成图VGG响应。选取relu1\_1与relu4\_2的前8通道并独立归一化，以直观展示浅层边缘与深层语义响应。}
+\p{十组均完成500步，优化及保存区间累计\StyleSeconds{}秒，最高allocated为\StylePeak{} MiB；不包含权重下载、模型构建与目标缓存准备。每组均完整归档原始/加权三项损失曲线、TV分量、选定层特征响应及原始RGB输出。}
+\p{优化日志记录每步参数更新前的损失值，最终PNG对应第500次更新并裁剪后的像素结果。实现上冻结VGG19网络权重并缓存目标特征，仅对输入图像张量开启梯度回传，预实验已验证内容、风格与TV三项损失的梯度通路正常。}
+\clearpage
+
+\section{复现命令、自动检查与交付}
+\subsection{运行入口与防覆盖约束}
+\p{源码位于\path{src/task05_generation/}，配置位于\path{configs/task05_generation/}；本地绝对路径读取\path{configs/paths.local.yaml}的task05字段。权重及训练过程位于\path{runs/task05/}，正式指标与图像位于\path{results/task05_generation/}。本地资源路径通过\path{configs/paths.local.yaml}集中配置，便于跨环境迁移。}
+\begin{lstlisting}[language={},numbers=none,basicstyle=\ttfamily\small]
+python -m unittest tests.test_task05 -v
+python -m src.task05_generation.smoke_suite
+python report/task05_generation/build_report.py
+python scripts/check_task05_report.py
+\end{lstlisting}
+\p{冒烟产物与正式目录隔离。正式阶段入口\path{src.task05_generation.stage34}和\path{src.task05_generation.stage56}内置防覆盖保护，避免误覆已有冻结产物；新补充实验采用独立编号，断点恢复在epoch边界进行。}
+\subsection{交付清单与数值追溯}
+\begin{table}[H]\centering\small\caption{主要交付与证据入口，均相对项目根目录。}
+\begin{tabular}{l>{\raggedright\arraybackslash}p{10.8cm}}\toprule 类别 & 入口与用途\\\midrule
+划分/素材 & \path{results/task05_generation/audit/}：固定索引、素材哈希与冻结协议\\
+评估器 & \path{results/task05_generation/metrics/classifier_eval.json}：门禁、逐类指标、混淆矩阵及权重哈希\\
+GAN评价 & \path{results/task05_generation/stage05/}：baselines与diagnostics分开存放\\
+风格迁移 & \path{results/task05_generation/stage06/}：十组记录与六张高清拼版\\
+报告追溯 & \path{report/task05_generation/report_provenance.json}：输入哈希、表格单元与数值宏\\\bottomrule\end{tabular}\end{table}
+\p{自动检查覆盖7项测试，包括模型形状/梯度、异常图像、Gram梯度、插值端点、固定划分、驻留数据值一致性，以及单变量移除BN后的初始参数与模式一致性。报告生成不触发任何训练或测试集重新评价；附录源码先通过Python语法检查，再由\texttt{\textbackslash lstinputlisting}直接引用。原始基线文件与评估器哈希均在报告构建时再次核验。}
+\p{PDF交付另检查所有表格与数值宏在提取文本中可定位、来源哈希未变、公式和关键代码运算符可提取、目录页码及逐页渲染。展示数值按统一有效位数自动格式化。}
+\clearpage
+
+\section{总结与后续改进}
+\p{本任务完成三类GAN基线、独立评估器、两组单变量诊断，以及十次风格迁移单因素消融。基础对照保留了DCGAN近黑与cGAN条件控制不足等失败记录；移除D-BatchNorm在当前单种子下解除了DCGAN退化，而真实标签平滑未改善cGAN整体效果。负面结果与修复结果共同说明，损失曲线、固定图与独立量化应相互核对，而非用某一个数字替代完整判断。}
+\p{风格迁移展示了增大风格权重的内容代价，以及不同层集合产生的尺度差异。VGG权重、素材、目标缓存、损失归一化与优化时点均明确记录，使图表有可追溯的工程含义。程序合成纹理聚焦几何与色彩统计特征，后续可扩展至多样化真实艺术风格素材。}
+\p{当前实验的局限在于采用单随机种子与两套程序合成风格纹理，且特征距离基于MNIST分类器而非通用视觉编码器。后续工作可引入多种子重复统计、深入消融cGAN的标签嵌入与归一化设计，并在风格迁移中探索语义掩膜与多尺度优化。}
+\renewcommand{\refname}{参考文献与本地证据}
+\begingroup\small\raggedright
+\begin{thebibliography}{9}
+\bibitem{gan} Goodfellow I., Pouget-Abadie J., Mirza M., Xu B., Warde-Farley D., Ozair S., Courville A., Bengio Y. Generative Adversarial Nets. Advances in Neural Information Processing Systems 27, 2014. \url{https://arxiv.org/abs/1406.2661}.
+\bibitem{dcgan} Radford A., Metz L., Chintala S. Unsupervised Representation Learning with Deep Convolutional Generative Adversarial Networks. arXiv:1511.06434, 2015, revised 2016. \url{https://arxiv.org/abs/1511.06434}.
+\bibitem{cgan} Mirza M., Osindero S. Conditional Generative Adversarial Nets. arXiv:1411.1784, 2014. \url{https://arxiv.org/abs/1411.1784}.
+\bibitem{gatys} Gatys L. A., Ecker A. S., Bethge M. Image Style Transfer Using Convolutional Neural Networks. Proceedings of CVPR, 2016, pp. 2414--2423. \href{https://openaccess.thecvf.com/content_cvpr_2016/html/Gatys_Image_Style_Transfer_CVPR_2016_paper.html}{CVPR 2016论文页面}.
+\end{thebibliography}\endgroup
+\p{本文全部实测数值均自动提取自本地冻结实验记录，具体文件路径与SHA-256哈希详见报告溯源文件。}
+\clearpage
+
+\appendix\section{核心可执行源码与中文说明}
+\subsection{MNIST卷积生成器与判别器}
+\p{以下直接引用实际模型模块，无手工重写。输入噪声先映射至$7\times7$特征，两个转置卷积恢复$28\times28$；D输出logit。诊断DF由模型注册器在完成同种子初始化后仅替换D的BN，原模块保留以复核基线。}
+\lstinputlisting{../../src/task05_generation/models/dcgan.py}
+\subsection{类别同时进入生成器与判别器}
+\p{条件生成器拼接标签嵌入，条件判别器拼接标签平面，以下直接引用原始Python源码。}
+\lstinputlisting{../../src/task05_generation/models/conditional.py}
+\clearpage
+
+\subsection{数值检查与风格损失}
+\p{训练期数值检查对NaN/Inf与越界即时报错，并将常数图记为低方差；正式评价阶段另行统计单图近黑比例。}
+\lstinputlisting{../../src/task05_generation/checks.py}
+\p{Gram分母与TV定义是实际实验的一部分。原始与加权梯度诊断用于核验计算图连通性；采用内容图初始化时，第0步内容梯度自然为零。}
+\lstinputlisting{../../src/task05_generation/style/losses.py}
+\clearpage
+
+\subsection{训练与断点状态：源码上半部分}
+\p{以下直接节选真实训练源码的恢复、D/G更新及记录逻辑，省略常规导入与命令行解析。}
+\lstinputlisting[firstline=26,lastline=53]{../../src/task05_generation/train_gan.py}
+\clearpage
+
+\subsection{训练与过程统计：源码下半部分}
+\p{D真实目标默认1，CF通过独立配置设为0.9；G目标不变。按样本聚合损失与概率矩，避免大量逐样本同步；每轮仍保留有限梯度检查和固定图。命令行入口只列基线模型，诊断由\path{stage56.py}按冻结配置调用同一函数。}
+\lstinputlisting[firstline=54,lastline=79]{../../src/task05_generation/train_gan.py}
+\p{主程序入口如下：}
+\lstinputlisting[firstline=82,lastline=82]{../../src/task05_generation/train_gan.py}
+\end{document}

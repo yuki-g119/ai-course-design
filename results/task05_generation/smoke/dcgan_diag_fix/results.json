@@ -1,0 +1,73 @@
+{
+  "model": "dcgan_diag_fix",
+  "smoke": true,
+  "purpose": "engineering_only",
+  "device": "cuda",
+  "history": [
+    {
+      "epoch": 1,
+      "d_loss": 1.3781355619430542,
+      "g_loss": 0.6983780860900879,
+      "batches": 2,
+      "samples": 64,
+      "training_seconds": 0.19867130000784528,
+      "real_d_train_mean": 0.5057240128517151,
+      "real_d_train_std": 0.0013660071331813976,
+      "fake_d_train_mean": 0.5016036033630371,
+      "fake_d_train_std": 0.002018507901027917,
+      "fake_g_d_eval_mean": 0.49739402532577515,
+      "fake_g_d_eval_std": 0.0016206263825479293
+    }
+  ],
+  "steps": 2,
+  "optimizer_restored": false,
+  "reload_max_abs_delta": null,
+  "image_checks": [
+    {
+      "finite": true,
+      "min": -0.09216548502445221,
+      "max": 0.28776395320892334,
+      "mean_variance": 0.002028912305831909,
+      "degenerate_count": 0,
+      "saturated_fraction": 0.0,
+      "saved": {
+        "size": [
+          302,
+          302
+        ],
+        "mode": "RGB"
+      }
+    }
+  ],
+  "seconds": 0.44998750000377186,
+  "memory": {
+    "allocated_mib": 46.486328125,
+    "reserved_mib": 72.0
+  },
+  "g_parameters": 765953,
+  "d_parameters": 36449,
+  "protocol": "FP32; D:G=1:1; D BN statistics update only in discriminator step; last epoch prespecified",
+  "config": {
+    "seed": 2026,
+    "models": [
+      "vanilla",
+      "dcgan",
+      "cgan"
+    ],
+    "z_dim": 100,
+    "batch_size": 32,
+    "epochs": 1,
+    "learning_rate": 0.0002,
+    "betas": [
+      0.5,
+      0.999
+    ],
+    "precision": "fp32",
+    "update_ratio": "D:G = 1:1",
+    "selection": "final_epoch_prespecified",
+    "diagnostic_change": "D BatchNorm -> Identity only",
+    "max_batches_per_epoch": 2,
+    "smoke": true
+  },
+  "timing_boundary": "training epochs plus epoch images/checkpoint/history writes; excludes model/data preparation and final plot"
+}

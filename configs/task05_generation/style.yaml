@@ -1,0 +1,16 @@
+seed: 2026
+long_edge: 384
+steps: 500
+learning_rate: 0.02
+content_layer: relu4_2
+style_layers: [relu1_1, relu2_1, relu3_1, relu4_1, relu5_1]
+content_weight: 1.0
+style_weight: 100000.0
+tv_weight: 0.0001
+precision: fp32
+initialization: content_image
+weight_candidates: [10000.0, 100000.0, 1000000.0]
+layer_sets:
+  full: [relu1_1, relu2_1, relu3_1, relu4_1, relu5_1]
+  shallow: [relu1_1, relu2_1, relu3_1]
+  deep: [relu3_1, relu4_1, relu5_1]

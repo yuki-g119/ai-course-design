@@ -1,0 +1,48 @@
+{
+  "model": "cgan",
+  "smoke": true,
+  "purpose": "engineering_only",
+  "device": "cuda",
+  "history": [
+    {
+      "epoch": 1,
+      "d_loss": 1.391948938369751,
+      "g_loss": 0.7022956311702728,
+      "batches": 2
+    },
+    {
+      "epoch": 2,
+      "d_loss": 1.227164626121521,
+      "g_loss": 0.700080394744873,
+      "batches": 1
+    }
+  ],
+  "steps": 3,
+  "optimizer_restored": true,
+  "reload_max_abs_delta": 2.9802322387695312e-08,
+  "image_checks": [
+    {
+      "finite": true,
+      "min": -0.3686925768852234,
+      "max": 0.13520893454551697,
+      "mean_variance": 0.002869515912607312,
+      "degenerate_count": 0,
+      "saturated_fraction": 0.0,
+      "saved": {
+        "size": [
+          302,
+          302
+        ],
+        "mode": "RGB"
+      }
+    }
+  ],
+  "seconds": 0.18655250000301749,
+  "memory": {
+    "allocated_mib": 49.3212890625,
+    "reserved_mib": 72.0
+  },
+  "g_parameters": 866465,
+  "d_parameters": 44929,
+  "protocol": "FP32; D:G=1:1; D BN statistics update only in discriminator step; last epoch prespecified"
+}
