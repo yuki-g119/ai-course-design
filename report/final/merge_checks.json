@@ -1,6 +1,6 @@
 {
   "output_pdf": "report\\final\\人工智能课程设计总报告_2452983_谷俐.pdf",
-  "sha256": "f029f7f7a62b088714debddd9aceff996db34820ec4155aea2bad4207c71dabd",
+  "sha256": "07979c58eaf8cffbea42cb470912860f1eb0e0e4ca59faa6fdfb851837b1387a",
   "total_physical_pages": 201,
   "cover_pages": 1,
   "frontmatter_pages": 4,
@@ -60,5 +60,6 @@
       "start_page": 158,
       "sections": 5
     }
-  ]
+  ],
+  "size_bytes": 34872068
 }
