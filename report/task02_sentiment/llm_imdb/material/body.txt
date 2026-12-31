@@ -1,3 +1,4 @@
+# 组装单条影评的请求体，并按配置与正文哈希生成唯一幂等键
 turns = self.prepare(row,q,examples)
 cfg = self.cfg
 if self.transport is post and not cfg['live']:

@@ -41,12 +41,12 @@
 \begin{document}
 \maketitle
 \begin{abstract}
-\begin{samepage}针对14类工件的小样本与类别不均衡问题，在固定的232张训练图、58张验证图和360张测试图上开展迁移学习对比。以验证集\macroF{}选择检查点及代表方案，选定的ConvNeXt-Tiny增强加权模型测试Accuracy为~0.8750，\macroF{}为~0.8690。在初版基础上补充$2\times2$增强/加权消融、Swin-T适配及等比例填充实验，并结合混淆矩阵、错误样例、PCA和Grad-CAM分析性能差异。结果显示，当前增强策略未带来稳定的测试收益，等比例填充对不同类别呈现差异化影响，为小样本工件分类的模型选型与训练策略提供了实证参考。\par\end{samepage}
+\begin{samepage}针对14类工件的小样本与类别不均衡问题，在固定的232张训练图、58张验证图和360张测试图上开展迁移学习对比。以验证集\macroF{}选择检查点及代表方案，选定的ConvNeXt-Tiny增强加权模型测试Accuracy为~0.8750，\macroF{}为~0.8690。在初版基础上补充$2\times2$增强/加权消融、Swin-T适配及等比例填充实验，并结合混淆矩阵、错误样例、PCA和Grad-CAM分析性能差异。结果显示，当前增强策略未带来稳定的测试收益，等比例填充对不同类别的影响也并不一致。\par\end{samepage}
 \end{abstract}
 \begingroup\small\setlength{\parskip}{0pt}\tableofcontents\endgroup
 \clearpage
 \section{任务背景与研究目标}
-\begin{samepage}本任务依据课程设计要求，对类别编号0--13的工件图像进行分类，并比较ResNet基线与新卷积或视觉Transformer架构。目标是建立可信的评价流程，区分结构选择与训练策略的影响，并解释相似轮廓、视角、尺度和背景干扰下的失败案例。\par\end{samepage}
+\begin{samepage}本任务依据课程设计要求，对类别编号0--13的工件图像进行分类，并比较ResNet基线与新卷积或视觉Transformer架构。各类数量不等，故按验证集 Macro-F1 选模，再用逐类召回和配对改判检查总体收益是否覆盖薄弱类。\par\end{samepage}
 \begin{samepage}上学期ResNet-18/34集成的历史Accuracy为0.8444、\macroF{}为0.8383（采用全训练集重训与测试时增强），因评价协议不同，仅作历史基线参考。\par\end{samepage}
 \section{数据核对、划分与预处理}
 \begin{samepage}已知训练数据共290张，另有360张测试图。表列数量按原始类别目录逐项重新统计，与图\ref{fig:counts}及实验划分文件一致，14项之和为290，各类均包含有效训练样本。\par\end{samepage}
@@ -101,18 +101,20 @@ RP & \mbox{ResNet-18 等比例填充} & 0.8298 & 0.7944 & 0.7833 & 2.7 \\
 \end{table}\FloatBarrier
 \begin{samepage}按验证\macroF{}选定的C11在测试集上取得315/360张正确预测，测试Accuracy为0.8750、\macroF{}为0.8690。\par\end{samepage}
 \fig{comparison.png}{0.98}{0.29}{七组测试指标。蓝色表示Accuracy，橙色表示\macroF{}；编号见表\ref{tab:comparison}。柱顶数值保留三位小数，完整四位小数结果见表\ref{tab:comparison}。}
-\fig{learning_curves.png}{0.99}{0.30}{左：训练目标；右：验证\macroF{}，圆点标记保存的检查点。因各方案损失定义不同，左图主要反映各自收敛趋势。}
+\fig{learning_curves.png}{0.99}{0.30}{左：训练目标；右：验证\macroF{}，圆点标记保存的检查点。因各方案损失定义不同，左图主要反映各自收敛趋势。\label{fig:curves}}
 \begin{samepage}R11的验证指标高于R00，但测试\macroF{}降低0.0307。可见验证集增益未必完全迁移至测试分布，且58张验证图的规模易导致检查点选择波动；增强与类别加权的各自作用将在独立消融中进一步拆解。\par\end{samepage}
 \section{代表模型的可视化与误差分析}\label{sec:errors}
 \begin{samepage}本节所有预测、混淆矩阵、错误图、PCA与Grad-CAM均对应\textbf{C11：ConvNeXt-Tiny增强加权、最佳第6轮、360张测试图、无测试时增强}。逐类指标见表\ref{tab:perclass}。RP与R11的干预对照在第\ref{sec:padding}节另行说明，避免模型口径混用。\par\end{samepage}
 \fig{convnext_improved_confusion.png}{0.83}{0.34}{C11测试混淆矩阵。行是真实类别，列是预测类别，数值为图像数量；各模型矩阵采用一致色阶。}
-\begin{samepage}C11中，\allowbreak\mbox{类别11召回率}为0.520，F1为0.605；\allowbreak\mbox{类别6召回率}为0.720，F1为0.643；\allowbreak\mbox{类别3召回率}为0.640，F1为0.780。类别11有12张误判为6，是需要重点检查的定向混淆。值得注意的是，类别6拥有30张训练图（属样本量最多的档位），其较低F1主要源于类间外观混淆而非样本稀缺。\par\end{samepage}
-\fig{errors.png}{0.99}{0.46}{C11按编号排列的前12个错误测试样本。T为真值，P为预测；按测试集固定编号顺序展示，确保采样客观。}
+\begin{samepage}C11中，\allowbreak\mbox{类别11召回率}为0.520，F1为0.605；\allowbreak\mbox{类别6召回率}为0.720，F1为0.643；\allowbreak\mbox{类别3召回率}为0.640，F1为0.780。类别11有12张误判为6，是需要重点检查的定向混淆。类别6有30张训练图（属样本量最多的档位），其较低F1主要源于类间外观混淆而非样本稀缺。\par\end{samepage}
+\fig{errors.png}{0.99}{0.46}{C11按编号排列的前12个错误测试样本。T为真值，P为预测；按测试集固定编号顺序展示，确保采样客观。\label{fig:errors}}
 \begin{samepage}通过错误样本可直观排查视角变化、主体尺度、背景干扰及局部纹理等视觉线索。训练数据包含不同来源、尺寸与图像样式，后续改进可首先在训练与验证数据内检验。\par\end{samepage}
 \fig{features_pca.png}{0.97}{0.37}{C11分类头输入特征的二维PCA。坐标轴显示解释方差比例；固定颜色与形状对应真实类别。}
 \begin{samepage}该投影基于测试特征拟合，用于直观观察特征分布。前两主成分合计解释约20.3\%的方差，二维空间中的局部重叠反映了降维信息损失，仍需结合高维分类结果综合研判。\par\end{samepage}
-\fig{gradcam.png}{0.99}{0.46}{C11的Grad-CAM。每个样本按原图/热图成对展示，含前三个正确与前三个错误样本。T表示真值、P表示预测，与图6一致；另标出编号及正误状态。}
+\fig{gradcam.png}{0.99}{0.46}{C11的Grad-CAM。每个样本按原图/热图成对展示，含前三个正确与前三个错误样本。T表示真值、P表示预测，与图\ref{fig:errors}一致；另标出编号及正误状态。}
 \begin{samepage}热图由预测类别梯度加权最后空间特征并逐图归一化至$[0,1]$得到，可直观定位模型对零件主体或背景区域的关注焦点，作为定性归因参考。\par\end{samepage}
+\input{phase03.tex}
+\input{calibration.tex}
 \section[\mbox{探索性补充实验与性能评估}]{探索性补充实验与性能评估}
 \begin{samepage}本节针对初版实验现象设计了三组补充实验，沿用相同的分层划分与验证选模协议，参数固定后在测试集上统一评估。\par\end{samepage}
 \subsection{增强与加权的$2\times2$消融}
@@ -141,7 +143,7 @@ I_{AW} &= F_{11}-F_{10}-F_{01}+F_{00}\text{。}
 \subsection{等比例填充与薄弱类别}\label{sec:padding}
 \begin{samepage}RP在R11设置上将直接缩放替换为等比例缩放加居中填充，填充值为接近ImageNet均值的RGB $(124,116,104)$，其余训练协议保持一致。该操作在保持几何纵横比的同时，也改变了主体占画布比例与边框特征。\par\end{samepage}
 \begin{samepage}相对基线R11，RP的测试Accuracy为0.7944、\macroF{}为0.7833（提升+0.0148）。逐类召回率变化为：类别3由0.52升至0.56，类别11由0.52升至0.60，类别6由0.60回落至0.48，体现出不同类别对填充策略的差异化响应。\par\end{samepage}
-\fig{weak_classes.png}{0.98}{0.29}{七组方案在类别3、6、11上的测试召回率。配色与图4保持一致，方案编号见表\ref{tab:comparison}。}
+\fig{weak_classes.png}{0.98}{0.29}{七组方案在类别3、6、11上的测试召回率。配色与图\ref{fig:curves}保持一致，方案编号见表\ref{tab:comparison}。}
 \begin{samepage}后续可进一步围绕多尺度特征融合、局部齿形细节、背景及水印干扰在验证集内设计针对性增强方案。\par\end{samepage}
 \subsection{GPU推理性能与计时边界}
 \begin{samepage}输入预先驻留GPU，分辨率固定为$224\times224$，FP32、eager推理模式，无梯度、无编译加速。每组先预热30次，再用CUDA Event同步计时100次。表\ref{tab:benchmark}分别报告批大小为1的单图前向延迟与批大小为16的吞吐量。\par\end{samepage}

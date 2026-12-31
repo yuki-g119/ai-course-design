@@ -2,6 +2,7 @@
 \documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
 \usepackage[margin=2.25cm]{geometry}
 \usepackage{graphicx,booktabs,amsmath,amssymb,caption,needspace,listings,xcolor}
+\usepackage{float}
 \usepackage{accsupp}
 \usepackage[section]{placeins}
 \usepackage{tocloft}
@@ -39,6 +40,7 @@
 \title{人工智能课程设计\\小样本学习：Omniglot\\5-way 1-shot 与 3-shot}
 \author{2452983 谷俐}
 \date{}
+\hypersetup{bookmarksdepth=2}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -57,7 +59,7 @@
 \begin{para}\textbf{显示精度：}准确率、CI 与 SD 统一保留四位小数；时间及显存保留两位，延迟保留三位。摘要按两位显示。所有展示数值由脚本自动格式化，完整浮点精度与来源哈希保存于数值审计清单。\end{para}
 \sheet
 \section{任务背景、数据审计与防泄漏协议}
-\begin{para}任务要求在 Omniglot 的未见字符类别上比较样本对度量、类原型度量与梯度适应三种机制。官方数据将 background 与 evaluation 按字母表区分\cite{lake,omniglot}；本项目进一步在 background 内划出独立字母表验证集，使已见字符实例、同字符的新书写样本和完全未见字符三者边界清晰。\end{para}
+\begin{para}在 Omniglot 未见字符上固定查询笔迹，比较样本对、类原型和梯度适应如何利用新增支持样本。官方数据将 background 与 evaluation 按字母表区分\cite{lake,omniglot}；本项目进一步在 background 内划出独立字母表验证集，使已见字符实例、同字符的新书写样本和完全未见字符三者边界清晰。\end{para}
 \begin{para}全量核验 background：\BackgroundAlphabets{}个字母表、\BackgroundClasses{}类、\BackgroundImages{}图；evaluation：\EvaluationAlphabets{}个字母表、\EvaluationClasses{}类、\EvaluationImages{}图。每类原始样本均为20张、尺寸均为$105\times105$，未发现损坏图像。原始 PIL 模式为\texttt{1}，必须先转\texttt{L}，再以双线性插值缩放至$28\times28$并除以255，得到白底黑笔画的 FP32 单通道张量；直接对布尔数组除以255会破坏像素尺度。\end{para}
 \begin{table}[!htbp]\centering\small
 \caption{冻结的字母表分组划分。}\label{tab:splits}
@@ -161,6 +163,7 @@ ProtoNet随机性参考 & 仅补充seed=2027；字母表划分及评价清单不
 \fig{figures/loss_publication.png}{1.0}{.40}{每50步平均训练目标；不同算法损失口径各异，故各自独立成图，实线为3-shot，虚线为1-shot。}
 \begin{para}FOMAML的F1/F3测试准确率为\FoneAcc\%/\FthreeAcc\%，相对完整二阶版本分别为\FoneMinusMone{}、\FthreeMinusMthree{}个百分点。该结果说明在固定$\alpha=0.4$、五步内循环和当前编码器下，一阶近似没有保住完整二阶方法的适应质量。遗漏二阶曲率项可能导致元更新方向与适应后损失偏离，具体机理仍有待结合步长扫描与曲率分析进一步验证。\end{para}
 \begin{para}余弦版本C1/C3相对P1/P3分别为\ConeMinusPone{}、\CthreeMinusPthree{}个百分点。固定尺度会改变softmax梯度与置信度，归一化也改变范数信息的使用；由于未对温度系数进行网格搜索，余弦度量在合适温度下的潜力仍有待进一步探索。\end{para}
+\input{phase03.tex}
 \sheet
 \section{可视化、适应过程与误差分析}
 \subsection{配对shot增益及episode波动}
@@ -208,7 +211,7 @@ python scripts/build_task07_report.py
 \begin{para}在实验流程管理中，阶段三初次预检曾复用阶段二脚本读取meta-test类别清单（未读取图像或生成episode），随后即切换为内部划分专用测试，确保了后续训练与选模的严格隔离。\end{para}
 \begin{para}当前实验的局限在于仅对ProtoNet补充了第二训练种子，且未开展旋转增强、多种子MAML、FOMAML内循环步长扫描及余弦温度搜索。后续工作可在新实验划分下系统探索上述维度，并引入多重比较校正与跨字母表划分重复验证。\end{para}
 \subsection{总结}
-\begin{para}本课程设计完成了从原始审计、字母表级划分、共享episode、函数式二阶梯度、单元测试、六组核心训练，到精准消融、冻结盲测、配对统计、计时与误差可视化的完整闭环。核心欧氏ProtoNet以较少计算取得\PoneAbsAcc\%/\PthreeAbsAcc\%，完整二阶MAML体现了适应机制但计算代价更高，FOMAML及固定尺度余弦的负结果说明“更省计算”或“更换度量”不自动带来更好性能。完整且可追溯的正负对照结果为小样本算法在精度与计算开销间的选型提供了清晰依据。\end{para}
+\begin{para}本任务完成了原始审计、字母表级划分、共享episode、函数式二阶梯度、单元测试、六组核心训练、消融盲测、配对统计、计时与误差可视化。核心欧氏ProtoNet以较少计算取得\PoneAbsAcc\%/\PthreeAbsAcc\%，完整二阶MAML体现了梯度适应过程但计算开销更大，FOMAML及固定尺度余弦的负结果说明简化梯度或更换度量并不必然带来收益。\end{para}
 \sheet
 \renewcommand{\refname}{\mbox{参考文献与本地证据来源}}
 \phantomsection

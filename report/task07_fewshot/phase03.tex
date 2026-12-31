@@ -1,0 +1,23 @@
+\clearpage
+\pdfbookmark[2]{增加支持样本后，哪些判断发生了变化？}{evidence7}
+\subsection*{增加支持样本后，哪些判断发生了变化？}
+\noindent 保持编码器和查询集一致，比较三种利用额外笔迹的方式：Siamese 对关系分数取平均，ProtoNet 对支持特征取平均，MAML 则用支持集损失更新参数。三者均可能受异常笔迹影响。为判断平均增益是否普遍，分别统计任务得分变化和查询改判。\par\medskip
+\noindent 对三个核心算法分别比较种子 2026 的 1-shot 与 3-shot 检查点。两端使用相同的配对清单，每个任务有相同的 5 个字符类别与 75 个查询。按任务内查询位置配对，逐项核对正确数，再区分任务总分变化和单个查询的改判。\par
+\begin{figure}[H]\centering
+\includegraphics[width=\linewidth]{phase03.png}
+\caption{左图以 1,000 个配对任务为分母，右图以 75,000 个查询位置为分母。同一图像可能在不同任务重复出现。}
+\end{figure}
+\begin{table}[H]\centering\small
+\caption{支持样本由每类一张增至三张时的查询迁移。末列按任务计数。}
+\begin{tabular}{lrrrrr}\toprule
+算法 & 两次均对 & 错转对 & 对转错 & 两次均错 & 持平但有改判\\\midrule
+ProtoNet &70,253&2,975&1,041&731&74\\
+Siamese &61,685&7,566&3,198&2,551&61\\
+MAML &64,305&6,244&2,651&1,800&78\\\bottomrule
+\end{tabular}
+\end{table}
+\noindent\textbf{整体提升下的局部波动。}\quad Siamese 净改对 4,368 个查询，但仍有 169 个任务准确率下降。增加支持样本虽能平滑单张笔迹的偶然偏差，但新引入的异质笔迹也可能与相邻字符更接近；ProtoNet 的新增错误较少，仍有 166 个任务小幅下降。
+\par\medskip
+\noindent\textbf{持平任务中的正负抵消。}\quad MAML 的 102 个持平任务中有 78 个同时出现纠正与新增错误。支持样本变化会直接影响 MAML 的适应梯度与 ProtoNet 的类别原型，配对统计仍以 1,000 个任务为单位汇总。
+
+\par\medskip\noindent 上述任务共享测试字符池，置信区间沿用按 1,000 个配对任务重采样的统计口径。

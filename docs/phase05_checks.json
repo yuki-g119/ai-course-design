@@ -1,0 +1,85 @@
+{
+  "phase": "phase05_planB",
+  "total_pages_9_reports": 201,
+  "task01_calibration": {
+    "pages": 14,
+    "new_page": 9,
+    "ece": 0.1318,
+    "matched": 360,
+    "correct": 315,
+    "sha256": "72dec9f362d6658bbee36ec37d5274caf4a73a4f684dc6c0a2af3d15d60057c5"
+  },
+  "task05_cm": {
+    "pages": 21,
+    "new_pages": [
+      11,
+      12
+    ],
+    "epochs": 30,
+    "steps": 12660,
+    "conditional_accuracy": 0.183,
+    "entropy_nats": 0.6836,
+    "near_black": 0,
+    "near_duplicate": 0.0,
+    "feature_distance": 3.4545,
+    "seconds": 198.65,
+    "warnings": 0,
+    "sha256": "543bbb3d31c605ff0dd2605a29b955df2853ff43d75240a4f3f12f512f692e87"
+  },
+  "nine_reports": [
+    {
+      "task": 1,
+      "pdf": "report/task01_classification/main.pdf",
+      "pages": 14,
+      "sha256": "72dec9f362d6658bbee36ec37d5274caf4a73a4f684dc6c0a2af3d15d60057c5"
+    },
+    {
+      "task": 2,
+      "pdf": "report/task02_sentiment/main_reviewed.pdf",
+      "pages": 20,
+      "sha256": "63234234b2155ac97fd6617460d95685faacca4e03c168ac2ffecbc1c952c2a8"
+    },
+    {
+      "task": 3,
+      "pdf": "report/task03_detection/main.pdf",
+      "pages": 22,
+      "sha256": "667e96a5547d04099aefe6533c7201ab0f73952ddf3cde28927fef9f2d5f6e12"
+    },
+    {
+      "task": 4,
+      "pdf": "report/task04_segmentation/main.pdf",
+      "pages": 17,
+      "sha256": "13a5572210794fdc44fe8c30d6a1b524cb7b83ae420f970c7e8b33484c10d5fd"
+    },
+    {
+      "task": 5,
+      "pdf": "report/task05_generation/main.pdf",
+      "pages": 21,
+      "sha256": "543bbb3d31c605ff0dd2605a29b955df2853ff43d75240a4f3f12f512f692e87"
+    },
+    {
+      "task": 6,
+      "pdf": "report/task06_forecasting/main.pdf",
+      "pages": 21,
+      "sha256": "3a99e7d214ada9e0bec06dd1fd8181b9e96e52e43ca7c7157f2f8cee643273f8"
+    },
+    {
+      "task": 7,
+      "pdf": "report/task07_fewshot/main.pdf",
+      "pages": 22,
+      "sha256": "d3606a36a4057cdbaeaec1b14c0eb53669dcdaa07ed57bf4e4355a8b1a752521"
+    },
+    {
+      "task": 8,
+      "pdf": "report/task02_sentiment/llm_imdb/main.pdf",
+      "pages": 25,
+      "sha256": "1107d7d689876609eb01faa4c409a35e16a517b3c526e30b87706c7742a025a0"
+    },
+    {
+      "task": 9,
+      "pdf": "report/prompt_engineering/main.pdf",
+      "pages": 39,
+      "sha256": "90586637cc2c3459863f7fe405f2a031a93ae66c627c5ddee4e79b51bec07343"
+    }
+  ]
+}

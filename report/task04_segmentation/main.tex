@@ -18,6 +18,7 @@
 \graphicspath{{figures/}{../../results/task04_segmentation/final/figures/}{../../results/task04_segmentation/stage03/}}
 \title{人工智能课程设计：任务四图像分割\\\large 小样本监督语义分割与SAM提示分割的边界对照}
 \author{2452983 谷俐}\date{}
+\hypersetup{bookmarksdepth=2}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -27,7 +28,7 @@
 \nextpage
 
 \section{任务背景与研究目标}
-\para{语义分割需要为每个像素赋予类别，而提示分割通常根据点或框输出区域掩码。本任务同时考察小规模标注数据上的监督学习与基础分割模型的代码部署能力，重点建立可核查的实验对照：比较相同骨干下的架构与损失，说明提示先验能解决什么、仍不能解决什么，并把预测质量、运行代价和失败案例连成完整证据链。}
+\para{语义分割需要为每个像素赋予类别，而提示分割通常根据点或框输出区域掩码。本任务同时考察小规模标注数据上的监督学习与基础分割模型的代码部署能力，监督模型比较整图语义质量，SAM 则分开评价有提示时的组件重叠与无提示时的掩码覆盖，避免混淆模型能力与额外输入信息。}
 \para{U-Net通过编码与解码结构融合空间信息\cite{unet}；DeepLabv3+结合多尺度上下文与解码恢复\cite{deeplab}。本文基于SMP框架统一采用ResNet-34编码器构建两组监督模型，同时零样本部署可提示分割基础模型SAM\cite{sam}，分别考察其自动掩码粒度与提示分割能力。}
 
 \section{数据审计、类别冻结与固定划分}
@@ -129,7 +130,7 @@ GT组件提示 & 八类所有4连通区域，最小面积1像素；框为xyxy且
 \input{tables/test.tex}
 \end{table}
 \para{四组监督模型中D1的测试mIoU达0.7456，略高于U2的0.7400，显示出DeepLabv3+在测试分布上的良好泛化性；与验证集一致，CE+Dice在测试集上对U-Net带来正向增益，而在DeepLabv3+上略低于纯CE。}
-\para{SAM框提示mIoU达0.8245，但像素准确率PA为0.8629，低于D1的0.8871，反映出两项指标的侧重差异：强先验显著提升了稀少类别的区域召回，而未覆盖像素与大类边界误差仍拉低了整体PA。}
+\para{SAM框提示mIoU达0.8245，但像素准确率PA为0.8629，低于D1的0.8871，反映出两项指标的侧重差异：框提示先验大幅拉高了稀少类别的区域召回，而未覆盖像素与大类边界误差仍拉低了整体PA。}
 \begin{table}[H]\centering\small
 \caption{2,924个GT组件的融合前区域宏指标；未覆盖比例按有效GT像素累计。}
 \input{tables/regions.tex}
@@ -154,6 +155,7 @@ GT组件提示 & 八类所有4连通区域，最小面积1像素；框为xyxy且
 \begin{figure}[H]\centering\includegraphics[width=.98\linewidth]{per_class_iou.png}
 \caption{测试集各模型逐类IoU对比（SAM模式含GT提示与类别先验）。}
 \end{figure}
+\input{offline_check.tex}
 \nextpage
 
 \section{性能与显存基准}
@@ -192,7 +194,7 @@ GT组件提示 & 八类所有4连通区域，最小面积1像素；框为xyxy且
 \end{figure}
 \para{该图的植被覆盖山坡与近处树木颜色纹理极为接近，U2与D1均将大片紫色山体误判为tree；SAM借助GT山体提示可恢复大部分区域，同时建筑边缘、车辆与植被交界处仍存在局部误差。}
 \para{本例按U2的mountain逐图IoU最低、平分按ID的规则客观抽取，提示后续可通过少数类重采样、多尺度上下文建模与边界感知优化改善山体与植被的语义区分。}
-\para{对比图选取验证集表现最佳的U-Net（U2）与DeepLabv3+（D1）作为代表，全四组模型在143张测试图上的原始预测均完整归档。}
+\para{对比图选取验证集表现最佳的U-Net（U2）与DeepLabv3+（D1）作为代表，四组模型在143张测试图上的原始预测均已保存。}
 \nextpage
 
 \subhead{栏杆区域的foreground假阳性}
@@ -249,7 +251,7 @@ tectonic -X compile report/task04_segmentation/main.tex
 \para{后续研究可在新开发划分上引入多种子评估，重点探索少数类重采样、多尺度特征融合与边界感知损失，并尝试将SAM自动掩码与轻量语义分类头结合以实现无GT提示的语义分割；工程层面则可进一步测量提示构造、融合与完整磁盘流水线的端到端耗时，以及高密度提示下的显存扩展性。}
 \subhead{总结}
 \para{本任务完成了从数据审计、类别冻结、分组划分到四组监督训练、SAM代码部署、统一测试、独立性能计时和误差分析的闭环。相同骨干与预算下，Dice对两种架构的影响并不一致；测试中山体仍是监督模型突出弱项，栏杆假阳性说明语义类别边界也需关注。SAM框提示能在强GT先验条件下恢复较多区域，单点提示与自动模式则暴露局部选择、未覆盖和无语义属性等边界。}
-\para{整体实验构建了从数据审计、监督对照到基础模型提示分割的完整实证框架，清晰界定了小样本监督分割与提示分割各自的适用边界，为后续语义分割方案选型与工程部署提供了可靠依据。}
+\para{整体来看，四组监督对照给出了小规模标注下的端到端分割基线，本地SAM推理则展示了框提示对稀少类别召回的拉动效果，两类方法分别对应全自动分割与交互式提示分割两类场景。}
 \begin{thebibliography}{9}\small
 \bibitem{unet} Ronneberger O, Fischer P, Brox T. U-Net: Convolutional Networks for Biomedical Image Segmentation. 2015. \url{https://arxiv.org/abs/1505.04597}.
 \bibitem{deeplab} Chen L C, Zhu Y, Papandreou G, et al. Encoder-Decoder with Atrous Separable Convolution for Semantic Image Segmentation. 2018. \url{https://arxiv.org/abs/1802.02611}.

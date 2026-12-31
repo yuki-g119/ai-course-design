@@ -2,6 +2,7 @@ import json
 
 
 def parse(q, content):
+    # 严格解析二分类标签，拒绝解释性文本与多余字段
     if not isinstance(content, str):
         raise ValueError('Not text')
     if q in ('Q1','Q2'):
@@ -13,6 +14,7 @@ def parse(q, content):
                 raise ValueError('Expected exactly one field')
             return dict(pairs)
         obj = json.loads(content, object_pairs_hook=unique)
+        # 用 type(...) is int 避免把布尔值误当成 0/1
         if isinstance(obj, dict) and type(obj.get('label')) is int and obj['label'] in (0,1):
             return obj['label']
     raise ValueError('Invalid label format')

@@ -110,3 +110,12 @@ lightning_logs/
 
 # Local one-time scaffold generator
 /scripts/init_project.py
+
+# Final report build intermediates & local backups
+/docs/src/
+/report/final/chapters/
+/report/final/preview/
+/report/final/cover_source_copy.doc
+/report/final/cover_p1.png
+/report/final/*_定稿.pdf
+!/report/final/人工智能课程设计总报告_2452983_谷俐.pdf

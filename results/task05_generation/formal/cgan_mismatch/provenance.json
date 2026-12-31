@@ -1,0 +1,21 @@
+{
+  "originals": {
+    "results\\task05_generation\\stage05\\baselines\\cGAN_base\\metrics.json": "17c83ca4833537dabdc697bc299a0518b30af1e5180e8ae9a4a8b24d174620f8",
+    "runs\\task05\\formal\\classifier\\best.pt": "83ca9a14b94258cf35b7c58986bbab602ae58550f1838d1e7072593feed466c3",
+    "results\\task05_generation\\audit\\mnist_split.json": "1c3a03fc920946299f2c36263328e4907b62a84cc96e7e3a9c425bd6447daa02",
+    "runs\\task05\\formal\\cgan\\checkpoint.pt": "7f838dd902ad77e6704d1ecb3c88b2ec2f1a4d78323ff50ae318be12d0327b2b",
+    "results\\task05_generation\\formal\\cgan\\results.json": "b42967a6397d69e342e69de64499d18b578be241b53fc76da4fb9bdda194dc0f",
+    "runs\\task05\\formal\\cgan_diag_fix\\checkpoint.pt": "1296072693895be7036a213c6c961fbe4416fd3d2997b021d3e103a0fa40e81d",
+    "results\\task05_generation\\formal\\cgan_diag_fix\\results.json": "600e9dcbf2cdee1964acf233a51b9ad68a389464cb5cf265858b0093f43d3c7b",
+    "runs\\task05\\formal\\dcgan\\checkpoint.pt": "17f5ca6b0a1b117421306581a534d2f51ec88fdc448d65e0f18b2788cd542d5d",
+    "results\\task05_generation\\formal\\dcgan\\results.json": "73dd09848bec3ed4c28df3d2350eeb4d818e5011c72d0fae5f567b0a465ddc56",
+    "runs\\task05\\formal\\dcgan_diag_fix\\checkpoint.pt": "4d1104b9cd9ff58bb4684a0d39c3a83a3e81267d169ab958f828e56af300180e",
+    "results\\task05_generation\\formal\\dcgan_diag_fix\\results.json": "9e9d632be7b04e496f42fa9eb2a6de151c974633ab4f4bfa79c6af5196fb14d8",
+    "runs\\task05\\formal\\vanilla\\checkpoint.pt": "a863d022adda1d63d3f999378a3959f2e26f340d4316d434f642a94462470920",
+    "results\\task05_generation\\formal\\vanilla\\results.json": "38aa6ba0182321488aa29d4426c7c82edec0521b669049847171581ca1a14d90"
+  },
+  "torch": "2.5.1+cu121",
+  "torchvision": "0.20.1+cu121",
+  "python": "3.12.10",
+  "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU"
+}

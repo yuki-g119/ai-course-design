@@ -33,15 +33,16 @@
 \input{numbers.tex}
 \title{人工智能课程设计：任务五\\生成模型与图像风格迁移\\[4pt]\large 公平对照、退化诊断与单因素消融}
 \author{2452983 谷俐}\date{}
+\hypersetup{bookmarksdepth=2}
 \begin{document}\maketitle
 \begin{abstract}
-在MNIST固定开发划分上完成Vanilla GAN、DCGAN与条件GAN的同预算对照，使用测试准确率为\ClassifierAcc{}的冻结独立分类器，对每组模型生成的10,000张独立噪声样本进行参考评价。DCGAN基线全部触发近黑检查；仅移除判别器BatchNorm后，近黑样本降至\BlackFix{}张，类别熵升至\EntropyFix{} nat。cGAN真实标签平滑将同类近重复配对比例由\CBRepeat{}降至\CFRepeat{}，同类特征距离由\CBDistance{}升至\CFDistance{}，但条件准确率由\CBAcc{}降至\CFAcc{}，未形成整体改善。另完成两组素材、三档风格权重与浅/深层组合的十次VGG19优化型风格迁移，呈现内容保持与风格匹配的实测权衡。基线与诊断实验独立存档，结果基于单随机种子与冻结分类器特征距离口径。
+在MNIST固定开发划分上完成Vanilla GAN、DCGAN与条件GAN的同预算对照，使用测试准确率为\ClassifierAcc{}的冻结独立分类器，对每组模型生成的10,000张独立噪声样本进行参考评价。DCGAN基线全部触发近黑检查；仅移除判别器BatchNorm后，近黑样本降至\BlackFix{}张，类别熵升至\EntropyFix{} nat。cGAN真实标签平滑将同类近重复配对比例由\CBRepeat{}降至\CFRepeat{}，同类特征距离由\CBDistance{}升至\CFDistance{}，但条件准确率由\CBAcc{}降至\CFAcc{}；进一步补充的真实图像错配负样本实验（CM）条件准确率为18.30\%、类别熵降至0.6836 nat，在保留判别器BatchNorm下因评估模式饱和引发棋盘格退化，完整保留并剖析其失效机制。另完成两组素材、三档风格权重与浅/深层组合的十次VGG19优化型风格迁移，呈现内容保持与风格匹配的实测权衡。基线、诊断与补充实验均独立存档。
 \end{abstract}
 \begingroup\small\setlength{\parskip}{0pt}\tableofcontents\endgroup
 \clearpage
 
 \section{任务背景与研究目标}
-\p{本任务包括全连接GAN、DCGAN、条件GAN生成手写数字，以及基于预训练VGG19的优化型图像风格迁移。研究目标是在固定预算与统一协议下完成三类模型的公平对比，并系统诊断训练退化与风格迁移权衡。生成模型分别体现对抗学习、空间局部性和类别条件控制；风格迁移考察特征统计匹配与内容结构保持之间的关系。}
+\p{本任务包括全连接GAN、DCGAN、条件GAN生成手写数字，以及基于预训练VGG19的优化型图像风格迁移。固定预算下，先检查输出是否退化，再检查类别覆盖和条件服从程度。风格迁移以相同素材控制内容差异。生成模型分别体现对抗学习、空间局部性和类别条件控制；风格迁移考察特征统计匹配与内容结构保持之间的关系。}
 \p{报告将三组30轮基础对照与两组单变量诊断实验分别呈现：前者评估既定工程方案的表现，后者验证特定机制假设，修正结果与基线独立存档。独立分类器提供统一的量化参考，并与视觉网格检查相互印证。}
 \section{数据、素材与独立评估器}
 \subsection{固定数据边界与素材核验}
@@ -109,7 +110,7 @@ L=\alpha L_c+\beta L_s+\gamma L_{TV}.
 \ReportTable{diagnostic}{独立诊断模型的评价结果（与基线分开对照）。}{tab:diagnostic}
 \ReportTable{mode}{同一批生成图的D模式探测，权重不更新；eval先用原始缓存，train探测只影响内存中的BN缓存，不保存回原文件。}{tab:mode}
 \fig{diagnostic_grids.png}{0.79}{0.38}{单变量诊断前后固定网格。上排DB/DF，下排CB/CF，均展示固定噪声序列。}
-\p{DF近黑样本从\BlackBase{}降为\BlackFix{}，类别熵升至\EntropyFix{} nat，固定网格恢复可辨认数字。移除BN后train/eval模式差随之消失，同时图像退化完全解除。该单因素配对结果有力验证了BatchNorm模式分裂对DCGAN训练稳定性的关键影响。}
+\p{DF近黑样本从\BlackBase{}降为\BlackFix{}，类别熵升至\EntropyFix{} nat，固定网格恢复可辨认数字。移除BN后train/eval模式差随之消失，同时图像退化完全解除。这组单因素对照直接说明，判别器BatchNorm在train/eval间的模式分裂是导致DCGAN近黑退化的主因。}
 \clearpage
 
 \subsection{cGAN单侧平滑：未形成整体改善}
@@ -122,8 +123,10 @@ L=\alpha L_c+\beta L_s+\gamma L_{TV}.
 
 \subsection{卷积核与中间特征可视化}
 \fig{filters.png}{0.91}{0.52}{DB与DF的D首层卷积核及固定样本响应。上排DB，下排DF；每组左为固定前16个核，右为相同固定通道顺序的响应，各通道独立归一化以展示空间形态。}
-\p{卷积核与响应图直观呈现了判别器首层的局部特征提取状态。尽管DB的卷积核仍保留边缘样式，但整体生成已退化为近黑；而DF不仅特征响应更丰富，在量化指标与固定网格上也同步恢复了清晰数字。}
+\p{卷积核与响应图给出了判别器首层的局部特征提取情况。尽管DB的卷积核仍保留边缘样式，但整体生成已退化为近黑；而DF不仅特征响应更丰富，在量化指标与固定网格上也同步恢复了清晰数字。}
 \p{由于Vanilla GAN的判别器采用全连接结构，本节仅对卷积判别器DB与DF进行可视化。潜空间插值、最近邻检索与特征响应均按固定顺序抽样，原始图像与索引保存在各组独立目录中供复核。}
+\input{phase03.tex}
+\input{cm_supplement.tex}
 \clearpage
 
 \section{神经风格迁移单因素消融}
@@ -144,7 +147,7 @@ L=\alpha L_c+\beta L_s+\gamma L_{TV}.
 \subsection{损失过程与VGG特征响应}
 \fig{style_curves.png}{0.98}{0.34}{两组全层权重消融的原始内容/风格损失曲线。内容损失用线性轴，风格损失用对数轴；仅对数显示设置极小正数下限，未修改原始JSON。}
 \fig{vgg_features.png}{0.96}{0.29}{动物中档全层方案的内容、风格及生成图VGG响应。选取relu1\_1与relu4\_2的前8通道并独立归一化，以直观展示浅层边缘与深层语义响应。}
-\p{十组均完成500步，优化及保存区间累计\StyleSeconds{}秒，最高allocated为\StylePeak{} MiB；不包含权重下载、模型构建与目标缓存准备。每组均完整归档原始/加权三项损失曲线、TV分量、选定层特征响应及原始RGB输出。}
+\p{十组均完成500步，优化及保存区间累计\StyleSeconds{}秒，最高allocated为\StylePeak{} MiB；不包含权重下载、模型构建与目标缓存准备。每组均保存了原始/加权三项损失曲线、TV分量、选定层特征响应及原始RGB输出。}
 \p{优化日志记录每步参数更新前的损失值，最终PNG对应第500次更新并裁剪后的像素结果。实现上冻结VGG19网络权重并缓存目标特征，仅对输入图像张量开启梯度回传，预实验已验证内容、风格与TV三项损失的梯度通路正常。}
 \clearpage
 
@@ -154,6 +157,8 @@ L=\alpha L_c+\beta L_s+\gamma L_{TV}.
 \begin{lstlisting}[language={},numbers=none,basicstyle=\ttfamily\small]
 python -m unittest tests.test_task05 -v
 python -m src.task05_generation.smoke_suite
+python -m src.task05_generation.mismatch
+python -m scripts.cm_plot
 python report/task05_generation/build_report.py
 python scripts/check_task05_report.py
 \end{lstlisting}
@@ -163,7 +168,7 @@ python scripts/check_task05_report.py
 \begin{tabular}{l>{\raggedright\arraybackslash}p{10.8cm}}\toprule 类别 & 入口与用途\\\midrule
 划分/素材 & \path{results/task05_generation/audit/}：固定索引、素材哈希与冻结协议\\
 评估器 & \path{results/task05_generation/metrics/classifier_eval.json}：门禁、逐类指标、混淆矩阵及权重哈希\\
-GAN评价 & \path{results/task05_generation/stage05/}：baselines与diagnostics分开存放\\
+GAN评价 & \path{results/task05_generation/stage05/}：baselines、diagnostics与supplement分开存放\\
 风格迁移 & \path{results/task05_generation/stage06/}：十组记录与六张高清拼版\\
 报告追溯 & \path{report/task05_generation/report_provenance.json}：输入哈希、表格单元与数值宏\\\bottomrule\end{tabular}\end{table}
 \p{自动检查覆盖7项测试，包括模型形状/梯度、异常图像、Gram梯度、插值端点、固定划分、驻留数据值一致性，以及单变量移除BN后的初始参数与模式一致性。报告生成不触发任何训练或测试集重新评价；附录源码先通过Python语法检查，再由\texttt{\textbackslash lstinputlisting}直接引用。原始基线文件与评估器哈希均在报告构建时再次核验。}
@@ -171,7 +176,7 @@ GAN评价 & \path{results/task05_generation/stage05/}：baselines与diagnostics�
 \clearpage
 
 \section{总结与后续改进}
-\p{本任务完成三类GAN基线、独立评估器、两组单变量诊断，以及十次风格迁移单因素消融。基础对照保留了DCGAN近黑与cGAN条件控制不足等失败记录；移除D-BatchNorm在当前单种子下解除了DCGAN退化，而真实标签平滑未改善cGAN整体效果。负面结果与修复结果共同说明，损失曲线、固定图与独立量化应相互核对，而非用某一个数字替代完整判断。}
+\p{本任务完成三类GAN基线、独立评估器、两组单变量诊断、一组条件错配负样本补充实验（CM），以及十次风格迁移单因素消融。基础对照保留了DCGAN近黑与cGAN条件控制不足等失败记录；移除D-BatchNorm在当前单种子下解除了DCGAN退化，而cGAN的真实标签平滑（CF）与单因素错配负样本（CM）均未改善条件准确率，其中CM更暴露出判别器BN模式分裂放大后导致的棋盘格退化与“低重复率假象”。正面修复与负面结果共同说明，损失曲线、固定样本网格与独立量化必须相互核对。}
 \p{风格迁移展示了增大风格权重的内容代价，以及不同层集合产生的尺度差异。VGG权重、素材、目标缓存、损失归一化与优化时点均明确记录，使图表有可追溯的工程含义。程序合成纹理聚焦几何与色彩统计特征，后续可扩展至多样化真实艺术风格素材。}
 \p{当前实验的局限在于采用单随机种子与两套程序合成风格纹理，且特征距离基于MNIST分类器而非通用视觉编码器。后续工作可引入多种子重复统计、深入消融cGAN的标签嵌入与归一化设计，并在风格迁移中探索语义掩膜与多尺度优化。}
 \renewcommand{\refname}{参考文献与本地证据}
@@ -203,12 +208,12 @@ GAN评价 & \path{results/task05_generation/stage05/}：baselines与diagnostics�
 
 \subsection{训练与断点状态：源码上半部分}
 \p{以下直接节选真实训练源码的恢复、D/G更新及记录逻辑，省略常规导入与命令行解析。}
-\lstinputlisting[firstline=26,lastline=53]{../../src/task05_generation/train_gan.py}
+\lstinputlisting[firstline=26,lastline=60]{../../src/task05_generation/train_gan.py}
 \clearpage
 
 \subsection{训练与过程统计：源码下半部分}
 \p{D真实目标默认1，CF通过独立配置设为0.9；G目标不变。按样本聚合损失与概率矩，避免大量逐样本同步；每轮仍保留有限梯度检查和固定图。命令行入口只列基线模型，诊断由\path{stage56.py}按冻结配置调用同一函数。}
-\lstinputlisting[firstline=54,lastline=79]{../../src/task05_generation/train_gan.py}
+\lstinputlisting[firstline=61,lastline=92]{../../src/task05_generation/train_gan.py}
 \p{主程序入口如下：}
-\lstinputlisting[firstline=82,lastline=82]{../../src/task05_generation/train_gan.py}
+\lstinputlisting[firstline=93,lastline=95]{../../src/task05_generation/train_gan.py}
 \end{document}

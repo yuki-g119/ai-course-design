@@ -13,6 +13,9 @@ def train(name,smoke=False,resume=False,epochs_override=None,max_batches_overrid
     batch_size=s['batch_size'] if smoke else cfg['batch_size'];epochs=epochs_override or (s['epochs'] if smoke else cfg['epochs'])
     max_batches=max_batches_override or (s['max_batches'] if smoke else None)
     cfg={**cfg,'batch_size':batch_size,'epochs':epochs,'max_batches_per_epoch':max_batches,'smoke':smoke}
+    if name=='cgan_mismatch':
+        assert cfg.get('real_target',1.)==1. and dev.type=='cuda'
+        cfg.update(real_target=1.,fake_weight=.5,mismatch_weight=.5,offset_seed_base=172026)
     run=ROOT/'runs/task05'/('smoke' if smoke else 'formal')/name;run.mkdir(parents=True,exist_ok=True)
     out=ROOT/'results/task05_generation'/('smoke' if smoke else 'formal')/name;out.mkdir(parents=True,exist_ok=True)
     dl,_,generator=loader(batch_size,cfg['seed'],smoke);g,d=build(name,cfg['z_dim']);g.to(dev);d.to(dev)
@@ -38,11 +41,21 @@ def train(name,smoke=False,resume=False,epochs_override=None,max_batches_overrid
     reset_memory();start=time.perf_counter();epoch_checks=[]
     for epoch in range(start_epoch,epochs):
         epoch_start=time.perf_counter();g.train();d.train();stats=torch.zeros(8,device=dev);count=0;samples=0
+        # 独立随机流，仅用于错配标签；按轮次设种子，断点续训时不改变噪声序列。
+        if name=='cgan_mismatch':
+            offsets=torch.Generator(device=dev).manual_seed(cfg['offset_seed_base']+epoch)
         for real,y in dl:
             real,y=real.to(dev),y.to(dev);z=torch.randn(len(real),cfg['z_dim'],device=dev)
             fake=g(z,y);od.zero_grad(set_to_none=True)
             real_logits=d(real,y);fake_logits=d(fake.detach(),y)
-            d_loss=criterion(real_logits,torch.full_like(real_logits,cfg.get('real_target',1.)))+criterion(fake_logits,torch.zeros_like(fake_logits))
+            positive=criterion(real_logits,torch.full_like(real_logits,cfg.get('real_target',1.)))
+            negative=criterion(fake_logits,torch.zeros_like(fake_logits))
+            if name=='cgan_mismatch':
+                # 模十加 1..9 保证每张真图的错配条件都与真值不同。
+                wrong=(y+torch.randint(1,10,y.shape,device=dev,generator=offsets))%10
+                mismatch=d(real,wrong)
+                negative=cfg['fake_weight']*negative+cfg['mismatch_weight']*criterion(mismatch,torch.zeros_like(mismatch))
+            d_loss=positive+negative
             if not torch.isfinite(d_loss):raise ValueError('Nonfinite discriminator loss')
             d_loss.backward();finite_gradients(d);od.step();od.zero_grad(set_to_none=True)
             for p in d.parameters():p.requires_grad_(False)

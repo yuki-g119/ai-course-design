@@ -1,0 +1,47 @@
+\clearpage
+\pdfbookmark[2]{探索性补充：条件错配负样本实验（CM）}{cmsupplement}
+\subsection{探索性补充：条件错配负样本实验（CM）}
+\p{在观察到 CB 存在系统性条件错配后，本节追加一组探索性单因素对照（编号 CM）：保持网络结构、随机种子 2026、30 轮（12,660 步）、batch 128、Adam 学习率 $2\times10^{-4}$、数据划分及生成器目标与 CB 完全一致，仅修改判别器负例构成——保持真实配对正例权重为 1，将负例权重等分为生成负例（0.5）与“真实图像配错误标签”错配负例（0.5），检验显式惩罚标签错配能否提升条件控制能力。评价沿用原冻结分类器与相同 8127 评价噪声（10,000 张独立生成图），原始 CB 与 CF 存档保持不变。}
+
+\begin{table}[H]\centering\small\setlength{\tabcolsep}{5.5pt}
+\caption{CB、CF 与 CM 三组条件 GAN 的生成质量与模式诊断对比（10,000 张独立评价样本）。}
+\label{tab:cmcompare}
+\begin{tabular}{lrrrrrr}\toprule
+编号 & 条件准确率 & 类别熵(nat) & 类别覆盖(类) & 近黑(张) & 同类近重复率 & 特征距离\\\midrule
+CB & 30.00\% & 1.5571 & 5/10 & 0 & 100.00\% & 0.3028\\
+CF & 10.00\% & 1.3658 & 5/10 & 0 & 90.27\% & 0.4107\\
+CM & 18.30\% & 0.6836 & 4/10 & 0 & 0.00\% & 3.4545\\\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[H]\centering\small\setlength{\tabcolsep}{6.0pt}
+\caption{CB、CF 与 CM 的模式探测与训练工程开销（A/R 为峰值已分配/保留显存，单位 MiB）。}
+\label{tab:cmperf}
+\begin{tabular}{lrrr}\toprule
+编号 & 末轮独立探测 $D_{\mathrm{train}}/D_{\mathrm{eval}}$ & 训练耗时(s) & 峰值显存 A/R (MiB)\\\midrule
+CB & $5.03\times10^{-6}$ / 0.2159 & 184.51 & 241 / 276\\
+CF & $1.67\times10^{-5}$ / 0.0592 & 311.23 & 241 / 276\\
+CM & $3.10\times10^{-13}$ / 1.0000 & 198.65 & 257 / 296\\\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[H]\centering
+\includegraphics[width=\linewidth]{cm_analysis.png}
+\caption{CB、CF、CM 条件类别映射热力图（上）及 30 轮训练损失与判别概率分裂曲线（下）。}
+\label{fig:cmanalysis}
+\end{figure}
+
+\p{CM 完整完成 30 轮训练，全部损失有限，耗时 198.65 秒。如图~\ref{fig:cmanalysis} 与表~\ref{tab:cmcompare} 所示，引入错配负样本后，条件准确率反而由 CB 的 30.00\% 降至 18.30\%，预测类别熵降至 0.6836 nat，99.5\% 的生成图被识别为数字 2（3,625 张）或数字 3（6,327 张），仅数字 2（86.0\%）与数字 3（96.9\%）出现高比例命中，其余类别几乎全部失效。}
+\clearpage
+
+\begin{figure}[H]\centering
+\includegraphics[width=\linewidth]{cm_grids.png}
+\caption{CM 第 30 轮生成网格。左：固定同一噪声改变标签 0--9；右：固定条件标签改变独立噪声。}
+\label{fig:cmgrids}
+\end{figure}
+
+\p{\textbf{视觉核验与失效机制。}尽管 CM 在纸面指标上呈现 0 张近黑、0.00\% 同类近重复率及 3.4545 的高特征距离，但图~\ref{fig:cmgrids} 的两张生成网格直观暴露出 CM 已退化为高频棋盘格伪影，无论改变标签还是改变噪声，均未形成清晰的手写数字。表面上的“低重复、大距离”并非来自真实笔迹多样性，而是转置卷积棋盘格像素在噪声扰动下的高频抖动，使冻结识别器落入分布外特征区并集中判为 2 或 3。}
+
+\p{\textbf{判别器饱和与梯度消失分析。}结合图~\ref{fig:cmanalysis} 下排曲线与表~\ref{tab:cmperf} 可见：在保留判别器 BatchNorm 的结构下加入真实错配负例后，判别器更容易区分真实与生成批次，训练态下的 $D(\text{fake})$ 自第 3 轮起即压低至 $4.2\times10^{-4}$，第 30 轮训练态判别器对生成样本的平均输出约为 $3.20\times10^{-13}$。固定末轮权重后，对同批生成图进行独立模式探测，训练态与评估态的平均输出分别为 $3.10\times10^{-13}$ 和约 $1.0000$，呈现明显分离。与此同时，$L_G$ 迅速衰减至 $10^{-6}$ 量级（第 19 轮出现短暂跳变后在第 30 轮回落至 $7.27\times10^{-7}$），生成器缺乏有效更新信号并停留在棋盘格状态。该现象与判别器训练态和评估态统计失配的机制解释一致，但仍需进一步控制归一化方式，才能独立验证其因果贡献。}
+
+\p{该负结果表明，在当前结构下仅增加错配负样本未能恢复条件控制，反而伴随更强的判别器饱和；同时也再次说明，数值指标必须与视觉网格交叉核对，后续改进可将替换或移除判别器 BatchNorm 与条件匹配约束联合测试。}

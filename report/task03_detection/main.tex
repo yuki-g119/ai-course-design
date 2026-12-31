@@ -52,6 +52,7 @@ showstringspaces=false,showspaces=false,showtabs=false,upquote=true,
 mathescape=false,texcl=false,tabsize=4,
 keywordstyle=\color{navy}\bfseries,commentstyle=\color{gray},
 stringstyle=\color{teal!60!black},aboveskip=8pt,belowskip=8pt}
+\hypersetup{bookmarksdepth=2}
 \begin{document}
 % PAGE PLAN: 封面、摘要与一级目录
 
@@ -71,7 +72,7 @@ stringstyle=\color{teal!60!black},aboveskip=8pt,belowskip=8pt}
 
 \begin{samepage}\leavevmode\hypertarget{para-2-start}{}目标检测同时回答动物的类别与空间位置，评价重点包括分类、定位和漏检之间的权衡。本任务使用YOLOv8及其COCO预训练权重进行四类适配；任务数据及框架背景见文献\cite{wildlife,yolov8}。本实验以本地冻结数据集的审计记录作为规模与指标统计基准。\hypertarget{para-2-end}{}\par\end{samepage}
 
-\begin{samepage}\leavevmode\hypertarget{para-3-start}{}研究围绕三个可控因素展开：扩大模型规模是否有收益、提前关闭Mosaic是否改变训练轨迹、提高输入分辨率是否改善定位。除精度外，同时记录耗时、显存、逐类误差与推理速度。所有正式实验均独立加载原始COCO预训练权重，严格遵循验证选模、测试冻结的评价流程。\hypertarget{para-3-end}{}\par\end{samepage}
+\begin{samepage}\leavevmode\hypertarget{para-3-start}{}以轻量模型为基线，用较大模型检验容量瓶颈，再分别改变 Mosaic 关闭时机和输入分辨率，区分增强日程与空间细节的作用。除精度外，同时记录耗时、显存、逐类误差与推理速度。所有正式实验均独立加载原始COCO预训练权重，按验证集选模、测试集独立评估的流程执行。\hypertarget{para-3-end}{}\par\end{samepage}
 
 \Needspace{6\baselineskip}\section{数据审计、跨划分重复隔离与预处理}
 
@@ -281,7 +282,7 @@ R1 & 44.61 & 5044.9 & 5282.0\\
 \begin{figure}[H]\centering\includegraphics[width=0.92\textwidth,height=6.3cm,keepaspectratio]{figures/validation_comparison.png}
 \caption{四组逐轮val曲线；左图圆点为各组按val \mapa{}选中的最佳轮次。所有曲线来自完整100轮记录。}\end{figure}
 
-\begin{samepage}\leavevmode\hypertarget{para-28-start}{}曲线显示验证性能随训练稳步提升，但最佳点均早于第100轮：B0、B1位于第90轮，A1位于第79轮，R1位于第88轮。采用验证最佳检查点可有效避免后期过拟合，图中保留原始未平滑曲线以真实呈现训练轨迹。\hypertarget{para-28-end}{}\par\end{samepage}
+\begin{samepage}\leavevmode\hypertarget{para-28-start}{}曲线显示验证性能随训练逐步上升，但最佳点均早于第100轮：B0、B1位于第90轮，A1位于第79轮，R1位于第88轮。按验证最佳点保存权重可避开后期过拟合，图中保留原始未平滑曲线。\hypertarget{para-28-end}{}\par\end{samepage}
 
 \begin{figure}[H]\centering\includegraphics[width=0.92\textwidth,height=8.0cm,keepaspectratio]{figures/b0_training.png}
 \caption{\texttt{B0}完整训练图：三项训练损失、验证AP、验证曲线摘要P/R与三参数组实际学习率（对数坐标）。此图为原始产物，完整数值保存在逐轮JSON中。}\end{figure}
@@ -429,8 +430,9 @@ zebra & 123 & 13 & 12\\
 \begin{figure}[H]\centering\includegraphics[width=0.92\textwidth,height=4.8cm,keepaspectratio]{figures/channels_first.png}
 \caption{同一输入的前8个通道空间响应（按原始通道编号依次展示）。}\end{figure}
 
-\begin{samepage}\leavevmode\hypertarget{para-41-start}{}特征响应图表明，网络在第6层已能够对动物主体轮廓与局部纹理产生显著激活，同时背景区域亦保留一定响应，为理解模型表征提供了定性视角。\hypertarget{para-41-end}{}\par\end{samepage}
+\begin{samepage}\leavevmode\hypertarget{para-41-start}{}特征响应图表明，网络在第6层已能够对动物主体轮廓与局部纹理产生明显激活，同时背景区域仍保留部分响应。\hypertarget{para-41-end}{}\par\end{samepage}
 
+\input{phase03.tex}
 \FloatBarrier\clearpage
 
 % PAGE PLAN: 6 GPU纯前向基准

@@ -19,7 +19,7 @@ def datasets(seed=2026):
     record={'seed':seed,'train':train.tolist(),'validation':val.tolist(),'source':'official_train_only','test_used':False}
     p=ROOT/'results/task05_generation/audit/mnist_split.json'
     if p.exists() and json.loads(p.read_text())!=record:raise ValueError('Existing MNIST split differs')
-    save_json(p,record)
+    if not p.exists():save_json(p,record)
     return Digits(data,train),Digits(data,val)
 def loader(batch_size=128,seed=2026,smoke=False):
     train,val=datasets(seed)

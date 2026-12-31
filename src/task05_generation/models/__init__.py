@@ -2,7 +2,7 @@ import torch
 from torch import nn
 from . import vanilla,dcgan,conditional
 def build(name,z_dim=100):
-    base={'dcgan_diag_fix':'dcgan','cgan_diag_fix':'cgan'}.get(name,name)
+    base={'dcgan_diag_fix':'dcgan','cgan_diag_fix':'cgan','cgan_mismatch':'cgan'}.get(name,name)
     module={'vanilla':vanilla,'dcgan':dcgan,'cgan':conditional}[base]
     g,d=module.Generator(z_dim),module.Discriminator()
     def init(m):

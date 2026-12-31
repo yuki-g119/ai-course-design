@@ -1,0 +1,101 @@
+[
+  {
+    "task": 1,
+    "pages": 13,
+    "body_page": 8,
+    "title": "工件分类的逐样本改判分析",
+    "sha256": "65758f9a5a1f98442828edd2228a20b7d2abf59abd3e25885491bb0ca9487569",
+    "warnings": [],
+    "issues": [],
+    "pdf": "report\\task01_classification\\main.pdf",
+    "rendered": 13
+  },
+  {
+    "task": 2,
+    "pages": 20,
+    "body_page": 9,
+    "title": "IMDB 概率校准与长文本改判",
+    "sha256": "63234234b2155ac97fd6617460d95685faacca4e03c168ac2ffecbc1c952c2a8",
+    "warnings": [],
+    "issues": [],
+    "pdf": "report\\task02_sentiment\\main_reviewed.pdf",
+    "rendered": 20
+  },
+  {
+    "task": 3,
+    "pages": 22,
+    "body_page": 16,
+    "title": "目标大小与场景密度的联合漏检分析",
+    "sha256": "667e96a5547d04099aefe6533c7201ab0f73952ddf3cde28927fef9f2d5f6e12",
+    "warnings": [],
+    "issues": [],
+    "pdf": "report\\task03_detection\\main.pdf",
+    "rendered": 22
+  },
+  {
+    "task": 4,
+    "pages": 17,
+    "body_page": 9,
+    "title": "SAM 本地部署核验与提示敏感性",
+    "sha256": "0882453480af4b529928830b6e2a426a1bae3fd5645282dd85b7c8b231c9d53a",
+    "warnings": [],
+    "issues": [],
+    "pdf": "report\\task04_segmentation\\main.pdf",
+    "rendered": 17
+  },
+  {
+    "task": 5,
+    "pages": 19,
+    "body_page": 10,
+    "title": "条件生成的类别映射与识别置信度",
+    "sha256": "73071ee1cae354c5c8cdfbbf6bc9387ef518f2dd91a4cfe468594d6466587c1a",
+    "warnings": [],
+    "issues": [],
+    "pdf": "report\\task05_generation\\main.pdf",
+    "rendered": 19
+  },
+  {
+    "task": 6,
+    "pages": 21,
+    "body_page": 15,
+    "title": "预测信息边界与长程误差复核",
+    "sha256": "d4abd9ac4f2f89a6f8ac5a8aacb9a2a74cf259ea5b243ad254b0d1253d642214",
+    "warnings": [],
+    "issues": [],
+    "pdf": "report\\task06_forecasting\\main.pdf",
+    "rendered": 21
+  },
+  {
+    "task": 7,
+    "pages": 22,
+    "body_page": 11,
+    "title": "增加支持样本后，哪些判断发生了变化？",
+    "sha256": "ebfb7ab0c9529bbaa5a19f5c2ea5ec49c2bbc54c8770700cbb14d2bdfb5e27c7",
+    "warnings": [],
+    "issues": [],
+    "pdf": "report\\task07_fewshot\\main.pdf",
+    "rendered": 22
+  },
+  {
+    "task": 8,
+    "pages": 25,
+    "body_page": 9,
+    "title": "逐条调用与结果对账",
+    "sha256": "0f1957bc4fd7243ceff93bbe1846b0edb4378d38f497d56d32ea2bce038c7aa2",
+    "warnings": [],
+    "issues": [],
+    "pdf": "report\\task02_sentiment\\llm_imdb\\main.pdf",
+    "rendered": 25
+  },
+  {
+    "task": 9,
+    "pages": 39,
+    "body_page": 13,
+    "title": "从五条回复定位失效环节",
+    "sha256": "90586637cc2c3459863f7fe405f2a031a93ae66c627c5ddee4e79b51bec07343",
+    "warnings": [],
+    "issues": [],
+    "pdf": "report\\prompt_engineering\\main.pdf",
+    "rendered": 39
+  }
+]

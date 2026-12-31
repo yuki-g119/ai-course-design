@@ -1,0 +1,164 @@
+\documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
+\usepackage[margin=2.25cm,headheight=15pt]{geometry}
+\usepackage{booktabs,array,xcolor,fancyhdr}
+\usepackage[colorlinks=true,urlcolor=black,linkcolor=black,citecolor=black]{hyperref}
+\definecolor{mergedink}{HTML}{000000}
+\definecolor{mergedquiet}{HTML}{000000}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{black}同济大学\quad 人工智能课程设计}
+\fancyhead[R]{\small\color{black}总摘要、总目录与课程要求索引}
+\fancyfoot[C]{\small\color{black}\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\linespread{1.18}\setlength{\parindent}{2em}\setlength{\parskip}{3pt}
+\begin{document}
+\pagenumbering{Roman}
+\color{black}
+
+\begin{center}
+{\LARGE\bfseries 总\quad 摘\quad 要}\\[4pt]
+\rule{\linewidth}{0.8pt}
+\end{center}\medskip
+
+\begingroup\linespread{1.24}\selectfont\setlength{\parskip}{5pt}
+本报告整理了同济大学《人工智能》课程设计的全部九项任务，涵盖图像分类、文本情感分析、目标检测、语义分割、图像生成与风格迁移、时间序列预测、小样本学习，以及大模型 API 调用和提示词工程实践。全部本地训练与推理实验均在同一台笔记本电脑（RTX 4060 Laptop 8GB）上完成，大模型调用依托同济大学人工智能服务平台。实验过程中统一固定数据划分并严格隔离测试集，同时如实保留未达预期的对照与失败现象，以便定位算法失效原因。
+
+在计算机视觉任务中，14 类工件分类对比了 ResNet、ConvNeXt 与 \mbox{Swin-T}，其中 ConvNeXt-Tiny（C11）在测试集上取得 \textbf{87.50\%} 的准确率与 \textbf{0.8690} 的 Macro-F1，并对冻结模型开展概率校准诊断（十箱 ECE 为 \textbf{0.1318}），分析了高、低置信样本的表现差异；非洲动物检测基于 YOLOv8 开展了四组消融，重点剖析了小目标与密集场景下的漏检成因；斯坦福背景分割在 U-Net 与 DeepLabv3+ 监督对照之外，通过 Python 代码在本地 GPU 上部署了 SAM ViT-B，在真值连通组件框提示与类别先验辅助下，SAM 融合结果的 mIoU 达到 \textbf{0.8245}。
+
+在自然语言与大模型任务中，IMDB 情感分类在 25,000 条官方测试集上本地微调 BERT 与 GPT-2 分别取得 \textbf{94.01\%} 与 \textbf{93.74\%} 的准确率；在固定 1,000 条评测子集上，BERT 与 GPT-2 为 \textbf{93.20\%} 与 \textbf{93.10\%}，而编写脚本逐条调用 Qwen4-35B-A3B API 的结构化 JSON 策略（Q3）达到 \textbf{95.90\%}（分别高出 2.70 与 2.80 个百分点），并将本地微调模型封装为 FastAPI 接口完成了一致性校验；提示词工程部分完成了三版基础提示词的递进优化、旅游规划智能体的两轮同集回归测试，以及企业销售数据查询智能体的八项功能职责划分。
+
+在生成、时序与小样本任务中，MNIST 实验完成了 Vanilla GAN、DCGAN 与 cGAN 公平对照、判别器归一化修复、标签平滑与条件错配补充实验（CM），并开展了十组 VGG19 风格迁移消融；时间序列部分在三个月度数据集上完成六类模型对比与 Optuna 超参数优化，在逐小时用电任务中使用三类神经网络与两个季节基线完成 \textbf{4,416 小时}固定起点外推盲测；Omniglot 小样本实验在严格按字母表隔离的划分下，对孪生网络、原型网络与二阶 MAML 进行了 \textbf{5-way 1-shot / 3-shot} 配对比较。
+
+\medskip
+\noindent\textbf{关键词：}图像分类；目标检测；语义分割；SAM 部署；大语言模型 API；生成对抗网络；时间序列预测；小样本学习；提示词工程
+
+\medskip
+\noindent\rule{\linewidth}{0.4pt}\\[6pt]
+\noindent\textbf{代码与数据查阅：}本课程设计的完整源码（\texttt{src/}）、实验配置（\texttt{configs/}）、画图与复现脚本（\texttt{scripts/}）及轻量评测指标（\texttt{results/}）均整理于项目仓库并同步维护于 GitHub（不含大型数据集与模型权重），可直接点击访问：\\[3pt]
+\noindent\href{https://github.com/yuki-g119/ai-course-design}{\underline{\texttt{https://github.com/yuki-g119/ai-course-design}}}
+\endgroup
+
+\clearpage
+\begin{center}
+{\LARGE\bfseries 总\quad 目\quad 录}\\[4pt]
+\rule{\linewidth}{0.8pt}
+\end{center}\smallskip
+\begingroup\linespread{1.02}\selectfont\setlength{\parskip}{1.2pt}\small
+\noindent\textbf{第 1 章\quad 14类工件图像分类} \dotfill \textbf{1}\par
+\noindent\hspace{1.8em}{\small 1.1\quad 任务背景与研究目标} \dotfill {\small 1}\par
+\noindent\hspace{1.8em}{\small 1.2\quad 数据核对、划分与预处理} \dotfill {\small 1}\par
+\noindent\hspace{1.8em}{\small 1.3\quad 方法、实验命名与评价协议} \dotfill {\small 2}\par
+\noindent\hspace{1.8em}{\small 1.4\quad 完整结果与训练过程} \dotfill {\small 3}\par
+\noindent\hspace{1.8em}{\small 1.5\quad 代表模型的可视化与误差分析} \dotfill {\small 4}\par
+\noindent\hspace{1.8em}{\small 1.6\quad 探索性补充实验与性能评估} \dotfill {\small 9}\par
+\noindent\hspace{1.8em}{\small 1.7\quad 复现与交付} \dotfill {\small 11}\par
+\noindent\hspace{1.8em}{\small 1.8\quad 总结与后续改进} \dotfill {\small 12}\par
+\noindent\hspace{1.8em}{\small 附录 1.A\quad 核心代码与中文说明} \dotfill {\small 13}\par
+\vspace{1.5pt}
+\noindent\textbf{第 2 章\quad IMDB本地预训练模型微调} \dotfill \textbf{14}\par
+\noindent\hspace{1.8em}{\small 2.1\quad 任务背景、数据审计与评价边界} \dotfill {\small 14}\par
+\noindent\hspace{1.8em}{\small 2.2\quad Tokenizer长度核验与8GB显存适配} \dotfill {\small 15}\par
+\noindent\hspace{1.8em}{\small 2.3\quad 分类方法、训练协议与核心结果} \dotfill {\small 16}\par
+\noindent\hspace{1.8em}{\small 2.4\quad 独立补充实验与内部验证分析} \dotfill {\small 17}\par
+\noindent\hspace{1.8em}{\small 2.5\quad 冻结方案后的最终评价} \dotfill {\small 18}\par
+\noindent\hspace{1.8em}{\small 2.6\quad 统一推理基准与质量效率权衡} \dotfill {\small 22}\par
+\noindent\hspace{1.8em}{\small 2.7\quad 固定错例与可解释性分析} \dotfill {\small 23}\par
+\noindent\hspace{1.8em}{\small 2.8\quad 局限、总结与交付} \dotfill {\small 27}\par
+\noindent\hspace{1.8em}{\small 附录 2.A\quad 完整推理基准} \dotfill {\small 29}\par
+\noindent\hspace{1.8em}{\small 附录 2.B\quad 全部最终模型的逐类指标} \dotfill {\small 31}\par
+\noindent\hspace{1.8em}{\small 附录 2.C\quad 完整训练记录与工程口径} \dotfill {\small 32}\par
+\vspace{1.5pt}
+\noindent\textbf{第 3 章\quad 非洲动物YOLO目标检测} \dotfill \textbf{33}\par
+\noindent\hspace{1.8em}{\small 3.1\quad 任务背景与研究目标} \dotfill {\small 33}\par
+\noindent\hspace{1.8em}{\small 3.2\quad 数据审计、跨划分重复隔离与预处理} \dotfill {\small 33}\par
+\noindent\hspace{1.8em}{\small 3.3\quad 方法设计、资源探测与评价协议} \dotfill {\small 36}\par
+\noindent\hspace{1.8em}{\small 3.4\quad 实验结果与训练过程分析} \dotfill {\small 39}\par
+\noindent\hspace{1.8em}{\small 3.5\quad 代表模型（B0）逐类表现、误差解剖与特征可视化} \dotfill {\small 42}\par
+\noindent\hspace{1.8em}{\small 3.6\quad GPU推理性能基准与计时边界} \dotfill {\small 48}\par
+\noindent\hspace{1.8em}{\small 3.7\quad 复现与交付} \dotfill {\small 49}\par
+\noindent\hspace{1.8em}{\small 3.8\quad 总结与后续改进} \dotfill {\small 50}\par
+\noindent\hspace{1.8em}{\small 附录 3.A\quad 核心代码与中文说明} \dotfill {\small 51}\par
+\vspace{1.5pt}
+\noindent\textbf{第 4 章\quad 斯坦福背景语义分割与SAM部署} \dotfill \textbf{54}\par
+\noindent\hspace{1.8em}{\small 4.1\quad 任务背景与研究目标} \dotfill {\small 54}\par
+\noindent\hspace{1.8em}{\small 4.2\quad 数据审计、类别冻结与固定划分} \dotfill {\small 54}\par
+\noindent\hspace{1.8em}{\small 4.3\quad 方法设计与实验协议} \dotfill {\small 56}\par
+\noindent\hspace{1.8em}{\small 4.4\quad 监督分割与SAM评测结果} \dotfill {\small 58}\par
+\noindent\hspace{1.8em}{\small 4.5\quad 性能与显存基准} \dotfill {\small 62}\par
+\noindent\hspace{1.8em}{\small 4.6\quad 可视化与误差分析} \dotfill {\small 64}\par
+\noindent\hspace{1.8em}{\small 4.7\quad 复现说明、局限性与总结} \dotfill {\small 67}\par
+\noindent\hspace{1.8em}{\small 附录 4.A\quad 本地代码部署 SAM 核心实现与中文说明} \dotfill {\small 69}\par
+\vspace{1.5pt}
+\noindent\textbf{第 5 章\quad 手写数字生成与图像风格迁移} \dotfill \textbf{70}\par
+\noindent\hspace{1.8em}{\small 5.1\quad 任务背景与研究目标} \dotfill {\small 70}\par
+\noindent\hspace{1.8em}{\small 5.2\quad 数据、素材与独立评估器} \dotfill {\small 70}\par
+\noindent\hspace{1.8em}{\small 5.3\quad 方法设计与公平对照协议} \dotfill {\small 72}\par
+\noindent\hspace{1.8em}{\small 5.4\quad 三类GAN基线与退化诊断} \dotfill {\small 74}\par
+\noindent\hspace{1.8em}{\small 5.5\quad 神经风格迁移单因素消融} \dotfill {\small 83}\par
+\noindent\hspace{1.8em}{\small 5.6\quad 复现命令、自动检查与交付} \dotfill {\small 86}\par
+\noindent\hspace{1.8em}{\small 5.7\quad 总结与后续改进} \dotfill {\small 87}\par
+\noindent\hspace{1.8em}{\small 附录 5.A\quad 核心可执行源码与中文说明} \dotfill {\small 88}\par
+\vspace{1.5pt}
+\noindent\textbf{第 6 章\quad 月度序列与逐小时用电量预测} \dotfill \textbf{92}\par
+\noindent\hspace{1.8em}{\small 6.1\quad 任务背景与整体实验架构} \dotfill {\small 92}\par
+\noindent\hspace{1.8em}{\small 6.2\quad 数据审计、缺口处理与防泄漏划分} \dotfill {\small 94}\par
+\noindent\hspace{1.8em}{\small 6.3\quad 模型实现、窗口设置与评价协议} \dotfill {\small 96}\par
+\noindent\hspace{1.8em}{\small 6.4\quad 子任务6.1：月度对比与小预算优化} \dotfill {\small 97}\par
+\noindent\hspace{1.8em}{\small 6.5\quad 子任务6.2：历史回测、冻结外推与独立盲测} \dotfill {\small 103}\par
+\noindent\hspace{1.8em}{\small 6.6\quad 误差诊断、资源开销与局限性} \dotfill {\small 107}\par
+\noindent\hspace{1.8em}{\small 6.7\quad 复现路径与交付清单} \dotfill {\small 110}\par
+\noindent\hspace{1.8em}{\small 附录 6.A\quad 核心代码与边界说明} \dotfill {\small 111}\par
+\vspace{1.5pt}
+\noindent\textbf{第 7 章\quad Omniglot小样本学习算法对比} \dotfill \textbf{113}\par
+\noindent\hspace{1.8em}{\small 7.1\quad 任务背景、数据审计与防泄漏协议} \dotfill {\small 114}\par
+\noindent\hspace{1.8em}{\small 7.2\quad 三算法的统一实现与优化目标} \dotfill {\small 115}\par
+\noindent\hspace{1.8em}{\small 7.3\quad 完整结果与配对统计分析} \dotfill {\small 117}\par
+\noindent\hspace{1.8em}{\small 7.4\quad 可视化、适应过程与误差分析} \dotfill {\small 123}\par
+\noindent\hspace{1.8em}{\small 7.5\quad 复现交付、局限性与后续改进} \dotfill {\small 130}\par
+\noindent\hspace{1.8em}{\small 附录 7.A\quad 核心代码与中文说明} \dotfill {\small 132}\par
+\vspace{1.5pt}
+\noindent\textbf{第 8 章\quad 基于大模型API的IMDB逐条情感分类} \dotfill \textbf{134}\par
+\noindent\hspace{1.8em}{\small 8.1\quad 研究问题与实验设计} \dotfill {\small 134}\par
+\noindent\hspace{1.8em}{\small 8.2\quad 语料审计、抽样与防泄漏} \dotfill {\small 135}\par
+\noindent\hspace{1.8em}{\small 8.3\quad API 调用与工程实现} \dotfill {\small 136}\par
+\noindent\hspace{1.8em}{\small 8.4\quad 四种提示词与开发侧验证} \dotfill {\small 137}\par
+\noindent\hspace{1.8em}{\small 8.5\quad 统一评价与分类结果} \dotfill {\small 138}\par
+\noindent\hspace{1.8em}{\small 8.6\quad 提示词消融与配对统计} \dotfill {\small 142}\par
+\noindent\hspace{1.8em}{\small 8.7\quad 长文本、模型分歧与错例} \dotfill {\small 144}\par
+\noindent\hspace{1.8em}{\small 8.8\quad 服务延迟与调用成本} \dotfill {\small 147}\par
+\noindent\hspace{1.8em}{\small 8.9\quad 本地 FastAPI 封装与一致性} \dotfill {\small 149}\par
+\noindent\hspace{1.8em}{\small 8.10\quad 结论与局限} \dotfill {\small 151}\par
+\noindent\hspace{1.8em}{\small 附录 8.A\quad 核心 Python 代码} \dotfill {\small 152}\par
+\noindent\hspace{1.8em}{\small 附录 8.B\quad 完整提示词与实际响应} \dotfill {\small 154}\par
+\noindent\hspace{1.8em}{\small 附录 8.C\quad 完整配对检验与复核索引} \dotfill {\small 157}\par
+\vspace{1.5pt}
+\noindent\textbf{第 9 章\quad 提示词工程与智能体开发实践} \dotfill \textbf{158}\par
+\noindent\hspace{1.8em}{\small 9.1\quad 实践一：基础提示词优化} \dotfill {\small 158}\par
+\noindent\hspace{1.8em}{\small 9.2\quad 实践二：旅游规划智能体设计与同集回归} \dotfill {\small 162}\par
+\noindent\hspace{1.8em}{\small 9.3\quad 实践三：企业销售数据查询智能体的职责分工} \dotfill {\small 170}\par
+\noindent\hspace{1.8em}{\small 9.4\quad 总结与展望} \dotfill {\small 171}\par
+\noindent\hspace{1.8em}{\small 附录 9.A\quad 原始实测环境与模型输出存档} \dotfill {\small 172}\par
+\vspace{1.5pt}
+\noindent\textbf{综合总结与工程反思} \dotfill \textbf{196}\par
+\endgroup
+
+\clearpage
+\begin{center}
+{\LARGE\bfseries 课程要求对照与页码索引}\\[4pt]
+\rule{\linewidth}{0.8pt}
+\end{center}\smallskip
+下表按课程要求逐项列出九个任务对应的章号、主要方法与实测结果、可视化与代码内容以及正文起始页码，便于快速查阅。
+\begin{table}[h!]\centering\small\setlength{\tabcolsep}{3.5pt}\renewcommand{\arraystretch}{1.18}
+\begin{tabular}{cl> {\raggedright\arraybackslash}p{4.5cm}> {\raggedright\arraybackslash}p{4.4cm}r}\toprule
+章 & 课程任务 & 核心方法与实测指标 & 可视化与代码证据 & 起始页\\\midrule
+1 & 工件图像分类 & ResNet/ConvNeXt/\mbox{Swin-T}，C11 87.50\%，ECE 0.1318 & Grad-CAM、PCA、概率校准诊断图、核心代码 & 1\\
+2 & IMDB 本地微调 & BERT/GPT-2 微调，全量 94.01\% / 93.74\% & PCA、词遮挡敏感性、注意力热图、校准图 & 14\\
+3 & 非洲动物检测 & YOLOv8+ 四组消融，227 图 375 框冻结评估 & PR/混淆矩阵、尺寸$\times$密度漏检热图、特征图 & 33\\
+4 & 语义分割与 SAM & U-Net/DeepLabv3+ 及本地代码部署 SAM（框提示融合 0.8245） & 空间特征 PCA、连通区域误差、SAM 源码附录 & 54\\
+5 & 生成与风格迁移 & GAN/DCGAN/cGAN + DF/CF/CM + 10 次 NST & 条件热图、损失分裂曲线、卷积核与生成网格 & 70\\
+6 & 时间序列预测 & 6 类月度模型 + Optuna；3 类神经网 + 2 季节基线 4,416h 盲测 & 月度误差对比、小时$\times$星期热图、ACF、源码 & 92\\
+7 & 小样本学习 & Omniglot 孪生/\mbox{原型}/MAML（1-shot/3-shot） & 配对增益分布、任务距离热图、适应曲线 & 113\\
+8 & API 逐条分类 & Qwen4-35B-A3B 四策略（1,000 条子集 Q3 95.90\%）+ FastAPI & 双路径架构、配对区间、延迟 CDF、成本图 & 134\\
+9 & 提示词与智能体 & 三版提示优化 + 旅游两轮回归 + 销售八项职责划分 & 闭环架构图、迁移矩阵、15 份文本记录与 4 张截图 & 158\\\bottomrule
+\end{tabular}
+\end{table}
+\end{document}

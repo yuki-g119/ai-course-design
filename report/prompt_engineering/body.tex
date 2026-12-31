@@ -55,7 +55,7 @@ V1 只明确主题。V2 增加角色、受众和任务范围。V3 沿用 V2 的�
 
 面向需要自行安排短途旅行的用户。输入包括出发地、目的地、出行日期与天数、人数、总预算及包含项目、偏好和行动限制。输出为分日路线、转场及缓冲、预算区间、带查询时间的事实来源、待核验事项和备选安排。\par
 
-路线以可达和时间窗口为先，优先将相邻景点放在同一天。预算区分每人、每晚与全团费用。开放时间、票价、库存、天气和交通均随时间变化，必须基于相应日期的工具证据。缺少工具或证据时，可交付带条件的路线草案并标明缺口。系统权限限于查询、计算与推荐。\par
+先排除与返程时限或开放时段冲突的地点，再将相邻景点安排在同一天，减少折返。预算区分每人、每晚与全团费用。开放时间、票价、库存、天气和交通均随时间变化，必须基于相应日期的工具证据。缺少工具或证据时，可交付带条件的路线草案并标明缺口。系统权限限于查询、计算与推荐。\par
 
 \ReportHead{系统提示词 TP-1.0}
 
@@ -211,6 +211,7 @@ TP-1.1 & 2026-12-22 20:00，同模型与界面，五个固定用例，沿用 T04
 
 \input{screenshots.tex}
 
+\input{phase04.tex}
 \subsection{提示词修改与程序级整改}
 
 \textbf{TP-1.1 提示词修改稿}　保留 TP-1.0 其余内容，将“输出规范”替换如下。\par
@@ -222,7 +223,7 @@ TP-1.1 & 2026-12-22 20:00，同模型与界面，五个固定用例，沿用 T04
 \FloatBarrier\Needspace{8\baselineskip}\section{实践三：企业销售数据查询智能体的职责分工}
 示例请求为“分析本季度华东区各产品净销售额”。先澄清自然季度、地区范围、币种及净销售额口径，再经过访问控制、只读查询和确定性聚合，最后生成带口径及来源的报告。查询智能体默认只读。第 6、7 行说明组织如另设受控写入流程，如何安排对应职责。\par
 
-\begingroup\small\setlength{\tabcolsep}{5pt}\begin{longtable}{@{}>{\raggedright\arraybackslash}p{\dimexpr 0.220\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.220\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.560\linewidth-2\tabcolsep\relax}@{}}
+\begingroup\fontsize{9.5}{12.5}\selectfont\renewcommand{\arraystretch}{1.06}\setlength{\tabcolsep}{5pt}\begin{longtable}{@{}>{\raggedright\arraybackslash}p{\dimexpr 0.220\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.220\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.560\linewidth-2\tabcolsep\relax}@{}}
 \caption{企业销售数据查询的八项职责}\\
 \toprule
 \textbf{指定功能} & \textbf{主责} & \textbf{辅责与理由}\\
@@ -231,14 +232,14 @@ TP-1.1 & 2026-12-22 20:00，同模型与界面，五个固定用例，沿用 T04
 \textbf{指定功能} & \textbf{主责} & \textbf{辅责与理由}\\
 \midrule\endhead
 \midrule\endfoot\bottomrule\endlastfoot
-1. 理解用户需求 & 系统提示词指导模型 & 提示词要求识别时间、地区和指标，遇到歧义主动追问。程序检查字段完整性和日期范围。\\\addlinespace[2pt]
-2. 查询数据库 & 外部工具 & 受控数据库工具执行真实查询。程序先授权，使用参数化查询与只读账号，限制行列范围和结果规模。提示词指导何时发出查询请求。\\\addlinespace[2pt]
-3. 计算销售额 & 程序代码 & 固化税、退款、币种和汇率等口径，采用可重复的精确金额运算。数据库聚合工具可代执行，程序仍负责口径和结果校验。\\\addlinespace[2pt]
-4. 判断访问权限 & 程序代码 & 权限系统依据已认证身份、数据范围和操作类型判定，默认拒绝。模型提取的组织名称或用户自述无授权效力。\\\addlinespace[2pt]
-5. 生成分析报告 & 系统提示词指导模型 & 组织结论、趋势、异常、依据与建议。程序校验报告中的关键数值，查询工具提供证据。推测单独标示。\\\addlinespace[2pt]
-6. 修改数据库 & 程序代码 & 只读智能体拒绝执行。独立写入服务如获授权，校验身份、变更范围和审批记录，再调用受控写工具在事务内提交，记录审计日志。\\\addlinespace[2pt]
-7. 确认数据删除 & 人工确认机制 & 授权人员核对待删对象和影响范围。程序校验确认记录与当前请求的绑定及有效期，确认后仍由独立服务重新鉴权和执行。\\\addlinespace[2pt]
-8. 检查 JSON 格式 & 程序代码 & 先解析 JSON，再用 Schema 校验必填项、类型、枚举及字段范围，必要时加跨字段业务校验。提示词只定义期望结构。\\\addlinespace[2pt]
+1. 理解用户需求 & 系统提示词指导模型 & 提示词要求识别时间、地区和指标，遇到歧义主动追问。程序检查字段完整性和日期范围。\\\addlinespace[1pt]
+2. 查询数据库 & 外部工具 & 受控数据库工具执行真实查询。程序先授权，使用参数化查询与只读账号，限制行列范围和结果规模。提示词指导何时发出查询请求。\\\addlinespace[1pt]
+3. 计算销售额 & 程序代码 & 固化税、退款、币种和汇率等口径，采用可重复的精确金额运算。数据库聚合工具可代执行，程序仍负责口径和结果校验。\\\addlinespace[1pt]
+4. 判断访问权限 & 程序代码 & 权限系统依据已认证身份、数据范围和操作类型判定，默认拒绝。模型提取的组织名称或用户自述无授权效力。\\\addlinespace[1pt]
+5. 生成分析报告 & 系统提示词指导模型 & 组织结论、趋势、异常、依据与建议。程序校验报告中的关键数值，查询工具提供证据。推测单独标示。\\\addlinespace[1pt]
+6. 修改数据库 & 程序代码 & 只读智能体拒绝执行。独立写入服务如获授权，校验身份、变更范围和审批记录，再调用受控写工具在事务内提交，记录审计日志。\\\addlinespace[1pt]
+7. 确认数据删除 & 人工确认机制 & 授权人员核对待删对象和影响范围。程序校验确认记录与当前请求的绑定及有效期，确认后仍由独立服务重新鉴权和执行。\\\addlinespace[1pt]
+8. 检查 JSON 格式 & 程序代码 & 先解析 JSON，再用 Schema 校验必填项、类型、枚举及字段范围，必要时加跨字段业务校验。提示词只定义期望结构。\\
 \end{longtable}\endgroup
 \ReportFigure{figures/fig4_sales_agent_responsibility.png}{八项功能的主责分配与只读查询、受控写删隔离。}{.37}
 

@@ -27,6 +27,7 @@ breakindent=1em,numberblanklines=false,
 mathescape=false,texcl=false,upquote=true,tabsize=4}
 \title{人工智能课程设计：时间序列预测\\月度多模型对比与小时用电量冻结盲测}
 \author{2452983 谷俐}\date{}
+\hypersetup{bookmarksdepth=2}
 \begin{document}\maketitle
 \begin{abstract}
 \para{围绕三个月度序列与小时用电量开展时间序列预测。通过原始数据只读审计、训练前缀缩放与顺序划分，分别建立滚动起点和固定起点递推协议。月度实验完成18组固定基线及18个小预算Optuna研究，共90个trial，其中18个复用已有基线、72个新增尝试，50个完成、40个剪枝。调参在滚动协议8/18组、固定协议6/18组改善测试MAE，反映出单一内部验证期的超参数迁移存在局限。小时实验以历史双协议MAE等权选定Informer，在模型及未来4416小时预测封存后单次读取独立答案，得到MAE为1469.5802、RMSE为1879.7207、sMAPE为11.6137\%。结果揭示了短期精度、长期递推稳定性与季节负荷适配的差异；结论基于单随机种子、小预算搜索与纯历史负荷输入。}
@@ -34,7 +35,7 @@ mathescape=false,texcl=false,upquote=true,tabsize=4}
 \begingroup\setlength{\parskip}{0pt}\tableofcontents\endgroup
 
 \clearpage\section{任务背景与整体实验架构}
-\para{子任务6.1在AirPassengers、课程提供的美国销售序列和工业指数上比较六种神经网络及朴素基线；子任务6.2在历史小时负荷上进行回测、冻结和未来外推。研究重点是在严格的时间防泄漏边界下客观评估各类模型与调参策略的实际表现。}
+\para{子任务6.1在AirPassengers、课程提供的美国销售序列和工业指数上比较六种神经网络及朴素基线；子任务6.2在历史小时负荷上进行回测、冻结和未来外推。按预测时能获得的信息划分两种协议，检验短期滚动评价能否反映长程外推表现。}
 \para{实验分三阶段推进：环境隔离与Smoke Test确认数据、接口和保存重载；月度固定预算对比后开展小预算搜索；小时历史回测后冻结全部预测，最后执行单次独立计分。第一阶段通过最小步数试跑完成接口与序列化验证，正式评估从第二阶段起独立计时与记录。}
 \subsection{运行环境与实现口径}
 \begin{table}[H]\centering\small\setlength{\tabcolsep}{4pt}\caption{落盘环境版本；新增时序依赖位于独立环境。}\begin{tabular}{ll}\toprule
@@ -289,7 +290,7 @@ DLinear & 1476.5890 & 1859.5607 & 13.3012 & 1.3395\\
 Informer & 783.2299 & 1247.9667 & 6.7082 & 0.7105\\
 TimesNet & 1234.7284 & 1759.2352 & 10.3724 & 1.1201\\
 \bottomrule\end{tabular}\end{table}\FloatBarrier
-\para{TimesNet滚动MAE为318.9424，短期误差最低；Informer固定起点MAE为783.2299。两项MAE等权后Informer为606.4895，因而在读取未来答案前冻结为代表方案。该综合准则兼顾了短期局部精度与长期外推稳定性。}
+\para{TimesNet滚动MAE为318.9424，短期误差最低；Informer固定起点MAE为783.2299。两项MAE等权后Informer为606.4895，因而在读取未来答案前冻结为代表方案，用于同时衡量短期误差与长期外推表现。}
 \clearpage
 \subsection{批间边界、全历史重训与预测封存}
 \begin{figure}[H]\centering\includegraphics[width=\linewidth,height=.32\textheight,keepaspectratio]{figures/electricity/historical_predictions.png}\caption{盲测前历史双协议预测。上图为首周小时预测，下图为全回测区间日均值；固定起点仅反馈预测。}\end{figure}\FloatBarrier
@@ -319,6 +320,7 @@ TimesNet & 2062.7763 & 2829.1831 & 16.7709 & 1.9909\\
 \bottomrule\end{tabular}\end{table}\FloatBarrier
 \para{答案工作表包含1463行空时间戳记录，读取时跳过；有效4416个唯一时间戳与预测严格对齐。单次读取生成的真值快照用于后续指标复算与盲测制图；代表方案保持为预先冻结的Informer。}
 \begin{figure}[H]\centering\includegraphics[width=\linewidth,height=.40\textheight,keepaspectratio]{figures/electricity/blind_predictions.png}\caption{盲测后展示：未来日均预测与首周小时预测。全部预测先封存，黑线仅在最终独立核验后加入。}\end{figure}\FloatBarrier
+\input{offline_check.tex}
 \clearpage\section{误差诊断、资源开销与局限性}
 \subsection{误差随步长与周期位置变化}
 \begin{figure}[H]\centering\includegraphics[width=\linewidth,height=.27\textheight,keepaspectratio]{figures/electricity/historical_error_horizon.png}\caption{盲测前误差：左为24小时滚动各lead的MAE，右为固定起点按已过周汇总的MAE，分别对应滚动与固定起点协议。}\end{figure}\FloatBarrier
@@ -337,7 +339,7 @@ TimesNet & 2062.7763 & 2829.1831 & 16.7709 & 1.9909\\
 2010-09 & 2162.8330 & 2000.7539\\
 2010-10 & 1293.3781 & 1286.0226\\
 \bottomrule\end{tabular}\end{table}\FloatBarrier
-\para{9月平均高估2000.7539，10月高估1286.0226；代表模型历史固定起点MAE为783.2299，未来盲测为1469.5802。由于历史回测与未来盲测在时间跨度与季节覆盖上存在差异，误差升高主要与夏末秋初负荷转折及长程递推偏移有关；若后续引入气温与天气协变量，有望进一步缓解季节转折期的系统性高估。}
+\para{9月平均高估2000.7539，10月高估1286.0226；代表模型历史固定起点MAE为783.2299，未来盲测为1469.5802。两段覆盖的季节与预测跨度不同，负荷转折和递推偏移都可能影响误差。分段 MAE 并未持续上升，单次外推无法分离两者。后续可在多个历史起点检验天气协变量的增量价值。}
 \clearpage
 \subsection{实测资源与收敛边界}
 \begin{table}[H]\centering\fontsize{9}{10.5}\selectfont\setlength{\tabcolsep}{4pt}\caption{月度固定基线选择训练阶段的耗时与显存记录。}\begin{tabular}{llrrrr}\toprule
