@@ -1,8 +1,0 @@
-names:
-  0: buffalo
-  1: elephant
-  2: rhino
-  3: zebra
-path: F:/学习/大三/人工智能/数据/processed/task03_detection/frozen_v1
-train: F:/学习/大三/人工智能/configs/task03_detection/train.txt
-val: F:/学习/大三/人工智能/configs/task03_detection/val.txt
