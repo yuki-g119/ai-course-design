@@ -119,3 +119,9 @@ lightning_logs/
 /report/final/cover_p1.png
 /report/final/*_定稿.pdf
 !/report/final/人工智能课程设计总报告_2452983_谷俐.pdf
+
+# Keep observed time series and backtest rows local
+/results/task06_forecasting/electricity/blind_truth_snapshot.csv
+/results/task06_forecasting/electricity/historical/*/*.csv
+/results/task06_forecasting/monthly/evaluation/*/*/*.csv
+/results/task06_forecasting/predictions/smoke_*.csv
